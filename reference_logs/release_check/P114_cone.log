@@ -1,0 +1,2 @@
+$ python3 ksp_bad_cone.py
+44 non-extreme bad U parts: 42 certified in a cone, open [12760, 20495]

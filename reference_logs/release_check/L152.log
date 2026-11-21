@@ -1,0 +1,4 @@
+$ NFIX=1 C0ONLY=1 SHF=1 SHM=0 DEFECT=1 EXTRA=R python3 ksp_transport.py && NFIX=1 C0ONLY=1 SHF=1 SHM=0 DEFECT=1 EXTRA=R BASE=1 python3 ksp_transport.py && C0ONLY=1 SHF=2 NMIN=2 DEFECT=1 EXTRA=R python3 ksp_transport.py
+transport lemma: 16 (parity, letter, side) cases, failures 0
+transport lemma: 8 (parity, letter, side) cases, failures 0
+transport lemma: 16 (parity, letter, side) cases, failures 0

@@ -1,0 +1,20 @@
+== top even chunk 0/1
+dk2 top mode gen DOM Bj JPAR even: 9960 distinct U parts (chunk (0, 1))
+mode gen: 19920 cases (U part x similarity): pass 19314; undecided sides 2930; failing U parts 390; first [(('t', 18, 'X:00/10'), 104, 2), (('t', 18, 'X:00/10'), 106, 2), (('t', 18, 'X:00/10'), 107, 2), (('t', 18, 'X:00/10'), 108, 2), (('t', 18, 'X:00/10'), 109, 2)]
+9960 U parts, 19920 cases; failing U parts 390, failing cases 606
+dk2 top mode gen DOM Bj1x JPAR even: 390 distinct U parts (chunk (0, 1))
+mode gen: 780 cases (U part x similarity): pass 210; undecided sides 108; failing U parts 294; first [(('t', 18, 'X:00/10'), 104, 2), (('t', 18, 'X:00/10'), 106, 2), (('t', 18, 'X:00/10'), 107, 2), (('t', 18, 'X:00/10'), 108, 2), (('t', 18, 'X:00/10'), 109, 2)]
+9960 U parts, 19920 cases; failing U parts 294, failing cases 474
+dk2 top mode gen DOM BL1x JPAR even: 294 distinct U parts (chunk (0, 1))
+mode gen: 588 cases (U part x similarity): pass 588; undecided sides 60; failing U parts 0; first []
+9960 U parts, 19920 cases; failing U parts 0, failing cases 0
+dk2 top mode gen DOM BlastEven JPAR even: 0 distinct U parts (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+9960 U parts, 19920 cases; failing U parts 0, failing cases 0
+dk2 top mode gen DOM B0 JPAR even: 0 distinct U parts (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+9960 U parts, 19920 cases; failing U parts 0, failing cases 0
+dk2 top mode gen DOM Blast JPAR even: 0 distinct U parts (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+FINAL:
+9960 U parts, 19920 cases; failing U parts 0, failing cases 0

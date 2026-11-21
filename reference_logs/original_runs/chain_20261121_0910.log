@@ -1,0 +1,353 @@
+== ksp_norise_proof.py
+sec 1: h_t(+-e1) parity sides and diagonal bound at 20000 random prefixes: 0 violations
+  T = 4 (even): beta_main = n_L(X+1) + G: True;  beta_main - delta_main >= 0 coefficientwise: True
+  T = 5 (odd): beta_L - n_L X - n0 pr(1,L-1) >= 0 coefficientwise: True;  beta_L - delta_L >= 0: True
+  T = 6 (even): beta_main = n_L(X+1) + G: True;  beta_main - delta_main >= 0 coefficientwise: True
+  T = 7 (odd): beta_L - n_L X - n0 pr(1,L-1) >= 0 coefficientwise: True;  beta_L - delta_L >= 0: True
+  T = 8 (even): beta_main = n_L(X+1) + G: True;  beta_main - delta_main >= 0 coefficientwise: True
+sec 2: T = 4: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 5: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 6: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 7: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 8: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: crude chain >= h^D_(L-1)(-w) for rows 26, 27, 29 at 300 random sizes: 0 violations
+sec 3: row 18: [('c=1', 'full', (12, 14)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 14))]
+sec 3: row 19: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 20: [('c=1', 'dead', (16, 26)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'full', (16, 17))]
+sec 3: row 21: [('c=1', 'full', (12, 13)), ('c>=2,z>=c^2', 'full', (13, 15)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 15))]
+sec 3: row 22: [('c=1', 'dead', (16, 30)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'full', (16, 17))]
+sec 3: row 23: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 24: [('c=1', 'full', (12, 14)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'NONE', None)]
+sec 3: row 25: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 28: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'dead', (13, 26)), ('c>=2,2c+2<=z<=c^2', 'dead', (13, 26))]
+sec 3: row 31: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'dead', (13, 26)), ('c>=2,2c+2<=z<=c^2', 'dead', (13, 26))]
+sec 3: row 33: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'dead', (13, 26)), ('c>=2,2c+2<=z<=c^2', 'dead', (13, 26))]
+sec 3: row 34: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 35: [('c=1', 'dead', (13, 27)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 14))]
+sec 3: row 36: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 37: [('c=1', 'full', (12, 16)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'NONE', None)]
+sec 3: row 38: [('c=1', 'full', (12, 13)), ('c>=2,z>=c^2', 'full', (13, 15)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 15))]
+sec 3: row 39: [('c=1', 'full', (12, 16)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'full', (16, 17))]
+sec 3: row 40: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 41: [('c=1', 'dead', (13, 27)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 14))]
+sec 3: all mixed U parts certified: False
+sec 4: lead >= |other|, |t_c| for all rows with K/P parts; coupled bound for the dead-certificate rows: True
+sec 4: smallest e = D1 - |D2| (and mirror) over alive prefixes at cut L-1, random T = 4, 5 sizes: 36.414
+sec 5: exact level-1 class minimum at W* (normalized by W*^3), worst over random sizes: 0.000e+00 at [3, 5, 3, 1, 100, 3, 1]
+sec 3: row 24 for z <= c^2: U = (c^2-z)/(cz) U15 + (z-1)/z U13 + nu e_f, identity True, nu = (-c + z)*(c + z)/c
+sec 3: row 37 for z <= c^2: U = (c^2-z)/(cz) U15 + (z-1)/z U17 + nu e_f, identity True, nu = (-c + z)*(c + z)/c
+
+real	0m45.381s
+user	0m44.869s
+sys	0m0.088s
+== ksp_i_fullproof.py
+checked 568 cases; failures 0
+Counter()
+[]
+alive coupled checks: 312 failures: [] 0
+pairs with t_U = 0 and t_f not >= 0: []
+
+real	0m3.399s
+user	0m3.357s
+sys	0m0.024s
+== ksp_i_deadabs.py
+abstract dead certificates: 56 pairs, failures: 0
+
+real	0m1.686s
+user	0m1.611s
+sys	0m0.059s
+== ksp_i_deadabs.py extra
+abstract dead certificates with C1/FC stops: 56 pairs, failures: 0
+
+real	0m1.639s
+user	0m1.552s
+sys	0m0.056s
+== ksp_iii_inclsym.py
+72 open letters, |H'_1| = 155, |D'_1| = 47;  uncertified: [(130, 'R1'), (132, 'R1'), (172, 'R1'), (174, 'R1')]
+letter 130: y0 = [1, -a - 1] + eps*([1, -a - 1]), linear in eps: True; endpoints certified: True, False
+letter 132: y0 = [-a, 0] + eps*([1, -a - 1]), linear in eps: True; endpoints certified: True, True
+letter 172: y0 = [0, -a] + eps*([-a - 1, 1]), linear in eps: True; endpoints certified: True, True
+letter 174: y0 = [-a - 1, 1] + eps*([-a - 1, 1]), linear in eps: True; endpoints certified: True, False
+still uncertified: [130, 174]
+letter 130: endpoint at eps = 1/2 (3/2, -3*a/2 - 3/2) certified: False
+letter 174: endpoint at eps = 1/2 (-3*a/2 - 3/2, 3/2) certified: False
+
+real	0m12.830s
+user	0m12.480s
+sys	0m0.108s
+== ksp_iii_incl2.py
+letter 130 triangle: [(a*b + 2*a + b + 2, -a*b - a - b - 1), (1, -a - 1), (1, -2*a - 2)]
+mirror triangle: [(-a*b - a - b - 1, a*b + 2*a + b + 2), (-2*a - 2, 1), (-a - 1, 1)]
+
+real	0m3.290s
+user	0m3.167s
+sys	0m0.084s
+== ksp_iii_box.py
+open K/P start rows: 48 failures: []
+
+real	0m2.490s
+user	0m2.419s
+sys	0m0.039s
+== ksp_iii_handsteps.py
+164(a) odd [True, True]
+164(a) even [True, True, True]
+164(b) odd [True, True, True]
+164(b) even [True, True, True]
+164(c) odd recursion True [True, True, True]
+164(c) even recursion True [True, True, True]
+164(c) base g0 = 3 n0 - (n0+1) - 1 = 2(n0-1): True
+C0 carriers (W-g, alpha, beta): [(W + 1, 0, 0), (W - n + 1, 0, -n), (W + 1, n, -n), (W + n + 1, 0, n), (W + n + 1, n, 0), (W + 1, -n, n), (W - n + 1, -n, 0)]
+167(b) carrier step checked for 7 carriers
+X'+e'-X-e >= n, even True
+X'+e'-X-e >= n, odd-ii True
+X'+e'-X-e >= n, odd-0 True
+ALL HAND STEPS CHECKED: True
+
+real	0m1.813s
+user	0m1.729s
+sys	0m0.047s
+== ksp_iii_finalcert_e.py
+ROWS [(W + 1, c + 1, c), (W + 1, c - 1, c), (W + 1, c, c + 1), (W + 1, c, c - 1), (W + 1, c, c), (W + c + 1, 0, c + 1), (W + c + 1, 0, c), (W + c + 1, 1, c), (W + c + 1, c + 1, 0), (W + c + 1, c, 0), (W + c + 1, c, 1), (W - c + 1, 0, c), (W - c + 1, 1, c), (W - c + 1, c, 0), (W - c + 1, c, 1)]
+distinct lead rows: 15 [(W + 1, c + 1, c), (W + 1, c - 1, c), (W + 1, c, c + 1), (W + 1, c, c - 1), (W + 1, c, c), (W + c + 1, 0, c + 1), (W + c + 1, 0, c), (W + c + 1, 1, c), (W + c + 1, c + 1, 0), (W + c + 1, c, 0), (W + c + 1, c, 1), (W - c + 1, 0, c), (W - c + 1, 1, c), (W - c + 1, c, 0), (W - c + 1, c, 1)]
+cases: 150 failing: []
+(0, False, 'R=0', 0, 0) 3/4
+(0, False, 'R=0', 0, 1) 3/4
+(0, False, 'R=0', 0, 2) 3/4
+(0, False, 'R=0', 0, 3) 3/4
+(0, False, 'R=0', 0, 4) 3/4
+(0, False, 'R=0', 0, 5) 3/4
+(0, False, 'R=0', 0, 6) 3/4
+(0, False, 'R=0', 0, 7) 3/4
+(0, False, 'R=0', 0, 8) 3/4
+(0, False, 'R=0', 0, 9) 3/4
+(0, False, 'R=0', 0, 10) 3/4
+(0, False, 'R=0', 0, 11) 3/4
+(0, False, 'R=0', 0, 12) 3/4
+(0, False, 'R=0', 0, 13) 3/4
+(0, False, 'R=0', 0, 14) 3/4
+(0, False, 'R=0', 1, 0) 3/4
+(0, False, 'R=0', 1, 1) 3/4
+(0, False, 'R=0', 1, 2) 3/4
+(0, False, 'R=0', 1, 3) 3/4
+(0, False, 'R=0', 1, 4) 3/4
+(0, False, 'R=0', 1, 5) 3/4
+(0, False, 'R=0', 1, 6) 3/4
+(0, False, 'R=0', 1, 7) 3/4
+(0, False, 'R=0', 1, 8) 3/4
+(0, False, 'R=0', 1, 9) 3/4
+(0, False, 'R=0', 1, 10) 3/4
+(0, False, 'R=0', 1, 11) 3/4
+(0, False, 'R=0', 1, 12) 3/4
+(0, False, 'R=0', 1, 13) 3/4
+(0, False, 'R=0', 1, 14) 3/4
+(0, False, 'R>=1', 0, 0) 3/4
+(0, False, 'R>=1', 0, 1) 3/4
+(0, False, 'R>=1', 0, 2) 3/4
+(0, False, 'R>=1', 0, 3) 3/4
+(0, False, 'R>=1', 0, 4) 3/4
+(0, False, 'R>=1', 0, 5) 3/4
+(0, False, 'R>=1', 0, 6) 3/4
+(0, False, 'R>=1', 0, 7) 3/4
+(0, False, 'R>=1', 0, 8) 3/4
+(0, False, 'R>=1', 0, 9) 3/4
+(0, False, 'R>=1', 0, 10) 3/4
+(0, False, 'R>=1', 0, 11) 3/4
+(0, False, 'R>=1', 0, 12) 3/4
+(0, False, 'R>=1', 0, 13) 3/4
+(0, False, 'R>=1', 0, 14) 3/4
+(0, False, 'R>=1', 1, 0) 3/4
+(0, False, 'R>=1', 1, 1) 3/4
+(0, False, 'R>=1', 1, 2) 3/4
+(0, False, 'R>=1', 1, 3) 3/4
+(0, False, 'R>=1', 1, 4) 3/4
+(0, False, 'R>=1', 1, 5) 3/4
+(0, False, 'R>=1', 1, 6) 3/4
+(0, False, 'R>=1', 1, 7) 3/4
+(0, False, 'R>=1', 1, 8) 3/4
+(0, False, 'R>=1', 1, 9) 3/4
+(0, False, 'R>=1', 1, 10) 3/4
+(0, False, 'R>=1', 1, 11) 1/2
+(0, False, 'R>=1', 1, 12) 1/2
+(0, False, 'R>=1', 1, 13) 3/4
+(0, False, 'R>=1', 1, 14) 3/4
+(0, True, True, 0, 0) 3/4
+(0, True, True, 0, 1) 3/4
+(0, True, True, 0, 2) 1
+(0, True, True, 0, 3) 3/4
+(0, True, True, 0, 4) 3/4
+(0, True, True, 0, 5) 1
+(0, True, True, 0, 6) 3/4
+(0, True, True, 0, 7) 3/4
+(0, True, True, 0, 8) 3/4
+(0, True, True, 0, 9) 3/4
+(0, True, True, 0, 10) 3/4
+(0, True, True, 0, 11) 3/4
+(0, True, True, 0, 12) 3/4
+(0, True, True, 0, 13) 3/4
+(0, True, True, 0, 14) 3/4
+(1, False, 'R=0', 0, 0) 3/4
+(1, False, 'R=0', 0, 1) 3/4
+(1, False, 'R=0', 0, 2) 3/4
+(1, False, 'R=0', 0, 3) 3/4
+(1, False, 'R=0', 0, 4) 3/4
+(1, False, 'R=0', 0, 5) 3/4
+(1, False, 'R=0', 0, 6) 3/4
+(1, False, 'R=0', 0, 7) 3/4
+(1, False, 'R=0', 0, 8) 3/4
+(1, False, 'R=0', 0, 9) 3/4
+(1, False, 'R=0', 0, 10) 3/4
+(1, False, 'R=0', 0, 11) 3/4
+(1, False, 'R=0', 0, 12) 3/4
+(1, False, 'R=0', 0, 13) 3/4
+(1, False, 'R=0', 0, 14) 3/4
+(1, False, 'R=0', 1, 0) 3/4
+(1, False, 'R=0', 1, 1) 3/4
+(1, False, 'R=0', 1, 2) 3/4
+(1, False, 'R=0', 1, 3) 3/4
+(1, False, 'R=0', 1, 4) 3/4
+(1, False, 'R=0', 1, 5) 3/4
+(1, False, 'R=0', 1, 6) 3/4
+(1, False, 'R=0', 1, 7) 3/4
+(1, False, 'R=0', 1, 8) 3/4
+(1, False, 'R=0', 1, 9) 3/4
+(1, False, 'R=0', 1, 10) 3/4
+(1, False, 'R=0', 1, 11) 3/4
+(1, False, 'R=0', 1, 12) 3/4
+(1, False, 'R=0', 1, 13) 3/4
+(1, False, 'R=0', 1, 14) 3/4
+(1, False, 'R>=1', 0, 0) 3/4
+(1, False, 'R>=1', 0, 1) 3/4
+(1, False, 'R>=1', 0, 2) 3/4
+(1, False, 'R>=1', 0, 3) 3/4
+(1, False, 'R>=1', 0, 4) 3/4
+(1, False, 'R>=1', 0, 5) 3/4
+(1, False, 'R>=1', 0, 6) 3/4
+(1, False, 'R>=1', 0, 7) 3/4
+(1, False, 'R>=1', 0, 8) 3/4
+(1, False, 'R>=1', 0, 9) 3/4
+(1, False, 'R>=1', 0, 10) 3/4
+(1, False, 'R>=1', 0, 11) 3/4
+(1, False, 'R>=1', 0, 12) 3/4
+(1, False, 'R>=1', 0, 13) 3/4
+(1, False, 'R>=1', 0, 14) 3/4
+(1, False, 'R>=1', 1, 0) 3/4
+(1, False, 'R>=1', 1, 1) 3/4
+(1, False, 'R>=1', 1, 2) 3/4
+(1, False, 'R>=1', 1, 3) 3/4
+(1, False, 'R>=1', 1, 4) 3/4
+(1, False, 'R>=1', 1, 5) 3/4
+(1, False, 'R>=1', 1, 6) 3/4
+(1, False, 'R>=1', 1, 7) 3/4
+(1, False, 'R>=1', 1, 8) 3/4
+(1, False, 'R>=1', 1, 9) 3/4
+(1, False, 'R>=1', 1, 10) 3/4
+(1, False, 'R>=1', 1, 11) 3/4
+(1, False, 'R>=1', 1, 12) 3/4
+(1, False, 'R>=1', 1, 13) 3/4
+(1, False, 'R>=1', 1, 14) 3/4
+(1, True, True, 1, 0) 3/4
+(1, True, True, 1, 1) 3/4
+(1, True, True, 1, 2) 1
+(1, True, True, 1, 3) 3/4
+(1, True, True, 1, 4) 3/4
+(1, True, True, 1, 5) 1
+(1, True, True, 1, 6) 3/4
+(1, True, True, 1, 7) 3/4
+(1, True, True, 1, 8) 3/4
+(1, True, True, 1, 9) 3/4
+(1, True, True, 1, 10) 3/4
+(1, True, True, 1, 11) 3/4
+(1, True, True, 1, 12) 3/4
+(1, True, True, 1, 13) 3/4
+(1, True, True, 1, 14) 3/4
+
+real	3m21.195s
+user	3m19.066s
+sys	0m0.139s
+== ksp_iii_sigdeadcert.py
+cases 144 failing 0
+
+real	3m17.313s
+user	3m15.352s
+sys	0m0.115s
+== ksp_iii_oct0.py
+open starts with f != 0: 72 live rows: 48 failures: 0
+
+real	0m4.877s
+user	0m4.751s
+sys	0m0.088s
+== ksp_iii_octproof.py
+28 distinct U maps: [(0, 0, 0), (n, 0, n), (0, -n, n), (-n, 0, -n), (-n, -n, 0), (0, n, -n), (n, n, 0), (-1, 0, 0), (n - 1, 0, n), (-1, -n, n), (-n - 1, 0, -n), (-n - 1, -n, 0), (-1, n, -n), (n - 1, n, 0), (0, 1, 0), (n, 1, n), (0, 1 - n, n), (-n, 1, -n), (-n, 1 - n, 0), (0, n + 1, -n), (n, n + 1, 0), (0, 0, 1), (n, 0, n + 1), (0, -n, n + 1), (-n, 0, 1 - n), (-n, -n, 1), (0, n, 1 - n), (n, n, 1)]
+failures: 0
+
+real	0m3.629s
+user	0m3.554s
+sys	0m0.048s
+== ksp_iii_T2f.py
+beta a0*a1*npr + 2*a0*a1 + 3*a0*npr + 5*a0 + 2*a1*npr + 3*a1 + 6*npr + 8 delta 2*a0*npr + 3*a0 + 4*npr + 5 | beta-delta >= 0: True | d beta/d n' >= 0: True
+beta (a0 + 1)*(a1*npr + 3*a1 + 3*npr + 7) delta 2*(a0 + 1)*(npr + 2) | beta-delta >= 0: True | d beta/d n' >= 0: True
+72 nonzero starts 42 level-1 last generators
+nonzero values: 2448 failures: 0
+
+real	0m0.909s
+user	0m0.776s
+sys	0m0.017s
+== ksp_iii_T3r.py
+144 starts 144 rises 33 gens
+distinct post-rise vectors: 5668
+rule forms at n'=1: [a0*a1*q + 4*a0*a1 + 2*a0*q + 8*a0 + 3*a1*q + 9*a1 + 5*q + 16, 3*a0*a1*q + 7*a0*a1 + 6*a0*q + 14*a0 + 4*a1*q + 9*a1 + 7*q + 16, (a1 + 1)*(3*a0*q + 7*a0 + 5*q + 13)]
+0 16 0
+1000 19688 0
+2000 39972 0
+3000 62432 0
+4000 85215 0
+5000 108287 0
+nonzero values: 123226 failures: 0 lam used: {0: 123226}
+
+real	0m13.779s
+user	0m13.566s
+sys	0m0.068s
+== ksp_short1.py
+last letters with a level-0 -> final entry: 26 not positive: 0
+
+real	0m2.001s
+user	0m1.940s
+sys	0m0.042s
+== ksp_short_mono.py
+T=3 -> sub-path (n0,n1) : forms with Q_i(a) <= 0: [0, 1, 2] ; forms with q - Q_k >= 0 on W >= 0: [0, 1, 2]
+T=3 -> sub-path (n1,n2) : forms with Q_i(a) <= 0: [0, 1, 2] ; forms with q - Q_k >= 0 on W >= 0: [0, 1, 2]
+T=2 -> 1: a >= 2n1 - 1: True ; r > b >= 2n0 - 1: True
+closed one-tier: first letters with INIT -> FINAL entry: 17 not positive: 0
+ALL: True
+
+real	0m1.995s
+user	0m1.939s
+sys	0m0.046s
+== ksp_short.py closed 2
+closed T = 2 : left vectors 8 23 generators 42 33
+closed T = 2 : nonzero values 778 failures 0 bounds used {0: 750, 1: 18, 2: 4, 'Q': 6}
+
+real	0m1.499s
+user	0m1.448s
+sys	0m0.040s
+== ksp_short.py open 2
+open T = 2 : left vectors 57 91 generators 42 33
+open T = 2 : nonzero values 4567 failures 0 bounds used {0: 4567}
+
+real	0m1.527s
+user	0m1.482s
+sys	0m0.036s
+== ksp_short.py closed 3
+closed T = 3 : left vectors 117 1083 generators 42 33
+closed T = 3 : nonzero values 28066 failures 0 bounds used {0: 27726, 2: 156, 1: 174, 'Q': 10}
+
+real	0m2.921s
+user	0m2.861s
+sys	0m0.052s
+== ksp_short.py open 3
+open T = 3 : left vectors 1013 7308 generators 42 33
+open T = 3 : nonzero values 206158 failures 0 bounds used {0: 206158}
+
+real	0m21.529s
+user	0m21.226s
+sys	0m0.064s

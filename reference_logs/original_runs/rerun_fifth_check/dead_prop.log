@@ -1,0 +1,7 @@
+13284: U part matches True; identity True; terms >= 0 on the domain (coef of A1, R2, m, M - m): [True, True, True, True]
+14163: U part matches True; identity True; terms >= 0 on the domain (coef of A1, R2, m, M - m): [True, True, True, True]
+12760: U part matches True; identity True; terms >= 0 on the domain (coef of A1, R2, m, M - m): [True, True, True, True]
+
+real	0m1.968s
+user	0m1.055s
+sys	0m0.216s

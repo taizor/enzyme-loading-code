@@ -1,0 +1,5 @@
+$ python3 ksp_rise2_num.py 200
+200 sizes at 1.0 W*: of 4040 failing tails, exact (C1) negative somewhere for 48
+    (('C0', 'C1'), 'C0', ('C0', 'FC')) 24
+    (('C0', 'FC'), 'C0', ('C0', 'C1')) 24
+   negatives by parity of T (0 = even): {1: 48, 0: 48}

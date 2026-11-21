@@ -1,0 +1,2 @@
+$ python3 diag_d/lemC_proof.py
+all assertions passed on 160000 prefix/c pairs

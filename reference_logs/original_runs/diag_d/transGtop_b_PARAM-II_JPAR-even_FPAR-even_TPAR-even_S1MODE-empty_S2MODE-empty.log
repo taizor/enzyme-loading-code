@@ -1,0 +1,6 @@
+B0 6 of 22
+Bj 6 of 22
+Bf 6 of 22
+Bj1 6 of 22
+Blast 6 of 22
+PARAM II JPAR even FPAR even TPAR even KIND b S1 empty S2 empty N1FIX None J1 False B3 False BFIX 0: 22 cases, failing on every domain: 16 [(6, False), (8, False), (9, False), (11, False), (12, True), (14, True), (15, True), (17, True), (28, True), (28, False)]

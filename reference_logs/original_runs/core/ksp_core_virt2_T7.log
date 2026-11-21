@@ -1,0 +1,13 @@
+n = [1, 1, 1, 2, 1, 9, 9]: j=1: tails 14064, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 16149, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8970, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 2, 4, 1, 4, 1, 4]: j=1: tails 14204, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 16334, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8702, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [9, 1, 3, 9, 3, 9, 4]: j=1: tails 11273, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 12847, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8065, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 4, 3, 4, 2, 1, 1]: j=1: tails 12417, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 14317, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8048, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 3, 2, 3, 3, 4, 1]: j=1: tails 12341, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 14176, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8238, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 1, 1, 1, 1, 1, 2]: j=1: tails 16851, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 17053, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8669, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 4, 4, 2, 4, 9]: j=1: tails 12297, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 14869, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 9015, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 1, 3, 3, 9, 4, 2]: j=1: tails 11571, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 14070, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8801, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 2, 2, 3, 1, 3, 9]: j=1: tails 12973, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 15265, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8916, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [9, 3, 9, 4, 1, 3, 2]: j=1: tails 11758, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 13725, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8228, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 4, 4, 2, 9, 3, 3]: j=1: tails 11440, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 13837, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8250, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 4, 9, 4, 9, 3, 3]: j=1: tails 11415, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 13573, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=3: tails 8247, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+TOTAL 12 sizes: negative on a prefix 0; (C2) 0; (C3) 0; (C1) fails 0, of these (D) fails 0, (E_K) or (E_P) fails 0

@@ -1,0 +1,9 @@
+u_1 <= 0: True ; sign of u_2 on the domain: None
+(C1) via h <= X |u|_1, X <= z(z-b)/(bx), domain W >= 4b(c+2) - 1: pass
+(C1) via h <= X |u|_1, X <= z(z-b)/(bx), domain W + 1 >= b(5c+8): pass
+(C2) K row (Proposition 98 inequalities): pass
+(C3) P row (Proposition 98 inequalities): pass
+
+real	0m3.106s
+user	0m2.695s
+sys	0m0.080s

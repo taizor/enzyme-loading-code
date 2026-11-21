@@ -1,0 +1,8 @@
+('h(+)/M', 0) max over directions (M=1) of value - X_t*M: 0.0
+('h(+)/M', 1) max over directions (M=1) of value - X_t*M: -1.0
+('h(-)/M', 0) max over directions (M=1) of value - X_t*M: -1.0
+('h(-)/M', 1) max over directions (M=1) of value - X_t*M: 0.0
+('hD(+)/M', 0) max over directions (M=1) of value - X_t*M: -1.0
+('hD(+)/M', 1) max over directions (M=1) of value - X_t*M: -2.0
+('hD(-)/M', 0) max over directions (M=1) of value - X_t*M: -1.0
+('hD(-)/M', 1) max over directions (M=1) of value - X_t*M: -2.0

@@ -1,0 +1,5 @@
+$ python3 ksp_iii_T2f.py
+beta a0*a1*npr + 2*a0*a1 + 3*a0*npr + 5*a0 + 2*a1*npr + 3*a1 + 6*npr + 8 delta 2*a0*npr + 3*a0 + 4*npr + 5 | beta-delta >= 0: True | d beta/d n' >= 0: True
+beta (a0 + 1)*(a1*npr + 3*a1 + 3*npr + 7) delta 2*(a0 + 1)*(npr + 2) | beta-delta >= 0: True | d beta/d n' >= 0: True
+72 nonzero starts 42 level-1 last generators
+nonzero values: 2448 failures: 0

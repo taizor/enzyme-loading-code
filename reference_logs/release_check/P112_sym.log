@@ -1,0 +1,5 @@
+$ python3 ksp_V_checks.py sym 10
+T = 4: s_f - (a+1) beta_(L-3)(z~, x~) == Q_L: True
+T = 6: s_f - (a+1) beta_(L-3)(z~, x~) == Q_L: True
+T = 8: s_f - (a+1) beta_(L-3)(z~, x~) == Q_L: True
+T = 10: s_f - (a+1) beta_(L-3)(z~, x~) == Q_L: True

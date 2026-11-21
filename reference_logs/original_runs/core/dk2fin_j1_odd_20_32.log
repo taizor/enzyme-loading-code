@@ -1,0 +1,20 @@
+== j1 odd chunk 20/32
+dk2 j1 mode gen DOM Bj JPAR odd: 308 distinct U parts (chunk (20, 32))
+mode gen: 616 cases (U part x similarity): pass 606; undecided sides 59; failing U parts 5; first [(('d', 18, 'X:10/00'), 106, 2), (('d', 18, 'FC:10/00', 1, 1), 106, 2), (('d', 20, 'X:01/10'), 106, 2), (('d', 20, 'FC:01/10', 1, 1), 106, 2), (('d', 21, 'FC:10/01', 1, 1), 106, 2)]
+308 U parts, 616 cases; failing U parts 5, failing cases 10
+dk2 j1 mode gen DOM Bj1x JPAR odd: 5 distinct U parts (chunk (0, 1))
+mode gen: 10 cases (U part x similarity): pass 10; undecided sides 0; failing U parts 0; first []
+308 U parts, 616 cases; failing U parts 0, failing cases 0
+dk2 j1 mode gen DOM BL1x JPAR odd: 0 distinct U parts (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+308 U parts, 616 cases; failing U parts 0, failing cases 0
+dk2 j1 mode gen DOM BlastOdd JPAR odd: 0 distinct U parts (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+308 U parts, 616 cases; failing U parts 0, failing cases 0
+dk2 j1 mode gen DOM B0 JPAR odd: 0 distinct U parts (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+308 U parts, 616 cases; failing U parts 0, failing cases 0
+dk2 j1 mode gen DOM Blast JPAR odd: 0 distinct U parts (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+FINAL:
+308 U parts, 616 cases; failing U parts 0, failing cases 0

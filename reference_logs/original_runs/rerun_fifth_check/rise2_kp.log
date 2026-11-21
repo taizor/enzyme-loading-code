@@ -1,0 +1,6 @@
+24 distinct failing K/P rows
+24 rows: 24 proved, 0 open
+
+real	0m5.709s
+user	0m4.901s
+sys	0m0.676s

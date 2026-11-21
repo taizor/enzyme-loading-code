@@ -1,0 +1,11 @@
+== odd odd chunk 0/1
+mode gen d1b DOM Bj JPAR odd TPAR odd: 5580 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 11160 cases (U part x similarity): pass 10888; undecided sides 1604; failing U parts 136; first [(('d', 18, 'X:10/00'), 104, 2), (('d', 18, 'X:10/00'), 106, 2), (('d', 18, 'X:10/00'), 107, 2), (('d', 18, 'X:10/00'), 108, 2), (('d', 18, 'X:10/00'), 109, 2)]
+5580 U parts, 11160 cases; failing U parts 136, failing cases 272
+mode gen d1b DOM K3odd JPAR odd TPAR odd: 136 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 272 cases (U part x similarity): pass 128; undecided sides 0; failing U parts 72; first [(('d', 20, 'X:10/00'), 104, 2), (('d', 20, 'X:10/00'), 106, 2), (('d', 20, 'X:10/00'), 107, 2), (('d', 20, 'X:10/00'), 108, 2), (('d', 20, 'X:10/00'), 109, 2)]
+5580 U parts, 11160 cases; failing U parts 72, failing cases 144
+mode gen d1b DOM Mix:Bj:K3odd:3:4 JPAR odd TPAR odd: 72 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 144 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 72; first [(('d', 20, 'X:10/00'), 104, 2), (('d', 20, 'X:10/00'), 106, 2), (('d', 20, 'X:10/00'), 107, 2), (('d', 20, 'X:10/00'), 108, 2), (('d', 20, 'X:10/00'), 109, 2)]
+FINAL:
+5580 U parts, 11160 cases; failing U parts 72, failing cases 144

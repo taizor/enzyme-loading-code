@@ -1,0 +1,24 @@
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=empty S2MODE=one_even BFREE=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=empty S2MODE=one_even BFREE=1 J1=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=empty S2MODE=multi_e BFREE=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=empty S2MODE=multi_e BFREE=1 J1=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=multi_e S2MODE=one_even BFREE=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=multi_e S2MODE=one_even BFREE=1 J1=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=multi_e S2MODE=multi_e BFREE=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even S1MODE=multi_e S2MODE=multi_e BFREE=1 J1=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=one_odd S2MODE=empty BFREE=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=one_odd S2MODE=empty BFREE=1 J1=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=one_odd S2MODE=multi_e BFREE=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=one_odd S2MODE=multi_e BFREE=1 J1=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=multi_o S2MODE=empty BFREE=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=multi_o S2MODE=empty BFREE=1 J1=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=multi_o S2MODE=multi_e BFREE=1
+PARAM=II JPAR=odd FPAR=even TPAR=even S1MODE=multi_o S2MODE=multi_e BFREE=1 J1=1
+PARAM=II JPAR=even FPAR=odd TPAR=even S1MODE=one_even S2MODE=one_even BFREE=1
+PARAM=II JPAR=even FPAR=odd TPAR=even S1MODE=one_even S2MODE=multi_e BFREE=1
+PARAM=II JPAR=even FPAR=odd TPAR=even S1MODE=multi_e S2MODE=one_even BFREE=1
+PARAM=II JPAR=even FPAR=odd TPAR=even S1MODE=multi_e S2MODE=multi_e BFREE=1
+PARAM=II JPAR=even FPAR=even TPAR=even S1MODE=empty S2MODE=empty BFREE=1
+PARAM=II JPAR=even FPAR=even TPAR=even S1MODE=empty S2MODE=multi_e BFREE=1
+PARAM=II JPAR=even FPAR=even TPAR=even S1MODE=multi_o S2MODE=empty BFREE=1
+PARAM=II JPAR=even FPAR=even TPAR=even S1MODE=multi_o S2MODE=multi_e BFREE=1

@@ -1,0 +1,4 @@
+$ python3 ksp_d1b_domcheck.py
+Bj1x check: 600 cases, failures 0, min relative slack 0.000000
+B0x check: 600 cases, failures 0, min relative slack 0.000000
+BL1x check: 600 cases, failures 0, min relative slack 0.000000

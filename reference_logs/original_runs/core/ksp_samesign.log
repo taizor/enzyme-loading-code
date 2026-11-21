@@ -1,0 +1,6 @@
+automaton vs Lemma 77 (h_pair): 400 sizes, mismatches 0
+('big', 'b') 3000
+('big', 'b k@1 K@j') 1666
+('small', 'b k@1') 3000
+('small', 'b k@j') 1329
+('small', 's') 371

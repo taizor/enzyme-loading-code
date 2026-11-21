@@ -1,0 +1,2 @@
+$ for m in gen j1n1 j1n2; do D4=1 python3 -u ksp_core_d23.py $m K2 c23; done
+12960 kind-d tails; mode gen K2 c23 chunk (0, 1)

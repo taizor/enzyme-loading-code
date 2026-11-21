@@ -1,0 +1,18 @@
+n = [9, 2, 2, 9, 1, 300]: j=1: tails 7253, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 7971, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 1, 1, 2, 300]: j=1: tails 7824, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8520, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 3, 9, 1, 9, 60]: j=1: tails 7308, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8335, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 3, 2, 1, 300]: j=1: tails 7935, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8616, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 1, 9, 9, 300]: j=1: tails 7260, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8189, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 1, 1, 1, 60]: j=1: tails 8671, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8741, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 2, 2, 1, 60]: j=1: tails 8453, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8909, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 3, 2, 1, 100]: j=1: tails 8166, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8917, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 1, 1, 2, 1, 100]: j=1: tails 8069, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8772, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 9, 9, 1, 9, 100]: j=1: tails 6560, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 7835, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 2, 2, 2, 3, 100]: j=1: tails 7759, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8717, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 3, 3, 1, 1, 100]: j=1: tails 8064, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8788, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+crude (C1) failures by (j, n_0, T): {(2, 9, 6): 18, (2, 1, 6): 184, (2, 3, 6): 12, (2, 2, 6): 24}
+SIDED: (C1) fails on 0 tails lacking a row, on 0 in total (0 same-sign); (D) with the sided hD bound fails on 0; bound violations h 0, hD 0
+medium h <= X' max + Z' min: (C1) on 135365 tails lacking a row fails 234; (C1) fails on 468 tails in total (234 lacking a row, 0 same-sign); (D) with hD <= h_med - min|v| fails on 468 of them; bound violations: h > h_med 0, hD > h_med - min 0
+crude h <= X'(|u1|+|u2|): (E_K) on 99470 tails with a K row fails 0; (E_P) on 99470 tails with a P row fails 0; crude (C1) on the 135365 tails lacking a K or a P row fails 238
+ALL 195632 tails: (D) fails 0; hypotheses k1, p2 >= 0, E_K, E_P >= 0 fail 0; (E_K) or (E_P) inequality fails 0
+TOTAL 12 sizes: negative on a prefix 0; (C2) 0; (C3) 0; (C1) fails 0, of these (D) fails 0, (E_K) or (E_P) fails 0

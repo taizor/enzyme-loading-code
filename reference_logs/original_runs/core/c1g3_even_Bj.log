@@ -1,0 +1,2 @@
+mode gen: 208 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 416 cases (U part x similarity): pass 114; undecided sides 54; failing U parts 208; first [(('b', 6), 100, 2), (('b', 6), 104, 2), (('b', 6), 106, 2), (('b', 6), 107, 2), (('b', 6), 108, 2)]

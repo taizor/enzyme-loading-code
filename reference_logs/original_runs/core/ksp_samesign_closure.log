@@ -1,0 +1,2 @@
+violations of envelope closure (excluded transition above the included envelope): {}
+failures of single dominators: {('K<-S', 'b'): 0, ('K<-S', 'B_t'): 19993, ('K<-S', 'b|B_t'): 0, ('K<-s', 'b'): 0, ('K<-s', 'B_t'): 4790, ('K<-s', 'b|B_t'): 0, ('k<-B', 'S1'): 0, ('k<-B', 'S_t'): 25316, ('k<-B', 'S1|S_t'): 0, ('k<-B', 's'): 80001}

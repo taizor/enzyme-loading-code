@@ -1,0 +1,3 @@
+T = 6, n = [1, 1, 1, 3, 2, 3], W* = 448.674; sign of the min over rise-at-j words at W = (0.9, 0.95, 0.98, 1.0) x W*: j=0:+,+,+,+ j=1:-,+,+,+ j=2:+,+,+,+
+T = 6, n = [3, 2, 1, 2, 4, 4], W* = 1951.705; sign of the min over rise-at-j words at W = (0.9, 0.95, 0.98, 1.0) x W*: j=0:+,+,+,+ j=1:+,+,+,+ j=2:+,+,+,+
+T = 6, n = [3, 4, 3, 1, 1, 3], W* = 1525.654; sign of the min over rise-at-j words at W = (0.9, 0.95, 0.98, 1.0) x W*: j=0:+,+,+,+ j=1:+,+,+,+ j=2:-,+,+,+

@@ -1,0 +1,3 @@
+$ EXTRA=R XC1=1 SHXLO=1 python3 ksp_transport.py && EXTRA=R XC1=1 SHXHI=1 python3 ksp_transport.py
+transport lemma: 48 (parity, letter, side) cases, failures 0
+transport lemma: 48 (parity, letter, side) cases, failures 0

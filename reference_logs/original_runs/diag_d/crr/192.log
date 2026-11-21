@@ -1,0 +1,2 @@
+B0 10 of 10
+PARAM II JPAR odd FPAR even TPAR odd KIND c S1 one_odd S2 one_odd N1FIX 2 J1 True B3 False BFIX 2: 10 cases, failing on every domain: 0 []

@@ -1,0 +1,29 @@
+II' in mirror coordinates, domain W + 1 >= b(5c + 8):
+  form A > B > 0: pass
+  (X) s_f >= 0: pass
+  (X) vertex x: pass
+  (X) vertex z: pass
+  domain: Z1 >= 0, so R'' = {X >= 5, Z >= 0, b(Xx + Zz) <= z(z - b)} is the triangle (5,0), (X1,0), (5,Z1): pass
+  K: k1 >= 0: pass
+  K: E >= 0 (sign 1): pass
+  K: total at vertex (signs 1,1): pass
+  K: total at vertex (signs 1,-1): pass
+  K: total at vertex (signs 1,1): pass
+  K: total at vertex (signs 1,-1): pass
+  K: E >= 0 (sign -1): pass
+  K: total at vertex (signs -1,1): pass
+  K: total at vertex (signs -1,-1): pass
+  K: total at vertex (signs -1,1): pass
+  K: total at vertex (signs -1,-1): pass
+  P: q <= z'': pass
+  P: E >= 0 at vertex: pass
+  P: total at vertex, sign 1: pass
+  P: total at vertex, sign -1: pass
+  P: E >= 0 at vertex: pass
+  P: total at vertex, sign 1: pass
+  P: total at vertex, sign -1: pass
+II' entering letters and X letters: ALL PASS
+
+real	0m6.980s
+user	0m6.786s
+sys	0m0.064s

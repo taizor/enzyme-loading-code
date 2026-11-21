@@ -1,0 +1,24 @@
+PARAM=II JPAR=odd FPAR=odd TPAR=odd
+PARAM=II JPAR=odd FPAR=odd TPAR=even
+PARAM=II JPAR=odd FPAR=even TPAR=odd
+PARAM=II JPAR=odd FPAR=even TPAR=even
+PARAM=II JPAR=even FPAR=odd TPAR=odd
+PARAM=II JPAR=even FPAR=odd TPAR=even
+PARAM=II JPAR=even FPAR=even TPAR=odd
+PARAM=II JPAR=even FPAR=even TPAR=even
+PARAM=II JPAR=odd FPAR=odd TPAR=odd J1=1
+PARAM=II JPAR=odd FPAR=odd TPAR=even J1=1
+PARAM=II JPAR=odd FPAR=even TPAR=odd J1=1
+PARAM=II JPAR=odd FPAR=even TPAR=even J1=1
+PARAM=I JPAR=odd TPAR=odd S2MODE=one_odd
+PARAM=I JPAR=odd TPAR=odd S2MODE=one_odd J1=1
+PARAM=I JPAR=odd TPAR=odd S2MODE=multi_o
+PARAM=I JPAR=odd TPAR=odd S2MODE=multi_o J1=1
+PARAM=I JPAR=odd TPAR=even S2MODE=one_even
+PARAM=I JPAR=odd TPAR=even S2MODE=one_even J1=1
+PARAM=I JPAR=odd TPAR=even S2MODE=multi_e
+PARAM=I JPAR=odd TPAR=even S2MODE=multi_e J1=1
+PARAM=I JPAR=even TPAR=odd S2MODE=one_odd
+PARAM=I JPAR=even TPAR=odd S2MODE=multi_o
+PARAM=I JPAR=even TPAR=even S2MODE=one_even
+PARAM=I JPAR=even TPAR=even S2MODE=multi_e

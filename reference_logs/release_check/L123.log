@@ -1,0 +1,53 @@
+$ python3 ksp_lemma115.py sym
+51 distinct conditions (each must be >= 0):
+    (-W + n - 1)*(-W + 2*X*n - n - 1)
+    (-W + n - 1)*(GAM*n + TH*n - W - n - 1)
+    (W + 1)*(W + n + 1)
+    (W + 1)**2
+    -(W + 1)*(-W + 2*X*n + n - 1)
+    -(W + 1)*(-W + 2*X*n - n - 1)
+    -(W + 1)*(-W + X*n + n - 1)
+    -(W + 1)*(-W + X*n - 1)
+    -(W + 1)*(-W + X*n - n - 1)
+    -(W + 1)*(-W + n - 1)
+    -(W + 1)*(GAM*n + TH*n - W + n - 1)
+    -(W + 1)*(GAM*n + TH*n - W - n - 1)
+    -(W + 1)*(GAM*n - W + n - 1)
+    -(W + 1)*(GAM*n - W - 1)
+    -(W + 1)*(GAM*n - W - n - 1)
+    -(W + 1)*(TH*n - W + n - 1)
+    -(W + 1)*(TH*n - W - 1)
+    -(W + 1)*(TH*n - W - n - 1)
+    -(W + n + 1)*(-W + 2*X*n - n - 1)
+    -(W + n + 1)*(GAM*n + TH*n - W - n - 1)
+    -GAM + W + 1
+    -GAM + W + n + 1
+    -GAM + W - n + 1
+    -GAM*W*n + GAM*n**2 - GAM*n - TH*n**2 + W**2 - W*n + 2*W + n**2 - n + 1
+    -GAM*W*n - GAM*n**2 - GAM*n - TH*n**2 + W**2 + 2*W - n**2 + 1
+    -GAM*n + GAM + W + 1
+    -GAM*n + GAM + W - n + 1
+    -GAM*n + W + 1
+    -GAM*n + W + n + 1
+    -GAM*n + W - n + 1
+    -GAM*n - GAM + W + 1
+    -GAM*n - GAM + W + n + 1
+    -GAM*n**2 - TH*W*n + TH*n**2 - TH*n + W**2 - W*n + 2*W + n**2 - n + 1
+    -GAM*n**2 - TH*W*n - TH*n**2 - TH*n + W**2 + 2*W - n**2 + 1
+    2*W
+    W
+    W + 1
+    W + n + 1
+    W - X + 1
+    W - X + n + 1
+    W - X - n + 1
+    W - X*n + 1
+    W - X*n + X + 1
+    W - X*n + X - n + 1
+    W - X*n + n + 1
+    W - X*n - X + 1
+    W - X*n - X + n + 1
+    W - X*n - n + 1
+    W - n + 1
+    W**2 - W*X*n + 2*W - 2*X*n**2 - X*n - n**2 + 1
+    W**2 - W*X*n - W*n + 2*W - X*n + n**2 - n + 1

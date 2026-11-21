@@ -1,0 +1,3 @@
+mode j1n2
+crude (E_K) [tails with a K row]: 1915 of 1915 distinct, 147920 cases: pass 147920; failing tails 0; first: []
+crude (E_P) [tails with a P row]: 1915 of 1915 distinct, 147920 cases: pass 147920; failing tails 0; first: []

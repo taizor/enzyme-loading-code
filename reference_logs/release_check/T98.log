@@ -1,0 +1,7 @@
+$ python3 ksp_id91.py
+4 [True, True, True, True]
+6 [True, True, True, True]
+8 [True, True, True, True]
+10 [True, True, True, True]
+12 [True, True, True, True]
+ALL True

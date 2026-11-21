@@ -1,0 +1,2 @@
+$ EXTRA=R DEFECT=1 SHM=1 python3 ksp_transport.py
+transport lemma: 88 (parity, letter, side) cases, failures 0

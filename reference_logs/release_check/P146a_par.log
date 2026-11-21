@@ -1,0 +1,2 @@
+$ python3 ksp_t1b2_parcheck.py
+8000 similarity checks at random sizes; failures 0

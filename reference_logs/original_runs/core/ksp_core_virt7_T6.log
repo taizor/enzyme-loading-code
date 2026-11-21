@@ -1,0 +1,44 @@
+   DIAG n=[1, 4, 1, 2, 1, 3] j=2: mixed True big False |d| max 2.58e-10 min 1.067e-11; exact h 3.39706e-09 vs sided 3.41841e-09; exact gap h-hD 2.58028e-10 vs used 1.06728e-11; need t_f - hD >= 0: t_f 3.37536e-09 hD 3.13903e-09; Pi 10 X' 14 Z' 5
+   DIAG n=[1, 4, 1, 2, 1, 3] j=2: mixed True big False |d| max 2.58e-10 min 1.067e-11; exact h 3.39706e-09 vs sided 3.41841e-09; exact gap h-hD 2.58028e-10 vs used 1.06728e-11; need t_f - hD >= 0: t_f 3.37536e-09 hD 3.13903e-09; Pi 10 X' 14 Z' 5
+   DIAG n=[1, 4, 1, 2, 1, 3] j=2: mixed True big False |d| max 2.58e-10 min 1.067e-11; exact h 3.39706e-09 vs sided 3.41841e-09; exact gap h-hD 2.58028e-10 vs used 1.06728e-11; need t_f - hD >= 0: t_f 3.37536e-09 hD 3.13903e-09; Pi 10 X' 14 Z' 5
+n = [1, 4, 1, 2, 1, 3]: j=1: tails 17366, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8658, neg 0, C2 0, C3 0, C1 16 (D 0, E 0)
+n = [3, 3, 9, 3, 1, 1]: j=1: tails 14922, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8031, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 1, 3, 3, 4, 1]: j=1: tails 14866, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8261, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [9, 3, 2, 9, 1, 4]: j=1: tails 14856, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8889, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 2, 1, 1, 1, 9]: j=1: tails 17306, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8648, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 1, 3, 9, 1, 3]: j=1: tails 16393, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8897, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [9, 1, 4, 1, 3, 3]: j=1: tails 16321, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8968, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 1, 2, 1, 9, 1]: j=1: tails 14829, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8145, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 2, 1, 3, 4, 9]: j=1: tails 16335, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8763, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 9, 9, 2, 1]: j=1: tails 14404, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8148, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [9, 2, 9, 9, 4, 3]: j=1: tails 13974, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8368, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 9, 1, 2, 2, 4]: j=1: tails 16406, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8415, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 4, 3, 4, 1, 3]: j=1: tails 16934, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8901, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 9, 3, 3, 9, 1]: j=1: tails 13545, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8210, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 4, 9, 9, 9, 2]: j=1: tails 13970, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8561, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 3, 9, 4, 1, 1]: j=1: tails 14923, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8107, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 3, 2, 3, 9, 1]: j=1: tails 14443, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8155, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 1, 2, 9, 4, 4]: j=1: tails 15894, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8967, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 3, 9, 1, 1, 4]: j=1: tails 16605, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8916, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [1, 1, 1, 4, 4, 1]: j=1: tails 14803, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 7969, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 4, 2, 4, 2, 3]: j=1: tails 16844, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8994, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 9, 4, 4, 9, 1]: j=1: tails 12867, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8011, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 9, 4, 1, 4, 4]: j=1: tails 14942, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8943, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+   DIAG n=[1, 3, 1, 3, 2, 4] j=2: mixed True big False |d| max 5.217e-11 min 8.618e-13; exact h 5.24244e-10 vs sided 5.25968e-10; exact gap h-hD 5.21659e-11 vs used 8.61802e-13; need t_f - hD >= 0: t_f 5.04678e-10 hD 4.72078e-10; Pi 8 X' 11 Z' 4
+   DIAG n=[1, 3, 1, 3, 2, 4] j=2: mixed True big False |d| max 5.217e-11 min 8.618e-13; exact h 5.24244e-10 vs sided 5.25968e-10; exact gap h-hD 5.21659e-11 vs used 8.61802e-13; need t_f - hD >= 0: t_f 5.04678e-10 hD 4.72078e-10; Pi 8 X' 11 Z' 4
+   DIAG n=[1, 3, 1, 3, 2, 4] j=2: mixed True big False |d| max 5.217e-11 min 8.618e-13; exact h 5.24244e-10 vs sided 5.25968e-10; exact gap h-hD 5.21659e-11 vs used 8.61802e-13; need t_f - hD >= 0: t_f 5.04678e-10 hD 4.72078e-10; Pi 8 X' 11 Z' 4
+n = [1, 3, 1, 3, 2, 4]: j=1: tails 17278, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8886, neg 0, C2 0, C3 0, C1 48 (D 0, E 0)
+n = [4, 1, 4, 3, 3, 2]: j=1: tails 16608, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8999, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [3, 2, 1, 4, 4, 4]: j=1: tails 16761, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8833, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 2, 3, 4, 1, 1]: j=1: tails 15388, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8074, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [9, 1, 4, 4, 1, 1]: j=1: tails 14501, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8017, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [4, 2, 1, 9, 1, 1]: j=1: tails 14946, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 7844, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+   DIAG n=[1, 3, 1, 2, 1, 2] j=2: mixed True big False |d| max 1.632e-09 min 8.977e-11; exact h 1.65868e-08 vs sided 1.67664e-08; exact gap h-hD 1.63175e-09 vs used 8.97665e-11; need t_f - hD >= 0: t_f 1.6491e-08 hD 1.49551e-08; Pi 8 X' 11 Z' 4
+   DIAG n=[1, 3, 1, 2, 1, 2] j=2: mixed True big False |d| max 1.632e-09 min 8.977e-11; exact h 1.65868e-08 vs sided 1.67664e-08; exact gap h-hD 1.63175e-09 vs used 8.97665e-11; need t_f - hD >= 0: t_f 1.6491e-08 hD 1.49551e-08; Pi 8 X' 11 Z' 4
+   DIAG n=[1, 3, 1, 2, 1, 2] j=2: mixed True big False |d| max 1.632e-09 min 8.977e-11; exact h 1.65868e-08 vs sided 1.67664e-08; exact gap h-hD 1.63175e-09 vs used 8.97665e-11; need t_f - hD >= 0: t_f 1.6491e-08 hD 1.49551e-08; Pi 8 X' 11 Z' 4
+n = [1, 3, 1, 2, 1, 2]: j=1: tails 17265, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 8644, neg 0, C2 0, C3 0, C1 16 (D 0, E 0)
+SIDED: (C1) fails on 0 tails lacking a row, on 120 in total (0 same-sign); (D) with the sided hD bound fails on 112; bound violations h 0, hD 0
+medium h <= X' max + Z' min: (C1) on 506724 tails lacking a row fails 20; (C1) fails on 816 tails in total (20 lacking a row, 0 same-sign); (D) with hD <= h_med - min|v| fails on 808 of them; bound violations: h > h_med 0, hD > h_med - min 0
+crude h <= X'(|u1|+|u2|): (E_K) on 366003 tails with a K row fails 0; (E_P) on 365995 tails with a P row fails 0; crude (C1) on the 506724 tails lacking a K or a P row fails 26
+ALL 721717 tails: (D) fails 0; hypotheses k1, p2 >= 0, E_K, E_P >= 0 fail 0; (E_K) or (E_P) inequality fails 0
+TOTAL 30 sizes: negative on a prefix 0; (C2) 0; (C3) 0; (C1) fails 80, of these (D) fails 0, (E_K) or (E_P) fails 0

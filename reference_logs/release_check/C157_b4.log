@@ -1,0 +1,29 @@
+$ for jp in odd even; do for tp in odd even; do echo "== JPAR=$jp TPAR=$tp"; JPAR=$jp TPAR=$tp NONALT=1 KEVEN0=1 python3 -u ksp_transB.py; done; done
+== JPAR=odd TPAR=odd
+K3odd 22 of 22
+Blast 6 of 22
+Bj 6 of 22
+Bj1x 6 of 22
+B0x 6 of 22
+JPAR odd TPAR odd: kind (b) by transport: 22 (column, block) cases, failing on every domain: 0 []
+== JPAR=odd TPAR=even
+K3even 22 of 22
+Blast 6 of 22
+Bj 6 of 22
+Bj1x 6 of 22
+B0x 6 of 22
+JPAR odd TPAR even: kind (b) by transport: 22 (column, block) cases, failing on every domain: 0 []
+== JPAR=even TPAR=odd
+K3odd 22 of 22
+Blast 6 of 22
+Bj 6 of 22
+Bj1x 6 of 22
+B0x 6 of 22
+JPAR even TPAR odd: kind (b) by transport: 22 (column, block) cases, failing on every domain: 0 []
+== JPAR=even TPAR=even
+K3even 22 of 22
+Blast 6 of 22
+Bj 6 of 22
+Bj1x 6 of 22
+B0x 6 of 22
+JPAR even TPAR even: kind (b) by transport: 22 (column, block) cases, failing on every domain: 0 []

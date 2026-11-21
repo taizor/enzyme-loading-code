@@ -1,0 +1,3 @@
+mode gen
+crude (E_K) [tails with a K row]: 958 of 1915 distinct, 73968 cases: pass 73968; failing tails 0; first: []
+crude (E_P) [tails with a P row]: 958 of 1915 distinct, 73968 cases: pass 73968; failing tails 0; first: []

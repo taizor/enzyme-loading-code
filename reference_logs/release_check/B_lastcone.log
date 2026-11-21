@@ -1,0 +1,7 @@
+$ python3 ksp_lastcone.py 1 && python3 ksp_lastcone.py 2
+level 1: 196 distinct columns, 42 generators (union over 25 samples)
+level 1: exact nonnegative representations 153; open 1 [118]
+generator kinds: {('C0', 'C1', 'X'): 6, ('C0', 'FC', 'X'): 6, ('C1', 'FC', 'X'): 6, ('C0', 'C1', 'FC'): 24}
+level 2: 48 distinct columns, 33 generators (union over 25 samples)
+level 2: exact nonnegative representations 14; open 1 [31]
+generator kinds: {('C0', 'X'): 6, ('C1', 'X'): 6, ('FC', 'X'): 6, ('C0', 'C1'): 5, ('C0', 'FC'): 5, ('C1', 'FC'): 5}

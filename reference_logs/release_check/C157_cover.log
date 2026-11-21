@@ -1,0 +1,3 @@
+$ cd diag_d && python3 audit_cover_sem2.py && python3 audit_bases.py
+{'checked words': 142536, 'base covered': 73} bases 73
+needed 73 have 73 missing 0 extra 0

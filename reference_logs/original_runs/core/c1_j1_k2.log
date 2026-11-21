@@ -1,0 +1,2 @@
+mode j1: 1636 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode j1: 3272 cases (U part x similarity): pass 3066; undecided sides 528; failing U parts 146; first [(('b', 6), 52, 1), (('b', 6), 60, 1), (('b', 6), 69, 1), (('b', 6), 97, 1), (('b', 6), 100, 1)]

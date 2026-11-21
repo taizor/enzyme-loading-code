@@ -1,0 +1,9 @@
+{
+  "title": "Enzyme loading and phosphatase sharing: code and certificates",
+  "upload_type": "software",
+  "description": "Scripts, certificates and reference logs for the computer-assisted parts of the preprint 'Enzyme loading and phosphatase sharing'. One command per result; see README.md.",
+  "creators": [{"name": "Kaneko, Shigeo", "orcid": "0009-0008-3403-3659"}],
+  "license": "MIT",
+  "keywords": ["phosphorylation cascade", "Jacobian sign", "computer-assisted proof", "exact arithmetic"],
+  "related_identifiers": []
+}

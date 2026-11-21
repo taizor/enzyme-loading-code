@@ -1,0 +1,2 @@
+$ python3 ksp_lemma117.py closed
+228 distinct (bound, alpha_g, lambda_g) triples x 4 corners of (GAM, TH): failures 0

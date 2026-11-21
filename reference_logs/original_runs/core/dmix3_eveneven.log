@@ -1,0 +1,25 @@
+== even even f10 BtauF:K3:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even f10 BtauF:Bj:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff0 BtauF:K3:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff0 BtauF:Bj:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even fe1 BtauF:K3:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even fe1 BtauF:Bj:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff10 BtauF:K3:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff10 BtauF:Bj:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff11 BtauF:K3:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff11 BtauF:Bj:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff12 BtauF:K3:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+== even even ff12 BtauF:Bj:1:2
+mode gen: 32 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 16
+DONE

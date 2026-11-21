@@ -1,0 +1,2 @@
+$ python3 ksp_uvert3_sym.py check 300
+constraint formulas: 300 sizes x 3 W x 3 forms, mismatches 0

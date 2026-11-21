@@ -1,0 +1,3 @@
+Bf 4 of 10
+B0:Blast:3:4 10 of 10
+PARAM II JPAR even FPAR odd TPAR even KIND c S1 one_even S2 multi_e N1FIX 2 J1 False B3 False BFIX 2: 10 cases, failing on every domain: 0 []

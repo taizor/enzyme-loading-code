@@ -1,0 +1,5 @@
+B0 4 of 10
+Bf 4 of 10
+Blast 6 of 10
+Bj 4 of 10
+PARAM I JPAR odd FPAR even TPAR odd KIND d S1 None S2 one_odd N1FIX None J1 False B3 False BFIX 0: 10 cases, failing on every domain: 4 [(20, False), (21, False), (24, True), (25, True)]

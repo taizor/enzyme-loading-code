@@ -1,0 +1,32 @@
+== 1,1,1,1,1,1 2
+   other generators (distinct 6003): in the core cone + slack: 6003, outside: 0
+   outside by kind: {}
+   examples: []
+== 1,5,1,2,1,1 2
+   other generators (distinct 6229): in the core cone + slack: 6229, outside: 0
+   outside by kind: {}
+   examples: []
+== 1,1,1,1,1,1,1 1
+   other generators (distinct 74941): in the core cone + slack: 74941, outside: 0
+   outside by kind: {}
+   examples: []
+== 1,1,1,1,1,1,1 3
+   other generators (distinct 6013): in the core cone + slack: 6013, outside: 0
+   outside by kind: {}
+   examples: []
+== 3,1,2,1,1,5,2 2
+   other generators (distinct 35475): in the core cone + slack: 35475, outside: 0
+   outside by kind: {}
+   examples: []
+== 2,3,1,1,2,1,9 1
+   other generators (distinct 97851): in the core cone + slack: 97851, outside: 0
+   outside by kind: {}
+   examples: []
+== 1,5,1,2,1,1 1
+   other generators (distinct 30041): in the core cone + slack: 30041, outside: 0
+   outside by kind: {}
+   examples: []
+== 2,1,3,1,1,1,2,1 4
+   other generators (distinct 6077): in the core cone + slack: 6077, outside: 0
+   outside by kind: {}
+   examples: []

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Re-run the computer checks of the manuscript and compare them with the expected output.
+
+    python3 reproduce.py                    # tier "quick" (about 1 h on one core)
+    python3 reproduce.py --tier standard    # every check that takes less than about 30 min
+    python3 reproduce.py --tier full        # everything (see README for the total time)
+    python3 reproduce.py --only P166,P167   # selected checks (the build steps are always run first)
+    python3 reproduce.py --list             # print the table of checks and exit
+
+The checks are listed in checks.tsv, in the order in which they must run. Each row gives an id, the results
+of the manuscript it supports, a tier, an estimated time, the shell command, and a regular expression that
+the output must match. Build rows (tier "build") regenerate the intermediate data files that later checks read.
+
+The scripts are copied from code/ into a fresh working directory (default work/), so the repository itself
+is never modified. Logs go to <work>/logs/<id>.log and a summary to <work>/report.md.
+"""
+import argparse, csv, os, re, shutil, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TIERS = {"quick": 0, "standard": 1, "full": 2}
+
+
+def load():
+    rows = []
+    with open(os.path.join(HERE, "checks.tsv"), newline="") as f:
+        for r in csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t"):
+            r = {k: (v or "").strip() for k, v in r.items()}
+            r["needs"] = [x for x in r.get("needs", "").split(",") if x]
+            rows.append(r)
+    return rows
+
+
+def prepare(work):
+    if not os.path.isdir(work):
+        shutil.copytree(os.path.join(HERE, "code"), work)
+        data = os.path.join(HERE, "data")
+        for name in sorted(os.listdir(data)) if os.path.isdir(data) else []:
+            src = os.path.join(data, name)
+            if os.path.isdir(src): shutil.copytree(src, os.path.join(work, name))
+            else: shutil.copy2(src, work)
+    os.makedirs(os.path.join(work, "logs"), exist_ok=True)
+
+
+def run(row, work, timeout):
+    log = os.path.join(work, "logs", row["id"] + ".log")
+    t0 = time.time()
+    with open(log, "w") as f:
+        f.write(f"$ {row['command']}\n")
+        f.flush()
+        env = dict(os.environ, PYTHONUNBUFFERED="1", OUT=os.path.join(os.path.abspath(work), "out"))
+        os.makedirs(env["OUT"], exist_ok=True)
+        try:
+            p = subprocess.run(["bash", "-c", row["command"]], cwd=work, stdout=f, stderr=subprocess.STDOUT,
+                               env=env, timeout=timeout)
+            code = p.returncode
+        except subprocess.TimeoutExpired:
+            code = "timeout"
+    dt = time.time() - t0
+    text = open(log, errors="replace").read()
+    ok = code == 0 and expect_ok(row["expect"], text)
+    return ok, code, dt, log
+
+
+def expect_ok(expect, text):
+    """expect: terms joined by ' && '; a term is a regular expression that must occur in the output,
+    or '!' followed by one that must not occur."""
+    for term in expect.split(" && "):
+        neg = term.startswith("!")
+        hit = re.search(term[1:] if neg else term, text, re.M) is not None
+        if hit == neg: return False
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tier", default="quick", choices=list(TIERS))
+    ap.add_argument("--only", default="", help="comma-separated ids")
+    ap.add_argument("--work", default=os.path.join(HERE, "work"))
+    ap.add_argument("--timeout", type=float, default=6 * 3600, help="seconds per row")
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--keep-going", action="store_true", help="do not stop when a build step fails")
+    a = ap.parse_args()
+    rows = load()
+    byid = {r["id"]: r for r in rows}
+    if a.list:
+        for r in rows:
+            print(f"{r['id']:<14} {r['tier']:<9} {r['minutes']:>6}  {r['results']}")
+        return
+    if a.only:
+        want, todo = set(), [x.strip() for x in a.only.split(",") if x.strip()]
+        while todo:
+            x = todo.pop()
+            if x not in byid: sys.exit(f"unknown id {x}")
+            if x not in want: want.add(x); todo += byid[x]["needs"]
+        # the build rows are cheap (about 20 min together) and many scripts read several of their files: always include them
+        want |= {r["id"] for r in rows if r["tier"] == "build"}
+        sel = [r for r in rows if r["id"] in want]
+    else:
+        lim = TIERS[a.tier]
+        want = {r["id"] for r in rows if r["tier"] == "build" or TIERS[r["tier"]] <= lim}
+        todo = list(want)
+        while todo:
+            x = todo.pop()
+            for y in byid[x]["needs"]:
+                if y not in want: want.add(y); todo.append(y)
+        sel = [r for r in rows if r["id"] in want]
+    prepare(a.work)
+    print(f"{len(sel)} rows; working directory {a.work}")
+    res = []
+    for r in sel:
+        print(f"[{time.strftime('%H:%M:%S')}] {r['id']:<14} {r['results'][:50]:<50} ", end="", flush=True)
+        ok, code, dt, log = run(r, a.work, a.timeout)
+        print(("PASS" if ok else f"FAIL (exit {code})") + f"  {dt/60:.1f} min", flush=True)
+        res.append((r, ok, code, dt))
+        if not ok and r["tier"] == "build" and not a.keep_going:
+            print(f"build step {r['id']} failed; see {log}"); break
+    with open(os.path.join(a.work, "report.md"), "w") as f:
+        f.write("| id | results | verdict | minutes |\n|---|---|---|---|\n")
+        for r, ok, code, dt in res:
+            f.write(f"| {r['id']} | {r['results']} | {'PASS' if ok else 'FAIL'} | {dt/60:.1f} |\n")
+    nf = sum(1 for _, ok, _, _ in res if not ok)
+    print(f"\n{len(res) - nf} passed, {nf} failed; report: {os.path.join(a.work, 'report.md')}")
+    sys.exit(1 if nf else 0)
+
+
+if __name__ == "__main__":
+    main()

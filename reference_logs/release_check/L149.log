@@ -1,0 +1,4 @@
+$ EXTRA=R python3 ksp_transport.py && EXTRA=R BASE=1 python3 ksp_transport.py && EXTRA=R BASE=1 DEFECT=1 SHM=1 python3 ksp_transport.py
+transport lemma: 96 (parity, letter, side) cases, failures 0
+transport lemma: 48 (parity, letter, side) cases, failures 0
+transport lemma: 44 (parity, letter, side) cases, failures 0

@@ -1,0 +1,3 @@
+12960 kind-d tails; mode gen K2 c23 chunk (0, 1)
+c23 K row: 3384 of 3384 distinct, 108288 cases: pass 108288; failing tails 0; first: []
+c23 P row: 3384 of 3384 distinct, 108288 cases: pass 108288; failing tails 0; first: []

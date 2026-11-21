@@ -1,0 +1,2 @@
+$ python3 ksp_lemma117s.py closed 2 4
+signed closed form, c_delta = 2, c_p = 4: 4286 (letter, row, coord, side, group) cases, failures 0

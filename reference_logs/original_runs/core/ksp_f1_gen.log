@@ -1,0 +1,76 @@
+('C0+C1:00/00/01', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:00/00/01', 'C0+FC:10/01')  certified before -> ok (mirror)
+('C0+C1:00/10/10', 'C0+FC:01/00')  certified before -> ok
+('C0+C1:00/01/00', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:00/01/00', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:00/01/00', 'C0+FC:10/01')  certified before -> ok (mirror)
+('C0+C1:00/01/01', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:00/01/01', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:00/01/01', 'C0+FC:10/01')  certified before -> ok (mirror)
+('C0+C1:10/00/00', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:10/00/00', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:10/00/00', 'C0+FC:10/01')  certified before -> ok (mirror)
+('C0+C1:10/00/01', 'C0+FC:10/00')  open -> ok (mirror)
+('C0+C1:10/00/01', 'C0+FC:10/01')  open -> ok (mirror)
+('C0+C1:10/10/00', 'C0+FC:00/01')  open -> ok (mirror)
+('C0+C1:10/10/00', 'C0+FC:10/00')  open -> ok (mirror)
+('C0+C1:10/10/00', 'C0+FC:10/01')  open -> ok (mirror)
+('C0+C1:10/10/00', 'C0+FC:01/00')  certified before -> ok (mirror)
+('C0+C1:10/10/01', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:10/10/01', 'C0+FC:10/00')  open -> ok (mirror)
+('C0+C1:10/10/01', 'C0+FC:10/01')  open -> ok (mirror)
+('C0+C1:10/10/01', 'C0+FC:01/00')  certified before -> ok (mirror)
+('C0+C1:10/01/00', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:10/01/00', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:10/01/00', 'C0+FC:10/01') II' certified before -> form/E
+('C0+C1:10/01/01', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:10/01/01', 'C0+FC:10/00')  open -> ok (mirror)
+('C0+C1:10/01/01', 'C0+FC:10/01')  open -> ok (mirror)
+('C0+C1:01/00/00', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:01/00/00', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:01/00/00', 'C0+FC:10/01')  certified before -> ok (mirror)
+('C0+C1:01/00/01', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:01/00/01', 'C0+FC:10/01')  certified before -> ok (mirror)
+('C0+C1:01/10/00', 'C0+FC:01/10')  open -> form/form
+('C0+C1:01/10/10', 'C0+FC:01/00')  certified before -> ok
+('C0+C1:01/01/00', 'C0+FC:00/01')  certified before -> ok (mirror)
+('C0+C1:01/01/00', 'C0+FC:10/00')  certified before -> ok (mirror)
+('C0+C1:01/01/00', 'C0+FC:10/01')  certified before -> ok (mirror)
+('C0+FC:00/00/01', 'C0+C1:10/00')  certified before -> ok
+('C0+FC:00/00/01', 'C0+C1:10/01')  certified before -> ok
+('C0+FC:00/00/01', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:00/10/10', 'C0+C1:00/01')  certified before -> ok (mirror)
+('C0+FC:00/10/01', 'C0+C1:00/10')  open -> form/form
+('C0+FC:00/01/00', 'C0+C1:10/00')  certified before -> ok
+('C0+FC:00/01/00', 'C0+C1:10/01')  certified before -> ok
+('C0+FC:00/01/01', 'C0+C1:10/00')  certified before -> ok
+('C0+FC:00/01/01', 'C0+C1:10/01')  certified before -> ok
+('C0+FC:00/01/01', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:10/00/00', 'C0+C1:10/00')  open -> ok
+('C0+FC:10/00/00', 'C0+C1:10/01')  open -> ok
+('C0+FC:10/00/00', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:10/00/01', 'C0+C1:10/01')  certified before -> ok
+('C0+FC:10/00/01', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:10/10/00', 'C0+C1:00/01')  certified before -> ok
+('C0+FC:10/10/00', 'C0+C1:10/00')  open -> ok
+('C0+FC:10/10/00', 'C0+C1:10/01')  open -> ok
+('C0+FC:10/10/00', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:10/10/01', 'C0+C1:00/01')  certified before -> ok
+('C0+FC:10/10/01', 'C0+C1:10/00')  open -> ok
+('C0+FC:10/10/01', 'C0+C1:10/01')  open -> ok
+('C0+FC:10/10/01', 'C0+C1:01/00')  open -> ok
+('C0+FC:10/01/00', 'C0+C1:10/00')  open -> ok
+('C0+FC:10/01/00', 'C0+C1:10/01')  open -> ok
+('C0+FC:10/01/01', 'C0+C1:10/00') II certified before -> ok
+('C0+FC:10/01/01', 'C0+C1:10/01')  certified before -> ok
+('C0+FC:10/01/01', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:01/00/00', 'C0+C1:10/00')  certified before -> ok
+('C0+FC:01/00/00', 'C0+C1:10/01')  certified before -> ok
+('C0+FC:01/00/00', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:01/00/01', 'C0+C1:10/00')  certified before -> ok
+('C0+FC:01/00/01', 'C0+C1:10/01')  certified before -> ok
+('C0+FC:01/00/01', 'C0+C1:01/00')  certified before -> ok
+('C0+FC:01/10/10', 'C0+C1:00/01')  certified before -> ok (mirror)
+('C0+FC:01/01/00', 'C0+C1:10/00')  certified before -> ok
+('C0+FC:01/01/00', 'C0+C1:10/01')  certified before -> ok
+{('certified before', False): 166, ('certified before', True): 54, ('open', True): 18, ('open', False): 2}

@@ -1,0 +1,16 @@
+== e e 0 L 0 0 /home/claude/out/d24.pkl
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0
+== e f 0 L 0 0 /home/claude/out/d24.pkl
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0
+== f e 0 L 0 0 /home/claude/out/d24.pkl
+mode gen: 48 cases (U part x similarity): pass 16; undecided sides 0; failing U parts 16
+== f f 0 L 0 0 /home/claude/out/d24.pkl
+mode gen: 48 cases (U part x similarity): pass 16; undecided sides 0; failing U parts 16
+== f f 0 R 0 0 /home/claude/out/d24.pkl
+== 1 1 1 K 0 0 /home/claude/out/d24.pkl
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0
+== 1 1 1 K 0 1 /home/claude/out/d24.pkl
+== 1 1 1 K 0 2 /home/claude/out/d24.pkl
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0
+== 1 1 1 K 1 0 /home/claude/out/d24.pkl
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0

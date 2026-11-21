@@ -1,0 +1,2 @@
+$ python3 ksp_uvert2.py 3000
+3000 sizes, two W each: identity/hypothesis violations 0, bound violations 0, s_f < bound 0, s_f < exact h 0

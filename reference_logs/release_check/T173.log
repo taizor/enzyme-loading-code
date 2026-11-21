@@ -1,0 +1,6 @@
+$ python3 ksp_short_mono.py
+T=3 -> sub-path (n0,n1) : forms with Q_i(a) <= 0: [0, 1, 2] ; forms with q - Q_k >= 0 on W >= 0: [0, 1, 2]
+T=3 -> sub-path (n1,n2) : forms with Q_i(a) <= 0: [0, 1, 2] ; forms with q - Q_k >= 0 on W >= 0: [0, 1, 2]
+T=2 -> 1: a >= 2n1 - 1: True ; r > b >= 2n0 - 1: True
+closed one-tier: first letters with INIT -> FINAL entry: 17 not positive: 0
+ALL: True

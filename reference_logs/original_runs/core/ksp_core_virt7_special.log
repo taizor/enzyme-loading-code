@@ -1,0 +1,46 @@
+n = [1, 1, 1, 1, 1]: j=1: tails 7690, neg 0, C2 0, C3 0, C1 88 (D 0, E 0)
+   DIAG n=[1, 1, 1, 1, 1, 1] j=2: mixed True big False |d| max 7.368e-07 min 8.859e-08; exact h 3.03566e-06 vs sided 3.21285e-06; exact gap h-hD 7.36766e-07 vs used 8.85946e-08; need t_f - hD >= 0: t_f 2.66261e-06 hD 2.29889e-06; Pi 4 X' 5 Z' 2
+   DIAG n=[1, 1, 1, 1, 1, 1] j=2: mixed True big False |d| max 7.368e-07 min 8.859e-08; exact h 3.03566e-06 vs sided 3.21285e-06; exact gap h-hD 7.36766e-07 vs used 8.85946e-08; need t_f - hD >= 0: t_f 2.66261e-06 hD 2.29889e-06; Pi 4 X' 5 Z' 2
+   DIAG n=[1, 1, 1, 1, 1, 1] j=2: mixed True big False |d| max 7.368e-07 min 8.859e-08; exact h 3.03566e-06 vs sided 3.21285e-06; exact gap h-hD 7.36766e-07 vs used 8.85946e-08; need t_f - hD >= 0: t_f 2.66261e-06 hD 2.29889e-06; Pi 4 X' 5 Z' 2
+n = [1, 1, 1, 1, 1, 1]: j=1: tails 14765, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 7863, neg 0, C2 0, C3 0, C1 88 (D 0, E 0)
+   DIAG n=[1, 1, 1, 1, 1, 1, 1] j=3: mixed True big True |d| max 3.317e-08 min 4.073e-09; exact h 3.52054e-07 vs sided 3.52054e-07; exact gap h-hD 1.32675e-07 vs used 6.63377e-08; need t_f - hD >= 0: t_f 2.85549e-07 hD 2.19378e-07; Pi 8 X' 10 Z' 5
+   DIAG n=[1, 1, 1, 1, 1, 1, 1] j=3: mixed True big True |d| max 3.317e-08 min 4.073e-09; exact h 3.52054e-07 vs sided 3.52054e-07; exact gap h-hD 1.32675e-07 vs used 6.63377e-08; need t_f - hD >= 0: t_f 2.85549e-07 hD 2.19378e-07; Pi 8 X' 10 Z' 5
+   DIAG n=[1, 1, 1, 1, 1, 1, 1] j=3: mixed True big True |d| max 3.317e-08 min 4.073e-09; exact h 3.52054e-07 vs sided 3.52054e-07; exact gap h-hD 1.32675e-07 vs used 6.63377e-08; need t_f - hD >= 0: t_f 2.85549e-07 hD 2.19378e-07; Pi 8 X' 10 Z' 5
+n = [1, 1, 1, 1, 1, 1, 1]: j=1: tails 15137, neg 0, C2 0, C3 0, C1 0 (D 0, E 0); j=2: tails 15019, neg 0, C2 0, C3 0, C1 216 (D 0, E 0); j=3: tails 7920, neg 0, C2 0, C3 0, C1 192 (D 0, E 0)
+n = [1, 1, 1, 1, 1]: j=1: tails 7690, neg 0, C2 0, C3 0, C1 88 (D 0, E 0)
+n = [1, 1, 1, 1, 2]: j=1: tails 8678, neg 0, C2 0, C3 0, C1 104 (D 0, E 0)
+n = [1, 1, 1, 2, 1]: j=1: tails 8043, neg 0, C2 0, C3 0, C1 64 (D 0, E 0)
+n = [1, 1, 1, 2, 2]: j=1: tails 8804, neg 0, C2 0, C3 0, C1 96 (D 0, E 0)
+n = [1, 1, 2, 1, 1]: j=1: tails 7853, neg 0, C2 0, C3 0, C1 48 (D 0, E 0)
+n = [1, 1, 2, 1, 2]: j=1: tails 8732, neg 0, C2 0, C3 0, C1 72 (D 0, E 0)
+n = [1, 1, 2, 2, 1]: j=1: tails 7870, neg 0, C2 0, C3 0, C1 48 (D 0, E 0)
+n = [1, 1, 2, 2, 2]: j=1: tails 8759, neg 0, C2 0, C3 0, C1 56 (D 0, E 0)
+n = [1, 2, 1, 1, 1]: j=1: tails 8016, neg 0, C2 0, C3 0, C1 88 (D 0, E 0)
+n = [1, 2, 1, 1, 2]: j=1: tails 8867, neg 0, C2 0, C3 0, C1 96 (D 0, E 0)
+n = [1, 2, 1, 2, 1]: j=1: tails 8130, neg 0, C2 0, C3 0, C1 72 (D 0, E 0)
+n = [1, 2, 1, 2, 2]: j=1: tails 8954, neg 0, C2 0, C3 0, C1 96 (D 0, E 0)
+n = [1, 2, 2, 1, 1]: j=1: tails 8014, neg 0, C2 0, C3 0, C1 56 (D 0, E 0)
+n = [1, 2, 2, 1, 2]: j=1: tails 8935, neg 0, C2 0, C3 0, C1 96 (D 0, E 0)
+n = [1, 2, 2, 2, 1]: j=1: tails 8157, neg 0, C2 0, C3 0, C1 48 (D 0, E 0)
+n = [1, 2, 2, 2, 2]: j=1: tails 8934, neg 0, C2 0, C3 0, C1 96 (D 0, E 0)
+n = [2, 1, 1, 1, 1]: j=1: tails 7848, neg 0, C2 0, C3 0, C1 32 (D 0, E 0)
+n = [2, 1, 1, 1, 2]: j=1: tails 8508, neg 0, C2 0, C3 0, C1 64 (D 0, E 0)
+n = [2, 1, 1, 2, 1]: j=1: tails 8009, neg 0, C2 0, C3 0, C1 16 (D 0, E 0)
+n = [2, 1, 1, 2, 2]: j=1: tails 8808, neg 0, C2 0, C3 0, C1 48 (D 0, E 0)
+n = [2, 1, 2, 1, 1]: j=1: tails 7908, neg 0, C2 0, C3 0, C1 8 (D 0, E 0)
+n = [2, 1, 2, 1, 2]: j=1: tails 8777, neg 0, C2 0, C3 0, C1 48 (D 0, E 0)
+n = [2, 1, 2, 2, 1]: j=1: tails 8014, neg 0, C2 0, C3 0, C1 0 (D 0, E 0)
+n = [2, 1, 2, 2, 2]: j=1: tails 8882, neg 0, C2 0, C3 0, C1 48 (D 0, E 0)
+n = [2, 2, 1, 1, 1]: j=1: tails 8037, neg 0, C2 0, C3 0, C1 32 (D 0, E 0)
+n = [2, 2, 1, 1, 2]: j=1: tails 8821, neg 0, C2 0, C3 0, C1 96 (D 0, E 0)
+n = [2, 2, 1, 2, 1]: j=1: tails 8142, neg 0, C2 0, C3 0, C1 32 (D 0, E 0)
+n = [2, 2, 1, 2, 2]: j=1: tails 8955, neg 0, C2 0, C3 0, C1 88 (D 0, E 0)
+n = [2, 2, 2, 1, 1]: j=1: tails 8060, neg 0, C2 0, C3 0, C1 32 (D 0, E 0)
+n = [2, 2, 2, 1, 2]: j=1: tails 8883, neg 0, C2 0, C3 0, C1 88 (D 0, E 0)
+n = [2, 2, 2, 2, 1]: j=1: tails 8161, neg 0, C2 0, C3 0, C1 8 (D 0, E 0)
+n = [2, 2, 2, 2, 2]: j=1: tails 8956, neg 0, C2 0, C3 0, C1 72 (D 0, E 0)
+SIDED: (C1) fails on 0 tails lacking a row, on 2736 in total (384 same-sign); (D) with the sided hD bound fails on 128; bound violations h 0, hD 0
+medium h <= X' max + Z' min: (C1) on 241141 tails lacking a row fails 0; (C1) fails on 2792 tails in total (0 lacking a row, 384 same-sign); (D) with hD <= h_med - min|v| fails on 2336 of them; bound violations: h > h_med 0, hD > h_med - min 0
+crude h <= X'(|u1|+|u2|): (E_K) on 167300 tails with a K row fails 0; (E_P) on 167300 tails with a P row fails 0; crude (C1) on the 241141 tails lacking a K or a P row fails 0
+ALL 337599 tails: (D) fails 0; hypotheses k1, p2 >= 0, E_K, E_P >= 0 fail 0; (E_K) or (E_P) inequality fails 0
+TOTAL 35 sizes: negative on a prefix 0; (C2) 0; (C3) 0; (C1) fails 2520, of these (D) fails 0, (E_K) or (E_P) fails 0

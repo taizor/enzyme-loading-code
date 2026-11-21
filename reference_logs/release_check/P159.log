@@ -1,0 +1,39 @@
+$ python3 ksp_norise_proof.py
+sec 1: h_t(+-e1) parity sides and diagonal bound at 20000 random prefixes: 0 violations
+  T = 4 (even): beta_main = n_L(X+1) + G: True;  beta_main - delta_main >= 0 coefficientwise: True
+  T = 5 (odd): beta_L - n_L X - n0 pr(1,L-1) >= 0 coefficientwise: True;  beta_L - delta_L >= 0: True
+  T = 6 (even): beta_main = n_L(X+1) + G: True;  beta_main - delta_main >= 0 coefficientwise: True
+  T = 7 (odd): beta_L - n_L X - n0 pr(1,L-1) >= 0 coefficientwise: True;  beta_L - delta_L >= 0: True
+  T = 8 (even): beta_main = n_L(X+1) + G: True;  beta_main - delta_main >= 0 coefficientwise: True
+sec 2: T = 4: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 5: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 6: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 7: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: T = 8: identity and k1, k0 >= 0 for rows 26, 27, 29 at every tau: True
+sec 2: crude chain >= h^D_(L-1)(-w) for rows 26, 27, 29 at 300 random sizes: 0 violations
+sec 3: row 18: [('c=1', 'full', (12, 14)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 14))]
+sec 3: row 19: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 20: [('c=1', 'dead', (16, 26)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'full', (16, 17))]
+sec 3: row 21: [('c=1', 'full', (12, 13)), ('c>=2,z>=c^2', 'full', (13, 15)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 15))]
+sec 3: row 22: [('c=1', 'dead', (16, 30)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'full', (16, 17))]
+sec 3: row 23: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 24: [('c=1', 'full', (12, 14)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'NONE', None)]
+sec 3: row 25: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 28: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'dead', (13, 26)), ('c>=2,2c+2<=z<=c^2', 'dead', (13, 26))]
+sec 3: row 31: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'dead', (13, 26)), ('c>=2,2c+2<=z<=c^2', 'dead', (13, 26))]
+sec 3: row 33: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'dead', (13, 26)), ('c>=2,2c+2<=z<=c^2', 'dead', (13, 26))]
+sec 3: row 34: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 35: [('c=1', 'dead', (13, 27)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 14))]
+sec 3: row 36: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 37: [('c=1', 'full', (12, 16)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'NONE', None)]
+sec 3: row 38: [('c=1', 'full', (12, 13)), ('c>=2,z>=c^2', 'full', (13, 15)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 15))]
+sec 3: row 39: [('c=1', 'full', (12, 16)), ('c>=2,z>=c^2', 'full', (16, 17)), ('c>=2,2c+2<=z<=c^2', 'full', (16, 17))]
+sec 3: row 40: [('c=1', 'dead', (13, 26)), ('c>=2,z>=c^2', 'full', (12, 13)), ('c>=2,2c+2<=z<=c^2', 'full', (12, 13))]
+sec 3: row 41: [('c=1', 'dead', (13, 27)), ('c>=2,z>=c^2', 'full', (13, 14)), ('c>=2,2c+2<=z<=c^2', 'full', (13, 14))]
+sec 3: all mixed U parts certified by the coefficient test: False (open pieces: [(24, 'c>=2,2c+2<=z<=c^2'), (37, 'c>=2,2c+2<=z<=c^2')] ; see the explicit certificates below)
+sec 4: lead >= |other|, |t_c| for all rows with K/P parts; coupled bound for the dead-certificate rows: True
+sec 4: smallest e = D1 - |D2| (and mirror) over alive prefixes at cut L-1, random T = 4, 5 sizes: 36.414
+sec 5: exact level-1 class minimum at W* (normalized by W*^3), worst over random sizes: 0.000e+00 at [3, 5, 3, 1, 100, 3, 1]
+sec 3: row 24 for z <= c^2: U = (c^2-z)/(cz) U15 + (z-1)/z U13 + nu e_f, identity True, nu = (-c + z)*(c + z)/c
+sec 3: row 37 for z <= c^2: U = (c^2-z)/(cz) U15 + (z-1)/z U17 + nu e_f, identity True, nu = (-c + z)*(c + z)/c
+sec 3: VERDICT all mixed U parts certified: True

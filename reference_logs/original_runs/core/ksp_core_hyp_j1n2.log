@@ -1,0 +1,3 @@
+7248 tails; 1663 distinct K rows, 1663 distinct P rows; mode j1n2 chunk (0, 1)
+hypotheses of Lemma 122, K row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []
+hypotheses of Lemma 122, P row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []
