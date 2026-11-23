@@ -52,8 +52,8 @@ The transport tests of Lemmas 149–152 and Proposition 156 need the options `EX
 ## Layout
 
 - `reproduce.py` — the driver; `checks.tsv` — the table of checks.
-- `code/` — the scripts, flat, as they are run (most of them read and write their intermediate files in the current directory). `code/diag_d/` holds the case lists of Propositions 153, 154 and 156 (Corollary 157), their runner `run_lists.py`, the coverage audit and a few auxiliary checks.
-- `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent).
+- `code/` — the scripts, flat, as they are run (most of them read and write their intermediate files in the current directory). `code/diag_d/` holds the case lists of Propositions 153, 154 and 156 (Corollary 157), also in the form used in the original runs (`top_cases.txt`, `preh_cases.txt` with the driver `code/ksp_transG_pre.sh`, as named in the paper), their runner `run_lists.py`, the coverage audit and a few auxiliary checks.
+- `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent). `counterexample_mapk_sharedP.json` holds the rate constants and the saddle state of the bistable MAPK switch of Section 5.
 - `reference_logs/` — the logs of the release check, for comparison with your own run.
 - `CONCORDANCE.md` — the numbering of the working draft (used in the scripts' comments and in the original logs) converted to the numbering of the paper.
 
