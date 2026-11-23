@@ -1,10 +1,12 @@
 # Enzyme loading and phosphatase sharing — code and certificates
 
-This archive accompanies the preprint
+This archive accompanies the paper
 
-> Shigeo Kaneko, *Half saturation, composition and phosphatase sharing: exact stability thresholds for enzymatic cascades*, preprint, version 1 (2026). {{PREPRINT_DOI}}
+> Shigeo Kaneko, *Half saturation, composition and phosphatase sharing: exact stability thresholds for enzymatic cascades*, preprint, version 1 (November 2026). https://doi.org/10.5281/zenodo.24453096
 
-It contains the scripts behind the computer-assisted steps of Section 4.11 of the preprint (kinase and phosphatase together), whose main result is the safe side of Conjecture 71 for every number of tiers (Theorem 173), together with a driver that reruns every step from scratch and compares its output with the expected one.
+The paper (PDF and LaTeX source) and this code archive are deposited together in that Zenodo record. The DOI 10.5281/zenodo.24453096 refers to version 1; 10.5281/zenodo.24453095 refers to all versions.
+
+It contains the scripts behind the computer-assisted steps of Section 4.11 of the paper (kinase and phosphatase together), whose main result is the safe side of Conjecture 71 for every number of tiers (Theorem 173), together with a driver that reruns every step from scratch and compares its output with the expected one.
 
 Every check used in a proof is exact: coefficient tests of polynomials with integer or rational coefficients (sympy, python-flint), exact linear algebra, and exact enumeration. A few rows are numerical checks quoted in the text; they are marked "numerical check" in the table and are not used in any proof.
 
@@ -26,9 +28,9 @@ A row passes when its command exits normally and its output matches the row's `e
 
 ## What is checked
 
-`checks.tsv` has one row per check: an id, the results of the preprint it supports, a tier, an estimated time in minutes (one core; measured in the release check, see below), the build steps it needs, the shell command, and the expected pattern. `CHECKS.md` shows the same table with the result numbers of the preprint. The result numbers in the scripts' docstrings and comments are those of the working draft; `CONCORDANCE.md` converts them.
+`checks.tsv` has one row per check: an id, the results of the paper it supports, a tier, an estimated time in minutes (one core; measured in the release check, see below), the build steps it needs, the shell command, and the expected pattern. `CHECKS.md` shows the same table with the result numbers of the paper. The result numbers in the scripts' docstrings and comments are those of the working draft; `CONCORDANCE.md` converts them.
 
-| Part of the proof | Results (preprint numbering) | Rows |
+| Part of the proof | Results (numbering of the paper) | Rows |
 | --- | --- | --- |
 | §4.11.2–4.11.4: letters, generators, tails (builds) | Lemmas 77, 88; Props 89, 99 | `B_*` |
 | §4.11.5: words that rise at tier L − 1 | Thms 96, 98; Props 103–105; Thms 106, 107; Props 108, 109; Thm 110 | `T96`, `T98`, `P103_*`, `P105`, `T106`, `T107`, `P108`, `P109` |
@@ -41,28 +43,28 @@ A row passes when its command exits normally and its output matches the row's `e
 
 ## Timings and the release check
 
-All rows of the tiers `quick` and `standard` were rerun for the release on a Linux machine with two cores (Python 3.13.18, the versions in `requirements.txt`), in a fresh working directory with no intermediate files: every row passed, and the counts agree with those stated in the preprint. The estimates in `checks.tsv` are the measured times of that run (two jobs at a time, so somewhat pessimistic for one core alone). In total: builds about 20 min, `quick` about 2.3 h, `standard` about 4.5 h more.
+All rows of the tiers `quick` and `standard` were rerun for the release on a Linux machine with two cores (Python 3.13.18, the versions in `requirements.txt`), in a fresh working directory with no intermediate files: every row passed, and the counts agree with those stated in the paper. The estimates in `checks.tsv` are the measured times of that run (two jobs at a time, so somewhat pessimistic for one core alone). In total: builds about 20 min, `quick` about 2.3 h, `standard` about 4.5 h more.
 
 Of the tier `full` (about 85 h of CPU time in total), the release check also reran Proposition 169(a) (both parities, about 55 min each), Proposition 136 for two of its four parity classes (j odd; `reference_logs/release_check/out/`), and Proposition 133 for the domain gen and the K rows of the domain j1n1. The other rows of the tier `full` were run when the results were found; their logs are in `reference_logs/original_runs/`. Their drivers (`ksp_k2_certify.sh`, `ksp_k3b_certify.sh`, `ksp_d1b_certify.sh`, `ksp_t1b_certify.sh`, `ksp_t1b2_certify.sh`, `ksp_dk2_certify.sh`, `ksp_dk2_chunks.sh`) write their records to `work/out/`; the last line of each log gives the number of U parts that still fail, which must be 0 (24 for Proposition 138, whose 24 exceptions are Propositions 140 and 141).
 
-One finding of the release check: the transport tests of Lemmas 149–152 and Proposition 156 need the options `EXTRA=R` and `DEFECT=1` of `ksp_transport.py`; the preprint now states them.
+The transport tests of Lemmas 149–152 and Proposition 156 need the options `EXTRA=R` and `DEFECT=1` of `ksp_transport.py`, as stated in the paper.
 
 ## Layout
 
 - `reproduce.py` — the driver; `checks.tsv` — the table of checks.
-- `code/` — the scripts, flat, as they are run (most of them read and write their intermediate files in the current directory). `code/diag_d/` holds the case lists of Propositions 146–149, their runner `run_lists.py`, the coverage audit and a few auxiliary checks.
+- `code/` — the scripts, flat, as they are run (most of them read and write their intermediate files in the current directory). `code/diag_d/` holds the case lists of Propositions 153, 154 and 156 (Corollary 157), their runner `run_lists.py`, the coverage audit and a few auxiliary checks.
 - `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent).
 - `reference_logs/` — the logs of the release check, for comparison with your own run.
-- `CONCORDANCE.md` — draft numbering to preprint numbering.
+- `CONCORDANCE.md` — the numbering of the working draft (used in the scripts' comments and in the original logs) converted to the numbering of the paper.
 
 ## Scope and limitations
 
 - The curated checks cover Section 4.11 (and the scripts named in Sections 4.10 and 6). The scripts of the earlier sections will be added in a later version.
 - Several scripts take their sizes from a random generator with a fixed seed; the numerical checks quoted in the text used the seeds that are now the defaults.
-- The tier `full` takes long. The cascades of Propositions 137–139 were split into chunks in the original runs; the drivers (`ksp_*_certify.sh`, `ksp_dk2_chunks.sh`) accept a chunk index and count, so they can be run in parallel on several machines.
+- The tier `full` takes long. The cascades of Propositions 144–146 were split into chunks in the original runs; the drivers (`ksp_*_certify.sh`, `ksp_dk2_chunks.sh`) accept a chunk index and count, so they can be run in parallel on several machines.
 
 ## Citation and licence
 
-Please cite the preprint and this archive (`CITATION.cff`). Code: MIT licence. Data files and logs: CC BY 4.0.
+Please cite the paper and this archive (`CITATION.cff`). Code: MIT licence. Data files and logs: CC BY 4.0.
 
-The computations, proofs and first draft were produced by the author in collaboration with an AI system (Claude, Anthropic), and checked as described in the preprint.
+The computations, proofs and first draft were produced by the author in collaboration with an AI system (Claude, Anthropic), and checked as described in the paper.

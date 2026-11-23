@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the preprint and this archive."
+message: "If you use this code, please cite the paper and this archive."
 title: "Enzyme loading and phosphatase sharing: code and certificates"
 authors:
   - family-names: Kaneko
@@ -7,11 +7,21 @@ authors:
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
 version: "1.0.0"
-date-released: "2026-11-21"
+date-released: "2026-11-23"
+doi: 10.5281/zenodo.24453096
 license: MIT
-repository-code: "https://github.com/OWNER/enzyme-loading-phosphatase-sharing"
 keywords:
   - phosphorylation cascade
   - Jacobian sign
   - computer-assisted proof
   - exact arithmetic
+preferred-citation:
+  type: article
+  title: "Half saturation, composition and phosphatase sharing: exact stability thresholds for enzymatic cascades"
+  authors:
+    - family-names: Kaneko
+      given-names: Shigeo
+      orcid: "https://orcid.org/0009-0008-3403-3659"
+  year: 2026
+  doi: 10.5281/zenodo.24453096
+  notes: "Preprint, version 1"

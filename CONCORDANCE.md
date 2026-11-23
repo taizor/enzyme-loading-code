@@ -1,6 +1,6 @@
-# Draft numbering (rev 635) to preprint numbering
+# Numbering of the working draft (rev 635) and of the paper
 
-| Draft (rev 635) | Preprint |
+| Draft (rev 635) | Paper |
 | --- | --- |
 | 1 | 1 |
 | 1b | 2 |

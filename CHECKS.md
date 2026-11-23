@@ -1,6 +1,6 @@
 # Checks
 
-Result numbers are those of the preprint; the numbers of the working draft, used in the scripts, are in brackets.
+Result numbers are those of the paper; the numbers of the working draft, used in the scripts, are in brackets.
 
 | id | results | tier | min | command | expected output contains |
 | --- | --- | --- | --- | --- | --- |
