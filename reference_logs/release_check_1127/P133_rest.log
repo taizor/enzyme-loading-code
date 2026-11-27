@@ -1,0 +1,8 @@
+$ for m in j1n1 j1n2; do ROWS=KP python3 -u ksp_core_c23.py 0 $m 0 1 E; done
+mode j1n1
+crude (E_K) [tails with a K row]: 1915 of 1915 distinct, 147920 cases: pass 147920; failing tails 0; first: []
+crude (E_P) [tails with a P row]: 1915 of 1915 distinct, 147920 cases: pass 147920; failing tails 0; first: []
+mode j1n2
+crude (E_K) [tails with a K row]: 1915 of 1915 distinct, 147920 cases: pass 147920; failing tails 0; first: []
+crude (E_P) [tails with a P row]: 1915 of 1915 distinct, 147920 cases: pass 147920; failing tails 0; first: []
+DONE

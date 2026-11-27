@@ -9,3 +9,16 @@ Logs of the rows rerun for the second release check, each in a fresh working dir
 
 The rows of Section 4.11 in the tiers quick and standard were rerun for the first release check
 (`reference_logs/release_check/`).
+
+Added later on 27 November:
+
+- `S5_cert` (the exact rational certificate of the MAPK switch): PASS.
+- `P113_vert`, `P113_cert`, `P113_open`, after the acceptance tests of `P113_vert` (a diagnostic) and `P113_cert`
+  were corrected, rerun with all builds in a fresh working directory: all PASS.
+- The parts of the tier full that the first release check had not finished:
+  - `P136_even.log`: Proposition 136 for the two parity classes with j even (T odd and T even), with the class logs in
+    `out/`. Together with `reference_logs/release_check/P136.log` (j odd) all four classes end with
+    "1636 U parts, 3272 cases; failing U parts 0, failing cases 0".
+  - `P133_rest.log`: Proposition 133 for the domains j1n1 (K and P rows) and j1n2 (K and P rows). Together with
+    `reference_logs/release_check/P133.log` (domain gen, both row families) all six combinations end with
+    "1915 of 1915 distinct, 147920 cases: pass 147920; failing tails 0".

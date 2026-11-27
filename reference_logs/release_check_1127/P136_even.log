@@ -1,0 +1,4 @@
+$ for tp in odd even; do bash ksp_k3b_certify.sh even $tp; tail -n 1 out/k3bfin_even$tp.log; done
+1636 U parts, 3272 cases; failing U parts 0, failing cases 0
+1636 U parts, 3272 cases; failing U parts 0, failing cases 0
+DONE
