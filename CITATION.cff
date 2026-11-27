@@ -17,7 +17,7 @@ keywords:
   - exact arithmetic
 preferred-citation:
   type: article
-  title: "Half saturation, composition and phosphatase sharing: exact stability thresholds for enzymatic cascades"
+  title: "Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades"
   authors:
     - family-names: Kaneko
       given-names: Shigeo

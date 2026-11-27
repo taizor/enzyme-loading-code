@@ -2,7 +2,7 @@
 
 This archive accompanies the paper
 
-> Shigeo Kaneko, *Half saturation, composition and phosphatase sharing: exact stability thresholds for enzymatic cascades*, preprint, version 1 (November 2026). https://doi.org/10.5281/zenodo.24453096
+> Shigeo Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades*, preprint, version 1 (November 2026). https://doi.org/10.5281/zenodo.24453096
 
 The paper (PDF and LaTeX source) and this code archive are deposited together in that Zenodo record. The DOI 10.5281/zenodo.24453096 refers to version 1; 10.5281/zenodo.24453095 refers to all versions.
 
@@ -60,7 +60,7 @@ The transport tests of Lemmas 149–152 and Proposition 156 need the options `EX
 
 - `reproduce.py` — the driver; `checks.tsv` — the table of checks.
 - `code/` — the scripts, flat, as they are run (most of them read and write their intermediate files in the current directory). `code/diag_d/` holds the case lists of Propositions 153, 154 and 156 (Corollary 157), also in the form used in the original runs (`top_cases.txt`, `preh_cases.txt` with the driver `code/ksp_transG_pre.sh`, as named in the paper), their runner `run_lists.py`, the coverage audit and a few auxiliary checks.
-- `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent). `counterexample_mapk_sharedP.json` holds the rate constants and the saddle state of the bistable MAPK switch of Section 5.
+- `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent). `counterexample_mapk_sharedP.json` holds the rate constants and the saddle state of the bistable MAPK switch of Section 5. `code/mapk_rational_certificate.py` (row `S5_cert`) certifies its three steady states in exact rational arithmetic; it was written in an independent audit of an earlier draft and is archived unchanged apart from a header.
 - `reference_logs/` — the logs of the two release checks, for comparison with your own run, and of the original runs.
 - `SECTIONS.md` — for every result of Sections 2–4.11.2 and 5: the scripts used in the research and the rows of `checks.tsv` that rerun it.
 - `reference_logs/original_runs/working_runs/` — console logs of the original runs of all sections (October–November 2026).
