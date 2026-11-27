@@ -78,3 +78,9 @@ The transport tests of Lemmas 149–152 and Proposition 156 need the options `EX
 Please cite the paper and this archive (`CITATION.cff`). Code: MIT licence. Data files and logs: CC BY 4.0.
 
 The computations, proofs and first draft were produced by the author in collaboration with an AI system (Claude, Anthropic), and checked as described in the paper.
+
+## Integrity and version
+
+`VERSION` names this release and the paper it belongs to. `MANIFEST.sha256` lists the SHA-256 checksum of every other file of the archive; `sha256sum -c MANIFEST.sha256` checks them.
+
+The row `P113_vert` is a diagnostic that is not used in any proof: it applies the vertex test of Proposition 113 to the hull taken with the 48 coupled parts included, and its four vertices from coupled parts are expected to stay open. The 44 vertices of the proof are checked by the row `P113_cert`.

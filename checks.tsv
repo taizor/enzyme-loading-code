@@ -48,8 +48,8 @@ L111	Lemma 111 (three vertex formulas, 300 sizes; numerical check) [draft 104]	q
 P112_sym	Prop 112 (identity, T = 4, 6, 8, 10) [draft 105]	quick	1	B_tailV	python3 ksp_V_checks.py sym 10	T = 10: s_f - \(a\+1\) beta_\(L-3\)\(z~, x~\) == Q_L: True && !False
 P112_num	Prop 112 (300 sizes; numerical check) [draft 105]	quick	1	B_tailV	python3 ksp_V_checks.py num 300	violations 0
 P113_kp	Prop 113 (24 K/P rows) [draft 106]	quick	1	B_rise2sym	python3 ksp_rise2_kp.py	24 rows: 24 proved, 0 open
-P113_vert	Prop 113 (44 hull vertices) [draft 106]	quick	1	B_rise2sym	python3 ksp_uvert3_sym.py	32659 .* odd T: L && !None
-P113_cert	Prop 113 (3,789 U parts in cones of proved ones) [draft 106]	quick	3	B_rise2num	python3 ksp_rise2_cert.py	left 125
+P113_vert	Prop 113 (diagnostic, not used in the proof: the vertex test applied to the hull taken with the 48 coupled parts included; its four vertices 13284, 14163, 19098 and 19944 come from coupled parts and are left open here, as expected; the 44 vertices of the proof are row P113_cert) [draft 106]	quick	1	B_rise2sym	python3 ksp_uvert3_sym.py	32659 .* odd T: L && 13284 .* even T: None \| odd T: None && 19944 .* even T: None \| odd T: None
+P113_cert	Prop 113 (the 44 hull vertices without the coupled parts, each proved for both parities; 3,789 U parts in cones of proved ones) [draft 106]	quick	3	B_rise2num	python3 ksp_rise2_cert.py	^44 hull vertices without the bad U parts && 32659 even: L .* odd: L && !None && 28904 proved so far && left 125 \(
 P113_open	Prop 113 (the last 125 U parts) [draft 106]	quick	1	P113_cert	python3 ksp_rise2_open.py	125 open U parts: 125 proved directly, 0 left
 P113_bad	Prop 113 (48 coupled tails, entering words) [draft 106]	quick	1	B_rise2num	python3 ksp_bad_sym.py	E \['L && !E None
 P114_cone	Prop 114 (42 cone certificates) [draft 109]	quick	1	P113_cert	python3 ksp_bad_cone.py	44 non-extreme bad U parts: 42 certified in a cone
