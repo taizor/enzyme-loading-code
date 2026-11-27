@@ -1,0 +1,4 @@
+[MAPK cascade] half-saturation lemma: max over 3000 saturating states of sum_k[C_k]/[E] = 0.998664 (must be <= 1)
+[MAPK cascade] loading <= 1.0: max scaled growth rate +3.770e-13
+[MAPK cascade] loading <= 1.5: max scaled growth rate +1.463e-02
+[MAPK cascade] loading <= 3.0: max scaled growth rate +3.928e-02

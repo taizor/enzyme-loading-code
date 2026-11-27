@@ -1,0 +1,3 @@
+T = 4, all n_t in 1..4: 256 sizes, failures 0, 876 s
+T = 6, all n_t in 1..2: 64 sizes, failures 0, 474 s
+T = 7: 15 random sizes, universal certificate failures 0

@@ -1,0 +1,6 @@
+MAPK+posFB: species 23, reactions 22, laws 7, flux modes 6
+MAPK+posFB: rank 16, principal minors used 8796 (2s)
+   restart 0: +0.0197
+   restart 1: -0.4439
+   restart 2: -0.4569
+MAPK+posFB, sat: min principal-minor-normalised det -0.45690 (WRONG SIGN)

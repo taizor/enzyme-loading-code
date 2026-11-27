@@ -1,0 +1,12 @@
+  OPEN(crude) L4 7:Q1 6:17 5:17 4:17 3:G 2:H 1:G start:l
+  OPEN(crude) L7 7:P1 6:P1 5:P1 4:H 3:G 2:H 1:G start:l
+  OPEN(crude) L7 7:P1 6:P1 5:H 4:17 3:G 2:H 1:G start:l
+  OPEN(crude) L7 7:P1 6:H 5:17 4:17 3:G 2:H 1:G start:l
+  OPEN(crude) L7 7:P1 6:H 5:G 4:H 3:17 2:17 1:17 start:h
+  OPEN(crude) L7 7:P1 6:H 5:G 4:H 3:17 2:17 1:G start:l
+  OPEN(crude) L7 7:P1 6:H 5:G 4:H 3:17 2:G 1:P1 start:l
+  OPEN(crude) L7 7:P1 6:H 5:G 4:H 3:G 2:P1 1:P1 start:l
+  OPEN(crude) L7 7:Hd 6:Q1 5:17 4:17 3:G 2:H 1:G start:l
+  OPEN(crude) L7 7:Hd 6:Q1 5:G 4:H 3:G 2:P1 1:P1 start:l
+skipped (degW > MAXDEG): 10 Counter({5: 9, 6: 1})
+T = 9: 7171 paths, open 10  (1636 s); forms used: Counter({('pert',): 4539, ('lin', 0): 1204, ('rtilde', 2): 365, ('lin', 2): 336, ('lin', 4): 214, ('rtilde', 1): 203, ('lin', 3): 138, ('lin', 6): 57, ('lin', 5): 54, ('rtilde', 3): 29, ('lin', 7): 17, ('lin', 8): 4, ('lin', 1): 1})

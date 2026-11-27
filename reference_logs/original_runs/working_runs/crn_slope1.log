@@ -1,0 +1,62 @@
+/home/claude/atlas/flux_atlas.py:41: RuntimeWarning: overflow encountered in exp
+  g = np.exp(w)
+/home/claude/atlas/flux_atlas.py:57: RuntimeWarning: divide by zero encountered in log
+  {"type": "eq", "fun": lambda z: np.log(self.stats(z)["x"] / x_target)},
+/home/claude/atlas/flux_atlas.py:47: RuntimeWarning: divide by zero encountered in divide
+  phi = 2 * np.arcsinh(J / g)
+/home/claude/atlas/flux_atlas.py:52: RuntimeWarning: invalid value encountered in matmul
+  return self.B @ self.stats(z)["phi"] - self.F
+/home/claude/atlas/flux_atlas.py:46: RuntimeWarning: overflow encountered in square
+  a = np.sqrt(J ** 2 + g ** 2)
+/home/claude/atlas/flux_atlas.py:49: RuntimeWarning: invalid value encountered in scalar divide
+  return dict(J=J, g=g, a=a, phi=phi, A=A, x=np.sum(J * phi) / A, y=2 * np.sum(J ** 2 / a) / A)
+/home/claude/atlas/flux_atlas.py:47: RuntimeWarning: overflow encountered in divide
+  phi = 2 * np.arcsinh(J / g)
+CRN Sp=2 R=4 EFMs= 6  u*-EFM spanning=True   eta_inf(formula)=0.999716  numeric s=.01: 0.999675  s=.002: 0.999669
+/home/claude/atlas/crn_slope.py:84: RuntimeWarning: overflow encountered in exp
+  r = minimize(lambda z: -(m @ np.tanh(np.exp(z) / 2)), z0, method="SLSQP", constraints=cons,
+/home/claude/atlas/crn_slope.py:79: RuntimeWarning: overflow encountered in exp
+  cons = [{"type": "eq", "fun": lambda z: m @ np.exp(z) - F},
+/home/claude/atlas/crn_slope.py:80: RuntimeWarning: overflow encountered in exp
+  {"type": "eq", "fun": lambda z: (a2 * dirn) @ np.exp(z) - F2}]
+/home/claude/atlas/crn_slope.py:80: RuntimeWarning: invalid value encountered in matmul
+  {"type": "eq", "fun": lambda z: (a2 * dirn) @ np.exp(z) - F2}]
+CRN Sp=3 R=4 EFMs= 3  u*-EFM spanning=True   eta_inf(formula)=0.996079  numeric s=.01: 0.996078  s=.002: 0.996079
+/usr/local/lib/python3.13/dist-packages/scipy/optimize/_numdiff.py:710: RuntimeWarning: invalid value encountered in subtract
+  df = [f_eval - f0 for f_eval in f_evals]
+CRN Sp=3 R=6 EFMs=13  u*-EFM spanning=True   eta_inf(formula)=1.000000  numeric s=.01: -inf  s=.002: -inf
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=True   eta_inf(formula)=0.998509  numeric s=.01: 0.998076  s=.002: 0.991714
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.993768  s=.002: 0.992041
+CRN Sp=3 R=6 EFMs=14  u*-EFM spanning=True   eta_inf(formula)=0.999147  numeric s=.01: 0.982539  s=.002: 0.979713
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.997899  s=.002: 0.995897
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.999810  s=.002: 0.945464
+CRN Sp=2 R=4 EFMs= 6  u*-EFM spanning=True   eta_inf(formula)=0.999988  numeric s=.01: 0.994276  s=.002: 0.991338
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.989553  s=.002: 0.994667
+/home/claude/atlas/flux_atlas.py:47: RuntimeWarning: invalid value encountered in divide
+  phi = 2 * np.arcsinh(J / g)
+/home/claude/atlas/flux_atlas.py:49: RuntimeWarning: invalid value encountered in divide
+  return dict(J=J, g=g, a=a, phi=phi, A=A, x=np.sum(J * phi) / A, y=2 * np.sum(J ** 2 / a) / A)
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.988499  s=.002: 0.998802
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.988280  s=.002: 0.984718
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.861297  s=.002: 0.959140
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.988433  s=.002: 0.996038
+CRN Sp=3 R=4 EFMs= 3  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.999979  s=.002: 0.999894
+CRN Sp=3 R=5 EFMs= 8  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.963213  s=.002: 0.882166
+CRN Sp=3 R=4 EFMs= 3  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.999845  s=.002: 0.975397
+CRN Sp=2 R=4 EFMs= 6  u*-EFM spanning=True   eta_inf(formula)=0.997355  numeric s=.01: 0.996418  s=.002: 0.991797
+CRN Sp=3 R=4 EFMs= 3  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.999841  s=.002: 0.999517
+CRN Sp=3 R=5 EFMs=10  u*-EFM spanning=True   eta_inf(formula)=0.999998  numeric s=.01: 0.925031  s=.002: 0.913242
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.986235  s=.002: 0.955704
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=True   eta_inf(formula)=0.999769  numeric s=.01: 0.948943  s=.002: 0.925337
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.997956  s=.002: 0.999267
+CRN Sp=3 R=6 EFMs=13  u*-EFM spanning=True   eta_inf(formula)=0.999888  numeric s=.01: 0.930928  s=.002: 0.965922
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.999014  s=.002: 0.998850
+CRN Sp=3 R=4 EFMs= 3  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.998736  s=.002: 0.999943
+CRN Sp=2 R=4 EFMs= 6  u*-EFM spanning=True   eta_inf(formula)=0.951121  numeric s=.01: 0.870072  s=.002: 0.950935
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.998619  s=.002: 0.992416
+CRN Sp=2 R=4 EFMs= 6  u*-EFM spanning=True   eta_inf(formula)=0.996657  numeric s=.01: 0.996489  s=.002: 0.993050
+CRN Sp=3 R=4 EFMs= 3  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.999912  s=.002: 0.999736
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.986467  s=.002: 0.991194
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=True   eta_inf(formula)=0.999636  numeric s=.01: 0.919897  s=.002: 0.863681
+CRN Sp=3 R=6 EFMs=10  u*-EFM spanning=True   eta_inf(formula)=0.999879  numeric s=.01: 0.919532  s=.002: 0.832874
+CRN Sp=3 R=5 EFMs= 6  u*-EFM spanning=False  eta_inf(formula)=1.000000  numeric s=.01: 0.993173  s=.002: 0.989922

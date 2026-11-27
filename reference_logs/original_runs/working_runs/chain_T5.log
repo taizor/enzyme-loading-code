@@ -1,0 +1,8 @@
+T = 5: 41230 raw chain patterns (0s)
+   4224 law-feasible (35s)
+0 1 35s
+1000 1001 37s
+2000 2001 41s
+3000 3001 44s
+4000 4001 47s
+nonzero chain formulas: 4224 (48s)

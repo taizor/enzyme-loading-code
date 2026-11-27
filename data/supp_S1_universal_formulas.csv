@@ -1,0 +1,121 @@
+id,monomial,"coefficient (positions: a,p,q,b,g,h by species; kappa = position of K)"
+0,[B]1 u_E1 u_K u_P,1
+1,[K:B]1 u_E1 u_K u_P,1
+2,[P:B]1 u_E1 u_K u_P,1
+3,[A]1 [B]1 u_E1 u_P,1
+4,[A]1 [K:B]1 u_E1 u_P,1
+5,[A]1 [P:B]1 u_E1 u_P,1
+6,[B]1 [E1:A]1 u_E1 u_P,1
+7,[E1:A]1 [K:B]1 u_E1 u_P,1
+8,[E1:A]1 [P:B]1 u_E1 u_P,1
+9,[B]1 [P:A]1 u_E1 u_P,1
+10,[K:B]1 [P:A]1 u_E1 u_P,1
+11,[P:A]1 [P:B]1 u_E1 u_P,1
+12,[B]1 [K:B]1 u_E1 u_P,W - b1 + g1 + 1
+13,[K:B]1 [K:B]1 u_E1 u_P,W
+14,[K:B]1 [K:B]2 u_E1 u_P,2*W
+15,[K:B]1 [P:B]1 u_E1 u_P,W + g1 - h1
+16,[B]1 [P:A]1 u_E1 u_K,W + kappa - q1
+17,[K:B]1 [P:A]1 u_E1 u_K,W + kappa - q1
+18,[P:A]1 [P:B]1 u_E1 u_K,W + kappa - q1
+19,[B]1 [P:B]1 u_E1 u_K,W + b1 - h1
+20,[K:B]1 [P:B]1 u_E1 u_K,W + g1 - h1
+21,[P:B]1 [P:B]1 u_E1 u_K,W
+22,[P:B]1 [P:B]2 u_E1 u_K,2*W
+23,[A]1 [B]1 [P:A]1 u_E1,W + a1 - q1
+24,[A]1 [K:B]1 [P:A]1 u_E1,W + a1 - q1
+25,[A]1 [P:A]1 [P:B]1 u_E1,W + a1 - q1
+26,[A]1 [B]1 [P:B]1 u_E1,W - a1*b1 + a1*h1 + a1 + b1*kappa + b1 - h1*kappa - h1 - kappa
+27,[A]1 [K:B]1 [P:B]1 u_E1,W - a1*g1 + a1*h1 + g1*kappa + g1 - h1*kappa - h1
+28,[A]1 [P:B]1 [P:B]1 u_E1,W
+29,[A]1 [P:B]1 [P:B]2 u_E1,2*W
+30,[B]1 [E1:A]1 [P:A]1 u_E1,W + p1 - q1
+31,[E1:A]1 [K:B]1 [P:A]1 u_E1,W + p1 - q1
+32,[E1:A]1 [P:A]1 [P:B]1 u_E1,W + p1 - q1
+33,[B]1 [E1:A]1 [P:B]1 u_E1,W + b1*kappa - b1*p1 + b1 - h1*kappa + h1*p1 - h1 - kappa + p1
+34,[E1:A]1 [K:B]1 [P:B]1 u_E1,W + g1*kappa - g1*p1 + g1 - h1*kappa + h1*p1 - h1
+35,[E1:A]1 [P:B]1 [P:B]1 u_E1,W
+36,[E1:A]1 [P:B]1 [P:B]2 u_E1,2*W
+37,[B]1 [P:A]1 [P:A]1 u_E1,W
+38,[K:B]1 [P:A]1 [P:A]1 u_E1,W
+39,[P:A]1 [P:A]1 [P:B]1 u_E1,W
+40,[B]1 [P:A]1 [P:A]2 u_E1,2*W
+41,[K:B]1 [P:A]1 [P:A]2 u_E1,2*W
+42,[P:A]1 [P:A]2 [P:B]1 u_E1,2*W
+43,[B]1 [K:B]1 [P:A]1 u_E1,W^2 - W*b1 + W*g1 + W*kappa - W*q1 + W - b1*kappa + b1*q1 - b1 + g1*kappa - g1*q1 + g1 + kappa - q1
+44,[B]1 [P:A]1 [P:B]1 u_E1,W + b1*kappa - b1*q1 + b1 - h1*kappa + h1*q1 - h1 - kappa + q1
+45,[K:B]1 [K:B]1 [P:A]1 u_E1,-W*(-W - kappa + q1)
+46,[K:B]1 [K:B]2 [P:A]1 u_E1,-2*W*(-W - kappa + q1)
+47,[K:B]1 [P:A]1 [P:B]1 u_E1,W^2 + W*g1 - W*h1 + W*kappa - W*q1 + W + 2*g1*kappa - 2*g1*q1 + 2*g1 - 2*h1*kappa + 2*h1*q1 - 2*h1
+48,[P:A]1 [P:B]1 [P:B]1 u_E1,W
+49,[P:A]1 [P:B]1 [P:B]2 u_E1,2*W
+50,[B]1 [K:B]1 [P:B]1 u_E1,(W + 1)*(W + g1 - h1)
+51,[K:B]1 [K:B]1 [P:B]1 u_E1,W*(W + g1 - h1)
+52,[K:B]1 [K:B]2 [P:B]1 u_E1,W*(2*W + g1 + g2 - 2*h1)
+53,[K:B]1 [P:B]1 [P:B]1 u_E1,W*(W + g1 - h1)
+54,[K:B]1 [P:B]1 [P:B]2 u_E1,W*(2*W + 2*g1 - h1 - h2)
+55,[B]1 [E1:A]1 u_K u_P,W - kappa + p1 + 1
+56,[E1:A]1 [K:B]1 u_K u_P,W - kappa + p1 + 1
+57,[E1:A]1 [P:B]1 u_K u_P,W - kappa + p1 + 1
+58,[A]1 [B]1 [E1:A]1 u_P,W - a1 + p1 + 1
+59,[A]1 [E1:A]1 [K:B]1 u_P,W - a1 + p1 + 1
+60,[A]1 [E1:A]1 [P:B]1 u_P,W - a1 + p1 + 1
+61,[B]1 [E1:A]1 [E1:A]1 u_P,W
+62,[E1:A]1 [E1:A]1 [K:B]1 u_P,W
+63,[E1:A]1 [E1:A]1 [P:B]1 u_P,W
+64,[B]1 [E1:A]1 [E1:A]2 u_P,2*W
+65,[E1:A]1 [E1:A]2 [K:B]1 u_P,2*W
+66,[E1:A]1 [E1:A]2 [P:B]1 u_P,2*W
+67,[B]1 [E1:A]1 [P:A]1 u_P,W + p1 - q1
+68,[E1:A]1 [K:B]1 [P:A]1 u_P,W + p1 - q1
+69,[E1:A]1 [P:A]1 [P:B]1 u_P,W + p1 - q1
+70,[B]1 [E1:A]1 [K:B]1 u_P,-(-W + b1 - g1 - 1)*(W - kappa + p1 + 1)
+71,[E1:A]1 [K:B]1 [K:B]1 u_P,W*(W - kappa + p1 + 1)
+72,[E1:A]1 [K:B]1 [K:B]2 u_P,2*W*(W - kappa + p1 + 1)
+73,[E1:A]1 [K:B]1 [P:B]1 u_P,(W + g1 - h1)*(W - kappa + p1 + 1)
+74,[B]1 [E1:A]1 [P:A]1 u_K,(W + 1)*(W + p1 - q1)
+75,[E1:A]1 [K:B]1 [P:A]1 u_K,(W + 1)*(W + p1 - q1)
+76,[E1:A]1 [P:A]1 [P:B]1 u_K,(W + 1)*(W + p1 - q1)
+77,[B]1 [E1:A]1 [P:B]1 u_K,(W + b1 - h1)*(W - kappa + p1 + 1)
+78,[E1:A]1 [K:B]1 [P:B]1 u_K,(W + g1 - h1)*(W - kappa + p1 + 1)
+79,[E1:A]1 [P:B]1 [P:B]1 u_K,W*(W - kappa + p1 + 1)
+80,[E1:A]1 [P:B]1 [P:B]2 u_K,2*W*(W - kappa + p1 + 1)
+81,[A]1 [B]1 [E1:A]1 [P:A]1,(W + 1)*(W + p1 - q1)
+82,[A]1 [E1:A]1 [K:B]1 [P:A]1,(W + 1)*(W + p1 - q1)
+83,[A]1 [E1:A]1 [P:A]1 [P:B]1,(W + 1)*(W + p1 - q1)
+84,[A]1 [B]1 [E1:A]1 [P:B]1,W^2 - W*a1*b1 + W*a1*h1 + W*b1*kappa + W*b1 - W*h1*kappa - W*h1 - W*kappa + W*p1 + W - 2*a1*b1 + 2*a1*h1 + a1 + b1*kappa + b1*p1 + b1 - h1*kappa - h1*p1 - h1 - kappa
+85,[A]1 [E1:A]1 [K:B]1 [P:B]1,W^2 - W*a1*g1 + W*a1*h1 - W*a1 + W*g1*kappa + W*g1 - W*h1*kappa - W*h1 + W*p1 + W - 2*a1*g1 + 2*a1*h1 + g1*kappa + g1*p1 + g1 - h1*kappa - h1*p1 - h1
+86,[A]1 [E1:A]1 [P:B]1 [P:B]1,W*(W - a1 + p1 + 1)
+87,[A]1 [E1:A]1 [P:B]1 [P:B]2,2*W*(W - a1 + p1 + 1)
+88,[B]1 [E1:A]1 [E1:A]1 [P:A]1,W*(W + p1 - q1)
+89,[E1:A]1 [E1:A]1 [K:B]1 [P:A]1,W*(W + p1 - q1)
+90,[E1:A]1 [E1:A]1 [P:A]1 [P:B]1,W*(W + p1 - q1)
+91,[B]1 [E1:A]1 [E1:A]1 [P:B]1,-W*(-W - b1*kappa + b1*p1 - b1 + h1*kappa - h1*p1 + h1 + kappa - p1)
+92,[E1:A]1 [E1:A]1 [K:B]1 [P:B]1,-W*(-W - g1*kappa + g1*p1 - g1 + h1*kappa - h1*p1 + h1)
+93,[E1:A]1 [E1:A]1 [P:B]1 [P:B]1,W^2
+94,[E1:A]1 [E1:A]1 [P:B]1 [P:B]2,2*W^2
+95,[B]1 [E1:A]1 [E1:A]2 [P:A]1,W*(2*W + p1 + p2 - 2*q1)
+96,[E1:A]1 [E1:A]2 [K:B]1 [P:A]1,W*(2*W + p1 + p2 - 2*q1)
+97,[E1:A]1 [E1:A]2 [P:A]1 [P:B]1,W*(2*W + p1 + p2 - 2*q1)
+98,[B]1 [E1:A]1 [E1:A]2 [P:B]1,-W*(-2*W - 2*b1*kappa + b1*p1 + b1*p2 - 2*b1 + 2*h1*kappa - h1*p1 - h1*p2 + 2*h1 + 2*kappa - p1 - p2)
+99,[E1:A]1 [E1:A]2 [K:B]1 [P:B]1,-W*(-2*W - 2*g1*kappa + g1*p1 + g1*p2 - 2*g1 + 2*h1*kappa - h1*p1 - h1*p2 + 2*h1)
+100,[E1:A]1 [E1:A]2 [P:B]1 [P:B]1,2*W^2
+101,[E1:A]1 [E1:A]2 [P:B]1 [P:B]2,4*W^2
+102,[B]1 [E1:A]1 [P:A]1 [P:A]1,W*(W + p1 - q1)
+103,[E1:A]1 [K:B]1 [P:A]1 [P:A]1,W*(W + p1 - q1)
+104,[E1:A]1 [P:A]1 [P:A]1 [P:B]1,W*(W + p1 - q1)
+105,[B]1 [E1:A]1 [P:A]1 [P:A]2,W*(2*W + 2*p1 - q1 - q2)
+106,[E1:A]1 [K:B]1 [P:A]1 [P:A]2,W*(2*W + 2*p1 - q1 - q2)
+107,[E1:A]1 [P:A]1 [P:A]2 [P:B]1,W*(2*W + 2*p1 - q1 - q2)
+108,[B]1 [E1:A]1 [K:B]1 [P:A]1,-(W + p1 - q1)*(-W^2 + W*b1 - W*g1 - 2*W + 2*b1 - 2*g1 - 1)
+109,[B]1 [E1:A]1 [P:A]1 [P:B]1,W^2 + W*b1*kappa - W*b1*q1 + W*b1 - W*h1*kappa + W*h1*q1 - W*h1 - W*kappa + W*p1 + 2*b1*p1 - 2*b1*q1 - 2*h1*p1 + 2*h1*q1 - p1 + q1
+110,[E1:A]1 [K:B]1 [K:B]1 [P:A]1,W*(W + 1)*(W + p1 - q1)
+111,[E1:A]1 [K:B]1 [K:B]2 [P:A]1,2*W*(W + 1)*(W + p1 - q1)
+112,[E1:A]1 [K:B]1 [P:A]1 [P:B]1,W^3 + W^2*g1 - W^2*h1 + W^2*p1 - W^2*q1 + 2*W^2 + W*g1*kappa + W*g1*p1 - 2*W*g1*q1 + 3*W*g1 - W*h1*kappa - W*h1*p1 + 2*W*h1*q1 - 3*W*h1 + 2*W*p1 - 2*W*q1 + 4*g1*p1 - 4*g1*q1 - 4*h1*p1 + 4*h1*q1
+113,[E1:A]1 [P:A]1 [P:B]1 [P:B]1,W*(W + p1 - q1)
+114,[E1:A]1 [P:A]1 [P:B]1 [P:B]2,2*W*(W + p1 - q1)
+115,[B]1 [E1:A]1 [K:B]1 [P:B]1,(W + 1)*(W + g1 - h1)*(W - kappa + p1 + 1)
+116,[E1:A]1 [K:B]1 [K:B]1 [P:B]1,W*(W + g1 - h1)*(W - kappa + p1 + 1)
+117,[E1:A]1 [K:B]1 [K:B]2 [P:B]1,W*(W - kappa + p1 + 1)*(2*W + g1 + g2 - 2*h1)
+118,[E1:A]1 [K:B]1 [P:B]1 [P:B]1,W*(W + g1 - h1)*(W - kappa + p1 + 1)
+119,[E1:A]1 [K:B]1 [P:B]1 [P:B]2,W*(W - kappa + p1 + 1)*(2*W + 2*g1 - h1 - h2)

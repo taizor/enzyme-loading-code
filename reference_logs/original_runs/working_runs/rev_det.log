@@ -1,0 +1,9 @@
+number of terms (f,b,x): 660
+order 0 in backward rates: 1 monomials
+order 1 in backward rates: 8 monomials
+order 2 in backward rates: 28 monomials
+order 3 in backward rates: 56 monomials
+order 4 in backward rates: 68 monomials
+order 5 in backward rates: 48 monomials
+order 6 in backward rates: 16 monomials
+order-0 part: j1**3*j2**3*(E*ES0*F - E*ES0*FS2 + E*ES1*F + E*ES1*FS1 + E*F*FS1 + E*F*FS2 + E*F*S0 + E*F*S1 + E*F*S2 + E*FS1*S1 + 2*E*FS1*S2 - E*FS2*S0 + E*FS2*S2 - ES0*F*FS2 + ES0*F*S0 - ES0*F*S2 - ES0*FS2*S0 - ES0*FS2*S1 - ES0*FS2*S2 + ES1*F*FS1 + 2*ES1*F*S0 + ES1*F*S1 + ES1*FS1*S0 + ES1*FS1*S1 + ES1*FS1*S2)

@@ -1,0 +1,10 @@
+(6,4): a = 31, W_rr = 31.733201, W = 31.4; max loading 0.031847134 (1/a = 0.032258065)
+   sign of (-1)^r e_r: -1 ; largest real parts: ['2.18023e-9', '9.96784e-128']
+(8,5): a = 49, W_rr = 50.772609, W = 50.0; max loading 0.02 (1/a = 0.020408163)
+   sign of (-1)^r e_r: -1 ; largest real parts: ['5.72101e-10', '1.13675e-127']
+(10,6): a = 71, W_rr = 73.802116, W = 72.5; max loading 0.013793103 (1/a = 0.014084507)
+   sign of (-1)^r e_r: -1 ; largest real parts: ['1.38408e-10', '1.55267e-123']
+(3,2): a = 9, W_rr = 9.5677644, W = 9.3; max loading 0.10752688 (1/a = 0.11111111)
+   sign of (-1)^r e_r: -1 ; largest real parts: ['2.48318e-7', '4.3149e-138']
+(8,5): a = 49, W_rr = 50.772609, W = 51.0; max loading 0.019607843 (1/a = 0.020408163)
+   sign of (-1)^r e_r: 1 ; largest real parts: ['2.30296e-126', '1.01277e-131']

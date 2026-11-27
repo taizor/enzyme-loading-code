@@ -1,0 +1,9 @@
+  signs (1, 1, 1): 433566 monomials, 429570 negative
+  signs (1, 1, -1): 446148 monomials, 446148 negative
+  signs (1, -1, 1): 456624 monomials, 456624 negative
+  signs (1, -1, -1): 446148 monomials, 446148 negative
+  signs (-1, 1, 1): 446148 monomials, 446148 negative
+  signs (-1, 1, -1): 456624 monomials, 456624 negative
+  signs (-1, -1, 1): 446148 monomials, 446148 negative
+  signs (-1, -1, -1): 433566 monomials, 429570 negative
+3-site futile cycle, condition=loading: core-det terms 6528; NOT certified (50s)

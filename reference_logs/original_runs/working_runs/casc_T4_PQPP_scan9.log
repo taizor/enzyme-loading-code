@@ -1,0 +1,35 @@
+max W-degree 6
+23742 vertex values parsed (2s)
+lambdified (97s)
+chunk 0: done (106s)
+chunk 243: done (114s)
+chunk 486: done (121s)
+chunk 729: done (128s)
+chunk 972: done (135s)
+chunk 1215: done (142s)
+chunk 1458: done (150s)
+chunk 1701: done (157s)
+chunk 1944: done (165s)
+chunk 2187: done (172s)
+chunk 2430: done (179s)
+chunk 2673: done (186s)
+chunk 2916: done (193s)
+chunk 3159: done (200s)
+chunk 3402: done (207s)
+chunk 3645: done (215s)
+chunk 3888: done (222s)
+chunk 4131: done (229s)
+chunk 4374: done (237s)
+chunk 4617: done (244s)
+chunk 4860: done (251s)
+chunk 5103: done (258s)
+chunk 5346: done (266s)
+chunk 5589: done (273s)
+chunk 5832: done (280s)
+chunk 6075: done (287s)
+chunk 6318: done (295s)
+grid 6561 sizes, 23742 vertex values; critical: 4
+  W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - 2*W*n1 - W*n2*n3 - W*n2 + W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 - n0*n1 - 2*n1*n3 - 2*n1 - n2*n3 - n2 + n3 + 1   formulas [3932]   wins at 3119, e.g. [(1, 1, 1, 1), (1, 1, 2, 1), (1, 1, 2, 2), (1, 1, 3, 1)]
+  W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - W*n0*n2*n3 - W*n0*n2 - W*n0*n3 - 2*W*n0 - W*n2*n3 - W*n2 + W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 - n0*n1 - 2*n0*n3 - 2*n0 - n2*n3 - n2 + n3 + 1   formulas [6391]   wins at 2681, e.g. [(2, 1, 1, 1), (2, 1, 1, 2), (2, 1, 2, 1), (2, 1, 2, 2)]
+  W - n0*n1*n2*n3 - n0*n1*n3 - n0*n2*n3 - n0*n3 - n1*n2*n3 - n1*n3 - 2*n3 + 1   formulas [2239]   wins at 658, e.g. [(1, 1, 1, 2), (1, 1, 1, 3), (1, 1, 1, 4), (1, 1, 1, 5)]
+  W - n0*n1*n2*n3 - n0*n1*n2 - n0*n2*n3 - n0*n2 - n1*n2*n3 - n1*n2 + n3 + 1   formulas [2226]   wins at 103, e.g. [(2, 2, 7, 1), (2, 2, 7, 2), (2, 2, 7, 3), (2, 2, 7, 4)]

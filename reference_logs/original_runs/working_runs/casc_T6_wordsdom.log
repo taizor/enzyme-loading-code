@@ -1,0 +1,11 @@
+d m g m g m      dominated by []; Q6(K_w) <= 0: True
+f f f d g m      dominated by ['f g f0 d g m']; Q6(K_w) <= 0: False
+f f f f d m      dominated by ['f g m f d m', 'f g f0 d g m']; Q6(K_w) <= 0: False
+f f f f f d      dominated by ['f g m f d m', 'f g m g f0 d', 'f g f0 d g m']; Q6(K_w) <= 0: False
+f f f g f0 d     dominated by ['f g m g f0 d', 'f g f0 d g m']; Q6(K_w) <= 0: False
+f f g f0 d m     dominated by ['f g m f d m']; Q6(K_w) <= 0: False
+f f g m f d      dominated by ['f g m g f0 d']; Q6(K_w) <= 0: False
+f g m f f d      dominated by ['f g m g f0 d']; Q6(K_w) <= 0: False
+g m f f d m      dominated by ['g m g f0 d m']; Q6(K_w) <= 0: False
+g m f f f d      dominated by ['g m g m f d', 'g m g f0 d m']; Q6(K_w) <= 0: False
+g m f g f0 d     dominated by ['g m g m f d']; Q6(K_w) <= 0: False

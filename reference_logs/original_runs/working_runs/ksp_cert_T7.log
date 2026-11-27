@@ -1,0 +1,16 @@
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [2, 3, 4, 1, 1, 5, 2]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (668s)
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [2, 3, 2, 2, 3, 3, 1]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (771s)
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [1, 1, 1, 1, 1, 1, 1]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (222s)
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [3, 1, 2, 4, 1, 2, 2]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (471s)
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [2, 2, 1, 3, 1, 2, 3]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (451s)
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [1, 4, 2, 1, 3, 2, 2]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (654s)
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [5, 1, 3, 2, 2, 1, 4]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (546s)
+one-tier open problems: 26 last letters with a level-0 -> final entry, not positive: 0
+n = [3, 3, 3, 3, 3, 3, 3]: 21 intervals; monotonicity True; SAFE SIDE CERTIFIED NUMERICALLY: True (749s)

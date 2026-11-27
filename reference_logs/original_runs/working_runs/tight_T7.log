@@ -1,0 +1,51 @@
+# T = 7 tight-chain check, three runs (part1: left 0-13, part2a: left 14-15, part3: left 16-27; restarts for memory)
+T = 7: 28 left vectors, 13 right vectors, 7776 middle sequences, 33 words (0s)
+  left 1: 37055 distinct nonzero values, 0 open (293s)
+  left 0: 53900 distinct nonzero values, 0 open (416s)
+  left 3: 50299 distinct nonzero values, 0 open (879s)
+  left 2: 56040 distinct nonzero values, 0 open (893s)
+  left 5: 56519 distinct nonzero values, 0 open (1111s)
+  left 4: 56244 distinct nonzero values, 0 open (1266s)
+  left 6: 58243 distinct nonzero values, 0 open (1726s)
+  left 7: 58005 distinct nonzero values, 0 open (1946s)
+  left 8: 38883 distinct nonzero values, 0 open (2139s)
+  left 9: 58243 distinct nonzero values, 0 open (2622s)
+  left 10: 58005 distinct nonzero values, 0 open (2814s)
+  left 12: 54343 distinct nonzero values, 0 open (3446s)
+  left 11: 58250 distinct nonzero values, 0 open (3758s)
+  left 13: 37233 distinct nonzero values, 0 open (3872s)
+T = 7: 28 left vectors, 13 right vectors, 7776 middle sequences, 33 words (0s)
+  left 14: 50452 distinct nonzero values, 0 open (949s) words [(0, 9572), (2, 13740), (14, 7914), (15, 5980), (19, 5315), (20, 7931)]
+  left 15: 58250 distinct nonzero values, 0 open (1148s) words [(0, 3), (1, 9674), (2, 10664), (14, 2062), (15, 2334), (19, 1744), (20, 2613), (21, 6756), (22, 5530), (23, 210), (27, 32), (28, 16), (29, 5035), (30, 4599), (31, 9), (32, 6969)]
+T = 7: 28 left vectors, 13 right vectors, 7776 middle sequences, 33 words (0s)
+  left 17: 38883 distinct nonzero values, 0 open (472s) words [(0, 29126), (2, 9757)]
+  left 16: 56681 distinct nonzero values, 0 open (695s) words [(0, 37468), (2, 10472), (14, 3223), (15, 1701), (19, 1500), (20, 2317)]
+  left 18: 51923 distinct nonzero values, 0 open (1519s) words [(0, 6482), (2, 17456), (14, 8094), (15, 6226), (19, 5491), (20, 8174)]
+  left 19: 58403 distinct nonzero values, 0 open (1890s) words [(1, 5872), (2, 12650), (14, 3268), (15, 2814), (19, 1897), (20, 2620), (21, 6782), (22, 5554), (23, 210), (27, 32), (28, 16), (29, 5048), (30, 4624), (31, 9), (32, 7007)]
+  left 20: 58030 distinct nonzero values, 0 open (2199s) words [(0, 34781), (2, 12650), (14, 4432), (15, 2184), (19, 1655), (20, 2328)]
+  left 22: 58030 distinct nonzero values, 0 open (2838s) words [(0, 55816), (14, 1422), (15, 592), (19, 182), (20, 18)]
+  left 21: 58140 distinct nonzero values, 0 open (3043s) words [(0, 35170), (14, 1680), (15, 700), (19, 215), (20, 18), (21, 16139), (22, 2280), (29, 936), (30, 456), (32, 546)]
+  left 23: 38883 distinct nonzero values, 0 open (3288s) words [(0, 29126), (2, 9757)]
+  left 25: 53900 distinct nonzero values, 0 open (3899s) words [(0, 50876), (2, 3024)]
+  left 24: 51923 distinct nonzero values, 0 open (4076s) words [(0, 6392), (21, 17366), (22, 7746), (29, 6636), (30, 5606), (32, 8177)]
+  left 26: 37055 distinct nonzero values, 0 open (4310s) words [(0, 27676), (2, 9379)]
+  left 27: 56519 distinct nonzero values, 0 open (4754s) words [(0, 37326), (2, 10452), (14, 3223), (15, 1701), (19, 1500), (20, 2317)]
+T = 7: 618370 values (distinct per left vector), zero 233600; settled by one word: 618370; open 0
+    d g m g m g m 350239
+    f f d g m g m 95597
+    g f0 d g m g m 40287
+    f g f0 d m g m 25342
+    f g m g m f d 17792
+    f g m f d g m 15918
+    g m g m g f0 d 15730
+    g m f d m g m 15580
+    g m g f0 d g m 12620
+    f g m g f0 d m 12440
+    g m g m f d m 10686
+    f d m g m g m 5872
+    g m f f d g m 210
+    g m f g f0 d m 32
+    g m f g m f d 16
+    g m g m f f d 9
+done 4754s
+TOTAL: 28 left vectors, 1,458,334 values (distinct per left vector), all settled by one word, open 0

@@ -1,0 +1,12 @@
+form n1*(n0 + 2) - 1: 6 candidate targets
+   target (('u', 'F0'), ('u', 'F1'), ('u', 'F2'), ('u', 'T1'), ('C', 0, 0, 1), ('C', 1, 1, 1), ('X', 2, 1))
+      vertex {('c00_1', 0): (n0,), ('c11_1', 1): (n1, 0), ('k0', 0): (0,), ('k1', 1): (0, n1)}
+      coefficient = (1) * (W - K); weights ({('C', 0, 0, 1): np.float64(98.0), ('C', 1, 1, 1): np.float64(99.0), ('X', 2, 1): np.float64(100.0), ('u', 'F0'): np.float64(100.0), ('u', 'F1'): np.float64(100.0), ('u', 'F2'): np.float64(100.0), ('u', 'T1'): np.float64(100.0)}, np.float64(-1.0), 207)
+form n0*(n1 + 2) - 1: 6 candidate targets
+   target (('u', 'F1'), ('u', 'F2'), ('X', 0, 1), ('FC', 0, 1), ('C', 1, 0, 1), ('C', 1, 1, 1), ('X', 2, 1))
+      vertex {('c01_1', 1): (n1, 0), ('c11_1', 1): (0, 0), ('f0_1', 0): (n0,), ('k0', 0): (n0,), ('x0_1', 0): (0,)}
+      coefficient = (W + 1) * (W - K); weights ({('C', 1, 0, 1): np.float64(99.0), ('C', 1, 1, 1): np.float64(98.0), ('FC', 0, 1): np.float64(99.0), ('X', 0, 1): np.float64(100.0), ('X', 2, 1): np.float64(100.0), ('u', 'F1'): np.float64(100.0), ('u', 'F2'): np.float64(100.0)}, np.float64(-1.0), 247)
+form n2 - 1: 6 candidate targets
+   target (('u', 'K'), ('u', 'F0'), ('u', 'F1'), ('u', 'F2'), ('u', 'T0'), ('X', 2, 1), ('C', 2, 0, 1))
+      vertex {('c02_1', 2): (0,), ('x2_1', 2): (n2,)}
+      coefficient = (1) * (W - K); weights ({('C', 2, 0, 1): np.float64(99.0), ('X', 2, 1): np.float64(100.0), ('u', 'F0'): np.float64(100.0), ('u', 'F1'): np.float64(100.0), ('u', 'F2'): np.float64(100.0), ('u', 'K'): np.float64(100.0), ('u', 'T0'): np.float64(100.0)}, np.float64(-1.0), 159)

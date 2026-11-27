@@ -1,0 +1,7 @@
+T = 6: non-chain formulas 189738: {'constant': 2138, 'single-proper': 44468, 'split': 143132}
+  single-proper: occ (0, 0, 0, 0, 0, 2)  factors (hasW, tiers) [(True, (5,))]
+  single-proper: occ (0, 0, 0, 0, 0, 2)  factors (hasW, tiers) [(True, ())]
+  single-proper: occ (0, 0, 0, 0, 0, 2)  factors (hasW, tiers) [(True, ())]
+  split: occ (0, 0, 0, 0, 1, 2)  factors (hasW, tiers) [(True, (5,)), (True, (4,))]
+  split: occ (0, 0, 0, 0, 1, 2)  factors (hasW, tiers) [(True, ()), (True, (4,))]
+  split: occ (0, 0, 0, 0, 1, 2)  factors (hasW, tiers) [(True, ()), (True, (4,))]

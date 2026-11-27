@@ -1,0 +1,8 @@
+21 open values; settled by division by a quadratic: 14; still open 7
+   max(root - W*) on n <= 8: -0.03326 at (1, 2, 2, 1);  W**3 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n1 - W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - 2*W*n1 - W*n2*n3 - 2*W*n2 + 2*W*n3 + 3*W
+   max(root - W*) on n <= 8: -0.03326 at (1, 2, 2, 1);  -(W + n0 + 1)*(-W**3 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1 + W**2*n2 - W**2*n3 - 3*W**2 + 2*W*n1*n2*n3 + W*n1*n2 + W*n1*n3 + 2*W*n1 + W*n2*n3 + 2*W*n
+   max(root - W*) on n <= 8: 8.882e-15 at (8, 1, 1, 1);  (-W + n0 - 1)*(-W**3 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1 + W**2*n2 - W**2*n3 - 3*W**2 + 2*W*n1*n2*n3 + W*n1*n2 + W*n1*n3 + 2*W*n1 + W*n2*n3 + 2*W*n
+   max(root - W*) on n <= 8: -0.03326 at (1, 2, 2, 1);  -(W + 1)*(-W**3 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1 + W**2*n2 - W**2*n3 - 3*W**2 + 2*W*n1*n2*n3 + W*n1*n2 + W*n1*n3 + 2*W*n1 + W*n2*n3 + 2*W*n2 - 2
+   max(root - W*) on n <= 8: -0.03326 at (4, 2, 2, 1);  -(W + 1)*(W + n0 + 1)*(-W**3 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1 + W**2*n2 - W**2*n3 - 3*W**2 + 2*W*n1*n2*n3 + W*n1*n2 + W*n1*n3 + 2*W*n1 + W*n2*n3
+   max(root - W*) on n <= 8: -0.03326 at (1, 2, 2, 1);  -(W + 1)**2*(-W**3 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1 + W**2*n2 - W**2*n3 - 3*W**2 + 2*W*n1*n2*n3 + W*n1*n2 + W*n1*n3 + 2*W*n1 + W*n2*n3 + 2*W*n2 
+   max(root - W*) on n <= 8: 1.421e-14 at (7, 1, 2, 1);  (W + 1)*(-W + n0 - 1)*(-W**3 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1 + W**2*n2 - W**2*n3 - 3*W**2 + 2*W*n1*n2*n3 + W*n1*n2 + W*n1*n3 + 2*W*n1 + W*n2*n3

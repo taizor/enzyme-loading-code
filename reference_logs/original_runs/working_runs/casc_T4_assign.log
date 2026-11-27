@@ -1,0 +1,6 @@
+T = 4, phos = ['P', 'Q', 'R', 'P']: 2925513 raw patterns, 15726 law-feasible; check vs exact on 2940 random: 0 disagreements (96s)
+nonzero universal formulas: 15726 (171s)
+T = 4, phos = ['P', 'P', 'Q', 'P']: 599976 raw patterns, 9544 law-feasible; check vs exact on 600 random: 0 disagreements (29s)
+nonzero universal formulas: 9544 (83s)
+T = 4, phos = ['P', 'Q', 'P', 'P']: 599976 raw patterns, 9509 law-feasible; check vs exact on 600 random: 0 disagreements (33s)
+nonzero universal formulas: 9509 (86s)

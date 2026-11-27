@@ -1,0 +1,7 @@
+MAPK+negFBcat: species 23, reactions 22, laws 7, flux modes 6
+MAPK+negFBcat: rank 16, U-sets 8796 (1s)
+   restart 0: -0.4569
+   restart 1: +0.1834
+   restart 2: -0.4415
+   restart 3: -0.4573
+MAPK+negFBcat, sat: min principal-minor-normalised det -0.45727 (WRONG SIGN)

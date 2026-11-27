@@ -1,0 +1,517 @@
+T = 5, S = [0, 4]: 510699 matchable patterns, 256 chunks of 2000 (6s)
+   chunk 1: patterns 2000, nonzero 2000, values 54930, open 0
+   [1/256, 132s]
+   chunk 0: patterns 2000, nonzero 2000, values 77648, open 0
+   [2/256, 220s]
+   chunk 2: patterns 2000, nonzero 2000, values 58660, open 0
+   [3/256, 302s]
+   chunk 3: patterns 2000, nonzero 2000, values 105802, open 0
+   [4/256, 576s]
+   chunk 4: patterns 2000, nonzero 2000, values 108763, open 0
+   [5/256, 602s]
+   chunk 5: patterns 2000, nonzero 2000, values 58805, open 0
+   [6/256, 636s]
+   chunk 6: patterns 2000, nonzero 2000, values 37486, open 0
+   [7/256, 652s]
+   chunk 8: patterns 2000, nonzero 2000, values 44954, open 0
+   [8/256, 698s]
+   chunk 7: patterns 2000, nonzero 2000, values 85210, open 0
+   [9/256, 770s]
+   chunk 9: patterns 2000, nonzero 2000, values 65543, open 0
+   [10/256, 786s]
+   chunk 10: patterns 2000, nonzero 2000, values 37111, open 0
+   [11/256, 812s]
+   chunk 11: patterns 2000, nonzero 2000, values 32864, open 0
+   [12/256, 820s]
+   chunk 12: patterns 2000, nonzero 2000, values 19366, open 0
+   [13/256, 834s]
+   chunk 14: patterns 2000, nonzero 2000, values 98203, open 0
+   [14/256, 984s]
+   chunk 13: patterns 2000, nonzero 2000, values 87767, open 0
+   [15/256, 992s]
+   chunk 15: patterns 2000, nonzero 2000, values 59510, open 0
+   [16/256, 1073s]
+   chunk 16: patterns 2000, nonzero 2000, values 162866, open 0
+   [17/256, 1725s]
+   chunk 17: patterns 2000, nonzero 2000, values 180520, open 0
+   [18/256, 1773s]
+   chunk 19: patterns 2000, nonzero 2000, values 50484, open 0
+   [19/256, 1909s]
+   chunk 18: patterns 2000, nonzero 2000, values 91798, open 0
+   [20/256, 2001s]
+   chunk 21: patterns 2000, nonzero 2000, values 89988, open 0
+   [21/256, 2257s]
+   chunk 20: patterns 2000, nonzero 2000, values 122424, open 0
+   [22/256, 2437s]
+   chunk 22: patterns 2000, nonzero 2000, values 66903, open 0
+   [23/256, 2453s]
+   chunk 24: patterns 2000, nonzero 2000, values 39950, open 0
+   [24/256, 2507s]
+   chunk 25: patterns 2000, nonzero 2000, values 43410, open 0
+   [25/256, 2551s]
+   chunk 23: patterns 2000, nonzero 2000, values 84613, open 0
+   [26/256, 2553s]
+   chunk 26: patterns 2000, nonzero 2000, values 47842, open 0
+   [27/256, 2635s]
+   chunk 28: patterns 2000, nonzero 2000, values 68688, open 0
+   [28/256, 2751s]
+   chunk 27: patterns 2000, nonzero 2000, values 117150, open 0
+   [29/256, 2779s]
+   chunk 30: patterns 2000, nonzero 2000, values 114348, open 0
+   [30/256, 3025s]
+   chunk 29: patterns 2000, nonzero 2000, values 163338, open 0
+   [31/256, 3163s]
+   chunk 31: patterns 2000, nonzero 2000, values 146232, open 0
+   [32/256, 3425s]
+T = 5, S = [0, 4]: 510699 matchable patterns, 256 chunks of 2000 (6s)
+   chunk 33: patterns 2000, nonzero 2000, values 0, open 0
+   [33/256, 476s]
+   chunk 34: patterns 2000, nonzero 2000, values 0, open 0
+   [34/256, 664s]
+   chunk 35: patterns 2000, nonzero 2000, values 110980, open 144
+   [35/256, 1320s]
+   chunk 36: patterns 2000, nonzero 2000, values 10860, open 18
+   [36/256, 1388s]
+   chunk 37: patterns 2000, nonzero 2000, values 0, open 0
+   [37/256, 1426s]
+   chunk 38: patterns 2000, nonzero 2000, values 0, open 0
+   [38/256, 1498s]
+   chunk 39: patterns 2000, nonzero 2000, values 0, open 0
+   [39/256, 2106s]
+   chunk 32: patterns 2000, nonzero 2000, values 0, open 0
+   [40/256, 2142s]
+   chunk 40: patterns 2000, nonzero 2000, values 0, open 0
+   [41/256, 2184s]
+   chunk 42: patterns 2000, nonzero 2000, values 10860, open 18
+   [42/256, 2266s]
+   chunk 43: patterns 2000, nonzero 2000, values 0, open 0
+   [43/256, 2306s]
+   chunk 44: patterns 2000, nonzero 2000, values 0, open 0
+   [44/256, 2350s]
+   chunk 45: patterns 2000, nonzero 2000, values 20572, open 36
+   [45/256, 2768s]
+   chunk 41: patterns 2000, nonzero 2000, values 110980, open 144
+   [46/256, 2780s]
+   chunk 47: patterns 2000, nonzero 2000, values 0, open 0
+   [47/256, 2830s]
+   chunk 48: patterns 2000, nonzero 2000, values 0, open 0
+   [48/256, 2874s]
+   chunk 46: patterns 2000, nonzero 2000, values 8724, open 18
+   [49/256, 2922s]
+   chunk 49: patterns 2000, nonzero 2000, values 0, open 0
+   [50/256, 3044s]
+   chunk 51: patterns 2000, nonzero 2000, values 0, open 0
+   [51/256, 3098s]
+   chunk 52: patterns 2000, nonzero 2000, values 0, open 0
+   [52/256, 3128s]
+   chunk 53: patterns 2000, nonzero 2000, values 0, open 0
+   [53/256, 3150s]
+   chunk 54: patterns 2000, nonzero 2000, values 0, open 0
+   [54/256, 3176s]
+   chunk 50: patterns 2000, nonzero 2000, values 0, open 0
+   [55/256, 3206s]
+   chunk 55: patterns 2000, nonzero 2000, values 0, open 0
+   [56/256, 3210s]
+   chunk 57: patterns 2000, nonzero 2000, values 0, open 0
+   [57/256, 3248s]
+   chunk 56: patterns 2000, nonzero 2000, values 0, open 0
+   [58/256, 3260s]
+   chunk 59: patterns 2000, nonzero 2000, values 0, open 0
+   [59/256, 3308s]
+   chunk 58: patterns 2000, nonzero 2000, values 0, open 0
+   [60/256, 3348s]
+   chunk 60: patterns 2000, nonzero 2000, values 0, open 0
+   [61/256, 3402s]
+   chunk 62: patterns 2000, nonzero 2000, values 0, open 0
+   [62/256, 3624s]
+   chunk 61: patterns 2000, nonzero 2000, values 0, open 0
+   [63/256, 4021s]
+   chunk 64: patterns 2000, nonzero 2000, values 0, open 0
+   [64/256, 4073s]
+   chunk 65: patterns 2000, nonzero 2000, values 0, open 0
+   [65/256, 4123s]
+   chunk 63: patterns 2000, nonzero 2000, values 121840, open 162
+   [66/256, 4203s]
+   chunk 66: patterns 2000, nonzero 2000, values 0, open 0
+   [67/256, 4225s]
+   chunk 68: patterns 2000, nonzero 2000, values 8724, open 18
+   [68/256, 4377s]
+   chunk 69: patterns 2000, nonzero 2000, values 0, open 0
+   [69/256, 4439s]
+   chunk 70: patterns 2000, nonzero 2000, values 0, open 0
+   [70/256, 4491s]
+   chunk 71: patterns 2000, nonzero 2000, values 0, open 0
+   [71/256, 4525s]
+   chunk 67: patterns 2000, nonzero 2000, values 20572, open 36
+   [72/256, 4659s]
+   chunk 72: patterns 2000, nonzero 2000, values 0, open 0
+   [73/256, 4711s]
+   chunk 74: patterns 2000, nonzero 2000, values 0, open 0
+   [74/256, 4829s]
+   chunk 75: patterns 2000, nonzero 2000, values 0, open 0
+   [75/256, 4853s]
+   chunk 76: patterns 2000, nonzero 2000, values 0, open 0
+   [76/256, 4885s]
+   chunk 77: patterns 2000, nonzero 2000, values 0, open 0
+   [77/256, 4913s]
+   chunk 73: patterns 2000, nonzero 2000, values 0, open 0
+   [78/256, 4929s]
+   chunk 78: patterns 2000, nonzero 2000, values 0, open 0
+   [79/256, 4941s]
+   chunk 79: patterns 2000, nonzero 2000, values 0, open 0
+   [80/256, 4969s]
+   chunk 80: patterns 2000, nonzero 2000, values 0, open 0
+   [81/256, 4983s]
+   chunk 81: patterns 2000, nonzero 2000, values 0, open 0
+   [82/256, 5041s]
+   chunk 82: patterns 2000, nonzero 2000, values 0, open 0
+   [83/256, 5087s]
+   chunk 84: patterns 2000, nonzero 2000, values 0, open 0
+   [84/256, 5159s]
+   chunk 85: patterns 2000, nonzero 2000, values 0, open 0
+   [85/256, 5215s]
+   chunk 86: patterns 2000, nonzero 2000, values 0, open 0
+   [86/256, 5253s]
+   chunk 87: patterns 2000, nonzero 2000, values 0, open 0
+   [87/256, 5557s]
+   chunk 83: patterns 2000, nonzero 2000, values 29296, open 54
+   [88/256, 5593s]
+   chunk 89: patterns 2000, nonzero 2000, values 0, open 0
+   [89/256, 5691s]
+   chunk 90: patterns 2000, nonzero 2000, values 0, open 0
+   [90/256, 5717s]
+   chunk 88: patterns 2000, nonzero 2000, values 0, open 0
+   [91/256, 5721s]
+   chunk 92: patterns 2000, nonzero 2000, values 0, open 0
+   [92/256, 5747s]
+   chunk 91: patterns 2000, nonzero 2000, values 0, open 0
+   [93/256, 5757s]
+   chunk 93: patterns 2000, nonzero 2000, values 0, open 0
+   [94/256, 5777s]
+   chunk 94: patterns 2000, nonzero 2000, values 0, open 0
+   [95/256, 5797s]
+   chunk 95: patterns 2000, nonzero 2000, values 0, open 0
+   [96/256, 5845s]
+   chunk 96: patterns 2000, nonzero 2000, values 0, open 0
+   [97/256, 5877s]
+   chunk 98: patterns 2000, nonzero 2000, values 0, open 0
+   [98/256, 5989s]
+   chunk 99: patterns 2000, nonzero 2000, values 0, open 0
+   [99/256, 6017s]
+   chunk 100: patterns 2000, nonzero 2000, values 0, open 0
+   [100/256, 6053s]
+   chunk 101: patterns 2000, nonzero 2000, values 0, open 0
+   [101/256, 6093s]
+   chunk 102: patterns 2000, nonzero 2000, values 0, open 0
+   [102/256, 6121s]
+   chunk 103: patterns 2000, nonzero 2000, values 0, open 0
+   [103/256, 6155s]
+   chunk 104: patterns 2000, nonzero 2000, values 0, open 0
+   [104/256, 6175s]
+   chunk 97: patterns 2000, nonzero 2000, values 0, open 0
+   [105/256, 6193s]
+   chunk 105: patterns 2000, nonzero 2000, values 0, open 0
+   [106/256, 6197s]
+   chunk 106: patterns 2000, nonzero 2000, values 0, open 0
+   [107/256, 6399s]
+   chunk 107: patterns 2000, nonzero 2000, values 0, open 0
+   [108/256, 6413s]
+   chunk 108: patterns 2000, nonzero 2000, values 0, open 0
+   [109/256, 6479s]
+   chunk 110: patterns 2000, nonzero 2000, values 0, open 0
+   [110/256, 6495s]
+   chunk 109: patterns 2000, nonzero 2000, values 0, open 0
+   [111/256, 6501s]
+   chunk 111: patterns 2000, nonzero 2000, values 0, open 0
+   [112/256, 6515s]
+   chunk 112: patterns 2000, nonzero 2000, values 0, open 0
+   [113/256, 6521s]
+   chunk 113: patterns 2000, nonzero 2000, values 0, open 0
+   chunk 114: patterns 2000, nonzero 2000, values 0, open 0
+   [114/256, 6541s]
+   [115/256, 6541s]
+   chunk 115: patterns 2000, nonzero 2000, values 0, open 0
+   [116/256, 6557s]
+   chunk 116: patterns 2000, nonzero 2000, values 0, open 0
+   [117/256, 6563s]
+   chunk 117: patterns 2000, nonzero 2000, values 0, open 0
+   [118/256, 6575s]
+   chunk 118: patterns 2000, nonzero 2000, values 0, open 0
+   [119/256, 6609s]
+   chunk 119: patterns 2000, nonzero 2000, values 0, open 0
+   [120/256, 6659s]
+   chunk 120: patterns 2000, nonzero 2000, values 0, open 0
+   [121/256, 6663s]
+   chunk 122: patterns 2000, nonzero 2000, values 0, open 0
+   chunk 121: patterns 2000, nonzero 2000, values 0, open 0
+   [122/256, 6689s]
+   [123/256, 6689s]
+   chunk 123: patterns 2000, nonzero 2000, values 0, open 0
+   [124/256, 6765s]
+   chunk 124: patterns 2000, nonzero 2000, values 0, open 0
+   [125/256, 6829s]
+   chunk 125: patterns 2000, nonzero 2000, values 0, open 0
+   [126/256, 6859s]
+   chunk 126: patterns 2000, nonzero 2000, values 0, open 0
+   [127/256, 6899s]
+   chunk 127: patterns 2000, nonzero 2000, values 0, open 0
+   [128/256, 6903s]
+   chunk 128: patterns 2000, nonzero 2000, values 0, open 0
+   [129/256, 6975s]
+   chunk 129: patterns 2000, nonzero 2000, values 0, open 0
+   [130/256, 7043s]
+T = 5, S = [0, 4]: 510699 matchable patterns, 256 chunks of 2000 (6s)
+   chunk 131: patterns 2000, nonzero 2000, values 121840, open 162
+   [131/256, 708s]
+   chunk 130: patterns 2000, nonzero 2000, values 0, open 0
+   [132/256, 802s]
+   chunk 132: patterns 2000, nonzero 2000, values 0, open 0
+   [133/256, 874s]
+   chunk 133: patterns 2000, nonzero 2000, values 0, open 0
+   [134/256, 1128s]
+   chunk 135: patterns 2000, nonzero 2000, values 0, open 0
+   [135/256, 1198s]
+   chunk 136: patterns 2000, nonzero 2000, values 0, open 0
+   [136/256, 1246s]
+   chunk 134: patterns 2000, nonzero 2000, values 29296, open 54
+   [137/256, 1404s]
+   chunk 138: patterns 2000, nonzero 2000, values 0, open 0
+   [138/256, 1560s]
+   chunk 139: patterns 2000, nonzero 2000, values 0, open 0
+   [139/256, 1608s]
+   chunk 137: patterns 2000, nonzero 2000, values 0, open 0
+   [140/256, 1636s]
+   chunk 140: patterns 2000, nonzero 2000, values 0, open 0
+   [141/256, 1654s]
+   chunk 141: patterns 2000, nonzero 2000, values 0, open 0
+   [142/256, 1718s]
+   chunk 142: patterns 2000, nonzero 2000, values 0, open 0
+   [143/256, 1766s]
+   chunk 144: patterns 2000, nonzero 2000, values 19892, open 38
+   [144/256, 2133s]
+   chunk 145: patterns 2000, nonzero 2000, values 0, open 0
+   [145/256, 2205s]
+   chunk 146: patterns 2000, nonzero 2000, values 0, open 0
+   [146/256, 2261s]
+   chunk 143: patterns 2000, nonzero 2000, values 9404, open 16
+   [147/256, 2275s]
+   chunk 147: patterns 2000, nonzero 2000, values 0, open 0
+   [148/256, 2471s]
+   chunk 149: patterns 2000, nonzero 2000, values 0, open 0
+   [149/256, 2605s]
+   chunk 148: patterns 2000, nonzero 2000, values 0, open 0
+   [150/256, 2641s]
+   chunk 150: patterns 2000, nonzero 2000, values 0, open 0
+   [151/256, 2651s]
+   chunk 151: patterns 2000, nonzero 2000, values 0, open 0
+   [152/256, 2677s]
+   chunk 152: patterns 2000, nonzero 2000, values 0, open 0
+   [153/256, 2723s]
+   chunk 153: patterns 2000, nonzero 2000, values 0, open 0
+   [154/256, 2809s]
+   chunk 154: patterns 2000, nonzero 2000, values 0, open 0
+   [155/256, 2947s]
+   chunk 156: patterns 2000, nonzero 2000, values 0, open 0
+   [156/256, 3079s]
+   chunk 157: patterns 2000, nonzero 2000, values 0, open 0
+   [157/256, 3133s]
+   chunk 155: patterns 2000, nonzero 2000, values 0, open 0
+   [158/256, 3171s]
+   chunk 158: patterns 2000, nonzero 2000, values 0, open 0
+   [159/256, 3175s]
+   chunk 160: patterns 2000, nonzero 2000, values 0, open 0
+   [160/256, 3199s]
+   chunk 159: patterns 2000, nonzero 2000, values 0, open 0
+   [161/256, 3203s]
+   chunk 161: patterns 2000, nonzero 2000, values 0, open 0
+   [162/256, 3235s]
+   chunk 162: patterns 2000, nonzero 2000, values 0, open 0
+   [163/256, 3381s]
+   chunk 163: patterns 2000, nonzero 2000, values 0, open 0
+   [164/256, 3481s]
+   chunk 164: patterns 2000, nonzero 2000, values 0, open 0
+   [165/256, 3515s]
+   chunk 165: patterns 2000, nonzero 2000, values 0, open 0
+   [166/256, 3553s]
+   chunk 167: patterns 2000, nonzero 2000, values 0, open 0
+   [167/256, 3575s]
+   chunk 166: patterns 2000, nonzero 2000, values 0, open 0
+   [168/256, 3591s]
+   chunk 168: patterns 2000, nonzero 2000, values 0, open 0
+   [169/256, 3603s]
+   chunk 169: patterns 2000, nonzero 2000, values 0, open 0
+   [170/256, 3613s]
+   chunk 170: patterns 2000, nonzero 2000, values 0, open 0
+   [171/256, 3637s]
+   chunk 172: patterns 2000, nonzero 2000, values 0, open 0
+   [172/256, 3673s]
+   chunk 171: patterns 2000, nonzero 2000, values 0, open 0
+   [173/256, 3691s]
+   chunk 173: patterns 2000, nonzero 2000, values 0, open 0
+   [174/256, 3715s]
+   chunk 175: patterns 2000, nonzero 2000, values 0, open 0
+   [175/256, 3779s]
+   chunk 176: patterns 2000, nonzero 2000, values 0, open 0
+   [176/256, 3833s]
+   chunk 174: patterns 2000, nonzero 2000, values 0, open 0
+   [177/256, 3839s]
+   chunk 177: patterns 2000, nonzero 2000, values 0, open 0
+   [178/256, 3977s]
+   chunk 179: patterns 2000, nonzero 2000, values 0, open 0
+   [179/256, 4145s]
+   chunk 180: patterns 2000, nonzero 2000, values 0, open 0
+   [180/256, 4211s]
+   chunk 178: patterns 2000, nonzero 2000, values 29296, open 54
+   [181/256, 4541s]
+   chunk 181: patterns 2000, nonzero 2000, values 0, open 0
+   [182/256, 4621s]
+   chunk 183: patterns 2000, nonzero 2000, values 0, open 0
+   [183/256, 4677s]
+   chunk 184: patterns 2000, nonzero 2000, values 0, open 0
+   [184/256, 4745s]
+   chunk 182: patterns 2000, nonzero 2000, values 0, open 0
+   [185/256, 4769s]
+   chunk 186: patterns 2000, nonzero 2000, values 0, open 0
+   [186/256, 4863s]
+   chunk 185: patterns 2000, nonzero 2000, values 0, open 0
+   [187/256, 4869s]
+   chunk 187: patterns 2000, nonzero 2000, values 0, open 0
+   [188/256, 5167s]
+   chunk 188: patterns 2000, nonzero 2000, values 0, open 0
+   [189/256, 5173s]
+   chunk 190: patterns 2000, nonzero 2000, values 0, open 0
+   [190/256, 5225s]
+   chunk 191: patterns 2000, nonzero 2000, values 0, open 0
+   [191/256, 5267s]
+   chunk 189: patterns 2000, nonzero 2000, values 0, open 0
+   [192/256, 5287s]
+   chunk 192: patterns 2000, nonzero 2000, values 0, open 0
+   [193/256, 5297s]
+   chunk 193: patterns 2000, nonzero 2000, values 0, open 0
+   [194/256, 5317s]
+   chunk 194: patterns 2000, nonzero 2000, values 0, open 0
+   [195/256, 5357s]
+   chunk 195: patterns 2000, nonzero 2000, values 0, open 0
+   [196/256, 5493s]
+   chunk 197: patterns 2000, nonzero 2000, values 0, open 0
+   [197/256, 5623s]
+   chunk 196: patterns 2000, nonzero 2000, values 0, open 0
+   [198/256, 5635s]
+   chunk 199: patterns 2000, nonzero 2000, values 0, open 0
+   [199/256, 5673s]
+   chunk 200: patterns 2000, nonzero 2000, values 0, open 0
+   [200/256, 5695s]
+   chunk 198: patterns 2000, nonzero 2000, values 0, open 0
+   [201/256, 5713s]
+   chunk 201: patterns 2000, nonzero 2000, values 0, open 0
+   [202/256, 5725s]
+   chunk 202: patterns 2000, nonzero 2000, values 0, open 0
+   [203/256, 5735s]
+   chunk 203: patterns 2000, nonzero 2000, values 0, open 0
+   [204/256, 5769s]
+   chunk 204: patterns 2000, nonzero 2000, values 0, open 0
+   [205/256, 5775s]
+   chunk 206: patterns 2000, nonzero 2000, values 0, open 0
+   [206/256, 5839s]
+   chunk 205: patterns 2000, nonzero 2000, values 0, open 0
+   [207/256, 5847s]
+   chunk 207: patterns 2000, nonzero 2000, values 0, open 0
+   [208/256, 5981s]
+   chunk 208: patterns 2000, nonzero 2000, values 0, open 0
+   [209/256, 6171s]
+   chunk 210: patterns 2000, nonzero 2000, values 0, open 0
+   [210/256, 6235s]
+   chunk 211: patterns 2000, nonzero 2000, values 0, open 0
+   [211/256, 6291s]
+   chunk 209: patterns 2000, nonzero 2000, values 0, open 0
+   [212/256, 6321s]
+   chunk 212: patterns 2000, nonzero 2000, values 0, open 0
+   [213/256, 6323s]
+   chunk 213: patterns 2000, nonzero 2000, values 0, open 0
+   [214/256, 6355s]
+   chunk 214: patterns 2000, nonzero 2000, values 0, open 0
+   [215/256, 6385s]
+   chunk 215: patterns 2000, nonzero 2000, values 0, open 0
+   [216/256, 6553s]
+   chunk 216: patterns 2000, nonzero 2000, values 0, open 0
+   [217/256, 6615s]
+   chunk 218: patterns 2000, nonzero 2000, values 0, open 0
+   [218/256, 6709s]
+   chunk 219: patterns 2000, nonzero 2000, values 0, open 0
+   [219/256, 6749s]
+   chunk 220: patterns 2000, nonzero 2000, values 0, open 0
+   [220/256, 6773s]
+   chunk 217: patterns 2000, nonzero 2000, values 0, open 0
+   [221/256, 6775s]
+   chunk 222: patterns 2000, nonzero 2000, values 0, open 0
+   [222/256, 6799s]
+   chunk 221: patterns 2000, nonzero 2000, values 0, open 0
+   [223/256, 6805s]
+   chunk 223: patterns 2000, nonzero 2000, values 0, open 0
+   [224/256, 6847s]
+   chunk 224: patterns 2000, nonzero 2000, values 0, open 0
+   [225/256, 6877s]
+   chunk 225: patterns 2000, nonzero 2000, values 0, open 0
+   [226/256, 6899s]
+   chunk 226: patterns 2000, nonzero 2000, values 0, open 0
+   [227/256, 6927s]
+   chunk 227: patterns 2000, nonzero 2000, values 0, open 0
+   [228/256, 6991s]
+   chunk 228: patterns 2000, nonzero 2000, values 0, open 0
+   [229/256, 7143s]
+T = 5, S = [0, 4]: 510699 matchable patterns, 256 chunks of 2000 (8s)
+   chunk 230: patterns 2000, nonzero 2000, values 0, open 0
+   [230/256, 108s]
+   chunk 231: patterns 2000, nonzero 2000, values 0, open 0
+   [231/256, 192s]
+   chunk 232: patterns 2000, nonzero 2000, values 0, open 0
+   [232/256, 214s]
+   chunk 233: patterns 2000, nonzero 2000, values 0, open 0
+   [233/256, 244s]
+   chunk 234: patterns 2000, nonzero 2000, values 0, open 0
+   [234/256, 274s]
+   chunk 229: patterns 2000, nonzero 2000, values 0, open 0
+   [235/256, 276s]
+   chunk 236: patterns 2000, nonzero 2000, values 0, open 0
+   [236/256, 292s]
+   chunk 235: patterns 2000, nonzero 2000, values 0, open 0
+   [237/256, 300s]
+   chunk 237: patterns 2000, nonzero 2000, values 0, open 0
+   [238/256, 312s]
+   chunk 238: patterns 2000, nonzero 2000, values 0, open 0
+   [239/256, 318s]
+   chunk 239: patterns 2000, nonzero 2000, values 0, open 0
+   [240/256, 340s]
+   chunk 240: patterns 2000, nonzero 2000, values 0, open 0
+   [241/256, 344s]
+   chunk 241: patterns 2000, nonzero 2000, values 0, open 0
+   [242/256, 418s]
+   chunk 242: patterns 2000, nonzero 2000, values 0, open 0
+   [243/256, 490s]
+   chunk 243: patterns 2000, nonzero 2000, values 0, open 0
+   [244/256, 524s]
+   chunk 245: patterns 2000, nonzero 2000, values 0, open 0
+   [245/256, 686s]
+   chunk 244: patterns 2000, nonzero 2000, values 0, open 0
+   [246/256, 702s]
+   chunk 246: patterns 2000, nonzero 2000, values 0, open 0
+   [247/256, 752s]
+   chunk 247: patterns 2000, nonzero 2000, values 0, open 0
+   [248/256, 764s]
+   chunk 249: patterns 2000, nonzero 2000, values 0, open 0
+   [249/256, 782s]
+   chunk 250: patterns 2000, nonzero 2000, values 0, open 0
+   [250/256, 800s]
+   chunk 248: patterns 2000, nonzero 2000, values 0, open 0
+   [251/256, 814s]
+   chunk 251: patterns 2000, nonzero 2000, values 0, open 0
+   [252/256, 818s]
+   chunk 253: patterns 2000, nonzero 2000, values 0, open 0
+   [253/256, 834s]
+   chunk 252: patterns 2000, nonzero 2000, values 0, open 0
+   [254/256, 836s]
+   chunk 255: patterns 699, nonzero 699, values 0, open 0
+   [255/256, 848s]
+   chunk 254: patterns 2000, nonzero 2000, values 0, open 0
+   [256/256, 852s]
+finished (852s); failed chunks []

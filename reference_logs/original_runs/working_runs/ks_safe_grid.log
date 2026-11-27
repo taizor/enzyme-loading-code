@@ -1,0 +1,2 @@
+T = 6, all n_t in 1..3: 729 sizes, failures 0, 2536 s
+T = 7, all n_t in 1..2: 128 sizes, failures 0, 640 s

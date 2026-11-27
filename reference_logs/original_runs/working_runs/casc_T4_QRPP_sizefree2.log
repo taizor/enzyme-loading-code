@@ -1,0 +1,27 @@
+casc_T4_QRPP.pkl: 15440 formulas, 4 cores
+
+[0] core W - n0 + 1; unique-max size (4, 1, 1, 1)
+   kinds ('f', 'f', 'f', 'f0'), W* = 3, target (('KX', 0, 0), ('KX', 1, 0), ('KX', 2, 0), ('KX', 3, 0), ('PX', 1, 0), ('PX', 2, 0), ('X', 3, 0), ('u', 'Q'))
+   labels {('KX', 0, 1): '0', ('KX', 1, 1): '0', ('KX', 2, 1): '0', ('KX', 3, 1): '0', ('PX', 1, 1): '0', ('PX', 2, 1): '0', ('X', 3, 1): '0'}; coefficient = ((W + 1)**5) * core
+   check at a larger size: numeric +9290.56, symbolic +9290.56
+   SIZE-FREE: weights {"('KX', 0, '0')": 3, "('KX', 1, '0')": 4, "('KX', 2, '0')": 6, "('KX', 3, '0')": 7, "('PX', 1, '0')": 4, "('PX', 2, '0')": 6, "('X', 3, '0')": 8, "('u', 'Q')": 8}, other -2, w(T) = 46; 1057 competitor rows, none reaches w(T)
+
+[1] core W - n1 + 1; unique-max size (1, 4, 1, 1)
+   kinds ('f', 'f', 'f', 'f0'), W* = 3, target (('KX', 0, 0), ('KX', 1, 0), ('KX', 2, 0), ('KX', 3, 0), ('PX', 0, 0), ('PX', 2, 0), ('X', 3, 0), ('u', 'R'))
+   labels {('KX', 0, 1): '0', ('KX', 1, 1): '0', ('KX', 2, 1): '0', ('KX', 3, 1): '0', ('PX', 0, 1): '0', ('PX', 2, 1): '0', ('X', 3, 1): '0'}; coefficient = ((W + 1)**5) * core
+   check at a larger size: numeric +9290.56, symbolic +9290.56
+   SIZE-FREE: weights {"('KX', 0, '0')": 3, "('KX', 1, '0')": 4, "('KX', 2, '0')": 6, "('KX', 3, '0')": 7, "('PX', 0, '0')": 3, "('PX', 2, '0')": 6, "('X', 3, '0')": 8, "('u', 'R')": 8}, other -2, w(T) = 45; 1071 competitor rows, none reaches w(T)
+
+[2] core W - n2*n3 - 2*n3 + 1; unique-max size (1, 1, 1, 1)
+   kinds ('f', 'f', 'f', 'f0'), W* = 2, target (('KX', 0, 0), ('KX', 1, 0), ('PX', 0, 0), ('PX', 1, 0), ('PX', 2, 0), ('PX', 3, 0), ('X', 1, 0), ('X', 3, 0))
+   labels {('KX', 0, 1): '0', ('KX', 1, 1): '0', ('PX', 0, 1): '0', ('PX', 1, 1): '0', ('PX', 2, 1): '0', ('PX', 3, 1): 'top', ('X', 1, 1): '0', ('X', 3, 1): '0'}; coefficient = ((W + 1)**4) * core
+   check at a larger size: numeric -1349.31, symbolic -1349.31
+   SIZE-FREE: weights {"('KX', 0, '0')": 2, "('KX', 1, '0')": 3, "('PX', 0, '0')": 2, "('PX', 1, '0')": 3, "('PX', 2, '0')": 2, "('PX', 3, 'top')": 3, "('X', 1, '0')": 4, "('X', 3, '0')": 4}, other -1, w(T) = 23; 987 competitor rows, none reaches w(T)
+
+[3] core W**2 - W*n2*n3 - 2*W*n2 + W*n3 + 2*W - 2*n2*n3 - 2*n2 + n3 + 1; unique-max size (1, 1, 2, 1)
+   kinds ('f', 'f', 'r', 'r0'), W* = 4.37228, target (('KX', 0, 0), ('KX', 1, 0), ('KX', 2, 1), ('KX', 3, 0), ('PX', 0, 0), ('PX', 1, 0), ('PX', 3, 0), ('X', 2, 0))
+   labels {('KX', 0, 1): '0', ('KX', 1, 1): '0', ('KX', 2, 1): 'top', ('KX', 3, 1): '0', ('PX', 0, 1): '0', ('PX', 1, 1): '0', ('PX', 3, 1): 'top', ('X', 2, 1): '0'}; coefficient = ((W + 1)**4) * core
+   check at a larger size: numeric -97174.3, symbolic -97174.3
+   SIZE-FREE: weights {"('KX', 0, '0')": 4, "('KX', 1, '0')": 5, "('KX', 2, 'top')": 6, "('KX', 3, '0')": 6, "('PX', 0, '0')": 4, "('PX', 1, '0')": 5, "('PX', 3, 'top')": 5, "('X', 2, '0')": 8}, other -2, w(T) = 43; 1247 competitor rows, none reaches w(T)
+
+SUMMARY [(0, 'size-free'), (1, 'size-free'), (2, 'size-free'), (3, 'size-free')]

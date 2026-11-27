@@ -1,0 +1,13 @@
+d g m g m g m          depths [0, 1, 1, 2, 3, 4, 5, 6, 7]  law-feasible competitors 191, not strictly below: 0
+f d m g m g m          depths [0, 7, 0, 1, 2, 3, 4, 5, 6]  law-feasible competitors 127, not strictly below: 0
+f f d g m g m          depths [0, 6, 6, 0, 1, 2, 3, 4, 5]  law-feasible competitors 95, not strictly below: 0
+f g f0 d m g m         depths [0, 5, 5, 6, 0, 1, 2, 3, 4]  law-feasible competitors 95, not strictly below: 0
+f g m f d g m          depths [0, 4, 4, 5, 6, 0, 1, 2, 3]  law-feasible competitors 95, not strictly below: 0
+f g m g f0 d m         depths [0, 3, 3, 4, 5, 6, 0, 1, 2]  law-feasible competitors 95, not strictly below: 0
+f g m g m f d          depths [0, 2, 2, 3, 4, 5, 6, 0, 1]  law-feasible competitors 95, not strictly below: 0
+g f0 d g m g m         depths [0, 6, 7, 0, 1, 2, 3, 4, 5]  law-feasible competitors 127, not strictly below: 0
+g m f d m g m          depths [0, 5, 6, 7, 0, 1, 2, 3, 4]  law-feasible competitors 127, not strictly below: 0
+g m g f0 d g m         depths [0, 4, 5, 6, 7, 0, 1, 2, 3]  law-feasible competitors 127, not strictly below: 0
+g m g m f d m          depths [0, 3, 4, 5, 6, 7, 0, 1, 2]  law-feasible competitors 127, not strictly below: 0
+g m g m g f0 d         depths [0, 2, 3, 4, 5, 6, 7, 0, 1]  law-feasible competitors 127, not strictly below: 0
+TOTAL BAD 0

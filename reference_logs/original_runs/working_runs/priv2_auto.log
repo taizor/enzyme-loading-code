@@ -1,0 +1,13 @@
+[auto] screened    4  unstable-capable #1: Sp=5 R=7 generic growth +0.0731 | saturating: first choice -0.0000, after rescue -inf  
+[auto] screened    9  unstable-capable #2: Sp=5 R=7 generic growth +0.0472 | saturating: first choice -0.0000, after rescue -inf  
+[auto] screened   12  unstable-capable #3: Sp=5 R=6 generic growth +0.0766 | saturating: first choice +0.0372, after rescue +0.0372  FORBIDDEN
+[auto] screened   15  unstable-capable #4: Sp=6 R=7 generic growth +0.0583 | saturating: first choice -0.0000, after rescue -inf  
+[auto] screened   17  unstable-capable #5: Sp=6 R=7 generic growth +0.0140 | saturating: first choice -0.0000, after rescue -inf  
+[auto] screened   18  unstable-capable #6: Sp=6 R=8 generic growth +0.0639 | saturating: first choice -0.0000, after rescue -inf  
+[auto] screened   19  unstable-capable #7: Sp=5 R=6 generic growth +0.0034 | saturating: first choice -0.0000, after rescue -inf  
+[auto] screened   23  unstable-capable #8: Sp=7 R=8 generic growth +0.0203 | saturating: first choice -inf, after rescue -inf  
+[auto] screened   25  unstable-capable #9: Sp=5 R=6 generic growth +0.0930 | saturating: first choice -inf, after rescue -inf  
+[auto] screened   26  unstable-capable #10: Sp=6 R=9 generic growth +0.0000 | saturating: first choice -inf, after rescue -inf  
+[auto] screened   27  unstable-capable #11: Sp=7 R=8 generic growth +0.0551 | saturating: first choice -inf, after rescue -inf  
+[auto] screened   28  unstable-capable #12: Sp=5 R=7 generic growth +0.0162 | saturating: first choice -0.0000, after rescue -inf  
+FINAL [auto]: screened 28, unstable-capable 12, forbidden saturation 1

@@ -1,0 +1,14 @@
+6 cores (degrees [2, 2, 2, 3, 3, 3]), valid lower bounds per core [5, 4, 5, 7, 5, 6], 13 in all
+27083 values: 26008 by stage 1 (4s); 1075 to stage 2
+0 {'factorwise': 1} 50s
+500 {'factorwise': 14, 'single': 460, None: 27} 651s
+1000 {'factorwise': 31, 'single': 921, None: 49} 2491s
+stage 2: {'factorwise': 36, 'single': 989, None: 50} (2681s)
+  OPEN: W**2 - W*n0*n1*n2 + W*n0*n1 - W*n0*n2 + W*n0 + W*n1*n2*n3 - W*n1*n2 - W*n1*n3 + W*n1 - W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 + n0*n1 + n0*n2*n3 - n0*n2 - n0*n3 + n0 + n1*n2*n3 - n1*n2 - n1*n3 + n1 + n2*n3 - n2 - n3 + 1
+  OPEN: W**2 - W*n0*n1*n2 + W*n0*n1 - W*n0*n2 + W*n0 - W*n1*n3 + W*n1 - W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 + n0*n1 + n0*n2*n3 - n0*n2 - n0*n3 + n0 + n1*n2*n3 - n1*n2 - n1*n3 + n1 + n2*n3 - n2 - n3 + 1
+  OPEN: W**2 - W*n0*n1*n2 + W*n0*n1 - W*n0*n2 + W*n0 - W*n1*n3 - W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 + n0*n1 + n0*n2*n3 - n0*n2 - n0*n3 + n0 + n1*n2*n3 - n1*n3 + n2*n3 - n2 - n3 + 1
+  OPEN: W**2 - W*n0*n1*n2 - W*n1*n2*n3 + W*n1*n2 - W*n2*n3 + W*n2 + W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n2 + n1*n2 + n2 + n3 + 1
+  OPEN: W**2 - W*n0*n1*n2 - W*n0*n2 - W*n1*n2*n3 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 + n0*n2*n3 - n0*n2 - n3 + 1
+  OPEN: W**2 - W*n0*n1*n2 - W*n0*n2 - W*n1*n2*n3 - W*n1*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 + n0*n2*n3 - n0*n2 - n1*n2 - n3 + 1
+  OPEN: (W + 1)*(W**2 - W*n0*n1*n2 + W*n0*n1 - W*n0*n2 + W*n0 + W*n1*n2*n3 - W*n1*n2 - W*n1*n3 + W*n1 - W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 + n0*n1 + n0*n2*n3 - n0*n2 - n0*n3 + n0 + n1*n2*n3 - n1*n2 - n1*n3 + n1 + n2*n3 - n2 - n3 
+  OPEN: (W + 1)*(W**2 - W*n0*n1*n2 + W*n0*n1 - W*n0*n2 + W*n0 - W*n1*n3 + W*n1 - W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 + n0*n1 + n0*n2*n3 - n0*n2 - n0*n3 + n0 + n1*n2*n3 - n1*n2 - n1*n3 + n1 + n2*n3 - n2 - n3 + 1)

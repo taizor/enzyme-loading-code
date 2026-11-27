@@ -1,0 +1,11 @@
+== one phosphatase on A, B, C
+F1: coef(T) / expected = W + 1; w(T) = 3; competitors with weight >= w(T): 0
+F2: coef(T) / expected = 1; w(T) = 4; competitors with weight >= w(T): 0
+F3: coef(T) / expected = 1; w(T) = 4; competitors with weight >= w(T): 0
+F4: coef(T) / expected = 1; w(T) = 5; competitors with weight >= w(T): 0
+== P on A and C, Q on B
+G1: coef(T) / expected = 1; w(T) = 6; competitors with weight >= w(T): 0
+G2: coef(T) / expected = 1; w(T) = 6; competitors with weight >= w(T): 0
+G3: coef(T) / expected = 1; w(T) = 6; competitors with weight >= w(T): 0
+Q1: coef(T) / expected = 1; w(T) = 10; competitors with weight >= w(T): 0
+Q2: coef(T) / expected = 1; w(T) = 3; competitors with weight >= w(T): 0

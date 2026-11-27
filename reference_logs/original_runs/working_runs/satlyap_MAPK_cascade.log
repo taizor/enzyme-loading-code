@@ -1,0 +1,2 @@
+[MAPK cascade] saturating states, W = X^-1: adversarial max lambda_max(Sym) = +5.741e-02  (fails somewhere)
+[MAPK cascade] saturating states, W = l/X: adversarial max lambda_max(Sym) = +3.821e+00  (fails somewhere)

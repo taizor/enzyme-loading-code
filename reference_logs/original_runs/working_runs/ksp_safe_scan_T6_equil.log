@@ -1,0 +1,3 @@
+n = [2, 1, 2, 3, 1, 1]: W* = 351.320730 (form 0), exact min of retained words at W*(1+eps): sign 0, at W*(1-eps): sign -1 (word ((3, 12, 11), (12, 136, 35))); cone sizes (670, 340)/(663, 334), OK (317s)
+n = [3, 1, 2, 3, 1, 3]: W* = 817.590039 (form 0), exact min of retained words at W*(1+eps): sign 0, at W*(1-eps): sign -1 (word ((3, 12, 11), (12, 136, 35))); cone sizes (643, 394)/(642, 404), OK (325s)
+n = [1, 1, 1, 2, 2, 1]: W* = 165.408633 (form 3), exact min of retained words at W*(1+eps): sign 0, at W*(1-eps): sign -1 (word ((6, 12, 11), (7, 168, 27))); cone sizes (740, 303)/(739, 301), OK (306s)

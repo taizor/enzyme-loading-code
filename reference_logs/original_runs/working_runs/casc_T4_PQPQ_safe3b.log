@@ -1,0 +1,3 @@
+6 cores (degrees [2, 2, 2, 3, 3, 3]), valid lower bounds per core [10, 12, 17, 15, 16, 21], 67 in all
+27083 values: 26835 by stage 1 (4s); 248 to stage 2
+0 {None: 1} 49s

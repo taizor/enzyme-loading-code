@@ -1,0 +1,12 @@
+d g m g m g m      universal coefficient at the vertex / (W+1)(W - K) = 1
+f d m g m g m      universal coefficient at the vertex / W - K = 1
+f f d g m g m      universal coefficient at the vertex / W - K = 1
+f g f0 d m g m     universal coefficient at the vertex / W - K = 1
+f g m f d g m      universal coefficient at the vertex / W - K = 1
+f g m g f0 d m     universal coefficient at the vertex / W - K = 1
+f g m g m f d      universal coefficient at the vertex / W - K = 1
+g f0 d g m g m     universal coefficient at the vertex / W - K = 1
+g m f d m g m      universal coefficient at the vertex / W - K = 1
+g m g f0 d g m     universal coefficient at the vertex / W - K = 1
+g m g m f d m      universal coefficient at the vertex / W - K = 1
+g m g m g f0 d     universal coefficient at the vertex / W - K = 1

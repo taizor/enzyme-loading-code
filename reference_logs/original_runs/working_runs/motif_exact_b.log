@@ -1,0 +1,4 @@
+(3,3): a = 14, W_rr = 11.708204, W_c = 14.000000 (a); 1245 coefficients x 531441 vertices: negative at W_c: 0, exactly zero: 2048; min just below W_c: -1.400e-06 (259s)
+(4,2): a = 11, W_rr = 13.549834, W_c = 13.549834 (W_rr); 1038 coefficients x 531441 vertices: negative at W_c: 0, exactly zero: 1024; min just below W_c: -2.046e-05 (196s)
+(2,4): a = 15, W_rr = 7.898979, W_c = 15.000000 (a); 1202 coefficients x 531441 vertices: negative at W_c: 0, exactly zero: 2048; min just below W_c: -1.500e-06 (267s)
+(5,1): a = 6, W_rr = 13.348469, W_c = 13.348469 (W_rr); 642 coefficients x 531441 vertices: negative at W_c: 0, exactly zero: 1024; min just below W_c: -1.962e-05 (105s)

@@ -1,0 +1,24 @@
+d g m g m g m      target E0 [('X', 1), ('KX', 1)] mid ['KX', 'KX', 'KX', 'KX', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (0, 0)), middle signs (1, 1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * (W+1)(W - K)
+f d m g m g m      target E0 [('u', 0), ('PX', 1)] mid ['X', 'KX', 'KX', 'KX', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (1, 1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K
+f f d g m g m      target E0 [('u', 0), ('PX', 1)] mid ['PX', 'X', 'KX', 'KX', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (-1, -1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K
+f g f0 d m g m     target E0 [('u', 0), ('PX', 1)] mid ['PX', 'KX', 'X', 'KX', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (-1, 1, -1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K
+f g m f d g m      target E0 [('u', 0), ('PX', 1)] mid ['PX', 'KX', 'KX', 'X', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (-1, 1, 1, -1, 1), last corner (n6, -1): coefficient = 1 * W - K
+f g m g f0 d m     target E0 [('u', 0), ('PX', 1)] mid ['PX', 'KX', 'KX', 'KX', 'X'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (-1, 1, 1, 1, -1), last corner (n6, -1): coefficient = 1 * W - K
+f g m g m f d      target E0 [('u', 0), ('PX', 1)] mid ['PX', 'KX', 'KX', 'KX', 'KX'] EL [('X', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (-1, 1, 1, 1, 1), last corner (0, n6 - 1): coefficient = 1 * W - K
+g f0 d g m g m     target E0 [('u', 0), ('PX', 1)] mid ['KX', 'X', 'KX', 'KX', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (1, 1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K
+g m f d m g m      target E0 [('u', 0), ('PX', 1)] mid ['KX', 'KX', 'X', 'KX', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (1, 1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K
+g m g f0 d g m     target E0 [('u', 0), ('PX', 1)] mid ['KX', 'KX', 'KX', 'X', 'KX'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (1, 1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K
+g m g m f d m      target E0 [('u', 0), ('PX', 1)] mid ['KX', 'KX', 'KX', 'KX', 'X'] EL [('KX', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (1, 1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K
+g m g m g f0 d     target E0 [('u', 0), ('PX', 1)] mid ['KX', 'KX', 'KX', 'KX', 'KX'] EL [('X', 1), ('PX', 1)]
+    tier-0 corner (kappa, pos) (n0, (-1,)), middle signs (1, 1, 1, 1, 1), last corner (n6, -1): coefficient = 1 * W - K

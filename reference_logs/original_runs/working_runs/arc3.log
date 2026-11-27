@@ -1,0 +1,4 @@
+29 feasible pair problems; max relative (general - arc-uniform) = 1.30e-02
+  general beats arc-uniform: ('N5E6_deg33222', np.float64(0.075), np.float64(0.0034299626704998986), np.float64(0.0034309760190966527), np.float64(-0.00029544012401931836))
+  general beats arc-uniform: ('N5E7_deg43322', np.float64(0.084), np.float64(0.0001848137492994026), np.float64(0.00018483138618493187), np.float64(-9.543059212932859e-05))
+  general beats arc-uniform: ('N4E6_deg3333', np.float64(0.473), np.float64(0.056664855202198716), np.float64(0.05593015264445534), np.float64(0.012965753730803994))

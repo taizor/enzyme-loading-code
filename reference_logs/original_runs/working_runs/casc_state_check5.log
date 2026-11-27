@@ -1,0 +1,16 @@
+PPPPP D [1, 1, 1, 1, 1] K = 20, W = 19.98: max loading 0.05005005; stable sign -1; top eigenvalue 6.97996e-34
+PPPPP D [1, 1, 1, 1, 1] K = 20, W = 20.02: max loading 0.04995005; stable sign 1; top eigenvalue 1.95486e-244
+PPPPP 12859 [1, 2, 1, 1, 1] K = 44, W = 43.956: max loading 0.022750023; stable sign -1; top eigenvalue 1.16295e-34
+PPPPP 12859 [1, 2, 1, 1, 1] K = 44, W = 44.044: max loading 0.022704568; stable sign 1; top eigenvalue 3.14284e-200
+PPPPP 13238 [1, 1, 1, 2, 1] K = 38, W = 37.962: max loading 0.026342132; stable sign -1; top eigenvalue 1.39558e-34
+PPPPP 13238 [1, 1, 1, 2, 1] K = 38, W = 38.038: max loading 0.0262895; stable sign 1; top eigenvalue 2.51082e-187
+PPPPP 13251 [1, 1, 1, 1, 2] K = 35, W = 34.965: max loading 0.028600029; stable sign -1; top eigenvalue 5.57699e-33
+PPPPP 13251 [1, 1, 1, 1, 2] K = 35, W = 35.035: max loading 0.028542886; stable sign 1; top eigenvalue 2.40803e-250
+PPPPP 13531 [1, 1, 2, 1, 1] K = 40, W = 39.96: max loading 0.025025025; stable sign -1; top eigenvalue 1.09667e-31
+PPPPP 13531 [1, 1, 2, 1, 1] K = 40, W = 40.04: max loading 0.024975025; stable sign 1; top eigenvalue 2.52062e-250
+PPPPP 13171 [2, 1, 3, 1, 1] K = 72, W = 71.928: max loading 0.013902792; stable sign -1; top eigenvalue 5.16904e-35
+PPPPP 13171 [2, 1, 3, 1, 1] K = 72, W = 72.072: max loading 0.013875014; stable sign 1; top eigenvalue 3.52735e-235
+PPPPP 13631 [1, 1, 2, 1, 3] K = 83, W = 82.917: max loading 0.012060253; stable sign -1; top eigenvalue 2.92153e-30
+PPPPP 13631 [1, 1, 2, 1, 3] K = 83, W = 83.083: max loading 0.012036157; stable sign 1; top eigenvalue 3.55989e-195
+PPPPP K8 [1, 2, 4, 7, 1] K = 530, W = 529.47: max loading 0.0018886811; stable sign -1; top eigenvalue 2.35587e-33
+PPPPP K8 [1, 2, 4, 7, 1] K = 530, W = 530.53: max loading 0.0018849075; stable sign 1; top eigenvalue 1.32942e-249

@@ -1,0 +1,9 @@
+sharedPdd clamped ('E1',): W = 7/1, 71712 core terms, rank 12, 16 patterns (1s); running 8..15
+   sigma (-1, 1, 1, -1, 1, 1, 1, 1): 14478750 monomials, 0 wrong-signed, max |coef| 133 (472s)
+   sigma (-1, 1, 1, -1, 1, -1, -1, 1): 14478750 monomials, 0 wrong-signed, max |coef| 126 (334s)
+   sigma (-1, 1, 1, -1, -1, 1, 1, -1): 14478750 monomials, 0 wrong-signed, max |coef| 126 (371s)
+   sigma (-1, 1, 1, -1, -1, -1, -1, -1): 14478750 monomials, 0 wrong-signed, max |coef| 133 (348s)
+   sigma (-1, -1, -1, -1, 1, 1, 1, 1): 14478750 monomials, 0 wrong-signed, max |coef| 133 (357s)
+   sigma (-1, -1, -1, -1, 1, -1, -1, 1): 14478750 monomials, 0 wrong-signed, max |coef| 126 (318s)
+   sigma (-1, -1, -1, -1, -1, 1, 1, -1): 14478750 monomials, 0 wrong-signed, max |coef| 126 (341s)
+   sigma (-1, -1, -1, -1, -1, -1, -1, -1): 14478750 monomials, 0 wrong-signed, max |coef| 133 (323s)

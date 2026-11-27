@@ -1,0 +1,6 @@
+core W**2 - W*n1*n2*n3 - W*n1*n3 - W*n1 - W*n3 + 2*W - n1*n2*n3 - n1 - n3 + 1 at (1, 1, 1, 1), W* = 2.7321: Newton vertex below with ('f', 'f', 'f0', 'f0') (margin 0.667); above as well: False
+core W - n1*n2*n3 - n1*n2 - n2*n3 - n2 + n3 + 1 at (1, 1, 2, 1), W* = 6: Newton vertex below with ('f', 'f', 'b', 'f1') (margin 0.500); above as well: False
+core W**2 - W*n1*n2*n3 - W*n2*n3 - W*n2 - W*n3 + 2*W - n1*n2*n3 - n2 - n3 + 1 at (2, 1, 1, 1), W* = 2.7321: Newton vertex below with ('f', 'f', 'f0', 'f0') (margin 0.667); above as well: False
+core W - n1*n2*n3 - n1*n2 - n1*n3 - n1 + n3 + 1 at (1, 2, 1, 1), W* = 6: Newton vertex below with ('f', 'f', 'b', 'f1') (margin 0.500); above as well: False
+core W - n1*n2*n3 - n1*n3 - n2*n3 + 1 at (1, 2, 2, 3), W* = 23: Newton vertex below with ('f', 'f', 'b', 'f1') (margin 0.500); above as well: False
+core W - n0 + 1 at (4, 1, 1, 1), W* = 3: Newton vertex below with ('f', 'f', 'b', 'f1') (margin 0.400); above as well: False

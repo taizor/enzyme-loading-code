@@ -1,0 +1,9 @@
+MAPK: species 22, reactions 20, laws 7, flux modes 5
+MAPK: start value +0.00074
+   refine 0 (sigma 0.05): +0.00074  best so far +0.00074
+   refine 1 (sigma 0.15): +0.00074  best so far +0.00074
+   refine 2 (sigma 0.4): +0.00074  best so far +0.00074
+   refine 3 (sigma 0.05): +0.00074  best so far +0.00074
+   refine 4 (sigma 0.15): +0.00074  best so far +0.00074
+   refine 5 (sigma 0.4): +0.00074  best so far +0.00074
+MAPK: refined min +0.00074 (stable sign)

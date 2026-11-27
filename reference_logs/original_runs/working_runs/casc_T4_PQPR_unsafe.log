@@ -1,0 +1,26 @@
+form -4*W**2*(-W + n0*n1*n2 + n0*n1 + n1*n2 + n1 - n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -4*W**2*(-W + n0*n1*n2 + n0*n1 + n0*n2 + n0 - n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -2*W*(W + n3 + 1)*(-W + n0*n1*n2 + n0*n2 + n1*n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -2*W*(W + n3 + 1)*(-W**2 + W*n0*n1*n2 + W*n1*n2 + W*n1 + W*n2 - 2*W + n0*n1*n2 + n1 + n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -2*W*(W + n3 + 1)*(-W**2 + W*n0*n1*n2 + W*n0*n2 + W*n0 + W*n2 - 2*W + n0*n1*n2 + n0 + n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -2*W*(W + n3 + 1)*(-W + n0*n1*n2 + n0*n1 + n1*n2 + n1 - n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -2*W*(W + n3 + 1)*(-W + n0*n1*n2 + n0*n1 + n0*n2 + n0 - n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -(W + 1)*(W + n3 + 1)*(-W + n0*n1*n2 + n0*n2 + n1*n2 - 1)
+   target [('KX', 1, 1), ('KX', 3, 1), ('PX', 0, 1), ('PX', 2, 1), ('PX', 3, 1), ('X', 3, 1), ('u', 'E1'), ('u', 'Q')]
+   kinds ('F10m1', 'B0m2', 'F10m1', 'B0m2'), indices {('KX', 1, 1): 0, ('KX', 3, 1): 0, ('PX', 0, 1): 0, ('PX', 2, 1): 0, ('PX', 3, 1): 'top', ('X', 3, 1): 0}, coefficient = (1) * g
+   size (2, 2, 3, 1), W* = 23: |support| 354216, target coef at 0.999 W* = -13.77, LP margin 0.4000; weights != -1: {('KX', 1, 0): np.float64(-0.6), ('KX', 3, 0): np.float64(0.6), ('PX', 0, 0): np.float64(-0.2), ('PX', 2, 0): np.float64(0.2), ('PX', 3, 0): np.float64(0.6), ('X', 3, 0): np.float64(1.0), ('u', 'E1'): np.float64(1.0), ('u', 'Q'): np.float64(1.0)}
+   W = 0.999 W*: max loading 0.0435218, stable sign -1
+   W = 1.001 W*: max loading 0.0434348, stable sign 1
+form -(W + 1)*(W + n3 + 1)*(-W**2 + W*n0*n1*n2 + W*n1*n2 + W*n1 + W*n2 - 2*W + n0*n1*n2 + n1 + n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -(W + 1)*(W + n3 + 1)*(-W**2 + W*n0*n1*n2 + W*n0*n2 + W*n0 + W*n2 - 2*W + n0*n1*n2 + n0 + n2 - 1)
+   NO MECHANISM FOUND (another value with the same core may have one)
+form -2*W*(W + 1)**2*(-W + n3 - 1)*(W + n0 + 1)*(W + n1 + 1)*(W + n2 + 1)
+   NO MECHANISM FOUND (another value with the same core may have one)

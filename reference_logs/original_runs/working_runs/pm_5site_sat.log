@@ -1,0 +1,6 @@
+5-site: species 18, reactions 20, laws 3, flux modes 5
+5-site: rank 15, principal minors used 276 (0s)
+   restart 0: -0.4353
+   restart 1: -0.4418
+   restart 2: -0.3253
+5-site, sat: min principal-minor-normalised det -0.44182 (WRONG SIGN)

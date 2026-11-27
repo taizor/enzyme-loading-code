@@ -1,0 +1,23 @@
+T = 2, i = 0, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 2, i = 1, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 2, i = 0, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 2, i = 1, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 3, i = 0, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 3, i = 1, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 3, i = 2, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 3, i = 0, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 3, i = 1, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 3, i = 2, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 0, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 1, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 2, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 3, odd: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 0, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 1, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 2, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 4, i = 3, even: admissible choices True; model == closed form True; model == full coefficient True
+T = 5, i = 0, odd: admissible choices True; model == closed form True
+T = 5, i = 1, odd: admissible choices True; model == closed form True
+T = 5, i = 2, odd: admissible choices True; model == closed form True
+T = 5, i = 3, odd: admissible choices True; model == closed form True
+T = 5, i = 4, odd: admissible choices True; model == closed form True

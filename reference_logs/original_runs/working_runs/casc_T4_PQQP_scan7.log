@@ -1,0 +1,15 @@
+max W-degree 6
+28435 vertex values parsed (3s)
+lambdified (119s)
+chunk 0: done (136s)
+chunk 343: done (150s)
+chunk 686: done (166s)
+chunk 1029: done (181s)
+chunk 1372: done (195s)
+chunk 1715: done (212s)
+chunk 2058: done (226s)
+grid 2401 sizes, 28435 vertex values; critical: 4
+  W**2 - W*n0*n1*n2*n3 - W*n0*n1*n3 - W*n0*n2*n3 - W*n0*n3 - W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - W*n1 - W*n2*n3 + W*n2 - 2*W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n3 - n0*n2*n3 - n0*n3 - n1*n2 - n1 - 2*n2*n3 + n2 - 2*n3 + 1   formulas [4705]   wins at 1017, e.g. [(1, 1, 1, 1), (1, 1, 1, 2), (1, 1, 1, 3), (1, 1, 1, 4)]
+  W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 - W**2*n1*n2 - W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - W*n0*n1*n2 - 2*W*n0*n1*n3 - W*n0*n1 - 2*W*n0*n2*n3 - 3*W*n0*n2 - 3*W*n0*n3 - 4*W*n0 - W*n1*n2*n3 - 2*W*n1*n2 - W*n1*n3 - 2*W*n1 + W*n2*n3 + 2*W*n2 + 2*W*n3 + 3*W - 2*n0*n2*n3 - 2*n0*n2 - 2*n0*n3 - 2*n0 - n1*n2*n3 - n1*n2 - n1*n3 - n1 + n2*n3 + n2 + n3 + 1   formulas [9453]   wins at 785, e.g. [(2, 1, 1, 1), (2, 1, 2, 1), (2, 2, 1, 1), (2, 2, 2, 1)]
+  W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - 2*W*n1 + W*n3 + 2*W - 2*n0*n1*n2*n3 - 2*n0*n1*n2 - n0*n1*n3 - n0*n1 - 2*n1*n2*n3 - 2*n1*n2 - 2*n1*n3 - 2*n1 + n3 + 1   formulas [4524]   wins at 336, e.g. [(1, 2, 1, 1), (1, 2, 2, 1), (1, 3, 1, 1), (1, 3, 2, 1)]
+  -2*W*(-W + n0*n1*n2*n3 + n0*n1*n2 + n0*n2*n3 + n0*n2 + n1*n2*n3 + n1*n2 + n2*n3 + n2 - n3 - 1)   formulas [4714]   wins at 263, e.g. [(1, 1, 2, 1), (1, 1, 3, 1), (1, 1, 4, 1), (1, 1, 4, 2)]

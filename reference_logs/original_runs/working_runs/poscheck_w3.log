@@ -1,0 +1,9 @@
+  signs (1, 1, 1): weights E [2, 1, 0], F [0, 1, 2]: 415476 monomials, 0 negative
+  signs (1, 1, -1): weights E [1, 0, 0], F [0, 1, 0]: 323649 monomials, 4212 negative
+  signs (1, -1, 1): weights E [0, 0, 0], F [0, 0, 0]: 220860 monomials, 1944 negative
+  signs (1, -1, -1): weights E [0, 0, 1], F [0, 1, 0]: 323649 monomials, 4212 negative
+  signs (-1, 1, 1): weights E [0, 1, 0], F [0, 0, 1]: 323649 monomials, 4212 negative
+  signs (-1, 1, -1): weights E [0, 0, 0], F [0, 0, 0]: 220860 monomials, 1944 negative
+  signs (-1, -1, 1): weights E [0, 1, 0], F [1, 0, 0]: 323649 monomials, 4212 negative
+  signs (-1, -1, -1): weights E [0, 1, 2], F [2, 1, 0]: 415476 monomials, 0 negative
+3-site reversible: not certified (38s)

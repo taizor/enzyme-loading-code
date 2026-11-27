@@ -1,0 +1,4 @@
+W - n0 + 1                                                             (4, 1, 1, 1) W* = 3: 0.999 W*: sign -1 (max loading 0.33367); 1.001 W*: sign +1 (max loading 0.333)  OK
+W - n1*n2 - 2*n2 + 1                                                   (1, 1, 1, 1) W* = 2: 0.999 W*: sign -1 (max loading 0.5005); 1.001 W*: sign +1 (max loading 0.4995)  OK
+W - n3 + 1                                                             (1, 1, 1, 4) W* = 3: 0.999 W*: sign -1 (max loading 0.33367); 1.001 W*: sign +1 (max loading 0.333)  OK
+W**2 - W*n1*n2 - 2*W*n1 + W*n2 + 2*W - 2*n1*n2 - 2*n1 + n2 + 1         (1, 2, 1, 1) W* = 4.37228: 0.999 W*: sign -1 (max loading 0.22894); 1.001 W*: sign +1 (max loading 0.22849)  OK

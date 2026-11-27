@@ -1,0 +1,4 @@
+bound violations: 0;  unstable at predicted x*: 101
+neg-demand attainable     : n= 15  P_X/Pi_X  min=1.00000000  median=1.00000000  max=1.00000000
+nonneg-demand attainable  : n=689  P_X/Pi_X  min=0.99999999  median=1.00000000  max=1.00000000
+not attainable            : n= 40  P_X/Pi_X  min=0.07830664  median=0.71606502  max=0.99827022

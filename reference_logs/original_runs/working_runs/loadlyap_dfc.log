@@ -1,0 +1,3 @@
+[dual futile cycle] loading <= 1.0: adversarial max of lambda_max(Sym, X^-1 geometry) = +4.350e-02  (V fails somewhere)
+[dual futile cycle] loading <= 1.2: adversarial max of lambda_max(Sym, X^-1 geometry) = +9.660e-02  (V fails somewhere)
+[dual futile cycle] loading <= 2.0: adversarial max of lambda_max(Sym, X^-1 geometry) = +1.348e-01  (V fails somewhere)

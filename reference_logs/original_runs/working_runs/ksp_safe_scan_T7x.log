@@ -1,0 +1,1 @@
+n = [2, 3, 2, 2, 3, 3, 1]: W* = 4497.391918 (form 1), exact min of retained words at W*(1+1e-6): sign 0, at W*(1-1e-6): sign 0 (word ((6, 161, 11), (133, 12, 2, 27))); cone sizes (583, 380)/(500, 299), CHECK (287s)

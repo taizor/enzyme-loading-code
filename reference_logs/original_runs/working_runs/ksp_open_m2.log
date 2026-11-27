@@ -1,0 +1,6 @@
+m = 2, n = [1, 1]: prefix threshold 2.302775648900668, suffix threshold 2.302775648900668, closed-path W* None
+m = 2, n = [1, 2]: prefix threshold 5.000000011628597, suffix threshold 5.000000011628597, closed-path W* None
+m = 2, n = [1, 3]: prefix threshold 8.000000039815706, suffix threshold 8.000000039815706, closed-path W* None
+m = 2, n = [3, 2]: prefix threshold 11.480740782794005, suffix threshold 11.480740782794005, closed-path W* None
+m = 2, n = [2, 3]: prefix threshold 11.000000008253526, suffix threshold 11.000000008253526, closed-path W* None
+m = 2, n = [1, 3]: prefix threshold 8.000000039815706, suffix threshold 8.000000039815706, closed-path W* None

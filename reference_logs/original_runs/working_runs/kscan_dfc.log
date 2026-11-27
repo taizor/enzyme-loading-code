@@ -1,0 +1,6 @@
+[dual futile cycle] half-saturation lemma: max over 3000 saturating states of sum_k[C_k]/[E] = 0.974115 (must be <= 1)
+[dual futile cycle] loading <= 1.0: max scaled growth rate +2.926e-15
+[dual futile cycle] loading <= 1.25: max scaled growth rate +4.977e-03
+[dual futile cycle] loading <= 1.5: max scaled growth rate +6.251e-03
+[dual futile cycle] loading <= 2.0: max scaled growth rate +2.183e-02
+[dual futile cycle] loading <= 2.5: max scaled growth rate +2.972e-02

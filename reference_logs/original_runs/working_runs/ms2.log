@@ -1,0 +1,9 @@
+n=2: species 9, reactions 8, conservation laws 3, flux modes 2, deficiency 2, autocatalytic cores []
+  (a) any steady state: max scaled growth rate +0.0915
+  (b) saturating, full observation: first choice -0.0000, after rescue -0.0000 (10 valid starts)
+  (c) saturating, partial observation #0 (5 observed): first -0.0000, after rescue -0.0000 (6 valid)
+  (c) saturating, partial observation #1 (3 observed): first -0.0000, after rescue -0.0000 (6 valid)
+  (c) saturating, partial observation #2 (3 observed): first -inf, after rescue -inf (0 valid)
+  (c) saturating, partial observation #3 (4 observed): first -0.0000, after rescue -0.0000 (6 valid)
+  (c) saturating, partial observation #4 (3 observed): first -0.0000, after rescue -0.0000 (6 valid)
+  (c) saturating, partial observation #5 (5 observed): first -0.0000, after rescue -0.0000 (6 valid)

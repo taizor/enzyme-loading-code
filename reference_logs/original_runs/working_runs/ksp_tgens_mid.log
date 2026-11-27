@@ -1,0 +1,10 @@
+mid: n = 1, W = 1.0: 282 extreme letters, union 282
+mid: n = 1, W = 3.0: 282 extreme letters, union 282
+mid: n = 1, W = 50.0: 282 extreme letters, union 282
+mid: n = 2, W = 3.0: 282 extreme letters, union 282
+mid: n = 2, W = 7.0: 282 extreme letters, union 282
+mid: n = 3, W = 5.0: 282 extreme letters, union 282
+mid: n = 3, W = 40.0: 282 extreme letters, union 282
+mid: n = 5, W = 9.0: 282 extreme letters, union 282
+mid: n = 5, W = 200.0: 282 extreme letters, union 282
+mid: n = 8, W = 15.0: 282 extreme letters, union 282

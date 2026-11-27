@@ -1,0 +1,8 @@
+4-site: W = 3/1, 54336 core terms, rank 12, 16 patterns (2s); running 1..7
+   sigma (1, 1, 1, -1, 1, 1, 1, -1): 13415625 monomials, 0 wrong-signed, max |coef| 42 (816s)
+   sigma (1, 1, -1, 1, 1, 1, -1, 1): 13415625 monomials, 0 wrong-signed, max |coef| 39 (684s)
+   sigma (1, 1, -1, -1, 1, 1, -1, -1): 13415625 monomials, 0 wrong-signed, max |coef| 36 (570s)
+   sigma (1, -1, 1, 1, 1, -1, 1, 1): 13415625 monomials, 0 wrong-signed, max |coef| 39 (547s)
+   sigma (1, -1, 1, -1, 1, -1, 1, -1): 13415625 monomials, 0 wrong-signed, max |coef| 36 (487s)
+   sigma (1, -1, -1, 1, 1, -1, -1, 1): 13415625 monomials, 0 wrong-signed, max |coef| 36 (521s)
+   sigma (1, -1, -1, -1, 1, -1, -1, -1): 13415625 monomials, 0 wrong-signed, max |coef| 42 (545s)

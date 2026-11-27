@@ -1,0 +1,4 @@
+[1, 2, 1, 3, 3, 1] rule W* = 421 | exact negative below: True | none above: True (35151617 borderline pairs rechecked)
+[1, 1, 1, 3, 4, 2] rule W* = 519.0 | exact negative below: True | none above: True (16864461 borderline pairs rechecked)
+[1, 1, 4, 4, 2, 2] rule W* = 941 | exact negative below: False | none above: True (7841915 borderline pairs rechecked)
+T = 6: 3 sizes, inconsistent 1

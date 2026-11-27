@@ -1,0 +1,6 @@
+T = 3: 1799 values, 393 only from non-chain monomials
+Counter({'cut': 393})
+T = 4: 15470 values, 5473 only from non-chain monomials
+Counter({'cut': 5473})
+T = 5: 121863 values, 52216 only from non-chain monomials
+Counter({'cut': 52216})

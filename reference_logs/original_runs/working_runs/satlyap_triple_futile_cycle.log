@@ -1,0 +1,2 @@
+[triple futile cycle] saturating states, W = X^-1: adversarial max lambda_max(Sym) = +6.653e-12  (certifies at every saturating state found)
+[triple futile cycle] saturating states, W = l/X: adversarial max lambda_max(Sym) = +6.199e-01  (fails somewhere)

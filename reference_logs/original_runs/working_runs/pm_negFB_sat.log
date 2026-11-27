@@ -1,0 +1,6 @@
+MAPK+negFB: species 23, reactions 21, laws 7, flux modes 5
+MAPK+negFB: rank 16, principal minors used 10873 (3s)
+   restart 0: +0.0130
+   restart 1: +0.0135
+   restart 2: +0.0094
+MAPK+negFB, sat: min principal-minor-normalised det +0.00939 (stable sign)

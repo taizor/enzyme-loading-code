@@ -1,0 +1,7 @@
+$ python3 rr_state_check.py 6 4 31.4 10 1e-5 150 && python3 rr_state_check.py 8 5 50 10 1e-5 150 && python3 rr_state_check.py 8 5 51 10 1e-5 150
+(6,4): a = 31, W_rr = 31.733201, W = 31.4; max loading 0.031847134 (1/a = 0.032258065)
+   sign of (-1)^r e_r: -1 ; largest real parts: ['2.18023e-9', '9.96784e-128']
+(8,5): a = 49, W_rr = 50.772609, W = 50.0; max loading 0.02 (1/a = 0.020408163)
+   sign of (-1)^r e_r: -1 ; largest real parts: ['1.55512e-9', '6.47518e-130']
+(8,5): a = 49, W_rr = 50.772609, W = 51.0; max loading 0.019607843 (1/a = 0.020408163)
+   sign of (-1)^r e_r: 1 ; largest real parts: ['1.08192e-134', '6.22064e-136']

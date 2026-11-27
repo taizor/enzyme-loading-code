@@ -1,0 +1,7 @@
+ksp_T4_all.pkl: 701484 vertex values; by one linear form 701462; factor-wise (incl. quadratic factors) 4; by comparison with a Q 12; open 6 (128s)
+   open: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - 2*W*n1*n2*n3 - 2*W*n1*n3 - W*n2*n3 + W*n2 - W*n3 + 2*W - 2*n0*n1*n2*n3 - n0*n1*n2 - 2*n0*n1*n3 - n0*n1 - 4*n1*n2*n3 - 4*n1*n3 - 2*n2*n3 + n2 - 2*n3 + 1
+   open: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - 2*W*n1*n2*n3 - 2*W*n1*n3 - 2*W*n2*n3 + W*n2 + 2*W - 2*n0*n1*n2*n3 - n0*n1*n2 - 2*n0*n1*n3 - n0*n1 - 2*n1*n2**2*n3 - 4*n1*n2*n3 - 2*n1*n3 - 2*n2**2*n3 - 2*n2*n3 + n2 + 1
+   open: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - 2*W*n1*n2*n3 - 2*W*n1*n3 - 2*W*n2*n3 + 2*W - 2*n0*n1*n2*n3 - n0*n1*n2 - 2*n0*n1*n3 - n0*n1 - 2*n1*n2*n3 - 2*n1*n3 - 2*n2*n3 + 1
+   open: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - 2*W*n1*n2*n3 - 2*W*n1*n3 - 2*W*n2*n3 - W*n3 + 2*W - 2*n0*n1*n2*n3 - n0*n1*n2 - 2*n0*n1*n3 - n0*n1 - 4*n1*n2*n3 - 4*n1*n3 - 4*n2*n3 - 2*n3 + 1
+   open: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - 2*W*n1*n2*n3 - 2*W*n1*n3 - 2*W*n2*n3 + W*n2 - W*n3 + 2*W - 2*n0*n1*n2*n3 - n0*n1*n2 - 2*n0*n1*n3 - n0*n1 - 2*n1*n2**2*n3 - 6*n1*n2*n3 - 4*n1*n3 - 2*n2**2*n3 - 4*n2*n3 + n2 - 2*n3 + 1
+   open: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - 2*W*n1*n2*n3 - 2*W*n1*n3 - W*n2*n3 - W*n3 + 2*W - 2*n0*n1*n2*n3 - n0*n1*n2 - 2*n0*n1*n3 - n0*n1 + 2*n1*n2**2*n3 - 2*n1*n2*n3 - 4*n1*n3 + 2*n2**2*n3 - 2*n2*n3 - 2*n3 + 1

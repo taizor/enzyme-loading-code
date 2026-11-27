@@ -1,0 +1,6 @@
+m = 3, n = [1, 3, 1], closed W* = 20.42016: prefix: hi 1, lo -1; suffix: hi 1, lo -1 (150s)
+m = 3, n = [2, 1, 2], closed W* = 18.51249: prefix: hi 1, lo -1; suffix: hi 1, lo -1 (142s)
+m = 3, n = [2, 2, 3], closed W* = 38.82855: prefix: hi 1, lo -1; suffix: hi 1, lo -1 (150s)
+m = 3, n = [2, 1, 1], closed W* = 13.34847: prefix: hi 1, lo -1; suffix: hi 1, lo -1 (139s)
+m = 3, n = [2, 1, 2], closed W* = 18.51249: prefix: hi 1, lo -1; suffix: hi 1, lo -1 (152s)
+m = 3, n = [2, 3, 1], closed W* = 29.39480: prefix: hi 1, lo -1; suffix: hi 1, lo -1 (173s)

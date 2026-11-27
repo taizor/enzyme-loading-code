@@ -1,0 +1,103 @@
+/home/claude/atlas/exact_boundary.py:18: RuntimeWarning: divide by zero encountered in divide
+  C = lambda p: 1 / np.tanh(p / 2)
+/home/claude/atlas/exact_boundary.py:125: RuntimeWarning: invalid value encountered in scalar multiply
+  A = w1 * C(psi[m1]).sum() + w2 * C(psi[m2]).sum()
+N4E5_deg3322     spectral#0 ua=0.149  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+/home/claude/atlas/exact_boundary.py:120: RuntimeWarning: overflow encountered in exp
+  psi = np.exp(v[:-1]); w = 1 / (1 + np.exp(-v[-1])); return psi, w
+/home/claude/atlas/exact_boundary.py:128: RuntimeWarning: invalid value encountered in matmul
+  cons = [{"type": "eq", "fun": lambda v: BU @ (dU * unpack(v)[0]) - rhs},
+N4E5_deg3322     spectral#1 ua=0.220  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#0 ua=0.423  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#1 ua=0.864  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#0 ua=0.006  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+/usr/local/lib/python3.13/dist-packages/scipy/optimize/_numdiff.py:710: RuntimeWarning: invalid value encountered in subtract
+  df = [f_eval - f0 for f_eval in f_evals]
+/home/claude/atlas/exact_boundary.py:18: RuntimeWarning: overflow encountered in divide
+  C = lambda p: 1 / np.tanh(p / 2)
+N4E5_deg3322     spectral#1 ua=0.215  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#0 ua=0.029  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#1 ua=0.035  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#0 ua=0.019  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#1 ua=0.020  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#0 ua=0.126  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E5_deg3322     spectral#1 ua=0.328  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#0 ua=0.003  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#1 ua=0.016  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#2 ua=0.018  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#3 ua=0.019  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#4 ua=0.022  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#5 ua=0.030  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#0 ua=0.059  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#1 ua=0.154  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#2 ua=0.233  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#3 ua=0.387  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#4 ua=0.670  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#5 ua=0.678  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#0 ua=0.020  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#1 ua=0.037  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#2 ua=0.040  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#3 ua=0.066  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#4 ua=0.089  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#0 ua=0.018  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#1 ua=0.038  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#2 ua=0.042  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#3 ua=0.082  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#4 ua=0.092  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#5 ua=0.097  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#0 ua=0.176  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#1 ua=0.185  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#2 ua=0.423  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#3 ua=0.505  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#4 ua=0.849  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#5 ua=0.954  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#0 ua=0.003  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#1 ua=0.040  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#2 ua=0.061  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#3 ua=0.065  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#4 ua=0.115  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N4E6_deg3333     spectral#5 ua=0.119  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#0 ua=0.051  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#1 ua=0.118  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#0 ua=0.034  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#1 ua=0.039  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#0 ua=0.030  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#1 ua=0.086  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#0 ua=0.220  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#1 ua=0.304  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#0 ua=0.124  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#1 ua=0.296  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#0 ua=0.145  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg43221    spectral#1 ua=0.175  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#0 ua=0.000  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#1 ua=0.018  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#0 ua=0.175  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#1 ua=1.376  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#0 ua=0.030  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#1 ua=0.084  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#0 ua=0.007  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#1 ua=0.090  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#0 ua=0.003  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#1 ua=0.072  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#0 ua=0.026  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg33321    spectral#1 ua=0.303  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg42222    spectral#0 ua=0.519  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg42222    spectral#0 ua=0.078  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg42222    spectral#0 ua=0.040  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg42222    spectral#0 ua=0.095  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg42222    spectral#0 ua=0.750  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E6_deg42222    spectral#0 ua=0.023  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#0 ua=0.001  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#1 ua=0.024  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#2 ua=0.033  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#3 ua=0.052  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#4 ua=0.070  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#5 ua=0.077  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#0 ua=0.004  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#1 ua=0.005  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#2 ua=0.010  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#3 ua=0.013  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#4 ua=0.021  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#5 ua=0.023  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#0 ua=0.000  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair
+N5E7_deg43331    spectral#1 ua=0.003  y(x_a+)/TKUR(x_a)=1.00000  cliff=False predicted=False via pair

@@ -1,0 +1,4 @@
+$ python3 nsite_exact_threshold.py 4
+n=2: 10 rate sets (critical types {2: 4, 3: 6}); loading 1/(0.97 W*): wrong sign 10/10; loading 1/(1.03 W*) on the same states: stable 10/10
+n=3: 23 rate sets (critical types {3: 8, 2: 15}); loading 1/(0.97 W*): wrong sign 23/23; loading 1/(1.03 W*) on the same states: stable 23/23
+n=4: 22 rate sets (critical types {3: 10, 2: 12}); loading 1/(0.97 W*): wrong sign 22/22; loading 1/(1.03 W*) on the same states: stable 22/22

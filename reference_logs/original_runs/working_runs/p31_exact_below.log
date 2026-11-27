@@ -1,0 +1,2 @@
+sharedP31: EXACT certificate at W = 73588/10000 = 7.35880000; 1 patterns; running 0..0
+   sigma (-1, -1, -1, -1, -1, -1, 1, 1): 38475000 monomials, 486 wrong-signed, max |coef| 10403199767534720000 (1408s)

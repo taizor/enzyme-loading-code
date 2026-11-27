@@ -1,0 +1,6 @@
+0 0 0s
+200 85796 66s
+400 106850 130s
+600 130570 211s
+800 163169 313s
+exact: 203574 feasible = 13874 chain + 189700 non-chain; fast non-chain set 189700; exact-not-fast 0; fast-not-exact 0 (482s)

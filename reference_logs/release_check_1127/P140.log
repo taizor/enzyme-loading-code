@@ -1,0 +1,19 @@
+$ for c in "odd odd LAZ" "even odd LAZ" "odd even LAE"; do set -- $c; for g in i ii; do echo "== JPAR=$1 TPAR=$2 DOM=$3 GCASE=$g"; ROWS=coupled QQ=1 ONLY=out/k3bfin_bad4_$1$2_cpl.pkl JPAR=$1 TPAR=$2 DOM=$3 GCASE=$g python3 -u ksp_core_d2.py gen 0 1; done; done
+== JPAR=odd TPAR=odd DOM=LAZ GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== JPAR=odd TPAR=odd DOM=LAZ GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== JPAR=even TPAR=odd DOM=LAZ GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== JPAR=even TPAR=odd DOM=LAZ GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== JPAR=odd TPAR=even DOM=LAE GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== JPAR=odd TPAR=even DOM=LAE GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []

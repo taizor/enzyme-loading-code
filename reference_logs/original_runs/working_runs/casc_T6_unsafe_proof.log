@@ -1,0 +1,11 @@
+generic support: 203574 monomials
+f d g m g m    weights 7..-5, other -7; w(target) = 14; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+g m f d g m    weights 7..-5, other -7; w(target) = 14; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+g m g m f d    weights 7..-5, other -7; w(target) = 14; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+g m g f0 d m   weights 7..-5, other -7; w(target) = 14; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+g f0 d m g m   weights 7..-5, other -7; w(target) = 14; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+f f d m g m    weights 6..-4, other -6; w(target) = 8; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+f g m f d m    weights 6..-4, other -6; w(target) = 12; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+f g m g f0 d   weights 6..-4, other -6; w(target) = 14; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+f g f0 d g m   weights 6..-4, other -6; w(target) = 10; coefficient = 1 * (W - K); competitors with weight >= w(target): 0
+R              weights 7..-5, other -7; w(target) = 12; coefficient = 1 * Q6; competitors with weight >= w(target): 0

@@ -1,0 +1,5 @@
+T = 14: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2817
+T = 20: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2880
+T = 24: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2888
+T = 30: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2919
+T = 11: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2784

@@ -1,0 +1,28 @@
+T = 3: 1799 values, 27 occupancy vectors; sizes 42
+(1, 1, 2)              chain values    448  max root/W* 1.0000  critical 4
+(2, 1, 2)              chain values    989  max root/W* 1.0000  critical 3
+(0, 1, 2)              chain values     51  max root/W* 0.5897  critical 0
+(1, 2, 2)                    values    348  max root/W* 0.5811  critical 0
+(0, 2, 2)                    values    116  max root/W* 0.5811  critical 0
+(2, 2, 1)                    values    116  max root/W* 0.5388  critical 0
+(1, 1, 1)              chain values     31  max root/W* 0.5000  critical 0
+(1, 2, 1)                    values     60  max root/W* 0.5000  critical 0
+(2, 1, 1)              chain values     63  max root/W* 0.4911  critical 0
+(1, 1, 3)              chain values     99  max root/W* 0.1795  critical 0
+(2, 0, 2)                    values     37  max root/W* 0.1795  critical 0
+(1, 0, 3)                    values     44  max root/W* 0.1795  critical 0
+(0, 1, 3)              chain values     33  max root/W* 0.1795  critical 0
+(3, 0, 2)                    values     46  max root/W* 0.1795  critical 0
+(2, 0, 3)                    values     46  max root/W* 0.1795  critical 0
+(0, 0, 2)                    values      5  max root/W* 0.1795  critical 0
+(1, 0, 2)                    values     20  max root/W* 0.1795  critical 0
+(0, 0, 3)                    values     11  max root/W* 0.1795  critical 0
+(0, 1, 1)              chain values      4  max root/W* 0.1111  critical 0
+(0, 2, 1)                    values      8  max root/W* 0.1111  critical 0
+(0, 3, 1)                    values     11  max root/W* 0.1111  critical 0
+(1, 3, 1)                    values     33  max root/W* 0.1111  critical 0
+(1, 0, 1)                    values      4  max root/W* 0.1029  critical 0
+(2, 0, 1)                    values      8  max root/W* 0.1029  critical 0
+(3, 0, 1)                    values     11  max root/W* 0.1029  critical 0
+(3, 1, 1)              chain values     11  max root/W* 0.1029  critical 0
+(0, 0, 1)                    values      1  max root/W* 0.0000  critical 0

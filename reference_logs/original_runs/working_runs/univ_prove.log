@@ -1,0 +1,7 @@
+stage 1: 29275536 (config, host vertex, sign) cases; failing coefficient-positivity at W = a + t: 79632 in 25 configurations (258s)
+failing configs: {39: 64, 40: 64, 41: 16, 56: 576, 57: 576, 58: 144, 194: 576, 195: 576, 198: 7488, 199: 7488, 200: 1152, 201: 1152, 202: 1152, 203: 288, 221: 576, 222: 576, 223: 144, 261: 10368, 262: 10368, 263: 2592, 264: 10368, 265: 10368, 266: 2592, 320: 5184, 321: 5184}
+Traceback (most recent call last):
+  File "/home/claude/atlas/univ_prove.py", line 76, in <module>
+    for ci, mins, hvx, sgn, key in fails: polys.setdefault(key, []).append((ci, mins, hvx, sgn))
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: unhashable type: 'list'

@@ -1,0 +1,45 @@
+T = 6: 28 left vectors, 13 right vectors, 1296 middle sequences, 20 words (0s)
+  left 1: 6175 distinct nonzero values, 0 open (6s)
+  left 0: 8892 distinct nonzero values, 0 open (7s)
+  left 3: 8420 distinct nonzero values, 0 open (21s)
+  left 2: 9377 distinct nonzero values, 0 open (22s)
+  left 5: 9410 distinct nonzero values, 0 open (31s)
+  left 4: 9385 distinct nonzero values, 0 open (38s)
+  left 6: 9683 distinct nonzero values, 0 open (54s)
+  left 7: 9635 distinct nonzero values, 0 open (66s)
+  left 8: 6483 distinct nonzero values, 0 open (75s)
+  left 9: 9683 distinct nonzero values, 0 open (95s)
+  left 10: 9635 distinct nonzero values, 0 open (105s)
+  left 12: 8970 distinct nonzero values, 0 open (129s)
+  left 11: 9754 distinct nonzero values, 0 open (145s)
+  left 13: 6206 distinct nonzero values, 0 open (149s)
+  left 14: 8446 distinct nonzero values, 0 open (191s)
+  left 15: 9754 distinct nonzero values, 0 open (200s)
+  left 16: 9436 distinct nonzero values, 0 open (222s)
+  left 17: 6483 distinct nonzero values, 0 open (223s)
+  left 18: 8683 distinct nonzero values, 0 open (268s)
+  left 19: 9763 distinct nonzero values, 0 open (273s)
+  left 20: 9640 distinct nonzero values, 0 open (299s)
+  left 21: 9712 distinct nonzero values, 0 open (321s)
+  left 22: 9640 distinct nonzero values, 7 open (329s)
+  left 23: 6483 distinct nonzero values, 0 open (342s)
+  left 25: 8892 distinct nonzero values, 0 open (365s)
+  left 24: 8683 distinct nonzero values, 0 open (372s)
+  left 26: 6175 distinct nonzero values, 0 open (384s)
+  left 27: 9410 distinct nonzero values, 0 open (392s)
+T = 6: 242908 values (distinct per left vector), zero 91040; settled by one word: 242901; open 7
+    f d g m g m 94307
+    g m g f0 d m 42140
+    g m g m f d 22010
+    g m f d g m 21573
+    g f0 d m g m 19676
+    f g m g f0 d 15939
+    d m g m g m 15850
+    f f d m g m 5242
+    f g m f d m 2863
+    f g f0 d g m 2767
+    f f f d g m 420
+    f f g f0 d m 64
+    f f g m f d 32
+    f g m f f d 18
+done 392s

@@ -1,0 +1,2 @@
+4-site: core determinant with 54336 terms (251s)
+4-site, generic: min normalised core determinant -1.00000  (WRONG SIGN -> real unstable eigenvalue)

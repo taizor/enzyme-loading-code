@@ -1,0 +1,4 @@
+3-site: species 12, reactions 12, laws 3, flux modes 3
+(partial #0, 9/12 observed, adversary picks ell in admissible family, dim 3) max scaled growth -5.117e-17
+(partial #1, 9/12 observed, adversary picks ell in admissible family, dim 3) max scaled growth -2.112e-17
+(partial #2, 8/12 observed, adversary picks ell in admissible family, dim 3) max scaled growth -5.551e-17

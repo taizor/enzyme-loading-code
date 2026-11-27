@@ -1,0 +1,6 @@
+$ for T in 4 5 6 7; do python3 ks_dom3.py 1 $T 300 dom; done && python3 ks_band_probe.py
+T 4: dominant sizes 271; checks {'Ki': 5706, 'KL': 6504, 'K0': 12150, 'Kt0': 4908}; violations 0 {}; finals bad {}
+T 5: dominant sizes 195; checks {'KL': 17040, 'Ki': 17120, 'K0': 34640, 'Kt0': 12320}; violations 0 {}; finals bad {}
+T 6: dominant sizes 75; checks {'Ki': 21280, 'KL': 21720, 'Kt0': 13840, 'K0': 45160}; violations 0 {}; finals bad {}
+T 7: dominant sizes 3; checks {'KL': 2640, 'Ki': 2544, 'Kt0': 1152, 'K0': 5760}; violations 0 {}; finals bad {}
+max a*D/n over the band: (0.24957845250191865, (149, 299, 2, 89700.0))

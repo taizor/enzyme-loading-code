@@ -1,0 +1,6 @@
+T = 6, n = [3, 1, 2, 2, 1, 1], W* = 371.324985: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [465120, 72933, 6201, 495, 33], |D| [960052, 131851, 10155, 641, 23] (67s)
+T = 6, n = [1, 3, 3, 2, 3, 2], W* = 1564.601686: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [1365521, 111849, 9189, 623, 33], |D| [2757716, 218608, 15913, 957, 23] (104s)
+T = 6, n = [2, 1, 2, 2, 1, 3], W* = 434.158563: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [510985, 80117, 6879, 517, 33], |D| [1107176, 150377, 11953, 785, 23] (74s)
+T = 6, n = [2, 3, 3, 3, 1, 1], W* = 1015.402400: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [1078527, 84391, 6457, 493, 33], |D| [2085399, 156759, 10775, 559, 23] (74s)
+T = 6, n = [3, 3, 3, 3, 2, 3], W* = 3472.654642: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [1508776, 117513, 9115, 607, 33], |D| [2934455, 221522, 15213, 915, 23] (104s)
+T = 6, n = [3, 3, 1, 2, 2, 1], W* = 729.384729: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [510702, 60897, 8073, 587, 33], |D| [1151671, 114748, 13851, 881, 23] (63s)

@@ -32,6 +32,13 @@ A row passes when its command exits normally and its output matches the row's `e
 
 | Part of the proof | Results (numbering of the paper) | Rows |
 | --- | --- | --- |
+| §2: n-site cycles | Thm 4 | `T4_kernel`, `T4_rates` |
+| §3: composition | Thm 5, Lemmas 6–8, Prop 9 | `T5_mod`, `T5_conv`, `T5_num`, `P9` |
+| §4.2–4.5: two mechanisms, sharp thresholds | Thms 11, 12; Props 13, 15 | `P13_faces`, `P15_W7` |
+| §4.7: the threshold law for all cycle sizes | Thm 18 | `T18_*` |
+| §4.10: a kinase on every tier | Lemmas 64, 66; Cor 65 | `L64`, `C65`, `L66` |
+| §5: the MAPK switch | Cor 174 | `S5_switch`, `C174_unsafe`, `C174_clamped` |
+| Figures 3, 4 and 6 | | `FIG` |
 | §4.11.2–4.11.4: letters, generators, tails (builds) | Lemmas 77, 88; Props 89, 99 | `B_*` |
 | §4.11.5: words that rise at tier L − 1 | Thms 96, 98; Props 103–105; Thms 106, 107; Props 108, 109; Thm 110 | `T96`, `T98`, `P103_*`, `P105`, `T106`, `T107`, `P108`, `P109` |
 | §4.11.6: words that rise at tier L − 2 | Lemma 111; Props 112–114 | `L111`, `P112_*`, `P113_*`, `P114_*` |
@@ -43,9 +50,9 @@ A row passes when its command exits normally and its output matches the row's `e
 
 ## Timings and the release check
 
-All rows of the tiers `quick` and `standard` were rerun for the release on a Linux machine with two cores (Python 3.13.18, the versions in `requirements.txt`), in a fresh working directory with no intermediate files: every row passed, and the counts agree with those stated in the paper. The estimates in `checks.tsv` are the measured times of that run (two jobs at a time, so somewhat pessimistic for one core alone). In total: builds about 20 min, `quick` about 2.3 h, `standard` about 4.5 h more.
+All rows of the tiers `quick` and `standard` were rerun on a Linux machine with two cores (Python 3.13.18, the versions in `requirements.txt`), in a fresh working directory with no intermediate files: the rows of Section 4.11 for the first release check (21 November 2026, `reference_logs/release_check/`) and the rows of Sections 2–4.10 and 5 for the second (27 November 2026, `reference_logs/release_check_1127/`). Every row passed, and the counts agree with those stated in the paper. The estimates in `checks.tsv` are the measured times of those runs (two to four jobs at a time, so somewhat pessimistic for one core alone). In total: builds about 20 min, `quick` about 3 h, `standard` about 5.5 h more.
 
-Of the tier `full` (about 85 h of CPU time in total), the release check also reran Proposition 169(a) (both parities, about 55 min each), Proposition 136 for two of its four parity classes (j odd; `reference_logs/release_check/out/`), and Proposition 133 for the domain gen and the K rows of the domain j1n1. The other rows of the tier `full` were run when the results were found; their logs are in `reference_logs/original_runs/`. Their drivers (`ksp_k2_certify.sh`, `ksp_k3b_certify.sh`, `ksp_d1b_certify.sh`, `ksp_t1b_certify.sh`, `ksp_t1b2_certify.sh`, `ksp_dk2_certify.sh`, `ksp_dk2_chunks.sh`) write their records to `work/out/`; the last line of each log gives the number of U parts that still fail, which must be 0 (24 for Proposition 138, whose 24 exceptions are Propositions 140 and 141).
+Of the tier `full` (about 95 h of CPU time by the estimates in `checks.tsv`), the release checks also reran Propositions 135, 138, 140, 141 and 169 completely, Proposition 136 for two of its four parity classes (j odd; `reference_logs/release_check/out/`), and Proposition 133 for the domain gen and the K rows of the domain j1n1. The rows rerun took far less than their estimates (Proposition 138: 8 min, Proposition 169(b): 18 min per parity), so the estimates of the other full rows, taken from the original runs, are probably pessimistic too. The other rows of the tier `full` were run when the results were found; their logs are in `reference_logs/original_runs/`. Their drivers (`ksp_k2_certify.sh`, `ksp_k3b_certify.sh`, `ksp_d1b_certify.sh`, `ksp_t1b_certify.sh`, `ksp_t1b2_certify.sh`, `ksp_dk2_certify.sh`, `ksp_dk2_chunks.sh`) write their records to `work/out/`; the last line of each log gives the number of U parts that still fail, which must be 0 (24 for Proposition 138, whose 24 exceptions are Propositions 140 and 141).
 
 The transport tests of Lemmas 149–152 and Proposition 156 need the options `EXTRA=R` and `DEFECT=1` of `ksp_transport.py`, as stated in the paper.
 
@@ -54,12 +61,15 @@ The transport tests of Lemmas 149–152 and Proposition 156 need the options `EX
 - `reproduce.py` — the driver; `checks.tsv` — the table of checks.
 - `code/` — the scripts, flat, as they are run (most of them read and write their intermediate files in the current directory). `code/diag_d/` holds the case lists of Propositions 153, 154 and 156 (Corollary 157), also in the form used in the original runs (`top_cases.txt`, `preh_cases.txt` with the driver `code/ksp_transG_pre.sh`, as named in the paper), their runner `run_lists.py`, the coverage audit and a few auxiliary checks.
 - `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent). `counterexample_mapk_sharedP.json` holds the rate constants and the saddle state of the bistable MAPK switch of Section 5.
-- `reference_logs/` — the logs of the release check, for comparison with your own run.
+- `reference_logs/` — the logs of the two release checks, for comparison with your own run, and of the original runs.
+- `SECTIONS.md` — for every result of Sections 2–4.11.2 and 5: the scripts used in the research and the rows of `checks.tsv` that rerun it.
+- `reference_logs/original_runs/working_runs/` — console logs of the original runs of all sections (October–November 2026).
+- `code/fig_*.py` — the figures of the paper that are plots (Figures 3, 4 and 6); Figures 1, 2 and 5 are diagrams drawn in the LaTeX source.
 - `CONCORDANCE.md` — the numbering of the working draft (used in the scripts' comments and in the original logs) converted to the numbering of the paper.
 
 ## Scope and limitations
 
-- The curated checks cover Section 4.11 (and the scripts named in Sections 4.10 and 6). The scripts of the earlier sections will be added in a later version.
+- The checks cover every computer-assisted step of Section 4.11 and the main computer-assisted steps of Sections 2–4.10 and 5 (Theorems 4, 5 and 18, Propositions 9, 13 and 15, Lemmas 64 and 66, Corollaries 65 and 174, the MAPK switch). The other scripts of those sections are archived as they were run and listed in `SECTIONS.md`; most of them have not yet been rerun in a fresh environment, and some need intermediate files written by other scripts first.
 - Several scripts take their sizes from a random generator with a fixed seed; the numerical checks quoted in the text used the seeds that are now the defaults.
 - The tier `full` takes long. The cascades of Propositions 144–146 were split into chunks in the original runs; the drivers (`ksp_*_certify.sh`, `ksp_dk2_chunks.sh`) accept a chunk index and count, so they can be run in parallel on several machines.
 

@@ -1,0 +1,6 @@
+$ for T in 4 5 6 7 9; do python3 ks_entered_phase.py 1 $T 100 rand; done
+T 4 rand: sizes 100; checks {'pointwise': 2800, 'KL': 2097, 'finals': 1400, 'K0': 2088, 'Kt*': 15}; bad {}; min (W - F_E)/W 0
+T 5 rand: sizes 100; checks {'pointwise': 9000, 'KL': 6000, 'finals': 3000, 'K0': 6000}; bad {}; min (W - F_E)/W 0
+T 6 rand: sizes 100; checks {'pointwise': 24800, 'KL': 15500, 'finals': 6200, 'K0': 15500}; bad {}; min (W - F_E)/W 0
+T 7 rand: sizes 100; checks {'pointwise': 63000, 'KL': 37800, 'finals': 12600, 'K0': 37800}; bad {}; min (W - F_E)/W 0
+T 9 rand: sizes 100; checks {'pointwise': 357000, 'KL': 204000, 'finals': 51000, 'K0': 204000}; bad {}; min (W - F_E)/W 0

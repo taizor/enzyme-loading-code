@@ -1,0 +1,97 @@
+3 d f0 d m -> d g m
+3 d f0 f d -> d g m
+4 d f0 d g m -> Q_T
+4 d f0 f d m -> f d g m
+4 d f0 f f d -> f d g m
+4 d f0 g f0 d -> f d g m
+4 d m f d m -> Q_T
+4 d m f f d -> g m f d
+5 d f0 d m g m -> d g m g m
+5 d f0 f d g m -> d g m g m
+5 d f0 f f d m -> d g m g m
+5 d f0 f f f d -> d g m g m
+5 d f0 f g f0 d -> d g m g m
+5 d f0 g f0 d m -> d g m g m
+5 d f0 g m f d -> d g m g m
+5 d m f d g m -> d g m g m
+5 d m f f d m -> d g m g m
+5 d m f f f d -> d g m g m
+5 d m f g f0 d -> d g m g m
+5 d m g f0 d m -> d g m g m
+5 d m g f0 f d -> d g m g m
+6 d f0 d g m g m -> Q_T
+6 d f0 f d m g m -> f d g m g m
+6 d f0 f f d g m -> f d g m g m
+6 d f0 f f f d m -> f d g m g m
+6 d f0 f f f f d -> f d g m g m
+6 d f0 f f g f0 d -> f d g m g m
+6 d f0 f g f0 d m -> f d g m g m
+6 d f0 f g m f d -> f d g m g m
+6 d f0 g f0 d g m -> f d g m g m
+6 d f0 g m f d m -> f d g m g m
+6 d f0 g m f f d -> f d g m g m
+6 d f0 g m g f0 d -> f d g m g m
+6 d m f d m g m -> Q_T
+6 d m f f d g m -> g m f d g m
+6 d m f f f d m -> g m f d g m
+6 d m f f f f d -> g m f d g m
+6 d m f f g f0 d -> g m f d g m
+6 d m f g f0 d m -> g m g f0 d m
+6 d m f g f0 f d -> g m g f0 d m
+6 d m f g m f d -> g m g m f d
+6 d m g f0 d g m -> Q_T
+6 d m g f0 f d m -> g m f d g m
+6 d m g f0 f f d -> g m f d g m
+6 d m g f0 g f0 d -> g m f d g m
+6 d m g m f d m -> Q_T
+6 d m g m f f d -> g m g f0 d m
+7 d f0 d m g m g m -> d g m g m g m
+7 d f0 f d g m g m -> d g m g m g m
+7 d f0 f f d m g m -> d g m g m g m
+7 d f0 f f f d g m -> d g m g m g m
+7 d f0 f f f f d m -> d g m g m g m
+7 d f0 f f f f f d -> d g m g m g m
+7 d f0 f f f g f0 d -> d g m g m g m
+7 d f0 f f g f0 d m -> d g m g m g m
+7 d f0 f f g m f d -> d g m g m g m
+7 d f0 f g f0 d g m -> d g m g m g m
+7 d f0 f g m f d m -> d g m g m g m
+7 d f0 f g m f f d -> d g m g m g m
+7 d f0 f g m g f0 d -> d g m g m g m
+7 d f0 g f0 d m g m -> d g m g m g m
+7 d f0 g m f d g m -> d g m g m g m
+7 d f0 g m f f d m -> d g m g m g m
+7 d f0 g m f f f d -> d g m g m g m
+7 d f0 g m f g f0 d -> d g m g m g m
+7 d f0 g m g f0 d m -> d g m g m g m
+7 d f0 g m g m f d -> d g m g m g m
+7 d m f d g m g m -> d g m g m g m
+7 d m f f d m g m -> d g m g m g m
+7 d m f f f d g m -> d g m g m g m
+7 d m f f f f d m -> d g m g m g m
+7 d m f f f f f d -> d g m g m g m
+7 d m f f f g f0 d -> d g m g m g m
+7 d m f f g f0 d m -> d g m g m g m
+7 d m f f g f0 f d -> d g m g m g m
+7 d m f f g m f d -> d g m g m g m
+7 d m f g f0 d g m -> d g m g m g m
+7 d m f g f0 f d m -> d g m g m g m
+7 d m f g f0 f f d -> d g m g m g m
+7 d m f g f0 g f0 d -> d g m g m g m
+7 d m f g m f d m -> d g m g m g m
+7 d m f g m f f d -> d g m g m g m
+7 d m f g m g f0 d -> d g m g m g m
+7 d m g f0 d m g m -> d g m g m g m
+7 d m g f0 f d g m -> d g m g m g m
+7 d m g f0 f f d m -> d g m g m g m
+7 d m g f0 f f f d -> d g m g m g m
+7 d m g f0 f g f0 d -> d g m g m g m
+7 d m g f0 g f0 d m -> d g m g m g m
+7 d m g f0 g m f d -> d g m g m g m
+7 d m g m f d g m -> d g m g m g m
+7 d m g m f f d m -> d g m g m g m
+7 d m g m f f f d -> d g m g m g m
+7 d m g m f g f0 d -> d g m g m g m
+7 d m g m g f0 d m -> d g m g m g m
+7 d m g m g f0 f d -> d g m g m g m
+NOT DOMINATED: 0

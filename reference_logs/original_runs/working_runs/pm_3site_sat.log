@@ -1,0 +1,7 @@
+3-site: species 12, reactions 12, laws 3, flux modes 3
+3-site: rank 9, principal minors used 88 (0s)
+   restart 0: +0.0390
+   restart 1: +0.0390
+   restart 2: +0.0536
+   restart 3: +0.0560
+3-site, sat: min principal-minor-normalised det +0.03898 (stable sign)

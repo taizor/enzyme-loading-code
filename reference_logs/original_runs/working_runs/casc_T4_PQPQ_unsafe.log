@@ -1,0 +1,38 @@
+form 2*W*(W**2 - W*n0*n1*n2 - W*n0*n1 - W*n0*n2 - W*n0 - W*n1*n2*n3 - W*n1*n3 + W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n
+   NO MECHANISM FOUND (another value with the same core may have one)
+form W**2 - W*n0*n1*n2 - W*n0*n1 - W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - W*n1 + W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*
+   target [('KX', 2, 1), ('PX', 0, 1), ('PX', 2, 1), ('PX', 3, 1), ('X', 1, 1), ('X', 3, 1), ('u', 'E1')]
+   kinds ('F10m1', 'B0m2', 'B0m2', 'F100'), indices {('KX', 2, 1): 0, ('PX', 0, 1): 0, ('PX', 2, 1): 'top', ('PX', 3, 1): 'top', ('X', 1, 1): 0, ('X', 3, 1): 0}, coefficient = (1) * g
+   size (1, 2, 1, 1), W* = 10.3852: |support| 21696, target coef at 0.999 W* = -0.1117, LP margin 0.5000; weights != -1: {('KX', 2, 0): np.float64(0.5), ('PX', 0, 0): np.float64(-0.5), ('PX', 2, 0): np.float64(-0.0), ('PX', 3, 0): np.float64(0.5), ('X', 1, 0): np.float64(1.0), ('X', 3, 0): np.float64(1.0), ('u', 'E1'): np.float64(1.0)}
+   W = 0.999 W*: max loading 0.0963876, stable sign -1
+   W = 1.001 W*: max loading 0.096195, stable sign 1
+form W**2 - W*n0*n1*n2 - W*n1*n2*n3 - W*n1*n2 - W*n2*n3 - W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 - n1*n2 - n2 -
+   target [('PX', 0, 1), ('PX', 1, 1), ('PX', 2, 1), ('PX', 3, 1), ('X', 2, 1), ('X', 3, 1), ('u', 'E1')]
+   kinds ('F10m1', 'F10m1', 'F100', 'F100'), indices {('PX', 0, 1): 0, ('PX', 1, 1): 0, ('PX', 2, 1): 'top', ('PX', 3, 1): 'top', ('X', 2, 1): 0, ('X', 3, 1): 0}, coefficient = (1) * g
+   size (1, 1, 2, 1), W* = 9.42443: |support| 21660, target coef at 0.999 W* = -0.09273, LP margin 0.6667; weights != -1: {('PX', 0, 0): np.float64(-0.333), ('PX', 1, 0): np.float64(-0.333), ('PX', 2, 1): np.float64(0.333), ('PX', 3, 0): np.float64(0.333), ('X', 2, 0): np.float64(1.0), ('X', 3, 0): np.float64(1.0), ('u', 'E1'): np.float64(1.0)}
+   W = 0.999 W*: max loading 0.106213, stable sign -1
+   W = 1.001 W*: max loading 0.106001, stable sign 1
+form W**3 - W**2*n0*n1*n2 - W**2*n0*n2 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n2 + W**2*n3 + 3*W**2 - W*n0*n
+   target [('KX', 0, 1), ('KX', 1, 1), ('KX', 3, 1), ('PX', 2, 1), ('PX', 3, 1), ('X', 0, 1), ('X', 2, 1)]
+   kinds ('Bm1m2', 'B0m2', 'F100', 'B0m2'), indices {('KX', 0, 1): 'top', ('KX', 1, 1): 0, ('KX', 3, 1): 0, ('PX', 2, 1): 'top', ('PX', 3, 1): 'top', ('X', 0, 1): 0, ('X', 2, 1): 0}, coefficient = (1) * g
+   size (2, 1, 2, 1), W* = 13.9822: |support| 60988, target coef at 0.999 W* = -3.125, LP margin 0.6667; weights != -1: {('KX', 0, 1): np.float64(0.333), ('KX', 1, 0): np.float64(0.333), ('KX', 3, 0): np.float64(0.333), ('PX', 2, 1): np.float64(0.333), ('PX', 3, 0): np.float64(-0.333), ('X', 0, 0): np.float64(1.0), ('X', 2, 0): np.float64(1.0)}
+   W = 0.999 W*: max loading 0.0715912, stable sign -1
+   W = 1.001 W*: max loading 0.0714482, stable sign 1
+form W**3 - W**2*n0*n1*n2 - W**2*n0*n1 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n1*n3 - W**2*n1 + W**2*n2 + W*
+   target [('KX', 0, 1), ('KX', 2, 1), ('KX', 3, 1), ('PX', 2, 1), ('PX', 3, 1), ('X', 0, 1), ('X', 1, 1)]
+   kinds ('Bm1m2', 'F10m1', 'B0m2', 'B0m2'), indices {('KX', 0, 1): 'top', ('KX', 2, 1): 0, ('KX', 3, 1): 0, ('PX', 2, 1): 'top', ('PX', 3, 1): 'top', ('X', 0, 1): 0, ('X', 1, 1): 0}, coefficient = (1) * g
+   size (2, 2, 1, 1), W* = 14.6894: |support| 61242, target coef at 0.999 W* = -3.54, LP margin 0.5000; weights != -1: {('KX', 0, 1): np.float64(0.5), ('KX', 2, 0): np.float64(0.5), ('KX', 3, 0): np.float64(-0.0), ('PX', 2, 0): np.float64(-0.0), ('PX', 3, 0): np.float64(-0.5), ('X', 0, 0): np.float64(1.0), ('X', 1, 0): np.float64(1.0)}
+   W = 0.999 W*: max loading 0.0681443, stable sign -1
+   W = 1.001 W*: max loading 0.0680081, stable sign 1
+form W**3 - W**2*n0*n1*n2 - W**2*n0*n1 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n3 - W**2*n2*n3 + W**2*n2 + 3*W**2 - 2*W
+   target [('KX', 0, 1), ('KX', 2, 1), ('PX', 1, 1), ('PX', 2, 1), ('PX', 3, 1), ('X', 0, 1), ('X', 3, 1)]
+   kinds ('Bm1m2', 'F10m1', 'B0m2', 'F10m1'), indices {('KX', 0, 1): 'top', ('KX', 2, 1): 0, ('PX', 1, 1): 0, ('PX', 2, 1): 'top', ('PX', 3, 1): 0, ('X', 0, 1): 0, ('X', 3, 1): 'N'}, coefficient = (1) * g
+   size (1, 2, 2, 5), W* = 43.6015: |support| 532660, target coef at 0.999 W* = -85.8, LP margin 0.4000; weights != -1: {('KX', 0, 0): np.float64(0.6), ('KX', 2, 0): np.float64(-0.2), ('PX', 1, 0): np.float64(0.2), ('PX', 2, 1): np.float64(-0.6), ('PX', 3, 0): np.float64(0.6), ('X', 0, 0): np.float64(1.0), ('X', 3, 5): np.float64(1.0)}
+   W = 0.999 W*: max loading 0.022958, stable sign -1
+   W = 1.001 W*: max loading 0.0229121, stable sign 1
+form (W + 1)*(W**2 - W*n0*n1*n2 - W*n0*n1 - W*n0*n2 - W*n0 - W*n1*n2*n3 - W*n1*n3 + W*n2 - W*n3 + 2*W + n0*n1*n2*n3
+   target [('KX', 0, 1), ('KX', 1, 1), ('KX', 2, 1), ('PX', 2, 1), ('PX', 3, 1), ('X', 0, 1), ('X', 3, 1)]
+   kinds ('F10m1', 'B0m2', 'B0m2', 'F100'), indices {('KX', 0, 1): 0, ('KX', 1, 1): 0, ('KX', 2, 1): 0, ('PX', 2, 1): 'top', ('PX', 3, 1): 'top', ('X', 0, 1): 0, ('X', 3, 1): 0}, coefficient = (1) * g
+   size (1, 1, 1, 1), W* = 4.44949: |support| 8944, target coef at 0.999 W* = -0.1186, LP margin 0.5000; weights != -1: {('KX', 0, 0): np.float64(0.5), ('KX', 1, 0): np.float64(0.5), ('KX', 2, 0): np.float64(-0.0), ('PX', 2, 0): np.float64(-0.5), ('PX', 3, 0): np.float64(0.5), ('X', 0, 0): np.float64(1.0), ('X', 3, 0): np.float64(1.0)}
+   W = 0.999 W*: max loading 0.22497, stable sign -1
+   W = 1.001 W*: max loading 0.22452, stable sign 1

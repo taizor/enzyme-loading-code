@@ -1,0 +1,5 @@
+MAPK: species 22, reactions 20, laws 7, flux modes 5
+   restart 0: -0.0476
+   restart 1: -0.0476
+   restart 2: -0.0476
+MAPK, generic states with all enzyme loadings <= 1.1: min pm-normalised det -0.04762

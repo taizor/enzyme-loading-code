@@ -1,0 +1,65 @@
+no-auto net   1: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = +0.0000
+no-auto net   2: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net   3: Sp=3 R=4 k=2  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net   4: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net   5: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net   6: Sp=4 R=4 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net   7: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net   8: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net   9: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  10: Sp=3 R=4 k=2  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  11: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  12: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = +0.0000
+no-auto net  13: Sp=3 R=5 k=3  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  14: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  15: Sp=3 R=5 k=3  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  16: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  17: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  18: Sp=4 R=4 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  19: Sp=3 R=4 k=2  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  20: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  21: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  22: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  23: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  24: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = +0.0000
+no-auto net  25: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  26: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  27: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  28: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  29: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  30: Sp=3 R=4 k=2  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  31: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  32: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = +0.0000
+no-auto net  33: Sp=3 R=4 k=2  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  34: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  35: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  36: Sp=5 R=5 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  37: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  38: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+/home/claude/atlas/adversarial.py:19: RuntimeWarning: overflow encountered in square
+  d = 0.5 * ((crn.nu_p + crn.nu_m) * (J ** 2 / a)[None, :]).sum(1)   # full observation demand
+/home/claude/atlas/stability.py:37: RuntimeWarning: invalid value encountered in scalar divide
+  return float(np.max(np.linalg.eigvals(A).real)) / np.abs(A).max()
+no-auto net  39: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  40: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  41: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  42: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  43: Sp=4 R=4 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  44: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  45: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  46: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  47: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  48: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  49: Sp=4 R=4 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  50: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  51: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  52: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  53: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  54: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  55: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  56: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  57: Sp=4 R=4 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  58: Sp=3 R=3 k=1  max over fluxes of max Re(J*) (scaled) = -0.0000
+no-auto net  59: Sp=4 R=6 k=3  max over fluxes of max Re(J*) (scaled) = +0.0000
+no-auto net  60: Sp=4 R=5 k=2  max over fluxes of max Re(J*) (scaled) = -0.0000
+FINAL non-autocatalytic: 0/60 networks admit an unstable saturating state; max scaled growth rate +0.0000

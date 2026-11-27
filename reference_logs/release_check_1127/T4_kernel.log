@@ -1,0 +1,6 @@
+$ python3 nsite_general_check.py 6
+n=2: kernel residual max 3.3e-16; sign((-1)^r e_r) = sign(-det Mt) in 60/60; loading<=1/(n-1) stable sign 60/60; max position spread 0.9880 (< n-1 = 1)
+n=3: kernel residual max 3.0e-16; sign((-1)^r e_r) = sign(-det Mt) in 60/60; loading<=1/(n-1) stable sign 60/60; max position spread 1.8069 (< n-1 = 2)
+n=4: kernel residual max 4.0e-16; sign((-1)^r e_r) = sign(-det Mt) in 60/60; loading<=1/(n-1) stable sign 60/60; max position spread 2.7229 (< n-1 = 3)
+n=5: kernel residual max 3.8e-16; sign((-1)^r e_r) = sign(-det Mt) in 60/60; loading<=1/(n-1) stable sign 60/60; max position spread 3.7929 (< n-1 = 4)
+n=6: kernel residual max 3.8e-16; sign((-1)^r e_r) = sign(-det Mt) in 60/60; loading<=1/(n-1) stable sign 60/60; max position spread 3.8555 (< n-1 = 5)

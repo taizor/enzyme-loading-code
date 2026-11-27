@@ -1,0 +1,7 @@
+== one phosphatase on four tiers
+H1: coef(T) / expected = 1; w(T) = 10; competitors with weight >= w(T): 0
+H2: coef(T) / expected = 1; w(T) = 10; competitors with weight >= w(T): 0
+H4: coef(T) / expected = 1; w(T) = 10; competitors with weight >= w(T): 0
+H5: coef(T) / expected = 1; w(T) = 3; competitors with weight >= w(T): 0
+H6: coef(T) / expected = 1; w(T) = 4; competitors with weight >= w(T): 0
+Q3: coef(T) / expected = 1; w(T) = 8; competitors with weight >= w(T): 0

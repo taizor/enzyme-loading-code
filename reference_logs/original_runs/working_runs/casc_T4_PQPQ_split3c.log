@@ -1,0 +1,1 @@
+2 [n0>=n1: [n1>=n2: core 0 | core 3] | core 0] W**2 - W*n0*n1*n2 + W*n0*n1 - W*n0*n2 + W*n0 + W*n1*n2*n3 - W*n1*n2 - W*n1*n3 + 

@@ -1,0 +1,42 @@
+quadratic 0: C >= 0 coefficientwise: True
+quadratic 1: C >= 0 coefficientwise: True
+quadratic 2: C >= 0 coefficientwise: True
+T = 4: 37930 values; candidates: 1 linear, 3 quadratic
+{'single': 37915, None: 9, 'factorwise': 6} (6s)
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 + W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n1*n3 - 2*W**2*n1 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n1*n3 - 3*W*n0*n1 + W*n0*n3 + 2*W*n0 - 2*W*n1*n2*n3 - 2*
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n2*n3 - W**2*n0*n2 + W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n2*n3 - 2*W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n2*n3 - 3*W*n0*n2 + W*n0*n3 + 2*W*n0 - 2*W*n1*n2*n3 - 2*
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n1*n2*n3 - W**2*n1*n2 + W**2*n1 - W**2*n2*n3 - 2*W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n2*n3 - 2*W*n0*n2 - 2*W*n1*n2*n3 - 3*W*n1*n2 + W*n1*n3 +
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n1*n3 - 2*W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n1*n3 - 2*W*n0*n1 - 2*W*n1*n2*n3 - 3*W*n1*n2 - 3*W*n1*n3
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 + W**2*n1 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n1*n3 - 3*W*n0*n1 - 2*W*n0*n2*n3 - 2*W*n0*n2 - 3*W*n0*n3
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 + W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n1*n3 - 2*W*n0*n1 - 2*W*n0*n2*n3 - 3*W*n0*n2 - 3*W*n0*n3
+  OPEN: -(W + 1)*(-W**3 + W**2*n0*n1*n2*n3 + W**2*n0*n1*n2 + W**2*n0*n1*n3 + W**2*n0*n1 + W**2*n0*n2*n3 + W**2*n0*n2 + W**2*n0*n3 + 2*W**2*n0 - W**2*n3 - 3*W**2 + W*n0*n1*n3 + W*n0*n1 + W*n0*n2*n3 + W*n0*n2 + 3*W*n0*n3 + 4*W*n0 - 2*W*n3 - 3*W + 2*n0*n3 + 2*n
+  OPEN: -(W + 1)*(-W**3 + W**2*n0*n1*n2*n3 + W**2*n0*n1*n2 + W**2*n0*n1*n3 + W**2*n0*n1 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1*n3 + 2*W**2*n1 - W**2*n3 - 3*W**2 + W*n0*n1*n3 + W*n0*n1 + W*n1*n2*n3 + W*n1*n2 + 3*W*n1*n3 + 4*W*n1 - 2*W*n3 - 3*W + 2*n1*n3 + 2*n
+  OPEN: -(W + 1)*(-W**3 + W**2*n0*n1*n2*n3 + W**2*n0*n1*n2 + W**2*n0*n2*n3 + W**2*n0*n2 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n2*n3 + 2*W**2*n2 - W**2*n3 - 3*W**2 + W*n0*n2*n3 + W*n0*n2 + W*n1*n2*n3 + W*n1*n2 + 3*W*n2*n3 + 4*W*n2 - 2*W*n3 - 3*W + 2*n2*n3 + 2*n
+quadratic 0: C >= 0 coefficientwise: True
+quadratic 1: C >= 0 coefficientwise: True
+T = 4: 26507 values; candidates: 2 linear, 2 quadratic
+{'single': 26488, None: 10, 'factorwise': 9} (3s)
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n2*n3 - W**2*n0*n2 + W**2*n0 - 2*W**2*n1*n2*n3 - 2*W**2*n1*n2 - W**2*n2*n3 - 2*W**2*n2 + W**2*n3 + 3*W**2 - 3*W*n0*n1*n2*n3 - 3*W*n0*n1*n2 - 2*W*n0*n2*n3 - 3*W*n0*n2 + W*n0*n3 + 2*W*n0 - 4*W*n1*n2*n3 
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1*n3 + W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - 3*W*n0*n1*n2*n3 - 3*W*n0*n1*n2 - 3*W*n0*n1*n
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1*n3 + W**2*n1 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 3*W*n0*n1*n3 - 3*W*n0
+  OPEN: W**3 - W**2*n0*n1*n2 - W**2*n0*n1 - W**2*n0*n2 - 2*W**2*n0 + W**2*n1*n2 + W**2*n1 + 3*W**2 - 2*W*n0*n1*n2 - 3*W*n0*n1 - W*n0*n2 - 4*W*n0 + W*n1*n2 + 2*W*n1 + 3*W - 2*n0*n1 - 2*n0 + n1 + 1
+  OPEN: W**3 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 + W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n2*n3 - 3*W*n0*n2 - 3*W*n0*n3 - 4*W*n0 + W*n2*n3 + 2*W*n2 + 2*W*n3 + 3*W - 2*n0*n2*n3 - 2*n0*n2 - 2*n0*n3 - 2*n0 + n2*n3 + n2 + n3 + 1
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1*n3 + W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - 3*W*n0*n1*n2*n3 - 3*W*n0*n1*n2 - 3*W*n0*n1*n3 - 3*W*n0*n1 - W*n0*n2 - W*n0*n3 - 2*W*n0 +
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n1*n3 + W**2*n1 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 3*W*n0*n1*n3 - 3*W*n0*n1 - W*n0*n3 - 2*W*n0 + W*n1*n2*n3 + W*n1*n
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0 + W**2*n1*n2*n3 + W**2*n1*n2 + W**2*n2 + W**2*n3 + 3*W**2 - 3*W*n0*n1*n2*n3 - 3*W*n0*n1*n2 - 2*W*n0*n2*n3 - 3*W*n0*n2 - W*n0*n3 - 2*W*n0 + 2*W*n1*n2*n3 + 2*W*n1*n2 + W*n2*
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n3 - W**2*n0*n2*n3 - W**2*n0*n3 - W**2*n0 + W**2*n1*n2*n3 + W**2*n1*n3 + W**2*n2 + W**2*n3 + 3*W**2 - 3*W*n0*n1*n2*n3 - 3*W*n0*n1*n3 - 2*W*n0*n2*n3 - W*n0*n2 - 3*W*n0*n3 - 2*W*n0 + 2*W*n1*n2*n3 + 2*W*n1*n3 + W*n2*
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n3 - W**2*n0*n2*n3 - W**2*n0*n3 - W**2*n0 + W**2*n1*n2*n3 + W**2*n1*n3 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 3*W*n0*n1*n3 - W*n0*n2*n3 - 3*W*n0*n3 - 2*W*n0 + W*n1*n2*n3 + 2*W*n1*n3 + 2*W*n3 + 3*W - 2*n0*n1*n3 - 2
+quadratic 0: C >= 0 coefficientwise: True
+quadratic 1: C >= 0 coefficientwise: True
+T = 4: 23742 values; candidates: 1 linear, 2 quadratic
+{'single': 23729, None: 11, 'factorwise': 2} (3s)
+  OPEN: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n2*n3 - W*n0*n2 + W*n0 - W*n1*n2*n3 - W*n1*n2 + W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n2 + n0*n3 + n0 - n1*n2*n3 - n1*n2 + n3 + 1
+  OPEN: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n2*n3 - W*n0*n2 - W*n1*n2*n3 - W*n1*n2 + W*n1 + W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n2 - n0*n2*n3 - n0*n2 + n1*n3 + n1 + n3 + 1
+  OPEN: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n2*n3 - W*n0*n2 - W*n1*n2*n3 - W*n1*n2 + W*n3 + 2*W - n0*n2*n3 - n0*n2 + n3 + 1
+  OPEN: W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n2*n3 - W*n0*n2 - W*n1*n2*n3 - W*n1*n2 + W*n3 + 2*W - n1*n2*n3 - n1*n2 + n3 + 1
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n2*n3 - W**2*n0*n2 + W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 + W**2*n1 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 + W*n0*n1 - W*n0*n2*n3 - W*n0*n2 + W*n0*n3 + 2*W*n0 - W*n1*n2*n3 - W*n1*n2 + W*n
+  OPEN: -(W + 1)*(-W**2 + W*n0*n1*n2*n3 + W*n0*n1*n2 + W*n0*n2*n3 + W*n0*n2 - W*n0 + W*n1*n2*n3 + W*n1*n2 - W*n3 - 2*W - n0*n3 - n0 - n3 - 1)
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 + W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n1*n3 - 2*W**2*n1 - W**2*n2*n3 - W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n1*n3 - 3*W*n0*n1 - W*n0*n2*n3 - 
+  OPEN: -(W + 1)*(-W**2 + W*n0*n1*n2*n3 + W*n0*n1*n2 + W*n0*n2*n3 + W*n0*n2 + W*n1*n2*n3 + W*n1*n2 - W*n1 - W*n3 - 2*W - n1*n3 - n1 - n3 - 1)
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n1*n2*n3 - W**2*n1*n2 + W**2*n3 + 3*W**2 - W*n0*n2*n3 - W*n0*n2 - W*n1*n2*n3 - W*n1*n2 + 2*W*n3 + 3*W + n3 + 1
+  OPEN: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 + W**2*n1 - W**2*n2*n3 - W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - 2*W*n0*n1*n2 - 2*W*n0*n1*n3 - 3*W*n0*n1 - W*n0*n2*n3 - 

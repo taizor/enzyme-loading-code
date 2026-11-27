@@ -1,0 +1,6 @@
+ns = [1, 1, 1, 1]: W* ~ 13.00000; critical vertex value -2*W*(W + n2 + 1)*(-W + n0*n1*n2*n3 + n0*n1*n2 + n0*n1*n3 + n0*n1 + 2*n1*n2*n3 + 2*n1*n2 + 2*n1*n3 + 2*n1 + n2*n3 + n2 - 1)
+ns = [2, 1, 1, 1]: W* ~ 18.79791; critical vertex value W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - W*n0*n2*n3 - W*n0*n2 - W*n0*n3 - 2*W*n0 - W*n2*n3 - W*n2 + 2*W - n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 - n0*n1 - n0*n3 - 2*n0 - n2*n3 - n2 + 1
+ns = [1, 2, 1, 1]: W* ~ 24.73045; critical vertex value -2*W*(W + 1)*(-W + n0*n1*n2*n3 + n0*n1*n2 + n0*n1*n3 + n0*n1 + 2*n1*n2*n3 + 2*n1*n2 + 2*n1*n3 + 2*n1 + n2*n3 + n2 - 1)
+ns = [1, 1, 2, 1]: W* ~ 20.75000; critical vertex value -(W + 1)*(W + n1 + 1)*(-W + n0*n1*n2*n3 + n0*n1*n2 + n0*n2*n3 + n0*n2 + 2*n1*n2*n3 + 2*n1*n2 + n2*n3 + 2*n2 - 1)
+ns = [1, 1, 1, 2]: W* ~ 20.48317; critical vertex value 0
+ns = [4, 1, 1, 1]: W* ~ 36.33981; critical vertex value -(W + 1)*(W + n2 + 1)*(-W**2 + W*n0*n1*n2*n3 + W*n0*n1*n2 + W*n0*n1*n3 + W*n0*n1 + W*n0*n2*n3 + W*n0*n2 + W*n0*n3 + 2*W*n0 + W*n2*n3 + W*n2 - 2*W + n0*n3 + 2*n0 + n2*n3 + n2 - 1)

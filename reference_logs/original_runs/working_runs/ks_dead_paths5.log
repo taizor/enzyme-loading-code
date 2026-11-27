@@ -1,0 +1,4 @@
+  path L4 3:K6 2:17 1:17 start:h: ('lin', 0) (7.2 s)
+  path L4 3:K3 2:8 1:17 start:h: ('lin', 0) (7.5 s)
+  path L4 3:K3 2:P1 1:8 start:h: ('lin', 0) (7.2 s)
+  path L4 3:K3 2:P1 1:P1 start:l: ('lin', 0) (58.6 s)

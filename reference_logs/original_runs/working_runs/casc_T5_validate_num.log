@@ -1,0 +1,5 @@
+trial 0: det-side 52871.8095839, formula-side 52871.8095839, rel. diff 2.9e-17
+trial 1: det-side 260765.168705, formula-side 260765.168705, rel. diff 1.1e-18
+casc_T5_PPPPP.pkl sizes [1, 1, 1, 1, 1]: worst relative difference 2.9e-17
+trial 0: det-side 6090976.62945, formula-side 6090976.62945, rel. diff 1.3e-17
+casc_T5_PPPPP.pkl sizes [2, 1, 1, 1, 2]: worst relative difference 1.3e-17

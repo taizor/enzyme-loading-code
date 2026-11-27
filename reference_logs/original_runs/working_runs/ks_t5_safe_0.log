@@ -1,0 +1,6 @@
+left 7860 (this part 3930), right 683 (0s)
+   left 0/3930: 0 values, open 0 (0s)
+   left 1000/3930: 122319 values, open 0 (119s)
+   left 2000/3930: 223724 values, open 0 (244s)
+   left 3000/3930: 313295 values, open 27 (450s)
+T = 5 every tier, part 0/2: 391325 distinct values, 39 not certified (567s)

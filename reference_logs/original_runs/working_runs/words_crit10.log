@@ -1,0 +1,145 @@
+T = 10: 143 words, 18 not dominated coefficientwise
+  d m g m g m g m g m unique max at (5, 1, 4, 3, 1, 2, 3, 2, 3, 2)
+  f d g m g m g m g m unique max at (3, 3, 4, 5, 1, 1, 5, 5, 2, 2)
+  f f d m g m g m g m unique max at (1, 1, 4, 2, 2, 3, 1, 3, 3, 2)
+  f g f0 d g m g m g m unique max at (1, 3, 9, 12, 9, 2, 2, 2, 2, 4)
+  f g m f d m g m g m unique max at (1, 1, 3, 2, 5, 3, 5, 4, 5, 1)
+  f g m g f0 d g m g m unique max at (1, 1, 4, 5, 4, 5, 3, 2, 3, 2)
+  f g m g m f d m g m unique max at (1, 1, 4, 2, 1, 1, 5, 3, 1, 2)
+  f g m g m g f0 d g m unique max at (1, 1, 3, 1, 1, 2, 4, 5, 4, 3)
+  f g m g m g m f d m unique max at (1, 1, 3, 1, 3, 1, 3, 3, 5, 1)
+  f g m g m g m g f0 d unique max at (1, 1, 4, 5, 3, 3, 3, 5, 2, 5)
+  g f0 d m g m g m g m unique max at (5, 2, 5, 2, 4, 4, 4, 2, 4, 1)
+  g m f d g m g m g m unique max at (5, 3, 2, 5, 2, 3, 4, 3, 1, 1)
+  g m g f0 d m g m g m unique max at (4, 2, 5, 2, 5, 3, 1, 3, 1, 2)
+  g m g m f d g m g m unique max at (5, 1, 1, 3, 2, 5, 4, 3, 3, 3)
+  g m g m g f0 d m g m unique max at (4, 2, 4, 2, 4, 1, 5, 4, 3, 4)
+  g m g m g m f d g m unique max at (5, 2, 3, 2, 4, 4, 5, 5, 5, 5)
+  g m g m g m g f0 d m unique max at (3, 1, 1, 3, 3, 2, 2, 1, 5, 3)
+  g m g m g m g m f d unique max at (4, 2, 5, 1, 5, 4, 2, 4, 3, 5)
+  dominated: f f f d g m g m g m <= f g f0 d g m g m g m
+  dominated: f f f f d m g m g m <= f f g f0 d m g m g m
+  dominated: f f f f f d g m g m <= f f f g f0 d g m g m
+  dominated: f f f f f f d m g m <= f f f f g f0 d m g m
+  dominated: f f f f f f f d g m <= f f f f f g f0 d g m
+  dominated: f f f f f f f f d m <= f f f f f f g f0 d m
+  dominated: f f f f f f f f f d <= f f f f f f f g f0 d
+  dominated: f f f f f f f g f0 d <= f f f f f f g m f d
+  dominated: f f f f f f g f0 d m <= f f f f f g m f d m
+  dominated: f f f f f f g m f d <= f f f f f g m g f0 d
+  dominated: f f f f f g f0 d g m <= f f f f g m f d g m
+  dominated: f f f f f g m f d m <= f f f f g m g f0 d m
+  dominated: f f f f f g m f f d <= f f f f f g m g f0 d
+  dominated: f f f f f g m g f0 d <= f f f f g m g m f d
+  dominated: f f f f g f0 d m g m <= f f f g m f d m g m
+  dominated: f f f f g m f d g m <= f f f g m g f0 d g m
+  dominated: f f f f g m f f d m <= f f f f g m g f0 d m
+  dominated: f f f f g m f f f d <= f f f f g m f g f0 d
+  dominated: f f f f g m f g f0 d <= f f f f g m g m f d
+  dominated: f f f f g m g f0 d m <= f f f g m g m f d m
+  dominated: f f f f g m g m f d <= f f f g m g m g f0 d
+  dominated: f f f g f0 d g m g m <= f f g m f d g m g m
+  dominated: f f f g m f d m g m <= f f g m g f0 d m g m
+  dominated: f f f g m f f d g m <= f f f g m g f0 d g m
+  dominated: f f f g m f f f d m <= f f f g m f g f0 d m
+  dominated: f f f g m f f f f d <= f f f g m f f g f0 d
+  dominated: f f f g m f f g f0 d <= f f f g m f g m f d
+  dominated: f f f g m f g f0 d m <= f f f g m g m f d m
+  dominated: f f f g m f g m f d <= f f f g m g m g f0 d
+  dominated: f f f g m g f0 d g m <= f f g m g m f d g m
+  dominated: f f f g m g m f d m <= f f g m g m g f0 d m
+  dominated: f f f g m g m f f d <= f f f g m g m g f0 d
+  dominated: f f f g m g m g f0 d <= f f g m g m g m f d
+  dominated: f f g f0 d m g m g m <= f g m f d m g m g m
+  dominated: f f g m f d g m g m <= f g m g f0 d g m g m
+  dominated: f f g m f f d m g m <= f f g m g f0 d m g m
+  dominated: f f g m f f f d g m <= f f g m f g f0 d g m
+  dominated: f f g m f f f f d m <= f f g m f f g f0 d m
+  dominated: f f g m f f f f f d <= f f g m f f f g f0 d
+  dominated: f f g m f f f g f0 d <= f f g m f f g m f d
+  dominated: f f g m f f g f0 d m <= f f g m f g m f d m
+  dominated: f f g m f f g m f d <= f f g m f g m g f0 d
+  dominated: f f g m f g f0 d g m <= f f g m g m f d g m
+  dominated: f f g m f g m f d m <= f f g m g m g f0 d m
+  dominated: f f g m f g m f f d <= f f g m f g m g f0 d
+  dominated: f f g m f g m g f0 d <= f f g m g m g m f d
+  dominated: f f g m g f0 d m g m <= f g m g m f d m g m
+  dominated: f f g m g m f d g m <= f g m g m g f0 d g m
+  dominated: f f g m g m f f d m <= f f g m g m g f0 d m
+  dominated: f f g m g m f f f d <= f f g m g m f g f0 d
+  dominated: f f g m g m f g f0 d <= f f g m g m g m f d
+  dominated: f f g m g m g f0 d m <= f g m g m g m f d m
+  dominated: f f g m g m g m f d <= f g m g m g m g f0 d
+  dominated: f g m f f d g m g m <= f g m g f0 d g m g m
+  dominated: f g m f f f d m g m <= f g m f g f0 d m g m
+  dominated: f g m f f f f d g m <= f g m f f g f0 d g m
+  dominated: f g m f f f f f d m <= f g m f f f g f0 d m
+  dominated: f g m f f f f f f d <= f g m f f f f g f0 d
+  dominated: f g m f f f f g f0 d <= f g m f f f g m f d
+  dominated: f g m f f f g f0 d m <= f g m f f g m f d m
+  dominated: f g m f f f g m f d <= f g m f f g m g f0 d
+  dominated: f g m f f g f0 d g m <= f g m f g m f d g m
+  dominated: f g m f f g m f d m <= f g m f g m g f0 d m
+  dominated: f g m f f g m f f d <= f g m f f g m g f0 d
+  dominated: f g m f f g m g f0 d <= f g m f g m g m f d
+  dominated: f g m f g f0 d m g m <= f g m g m f d m g m
+  dominated: f g m f g m f d g m <= f g m g m g f0 d g m
+  dominated: f g m f g m f f d m <= f g m f g m g f0 d m
+  dominated: f g m f g m f f f d <= f g m f g m f g f0 d
+  dominated: f g m f g m f g f0 d <= f g m f g m g m f d
+  dominated: f g m f g m g f0 d m <= f g m g m g m f d m
+  dominated: f g m f g m g m f d <= f g m g m g m g f0 d
+  dominated: f g m g m f f d g m <= f g m g m g f0 d g m
+  dominated: f g m g m f f f d m <= f g m g m f g f0 d m
+  dominated: f g m g m f f f f d <= f g m g m f f g f0 d
+  dominated: f g m g m f f g f0 d <= f g m g m f g m f d
+  dominated: f g m g m f g f0 d m <= f g m g m g m f d m
+  dominated: f g m g m f g m f d <= f g m g m g m g f0 d
+  dominated: f g m g m g m f f d <= f g m g m g m g f0 d
+  dominated: g m f f d m g m g m <= g m g f0 d m g m g m
+  dominated: g m f f f d g m g m <= g m f g f0 d g m g m
+  dominated: g m f f f f d m g m <= g m f f g f0 d m g m
+  dominated: g m f f f f f d g m <= g m f f f g f0 d g m
+  dominated: g m f f f f f f d m <= g m f f f f g f0 d m
+  dominated: g m f f f f f f f d <= g m f f f f f g f0 d
+  dominated: g m f f f f f g f0 d <= g m f f f f g m f d
+  dominated: g m f f f f g f0 d m <= g m f f f g m f d m
+  dominated: g m f f f f g m f d <= g m f f f g m g f0 d
+  dominated: g m f f f g f0 d g m <= g m f f g m f d g m
+  dominated: g m f f f g m f d m <= g m f f g m g f0 d m
+  dominated: g m f f f g m f f d <= g m f f f g m g f0 d
+  dominated: g m f f f g m g f0 d <= g m f f g m g m f d
+  dominated: g m f f g f0 d m g m <= g m f g m f d m g m
+  dominated: g m f f g m f d g m <= g m f g m g f0 d g m
+  dominated: g m f f g m f f d m <= g m f f g m g f0 d m
+  dominated: g m f f g m f f f d <= g m f f g m f g f0 d
+  dominated: g m f f g m f g f0 d <= g m f f g m g m f d
+  dominated: g m f f g m g f0 d m <= g m f g m g m f d m
+  dominated: g m f f g m g m f d <= g m f g m g m g f0 d
+  dominated: g m f g f0 d g m g m <= g m g m f d g m g m
+  dominated: g m f g m f d m g m <= g m g m g f0 d m g m
+  dominated: g m f g m f f d g m <= g m f g m g f0 d g m
+  dominated: g m f g m f f f d m <= g m f g m f g f0 d m
+  dominated: g m f g m f f f f d <= g m f g m f f g f0 d
+  dominated: g m f g m f f g f0 d <= g m f g m f g m f d
+  dominated: g m f g m f g f0 d m <= g m f g m g m f d m
+  dominated: g m f g m f g m f d <= g m f g m g m g f0 d
+  dominated: g m f g m g f0 d g m <= g m g m g m f d g m
+  dominated: g m f g m g m f d m <= g m g m g m g f0 d m
+  dominated: g m f g m g m f f d <= g m f g m g m g f0 d
+  dominated: g m f g m g m g f0 d <= g m g m g m g m f d
+  dominated: g m g m f f d m g m <= g m g m g f0 d m g m
+  dominated: g m g m f f f d g m <= g m g m f g f0 d g m
+  dominated: g m g m f f f f d m <= g m g m f f g f0 d m
+  dominated: g m g m f f f f f d <= g m g m f f f g f0 d
+  dominated: g m g m f f f g f0 d <= g m g m f f g m f d
+  dominated: g m g m f f g f0 d m <= g m g m f g m f d m
+  dominated: g m g m f f g m f d <= g m g m f g m g f0 d
+  dominated: g m g m f g f0 d g m <= g m g m g m f d g m
+  dominated: g m g m f g m f d m <= g m g m g m g f0 d m
+  dominated: g m g m f g m f f d <= g m g m f g m g f0 d
+  dominated: g m g m f g m g f0 d <= g m g m g m g m f d
+  dominated: g m g m g m f f d m <= g m g m g m g f0 d m
+  dominated: g m g m g m f f f d <= g m g m g m f g f0 d
+  dominated: g m g m g m f g f0 d <= g m g m g m g m f d
+critical: 18

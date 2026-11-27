@@ -1,0 +1,15 @@
+T = 3: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2192
+T = 4: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2367
+T = 5: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2534
+T = 6: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2574
+T = 7: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2664
+T = 8: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2682
+T = 9: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2718
+T = 10: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2732
+T = 12: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2799
+FAIL [8, 6, 4, 15, 31, 1, 31, 7, 4, 6, 6, 6, 5, 5] (-1, 1) 4
+T = 14: 3000 sizes, dead side exact at W = max K: failures 1, tight (equality) 2816
+T = 16: 3000 sizes, dead side exact at W = max K: failures 0, tight (equality) 2829
+FAIL [8, 6, 4, 15, 31, 1, 31, 7, 4, 6, 6, 6, 5, 5, 8, 8, 4, 3, 7, 8] (-1, 1) 4
+FAIL [5, 22, 3, 7, 1, 19, 8, 38, 3, 13, 40, 1, 40, 5, 30, 8, 39, 7, 5, 5] (-1, 1) 10
+T = 20: 3000 sizes, dead side exact at W = max K: failures 2, tight (equality) 2879

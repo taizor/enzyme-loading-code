@@ -1,0 +1,13 @@
+d g m g m g m              competitors   191  min gap 1  bad 0
+f d m g m g m              competitors   127  min gap 1  bad 0
+f f d g m g m              competitors    95  min gap 1  bad 0
+f g f0 d m g m             competitors    95  min gap 1  bad 0
+f g m f d g m              competitors    95  min gap 1  bad 0
+f g m g f0 d m             competitors    95  min gap 1  bad 0
+f g m g m f d              competitors    95  min gap 1  bad 0
+g f0 d g m g m             competitors   127  min gap 1  bad 0
+g m f d m g m              competitors   127  min gap 1  bad 0
+g m g f0 d g m             competitors   127  min gap 1  bad 0
+g m g m f d m              competitors   127  min gap 1  bad 0
+g m g m g f0 d             competitors   127  min gap 1  bad 0
+TOTAL BAD 0 | det-test mismatches 0

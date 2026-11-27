@@ -1,0 +1,9 @@
+  signs (1, 1, 1): 455436 monomials, 0 negative
+  signs (1, 1, -1): 459000 monomials, 0 negative
+  signs (1, -1, 1): 459000 monomials, 0 negative
+  signs (1, -1, -1): 459000 monomials, 0 negative
+  signs (-1, 1, 1): 459000 monomials, 0 negative
+  signs (-1, 1, -1): 459000 monomials, 0 negative
+  signs (-1, -1, 1): 459000 monomials, 0 negative
+  signs (-1, -1, -1): 455436 monomials, 0 negative
+3-site futile cycle, condition=loading: core-det terms 6528; POSITIVE for every flux-sign pattern (120s)

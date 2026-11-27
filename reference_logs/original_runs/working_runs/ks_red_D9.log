@@ -1,0 +1,30 @@
+  slow 6s degW=4 L4 7:K6 6:26 5:G 4:P1 3:P1 2:P1 1:H
+  slow 8s degW=4 L4 7:K6 6:G 5:P1 4:P1 3:P1 2:H 1:26
+  slow 10s degW=4 L4 7:K3 6:P1 5:P1 4:P1 3:H 2:26 1:26
+  slow 9s degW=4 L4 7:K3 6:P1 5:P1 4:P1 3:H 2:G 1:H
+  slow 6s degW=4 L4 7:K3 6:P1 5:P1 4:H 3:G 2:P1 1:H
+  slow 6s degW=4 L4 7:K3 6:P1 5:H 4:G 3:P1 2:P1 1:H
+  slow 7s degW=4 L4 7:K3 6:H 5:G 4:P1 3:P1 2:P1 1:H
+  slow 6s degW=4 L4 7:Gd 6:K4 5:G 4:P1 3:P1 2:P1 1:H
+  slow 10s degW=4 L4 7:Gd 6:P1 5:P1 4:P1 3:H 2:26 1:26
+  slow 9s degW=4 L4 7:Gd 6:P1 5:P1 4:P1 3:H 2:G 1:H
+  slow 6s degW=4 L4 7:Gd 6:P1 5:P1 4:H 3:G 2:P1 1:H
+  slow 6s degW=4 L4 7:Gd 6:P1 5:H 4:G 3:P1 2:P1 1:H
+  slow 5s degW=4 L4 7:Gd 6:Hd 5:K3 4:P1 3:P1 2:P1 1:H
+  slow 6s degW=4 L4 7:Gd 6:Hd 5:Gd 4:P1 3:P1 2:P1 1:H
+  slow 6s degW=4 L7 7:K4 6:26 5:G 4:P1 3:P1 2:P1 1:H
+  slow 8s degW=4 L7 7:K4 6:G 5:P1 4:P1 3:P1 2:H 1:26
+  slow 9s degW=4 L7 7:P1 6:P1 5:P1 4:H 3:26 2:26 1:26
+  slow 12s degW=4 L7 7:P1 6:P1 5:P1 4:H 3:26 2:G 1:H
+  slow 12s degW=4 L7 7:P1 6:P1 5:P1 4:H 3:G 2:H 1:26
+  OPEN(crude) L7 7:P1 6:P1 5:P1 4:H 3:G 2:H 1:G start:l
+  slow 6s degW=4 L7 7:P1 6:P1 5:H 4:26 3:G 2:P1 1:H
+  slow 9s degW=4 L7 7:P1 6:P1 5:H 4:G 3:P1 2:H 1:26
+  slow 6s degW=4 L7 7:P1 6:H 5:26 4:G 3:P1 2:P1 1:H
+  slow 8s degW=4 L7 7:P1 6:H 5:G 4:P1 3:P1 2:H 1:26
+  OPEN(crude) L7 7:P1 6:H 5:G 4:H 3:G 2:P1 1:P1 start:l
+  slow 6s degW=4 L7 7:Hd 6:K6 5:G 4:P1 3:P1 2:P1 1:H
+  slow 8s degW=4 L7 7:Hd 6:K3 5:P1 4:P1 3:P1 2:H 1:26
+  slow 8s degW=4 L7 7:Hd 6:Gd 5:P1 4:P1 3:P1 2:H 1:26
+skipped (degW > MAXDEG): 2 Counter({5: 2})
+T = 9: 510 paths, open 2  (547 s); forms used: Counter({('lin', 0): 186, ('lin', 3): 62, ('lin', 4): 62, ('lin', 2): 56, ('pert',): 36, ('rtilde', 2): 35, ('lin', 5): 25, ('lin', 6): 20, ('rtilde', 3): 12, ('lin', 7): 9, ('lin', 8): 4, ('lin', 1): 1})

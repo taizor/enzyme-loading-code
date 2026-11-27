@@ -1,0 +1,14 @@
+PPQ a [2, 2, 3] W = 6.99: max loading 0.14306152; stable sign -1; top eigenvalue 8.02881e-11
+PPQ a [2, 2, 3] W = 7.01: max loading 0.14265335; stable sign 1; top eigenvalue 3.62927e-107
+PPQ rr [3, 2, 1] W = 9.55: max loading 0.10471204; stable sign -1; top eigenvalue 5.34077e-12
+PPQ rr [3, 2, 1] W = 9.58: max loading 0.10438413; stable sign 1; top eigenvalue 1.40392e-108
+PPQ lone [1, 1, 5] W = 3.99: max loading 0.25062657; stable sign -1; top eigenvalue 5.63491e-11
+PPQ lone [1, 1, 5] W = 4.01: max loading 0.24937656; stable sign 1; top eigenvalue 8.88656e-123
+QPP a [2, 2, 3] W = 10.99: max loading 0.090991811; stable sign -1; top eigenvalue 3.39995e-11
+QPP a [2, 2, 3] W = 11.01: max loading 0.090826521; stable sign 1; top eigenvalue 1.15232e-124
+QPP rr [1, 3, 2] W = 9.55: max loading 0.10471204; stable sign -1; top eigenvalue 5.34077e-12
+QPP rr [1, 3, 2] W = 9.58: max loading 0.10438413; stable sign 1; top eigenvalue 1.0357e-108
+QPP lone [5, 1, 1] W = 3.99: max loading 0.25062657; stable sign -1; top eigenvalue 4449.15
+QPP lone [5, 1, 1] W = 4.01: max loading 0.24937656; stable sign 1; top eigenvalue 2.17794e-129
+[2, 2, 3] random states, every loading <= 1/7.0: stable sign 80, wrong sign 0
+[5, 1, 1] random states, every loading <= 1/4.0: stable sign 80, wrong sign 0

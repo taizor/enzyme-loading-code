@@ -1,0 +1,12 @@
+$ python3 ks_submono_num.py 1 400 && python3 ks_form_mono.py 12
+pairs 41107, violations 0, max ratio 0.6177
+T = 3: open so far 0 []
+T = 4: open so far 0 []
+T = 5: open so far 0 []
+T = 6: open so far 0 []
+T = 7: open so far 0 []
+T = 8: open so far 0 []
+T = 9: open so far 0 []
+T = 10: open so far 0 []
+T = 11: open so far 0 []
+T = 12: open so far 0 []

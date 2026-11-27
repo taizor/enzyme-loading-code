@@ -1,0 +1,4 @@
+grid 216 sizes; critical vertex values: 3
+  W - n0*n1 - 2*n1 + 1   formulas [248, 249, 250]   wins at 139 sizes, e.g. [(1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 2, 2)]
+  W**2 - W*n0*n1 - 2*W*n0 + W*n1 + 2*W - 2*n0*n1 - 2*n0 + n1 + 1   formulas [944, 945, 946]   wins at 71 sizes, e.g. [(2, 1, 1), (2, 1, 2), (2, 1, 3), (2, 1, 4)]
+  W - n2 + 1   formulas [12, 15, 37]   wins at 6 sizes, e.g. [(1, 1, 3), (1, 1, 4), (1, 1, 5), (1, 1, 6)]

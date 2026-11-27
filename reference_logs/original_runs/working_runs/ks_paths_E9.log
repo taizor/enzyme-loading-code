@@ -1,0 +1,3 @@
+  OPEN(crude) L4 7:17 6:17 5:17 4:17 3:G 2:H 1:G start:l
+skipped (degW > MAXDEG): 1 Counter({6: 1})
+T = 9: 7179 paths, open 1  (1345 s); forms used: Counter({('pert',): 4811, ('lin', 0): 1210, ('lin', 2): 333, ('lin', 4): 212, ('rtilde', 2): 183, ('rtilde', 1): 144, ('lin', 3): 138, ('lin', 6): 55, ('lin', 5): 54, ('lin', 7): 16, ('lin', 8): 13, ('rtilde', 3): 8, ('lin', 1): 1})

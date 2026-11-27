@@ -1,0 +1,56 @@
+f d g m g m at [1, 1, 1, 1, 1, 1]: K = 52; weights {'B0': 7, 'u_E1': 7, 'B1:C0': 5, 'C1:D0': 3, 'D1:F0': 1, 'F1:G0': -1, 'P:G1': -3, 'P:A1': -5} other -7
+   W = 51.948 (max loading 0.01925): stable sign -1; top eigenvalue 1.9888e-36
+   W = 52.052 (max loading 0.0192116): stable sign 1; top eigenvalue 2.1434e-208
+  (4 s)
+R at [3, 1, 1, 1, 1, 1]: K = 43 + sqrt(1969); weights {'A0': 7, 'E1:A2': 5, 'A3:B0': 5, 'B1:C0': 3, 'C1:D0': 1, 'D1:F0': -1, 'F1:G0': -3, 'P:G1': -5} other -7
+   W = 87.286042 (max loading 0.0114566): stable sign -1; top eigenvalue 3.179e-37
+   W = 87.460789 (max loading 0.0114337): stable sign 1; top eigenvalue 4.9603e-250
+  (6 s)
+g m f d g m at [1, 1, 1, 2, 1, 1]: K = 80; weights {'D0': 7, 'u_E1': 7, 'D2:F0': 5, 'F1:G0': 3, 'P:G1': 1, 'P:A1': -1, 'A1:B0': -3, 'B1:C0': -5} other -7
+   W = 79.92 (max loading 0.0125125): stable sign -1; top eigenvalue 5.9658e-37
+   W = 80.08 (max loading 0.0124875): stable sign 1; top eigenvalue 6.6012e-250
+  (4 s)
+g m g m f d at [1, 1, 1, 1, 1, 3]: K = 113; weights {'G0': 7, 'u_E1': 7, 'P:G3': 5, 'P:A1': 3, 'A1:B0': 1, 'B1:C0': -1, 'C1:D0': -3, 'D1:F0': -5} other -7
+   W = 112.887 (max loading 0.00885842): stable sign -1; top eigenvalue 3.1786e-35
+   W = 113.113 (max loading 0.00884072): stable sign 1; top eigenvalue 5.0253e-186
+  (5 s)
+g m g f0 d m at [1, 1, 1, 2, 3, 1]: K = 166; weights {'F0': 7, 'u_E1': 7, 'F3:G0': 5, 'P:G1': 3, 'P:A1': 1, 'A1:B0': -1, 'B1:C0': -3, 'C1:D0': -5} other -7
+   W = 165.834 (max loading 0.00603013): stable sign -1; top eigenvalue 1.8939e-37
+   W = 166.166 (max loading 0.00601808): stable sign 1; top eigenvalue 4.9855e-182
+  (6 s)
+g f0 d m g m at [3, 1, 3, 1, 1, 1]: K = 188; weights {'C0': 7, 'u_E1': 7, 'C3:D0': 5, 'D1:F0': 3, 'F1:G0': 1, 'P:G1': -1, 'P:A1': -3, 'A3:B0': -5} other -7
+   W = 187.812 (max loading 0.00532447): stable sign -1; top eigenvalue 1.6571e-37
+   W = 188.188 (max loading 0.00531384): stable sign 1; top eigenvalue 7.3163e-183
+  (6 s)
+f f d m g m at [1, 1, 4, 1, 1, 1]: K = 156; weights {'C0': 6, 'u_E1': 6, 'C4:D0': 4, 'D1:F0': 2, 'F1:G0': 0, 'P:G1': -2, 'P:A1': -4, 'P:B1': -4} other -6
+   W = 155.844 (max loading 0.00641667): stable sign -1; top eigenvalue 1.7445e-35
+   W = 156.156 (max loading 0.00640385): stable sign 1; top eigenvalue 2.7302e-250
+  (6 s)
+f g m f d m at [1, 1, 2, 1, 4, 1]: K = 222; weights {'F0': 6, 'u_E1': 6, 'F4:G0': 4, 'P:G1': 2, 'P:A1': 0, 'P:B1': 0, 'B1:C0': -2, 'C2:D0': -4} other -6
+Traceback (most recent call last):
+  File "/home/claude/atlas/casc_word_jac.py", line 51, in <module>
+    x, loads = build_x(net, Wv, base, uval); sgn, top = jac_sign(net, f, b, x)
+                                                        ~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/claude/atlas/casc_state_check.py", line 42, in jac_sign
+    ev = mp.eig(J, left=False, right=False); evs = sorted(ev, key=lambda z: -abs(z)); pr = mp.mpf(1)
+  File "/usr/local/lib/python3.13/site-packages/mpmath/matrices/eigen.py", line 762, in eig
+    hessenberg_qr(ctx, A, Q)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/mpmath/matrices/eigen.py", line 488, in hessenberg_qr
+    raise RuntimeError("qr: failed to converge after %d steps" % its)
+RuntimeError: qr: failed to converge after 1201 steps
+  (6 s)
+f g m g f0 d at [1, 1, 2, 1, 2, 4]: K = 327; weights {'G4': 6, 'u_E1': 6, 'P:G1': 4, 'P:A1': 2, 'P:B1': 2, 'B1:C0': 0, 'C2:D0': -2, 'D1:F0': -4} other -6
+   W = 326.673 (max loading 0.00306117): stable sign -1; top eigenvalue 2.7885e-33
+   W = 327.327 (max loading 0.00305505): stable sign 1; top eigenvalue 2.8757e-189
+  (10 s)
+f g f0 d g m at [1, 1, 4, 6, 1, 1]: K = 552; weights {'D0': 6, 'u_E1': 6, 'D6:F0': 4, 'F1:G0': 2, 'P:G1': 0, 'P:A1': -2, 'P:B1': -2, 'B1:C0': -4} other -6
+   W = 551.448 (max loading 0.00181341): stable sign -1; top eigenvalue 3.3711e-36
+   W = 552.552 (max loading 0.00180978): stable sign 1; top eigenvalue 3.4592e-185
+  (10 s)
+[rerun tau=80]
+   W = 221.778 (max loading 0.00450901): stable sign -1; top eigenvalue 7.6938e-30
+   W = 222.222 (max loading 0.0045): stable sign 1; top eigenvalue 1.7744e-206
+[rerun tau=120]
+   W = 221.778 (max loading 0.00450901): stable sign -1; top eigenvalue 2.0182e-41
+   W = 222.222 (max loading 0.0045): stable sign 1; top eigenvalue 4.266e-241

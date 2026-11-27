@@ -1,0 +1,28 @@
+(n_up, n_down) = (1, 2), fwd, sigma (1, 1, 1, 1, 1, 1), rank 9 (1s)
+   score +2.90: stable-oriented face polynomial  256*(W - 5)
+   score +2.27: stable-oriented face polynomial  256*(2*W - 1)
+   score +2.26: stable-oriented face polynomial  256*W
+(n_up, n_down) = (2, 1), fwd, sigma (1, 1, 1, 1, 1, 1), rank 9 (1s)
+   score +2.90: stable-oriented face polynomial  256*(W - 3)
+   score +2.27: stable-oriented face polynomial  512*W
+   score +2.26: stable-oriented face polynomial  256*W
+(n_up, n_down) = (2, 1), rev, sigma (-1, -1, -1, -1, 1, 1), rank 9 (1s)
+   score +3.50: stable-oriented face polynomial  128*(W**2 - 3*W - 6)
+   score +3.00: stable-oriented face polynomial  128*(W**3 + 5*W**2 + 4*W + 2)
+   score +2.50: stable-oriented face polynomial  64*(2*W**3 + 34*W**2 - 31*W - 92)
+(n_up, n_down) = (3, 1), fwd, sigma (1, 1, 1, 1, 1, 1, 1, 1), rank 12 (13s)
+   score +2.90: stable-oriented face polynomial  2048*(W - 4)
+   score +2.27: stable-oriented face polynomial  4096*W
+   score +2.26: stable-oriented face polynomial  2048*W
+(n_up, n_down) = (3, 1), rev, sigma (-1, -1, -1, -1, -1, -1, 1, 1), rank 12 (11s)
+   score +3.50: stable-oriented face polynomial  1024*(W**2 - 6*W - 10)
+   score +3.00: stable-oriented face polynomial  1024*(W**3 + 5*W**2 + 3*W + 2)
+   score +2.50: stable-oriented face polynomial  512*(2*W**3 + 42*W**2 - 115*W - 214)
+(n_up, n_down) = (2, 2), fwd, sigma (1, 1, 1, 1, 1, 1, 1, 1), rank 12 (14s)
+   score +2.90: stable-oriented face polynomial  2048*(W - 7)
+   score +2.27: stable-oriented face polynomial  2048*(2*W - 1)
+   score +2.26: stable-oriented face polynomial  2048*W
+(n_up, n_down) = (2, 2), rev, sigma (-1, -1, -1, -1, 1, 1, 1, 1), rank 12 (13s)
+   score +3.50: stable-oriented face polynomial  1024*(W**2 - 3*W - 6)
+   score +3.00: stable-oriented face polynomial  1024*(W**3 + 5*W**2 + 4*W + 2)
+   score +2.50: stable-oriented face polynomial  512*(2*W**3 + 40*W**2 - 49*W - 128)

@@ -1,0 +1,4 @@
+MAPK: species 22, reactions 20, laws 7, flux modes 5
+(partial #0, 8/20 observed, adversary picks ell in admissible family, dim 7) max scaled growth -9.764e-18
+(partial #1, 10/20 observed, adversary picks ell in admissible family, dim 7) max scaled growth -6.071e-18
+(partial #2, 9/20 observed, adversary picks ell in admissible family, dim 7) max scaled growth +5.584e-18

@@ -1,0 +1,2 @@
+skipped (degW > MAXDEG): 1436 Counter({4: 731, 5: 493, 6: 181, 7: 30, 8: 1})
+T = 8: 2385 paths, open 0  (44 s); forms used: Counter({('lin', 1): 600, ('lin', 3): 176, ('lin', 5): 96, ('lin', 7): 41, ('quad', 0): 14, ('quad', 4): 10, ('quad', 2): 7, ('quad', 6): 5})

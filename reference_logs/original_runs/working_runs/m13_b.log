@@ -1,0 +1,9 @@
+motif (1,3): W = 8/1, 131904 core terms, rank 12, 16 patterns (2s); running 8..15
+   sigma (-1, -1, 1, 1, 1, 1, 1, 1): 30881250 monomials, 0 wrong-signed, max |coef| 1840 (1748s)
+   sigma (-1, -1, 1, 1, -1, 1, 1, -1): 30881250 monomials, 0 wrong-signed, max |coef| 1760 (1319s)
+   sigma (-1, -1, 1, -1, 1, 1, -1, 1): 30881250 monomials, 0 wrong-signed, max |coef| 1680 (1194s)
+   sigma (-1, -1, 1, -1, -1, 1, -1, -1): 30881250 monomials, 0 wrong-signed, max |coef| 1760 (1285s)
+   sigma (-1, -1, -1, 1, 1, -1, 1, 1): 30881250 monomials, 0 wrong-signed, max |coef| 1760 (1155s)
+   sigma (-1, -1, -1, 1, -1, -1, 1, -1): 30881250 monomials, 0 wrong-signed, max |coef| 1680 (1088s)
+   sigma (-1, -1, -1, -1, 1, -1, -1, 1): 30881250 monomials, 0 wrong-signed, max |coef| 1760 (1164s)
+   sigma (-1, -1, -1, -1, -1, -1, -1, -1): 30881250 monomials, 0 wrong-signed, max |coef| 1840 (1236s)

@@ -1,0 +1,6 @@
+T = 6, n = [3, 1, 2, 2, 1, 1], W* = 371.324985: one-rise words all >= 0 at W*(1+1e-6): True; some < 0 at W*(1-1e-6): True (46s)
+T = 6, n = [1, 3, 3, 2, 3, 2], W* = 1564.601686: one-rise words all >= 0 at W*(1+1e-6): True; some < 0 at W*(1-1e-6): False (67s)
+T = 6, n = [2, 1, 2, 2, 1, 3], W* = 434.158563: one-rise words all >= 0 at W*(1+1e-6): True; some < 0 at W*(1-1e-6): True (50s)
+T = 6, n = [2, 3, 3, 3, 1, 1], W* = 1015.402400: one-rise words all >= 0 at W*(1+1e-6): True; some < 0 at W*(1-1e-6): False (48s)
+T = 6, n = [3, 3, 3, 3, 2, 3], W* = 3472.654642: one-rise words all >= 0 at W*(1+1e-6): True; some < 0 at W*(1-1e-6): False (71s)
+T = 6, n = [3, 3, 1, 2, 2, 1], W* = 729.384729: one-rise words all >= 0 at W*(1+1e-6): True; some < 0 at W*(1-1e-6): True (42s)

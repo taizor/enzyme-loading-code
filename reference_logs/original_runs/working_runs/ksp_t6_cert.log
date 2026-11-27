@@ -1,0 +1,98 @@
+T = 6, n = [3, 1, 2, 2, 1, 1], W* = 371.324985: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [465120, 72933, 6201, 495, 33], |D| [960052, 131851, 10155, 641, 23] (66s)
+T = 6, n = [3, 1, 2, 2, 1, 1]: level-1 class threshold 165.999973, W* = 371.324985, ratio 0.447048
+open start, length 5, n = [1, 2, 2, 1, 1], closed W* = 89.409250: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (1047703, 75251) (8s)
+WABS check, n = [1, 2, 2, 1, 1]: all words >= 0 at W in [371.328698155, 389.891234151, 556.987477358, 1113.97495472, 3713.24984905, 37132.4984905, 3713249.84905]: True
+open start, length 4, n = [2, 2, 1, 1], closed W* = 41.400935: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (56251, 6231) (0s)
+WABS check, n = [2, 2, 1, 1]: all words >= 0 at W in [371.328698155, 389.891234151, 556.987477358, 1113.97495472, 3713.24984905, 37132.4984905, 3713249.84905]: True
+open start, length 3, n = [2, 1, 1], closed W* = 13.348469: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (2401, 495) (0s)
+WABS check, n = [2, 1, 1]: all words >= 0 at W in [371.328698155, 389.891234151, 556.987477358, 1113.97495472, 3713.24984905, 37132.4984905, 3713249.84905]: True
+open start, length 2, n = [1, 1], closed W* = 2.302776: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (42, 33) (0s)
+WABS check, n = [1, 1]: all words >= 0 at W in [371.328698155, 389.891234151, 556.987477358, 1113.97495472, 3713.24984905, 37132.4984905, 3713249.84905]: True
+WABS check, n = [3, 1, 2, 2, 1, 1]: all words >= 0 at W in [371.328698155, 389.891234151, 556.987477358, 1113.97495472, 3713.24984905, 37132.4984905, 3713249.84905]: True
+WABS check, n = [3, 1, 2, 2, 1, 1]: all words >= 0 at W in [371.328698155, 389.891234151, 556.987477358, 1113.97495472, 3713.24984905, 37132.4984905, 3713249.84905]: True
+monotonicity of W* over all sub-paths: True
+n = [3, 1, 2, 2, 1, 1]: SAFE SIDE CERTIFIED NUMERICALLY (Prop. 73): True
+T = 6, n = [1, 3, 3, 2, 3, 2], W* = 1564.601686: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [1365521, 111849, 9189, 623, 33], |D| [2757716, 218608, 15913, 957, 23] (104s)
+T = 6, n = [1, 3, 3, 2, 3, 2]: level-1 class threshold 1259.250945, W* = 1564.601686, ratio 0.804838
+open start, length 5, n = [3, 3, 2, 3, 2], closed W* = 700.521723: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (1764040, 121855) (13s)
+WABS check, n = [3, 3, 2, 3, 2]: all words >= 0 at W in [1564.61733162, 1642.83176989, 2346.90252841, 4693.80505682, 15646.0168561, 156460.168561, 15646016.8561]: True
+open start, length 4, n = [3, 2, 3, 2], closed W* = 160.483023: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (85525, 9425) (1s)
+WABS check, n = [3, 2, 3, 2]: all words >= 0 at W in [1564.61733162, 1642.83176989, 2346.90252841, 4693.80505682, 15646.0168561, 156460.168561, 15646016.8561]: True
+open start, length 3, n = [2, 3, 2], closed W* = 41.563859: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (2972, 623) (0s)
+WABS check, n = [2, 3, 2]: all words >= 0 at W in [1564.61733162, 1642.83176989, 2346.90252841, 4693.80505682, 15646.0168561, 156460.168561, 15646016.8561]: True
+open start, length 2, n = [3, 2], closed W* = 11.480741: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (42, 33) (0s)
+WABS check, n = [3, 2]: all words >= 0 at W in [1564.61733162, 1642.83176989, 2346.90252841, 4693.80505682, 15646.0168561, 156460.168561, 15646016.8561]: True
+WABS check, n = [1, 3, 3, 2, 3, 2]: all words >= 0 at W in [1564.61733162, 1642.83176989, 2346.90252841, 4693.80505682, 15646.0168561, 156460.168561, 15646016.8561]: True
+WABS check, n = [1, 3, 3, 2, 3, 2]: all words >= 0 at W in [1564.61733162, 1642.83176989, 2346.90252841, 4693.80505682, 15646.0168561, 156460.168561, 15646016.8561]: True
+monotonicity of W* over all sub-paths: True
+n = [1, 3, 3, 2, 3, 2]: SAFE SIDE CERTIFIED NUMERICALLY (Prop. 73): True
+T = 6, n = [2, 1, 2, 2, 1, 3], W* = 434.158563: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [510985, 80117, 6879, 517, 33], |D| [1107176, 150377, 11953, 785, 23] (76s)
+T = 6, n = [2, 1, 2, 2, 1, 3]: level-1 class threshold 391.999847, W* = 434.158563, ratio 0.902896
+open start, length 5, n = [1, 2, 2, 1, 3], closed W* = 168.865391: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (1286519, 81883) (11s)
+WABS check, n = [1, 2, 2, 1, 3]: all words >= 0 at W in [434.162904477, 455.866491036, 651.237844337, 1302.47568867, 4341.58562892, 43415.8562892, 4341585.62892]: True
+open start, length 4, n = [2, 2, 1, 3], closed W* = 75.665230: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (67567, 6895) (0s)
+WABS check, n = [2, 2, 1, 3]: all words >= 0 at W in [434.162904477, 455.866491036, 651.237844337, 1302.47568867, 4341.58562892, 43415.8562892, 4341585.62892]: True
+open start, length 3, n = [2, 1, 3], closed W* = 24.813527: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (2717, 517) (0s)
+WABS check, n = [2, 1, 3]: all words >= 0 at W in [434.162904477, 455.866491036, 651.237844337, 1302.47568867, 4341.58562892, 43415.8562892, 4341585.62892]: True
+open start, length 2, n = [1, 3], closed W* = 8.000000: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (42, 33) (0s)
+WABS check, n = [1, 3]: all words >= 0 at W in [434.162904477, 455.866491036, 651.237844337, 1302.47568867, 4341.58562892, 43415.8562892, 4341585.62892]: True
+WABS check, n = [2, 1, 2, 2, 1, 3]: all words >= 0 at W in [434.162904477, 455.866491036, 651.237844337, 1302.47568867, 4341.58562892, 43415.8562892, 4341585.62892]: True
+WABS check, n = [2, 1, 2, 2, 1, 3]: all words >= 0 at W in [434.162904477, 455.866491036, 651.237844337, 1302.47568867, 4341.58562892, 43415.8562892, 4341585.62892]: True
+monotonicity of W* over all sub-paths: True
+n = [2, 1, 2, 2, 1, 3]: SAFE SIDE CERTIFIED NUMERICALLY (Prop. 73): True
+T = 6, n = [2, 3, 3, 3, 1, 1], W* = 1015.402400: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [1078527, 84391, 6457, 493, 33], |D| [2085399, 156759, 10775, 559, 23] (80s)
+T = 6, n = [2, 3, 3, 3, 1, 1]: level-1 class threshold 618.339237, W* = 1015.402400, ratio 0.608960
+open start, length 5, n = [3, 3, 3, 1, 1], closed W* = 343.351385: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (1125919, 92615) (12s)
+WABS check, n = [3, 3, 3, 1, 1]: all words >= 0 at W in [1015.4125537, 1066.17251966, 1523.10359952, 3046.20719904, 10154.0239968, 101540.239968, 10154023.9968]: True
+open start, length 4, n = [3, 3, 1, 1], closed W* = 79.385641: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (58752, 6733) (0s)
+WABS check, n = [3, 3, 1, 1]: all words >= 0 at W in [1015.4125537, 1066.17251966, 1523.10359952, 3046.20719904, 10154.0239968, 101540.239968, 10154023.9968]: True
+open start, length 3, n = [3, 1, 1], closed W* = 19.344080: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (2401, 495) (0s)
+WABS check, n = [3, 1, 1]: all words >= 0 at W in [1015.4125537, 1066.17251966, 1523.10359952, 3046.20719904, 10154.0239968, 101540.239968, 10154023.9968]: True
+open start, length 2, n = [1, 1], closed W* = 2.302776: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (42, 33) (0s)
+WABS check, n = [1, 1]: all words >= 0 at W in [1015.4125537, 1066.17251966, 1523.10359952, 3046.20719904, 10154.0239968, 101540.239968, 10154023.9968]: True
+WABS check, n = [2, 3, 3, 3, 1, 1]: all words >= 0 at W in [1015.4125537, 1066.17251966, 1523.10359952, 3046.20719904, 10154.0239968, 101540.239968, 10154023.9968]: True
+WABS check, n = [2, 3, 3, 3, 1, 1]: all words >= 0 at W in [1015.4125537, 1066.17251966, 1523.10359952, 3046.20719904, 10154.0239968, 101540.239968, 10154023.9968]: True
+monotonicity of W* over all sub-paths: True
+n = [2, 3, 3, 3, 1, 1]: SAFE SIDE CERTIFIED NUMERICALLY (Prop. 73): True
+T = 6, n = [3, 3, 1, 2, 2, 1], W* = 729.384729: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [510702, 60897, 8073, 587, 33], |D| [1151671, 114748, 13851, 881, 23] (68s)
+T = 6, n = [3, 3, 1, 2, 2, 1]: level-1 class threshold 392.285353, W* = 729.384729, ratio 0.537830
+open start, length 5, n = [3, 1, 2, 2, 1], closed W* = 189.341491: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (1121235, 65115) (14s)
+WABS check, n = [3, 1, 2, 2, 1]: all words >= 0 at W in [729.392022592, 765.853965182, 1094.07709312, 2188.15418623, 7293.84728745, 72938.4728745, 7293847.28745]: True
+open start, length 4, n = [1, 2, 2, 1], closed W* = 45.430749: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (72705, 8123) (1s)
+WABS check, n = [1, 2, 2, 1]: all words >= 0 at W in [729.392022592, 765.853965182, 1094.07709312, 2188.15418623, 7293.84728745, 72938.4728745, 7293847.28745]: True
+open start, length 3, n = [2, 2, 1], closed W* = 21.357817: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (2746, 587) (0s)
+WABS check, n = [2, 2, 1]: all words >= 0 at W in [729.392022592, 765.853965182, 1094.07709312, 2188.15418623, 7293.84728745, 72938.4728745, 7293847.28745]: True
+open start, length 2, n = [2, 1], closed W* = 5.316625: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (42, 33) (0s)
+WABS check, n = [2, 1]: all words >= 0 at W in [729.392022592, 765.853965182, 1094.07709312, 2188.15418623, 7293.84728745, 72938.4728745, 7293847.28745]: True
+WABS check, n = [3, 3, 1, 2, 2, 1]: all words >= 0 at W in [729.392022592, 765.853965182, 1094.07709312, 2188.15418623, 7293.84728745, 72938.4728745, 7293847.28745]: True
+WABS check, n = [3, 3, 1, 2, 2, 1]: all words >= 0 at W in [729.392022592, 765.853965182, 1094.07709312, 2188.15418623, 7293.84728745, 72938.4728745, 7293847.28745]: True
+monotonicity of W* over all sub-paths: True
+n = [3, 3, 1, 2, 2, 1]: SAFE SIDE CERTIFIED NUMERICALLY (Prop. 73): True
+T = 6, n = [1, 1, 1, 1, 1, 1], W* = 67.423829: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [222561, 33711, 4507, 495, 33], |D| [339945, 52939, 6599, 659, 23] (40s)
+T = 6, n = [1, 1, 1, 1, 1, 1]: level-1 class threshold 46.388029, W* = 67.423829, ratio 0.688006
+open start, length 5, n = [1, 1, 1, 1, 1], closed W* = 35.357560: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (593500, 33847) (9s)
+WABS check, n = [1, 1, 1, 1, 1]: all words >= 0 at W in [67.4245031944, 70.7950204039, 101.135743434, 202.271486868, 674.238289561, 6742.38289561, 674238.289561]: True
+open start, length 4, n = [1, 1, 1, 1], closed W* = 15.426150: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (46016, 4507) (0s)
+WABS check, n = [1, 1, 1, 1]: all words >= 0 at W in [67.4245031944, 70.7950204039, 101.135743434, 202.271486868, 674.238289561, 6742.38289561, 674238.289561]: True
+open start, length 3, n = [1, 1, 1], closed W* = 7.358899: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (2401, 495) (0s)
+WABS check, n = [1, 1, 1]: all words >= 0 at W in [67.4245031944, 70.7950204039, 101.135743434, 202.271486868, 674.238289561, 6742.38289561, 674238.289561]: True
+open start, length 2, n = [1, 1], closed W* = 2.302776: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (42, 33) (0s)
+WABS check, n = [1, 1]: all words >= 0 at W in [67.4245031944, 70.7950204039, 101.135743434, 202.271486868, 674.238289561, 6742.38289561, 674238.289561]: True
+WABS check, n = [1, 1, 1, 1, 1, 1]: all words >= 0 at W in [67.4245031944, 70.7950204039, 101.135743434, 202.271486868, 674.238289561, 6742.38289561, 674238.289561]: True
+WABS check, n = [1, 1, 1, 1, 1, 1]: all words >= 0 at W in [67.4245031944, 70.7950204039, 101.135743434, 202.271486868, 674.238289561, 6742.38289561, 674238.289561]: True
+monotonicity of W* over all sub-paths: True
+n = [1, 1, 1, 1, 1, 1]: SAFE SIDE CERTIFIED NUMERICALLY (Prop. 73): True
+T = 6, n = [4, 2, 3, 1, 2, 4], W* = 1878.655439: all words with a rise (bounces included) >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R2| [600048, 57361, 6053, 607, 33], |D| [1204013, 117122, 9747, 889, 23] (62s)
+T = 6, n = [4, 2, 3, 1, 2, 4]: level-1 class threshold 1646.997289, W* = 1878.655439, ratio 0.876689
+open start, length 5, n = [2, 3, 1, 2, 4], closed W* = 418.876448: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (1221329, 70103) (13s)
+WABS check, n = [2, 3, 1, 2, 4]: all words >= 0 at W in [1878.67422583, 1972.58821124, 2817.98315891, 5635.96631783, 18786.5543928, 187865.543928, 18786554.3928]: True
+open start, length 4, n = [3, 1, 2, 4], closed W* = 120.657583: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (70106, 6469) (1s)
+WABS check, n = [3, 1, 2, 4]: all words >= 0 at W in [1878.67422583, 1972.58821124, 2817.98315891, 5635.96631783, 18786.5543928, 187865.543928, 18786554.3928]: True
+open start, length 3, n = [1, 2, 4], closed W* = 34.891574: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (2976, 607) (0s)
+WABS check, n = [1, 2, 4]: all words >= 0 at W in [1878.67422583, 1972.58821124, 2817.98315891, 5635.96631783, 18786.5543928, 187865.543928, 18786554.3928]: True
+open start, length 2, n = [2, 4], closed W* = 15.000000: all connected >= 0 at W*(1+eps): True; some < 0 at W*(1-eps): True; |R1|, |R2| at cut 0: (42, 33) (0s)
+WABS check, n = [2, 4]: all words >= 0 at W in [1878.67422583, 1972.58821124, 2817.98315891, 5635.96631783, 18786.5543928, 187865.543928, 18786554.3928]: True
+WABS check, n = [4, 2, 3, 1, 2, 4]: all words >= 0 at W in [1878.67422583, 1972.58821124, 2817.98315891, 5635.96631783, 18786.5543928, 187865.543928, 18786554.3928]: True
+WABS check, n = [4, 2, 3, 1, 2, 4]: all words >= 0 at W in [1878.67422583, 1972.58821124, 2817.98315891, 5635.96631783, 18786.5543928, 187865.543928, 18786554.3928]: True
+monotonicity of W* over all sub-paths: True
+n = [4, 2, 3, 1, 2, 4]: SAFE SIDE CERTIFIED NUMERICALLY (Prop. 73): True

@@ -1,0 +1,9 @@
+T = 3, phos = ['Q', 'P', 'P']: 1360 law-feasible patterns (43s)
+0 1 43s
+200 201 44s
+400 401 53s
+600 601 65s
+800 801 72s
+1000 1001 90s
+1200 1201 166s
+nonzero universal formulas: 1360 (242s)

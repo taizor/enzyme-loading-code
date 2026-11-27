@@ -1,0 +1,8 @@
+sharedP31 clamped (): W = (3 + 1 sqrt 19)/1; 7 patterns
+   sigma (1, 1, 1, 1, 1, 1, 1, 1): 38475000 nonzero, 0 wrong-signed, 0 exactly zero (2039s)
+   sigma (1, 1, 1, 1, 1, 1, -1, -1): 38475000 nonzero, 0 wrong-signed, 0 exactly zero (1870s)
+   sigma (1, 1, -1, -1, 1, 1, 1, 1): 38475000 nonzero, 0 wrong-signed, 0 exactly zero (1958s)
+   sigma (1, 1, -1, -1, 1, 1, -1, -1): 38475000 nonzero, 0 wrong-signed, 0 exactly zero (1722s)
+   sigma (1, -1, 1, 1, -1, 1, 1, 1): 38475000 nonzero, 0 wrong-signed, 0 exactly zero (1780s)
+   sigma (1, -1, 1, 1, -1, 1, -1, -1): 38475000 nonzero, 0 wrong-signed, 0 exactly zero (1634s)
+   sigma (1, -1, -1, -1, -1, 1, 1, 1): 38475000 nonzero, 0 wrong-signed, 0 exactly zero (1798s)

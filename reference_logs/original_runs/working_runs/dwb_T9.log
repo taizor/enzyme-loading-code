@@ -1,0 +1,17 @@
+d g m g m g m g m          bases  13763 competitors    767  min gap 1  bad 0
+f d m g m g m g m          bases   2207 competitors    511  min gap 1  bad 0
+f f d g m g m g m          bases    843 competitors    383  min gap 1  bad 0
+f g f0 d m g m g m         bases    877 competitors    383  min gap 1  bad 0
+f g m f d g m g m          bases    882 competitors    383  min gap 1  bad 0
+f g m g f0 d m g m         bases    883 competitors    383  min gap 1  bad 0
+f g m g m f d g m          bases    885 competitors    383  min gap 1  bad 0
+f g m g m g f0 d m         bases    898 competitors    383  min gap 1  bad 0
+f g m g m g m f d          bases    987 competitors    383  min gap 1  bad 0
+g f0 d g m g m g m         bases   2296 competitors    511  min gap 1  bad 0
+g m f d m g m g m          bases   2309 competitors    511  min gap 1  bad 0
+g m g f0 d g m g m         bases   2311 competitors    511  min gap 1  bad 0
+g m g m f d m g m          bases   2312 competitors    511  min gap 1  bad 0
+g m g m g f0 d g m         bases   2317 competitors    511  min gap 1  bad 0
+g m g m g m f d m          bases   2351 competitors    511  min gap 1  bad 0
+g m g m g m g f0 d         bases   2584 competitors    511  min gap 1  bad 0
+TOTAL BAD 0

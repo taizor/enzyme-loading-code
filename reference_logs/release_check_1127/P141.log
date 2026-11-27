@@ -1,0 +1,55 @@
+$ O=out/k3bfin_bad4_eveneven_cpl.pkl; for c in "LVL=0 CASEE=A GMIN=X0" "LVL=0 CASEE=A GMIN=bg" "LVL=0 CASEE=B GMIN=X0" "LVL=0 CASEE=B GMIN=bg" "CASEE=A GMIN=X0" "CASEE=A GMIN=Abg BMIN2=1" "CASEE=B GMIN=X0 BPAR=1" "CASEE=B GMIN=bg BPAR=R1" "CASEE=B GMIN=bg BPAR=R2 KJ=1"; do for g in i ii; do echo "== $c GCASE=$g"; env $c GCASE=$g ROWS=coupled QQ=1 ONLY=$O JPAR=even TPAR=even python3 -u ksp_core_d3.py gen 0 1; done; done
+== LVL=0 CASEE=A GMIN=X0 GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== LVL=0 CASEE=A GMIN=X0 GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== LVL=0 CASEE=A GMIN=bg GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== LVL=0 CASEE=A GMIN=bg GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== LVL=0 CASEE=B GMIN=X0 GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== LVL=0 CASEE=B GMIN=X0 GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== LVL=0 CASEE=B GMIN=bg GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== LVL=0 CASEE=B GMIN=bg GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=A GMIN=X0 GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=A GMIN=X0 GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=A GMIN=Abg BMIN2=1 GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=A GMIN=Abg BMIN2=1 GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=B GMIN=X0 BPAR=1 GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=B GMIN=X0 BPAR=1 GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=B GMIN=bg BPAR=R1 GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=B GMIN=bg BPAR=R1 GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=B GMIN=bg BPAR=R2 KJ=1 GCASE=i
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []
+== CASEE=B GMIN=bg BPAR=R2 KJ=1 GCASE=ii
+mode gen: 24 distinct U parts of tails lacking a K or a P row (chunk (0, 1))
+mode gen: 48 cases (U part x similarity): pass 48; undecided sides 0; failing U parts 0; first []

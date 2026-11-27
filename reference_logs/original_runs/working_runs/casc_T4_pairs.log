@@ -1,0 +1,68 @@
+T = 4, phos = ['P', 'P', 'Q', 'Q']: 599976 raw patterns, 10800 law-feasible; check vs exact on 600 random: 0 disagreements (19s)
+nonzero universal formulas: 10800 (50s)
+distinct symbolic vertex values: 18331 (55s)
+== P,P,Q,Q
+  -2*W*(W + n2 + 1)*(W + n3 + 1)*(-W + n0*n1 + 2*n1 - 1)   formulas [4763, 4765]   wins at 709, e.g. [(1, 2, 1, 2), (1, 3, 1, 2), (1, 3, 1, 3), (1, 3, 2, 2)]
+  -2*W*(W + n0 + 1)*(W + n1 + 1)*(-W + n2*n3 + 2*n3 - 1)   formulas [10676, 10740]   wins at 677, e.g. [(1, 2, 1, 3), (1, 2, 1, 4), (1, 2, 1, 5), (1, 2, 1, 6)]
+  -(W + n0 + 1)*(W**2 + W*n1 + 2*W + 2*n1 + 1)*(-W**2 + W*n2*n3 + 2*W*n2 - W*n3 - 2*W + 2*n2*n3 + 2*n2 - n3 - 1)   formulas [10463]   wins at 321, e.g. [(1, 1, 2, 1), (1, 1, 3, 1), (1, 1, 3, 2), (1, 1, 4, 1)]
+  -(-W + n0*n1 + 2*n1 - 1)*(W**3 + W**2*n2 + W**2*n3 + 4*W**2 + 2*W*n2*n3 + 4*W*n2 + 5*W*n3 + 7*W + 4*n2*n3 + 4*n2 + 4*n3 + 4)   formulas [4738]   wins at 195, e.g. [(1, 1, 1, 1), (1, 2, 1, 1), (1, 2, 2, 1), (1, 3, 1, 1)]
+  -(-W + n2*n3 + 2*n3 - 1)*(W**3 + W**2*n0 + W**2*n1 + 4*W**2 + 2*W*n0*n1 + 4*W*n0 + 5*W*n1 + 7*W + 4*n0*n1 + 4*n0 + 4*n1 + 4)   formulas [10448]   wins at 194, e.g. [(1, 1, 1, 2), (1, 1, 1, 3), (1, 1, 1, 4), (1, 1, 1, 5)]
+  -2*W*(W + n3 + 1)*(-W**2 + W*n0*n1 + 2*W*n0 - W*n1 - 2*W + 2*n0*n1 + 2*n0 - n1 - 1)   formulas [9319, 9321]   wins at 126, e.g. [(3, 1, 1, 2), (3, 2, 1, 2), (3, 2, 1, 3), (4, 1, 1, 2)]
+  -2*W*(W + n2 + 1)*(-W**2 + W*n0*n1 + 2*W*n0 - W*n1 - 2*W + 2*n0*n1 + 2*n0 - n1 - 1)   formulas [9313]   wins at 95, e.g. [(3, 1, 2, 2), (3, 2, 2, 2), (4, 1, 2, 2), (4, 1, 3, 2)]
+  -(W**2 + W*n2 + W*n3 + 3*W + 2*n2*n3 + 2*n2 + 4*n3 + 4)*(-W**2 + W*n0*n1 + 2*W*n0 - W*n1 - 2*W + 2*n0*n1 + 2*n0 - n1 - 1)   formulas [9314]   wins at 84, e.g. [(2, 1, 1, 1), (3, 1, 1, 1), (3, 1, 2, 1), (3, 2, 1, 1)]
+  linear candidate  K = n0*n1 + 2*n1 - 1
+  linear candidate  K = n2*n3 + 2*n3 - 1
+  quadratic candidate B = (n2 - 1)*(n3 + 2) ; C = (2*n2 - 1)*(n3 + 1)
+  quadratic candidate B = (n0 - 1)*(n1 + 2) ; C = (2*n0 - 1)*(n1 + 1)
+quadratic 0: C >= 0 coefficientwise: True
+quadratic 1: C >= 0 coefficientwise: True
+T = 4: 18331 values; candidates: 2 linear, 2 quadratic
+{'single': 12191, 'factorwise': 6140} (4s)
+0 open values; settled by division by a quadratic: 0; still open 0
+T = 4, phos = ['P', 'Q', 'P', 'Q']: 599976 raw patterns, 11049 law-feasible; check vs exact on 600 random: 0 disagreements (20s)
+nonzero universal formulas: 11049 (56s)
+distinct symbolic vertex values: 27083 (56s)
+== P,Q,P,Q
+  2*W*(W**2 - W*n0*n1*n2 - W*n0*n1 - W*n0*n2 - W*n0 - W*n1*n2*n3 - W*n1*n3 + W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 + n0*n1*n3 - n0*n1 + n0*n2*n3 - n0*n2 + n0*n3 - n0 - n1*n2*n3 - n1*n3 - n2*n3 + n2 - n3 + 1)   formulas [10008
+  W**2 - W*n0*n1*n2 - W*n0*n1 - W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - W*n1 + W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 + n0*n1*n3 - n0*n1 - n1*n2 - n1 - n2*n3 + n2 - n3 + 1   formulas [4575]   wins at 630, e.g. [(1, 2, 1, 1), (1, 2, 1
+  W**2 - W*n0*n1*n2 - W*n1*n2*n3 - W*n1*n2 - W*n2*n3 - W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 - n1*n2 - n2 - n3 + 1   formulas [4795]   wins at 401, e.g. [(1, 1, 2, 1), (1, 1, 2, 2), (1, 1, 2, 3), (1, 1, 2, 4)]
+  W**3 - W**2*n0*n1*n2 - W**2*n0*n2 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n2 + W**2*n3 + 3*W**2 - W*n0*n1*n2 - W*n0*n2*n3 - W*n0*n2 - W*n0*n3 - 2*W*n0 - 2*W*n1*n2*n3 - 2*W*n1*n2 - W*n2*n3 - 2*W*n2 + 2*W*n3 + 3*W - n0*n3 - 
+  W**3 - W**2*n0*n1*n2 - W**2*n0*n1 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n1*n3 - W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - W*n0*n1*n2 - W*n0*n1 - W*n0*n2 - W*n0*n3 - 2*W*n0 - 2*W*n1*n2*n3 - 2*W*n1*n2 - 2*W*n1*n3 - 2*W*n1 + W
+  W**3 - W**2*n0*n1*n2 - W**2*n0*n1 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n3 - W**2*n2*n3 + W**2*n2 + 3*W**2 - 2*W*n0*n1*n2 - 2*W*n0*n1 + W*n0*n2*n3 - W*n0*n2 - 2*W*n0 - 2*W*n1*n2*n3 - 2*W*n1*n3 - W*n2*n3 + 2*W*n2 + 3*W - n0*n1*n2 -
+  (W + 1)*(W**2 - W*n0*n1*n2 - W*n0*n1 - W*n0*n2 - W*n0 - W*n1*n2*n3 - W*n1*n3 + W*n2 - W*n3 + 2*W + n0*n1*n2*n3 - n0*n1*n2 + n0*n1*n3 - n0*n1 + n0*n2*n3 - n0*n2 + n0*n3 - n0 - n1*n2*n3 - n1*n3 - n2*n3 + n2 - n3 + 1)   formulas [9
+unhandled critical factor: W**3 - W**2*n0*n1*n2 - W**2*n0*n1 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n3 - W**2*n2*n3 + W**2*n2 + 3*W**2 - 2*W*n0*n1*n2 - 2*W*n0*n1 + W*n0*n2*n3 - W*n0*n2 - 2*W*n0 - 2*W*n1*n2*n3 - 2*W*n1*n3 - W*n2*n3 + 2*W*n2 + 3*W - n0*n1*n2 - n0*n1 - n0*n2 - n0 - n1*n2*n3 - n1*n3 + n2 + 1
+unhandled critical factor: W**3 - W**2*n0*n1*n2 - W**2*n0*n2 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n2 + W**2*n3 + 3*W**2 - W*n0*n1*n2 - W*n0*n2*n3 - W*n0*n2 - W*n0*n3 - 2*W*n0 - 2*W*n1*n2*n3 - 2*W*n1*n2 - W*n2*n3 - 2*W*n2 + 2*W*n3 + 3*W - n0*n3 - n0 - n1*n2*n3 - n1*n2 - n2*n3 - n2 + n3 + 1
+unhandled critical factor: W**3 - W**2*n0*n1*n2 - W**2*n0*n1 - W**2*n0 - W**2*n1*n2*n3 - W**2*n1*n2 - W**2*n1*n3 - W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - W*n0*n1*n2 - W*n0*n1 - W*n0*n2 - W*n0*n3 - 2*W*n0 - 2*W*n1*n2*n3 - 2*W*n1*n2 - 2*W*n1*n3 - 2*W*n1 + W*n2*n3 + 2*W*n2 + 2*W*n3 + 3*W - n0*n2*n3 - n0*n2 - n0*n3 - n0 - n1*n2*n3 - n1*n2 - n1*n3 - n1 + n2*n3 + n2 + n3 + 1
+  quadratic candidate B = n0*n1*n2 + n0*n1 + n0*n2 + n0 + n1*n2*n3 + n1*n3 - n2 + n3 - 2 ; C = -(n2 + 1)*(n0*n1*n3 - n0*n1 + n0*n3 - n0 - n1*n3 - n3 + 1)
+  quadratic candidate B = n0*n1*n2 + n1*n2*n3 + n1*n2 + n2*n3 + n2 + n3 - 2 ; C = -n0*n1*n2*n3 + n0*n1*n2 + n1*n2 + n2 + n3 - 1
+  quadratic candidate B = n0*n1*n2 + n0*n1 + n1*n2*n3 + n1*n2 + n1*n3 + n1 - n2 + n3 - 2 ; C = -(n2 + 1)*(n0*n1*n3 - n0*n1 - n1 - n3 + 1)
+quadratic 0: C >= 0 coefficientwise: False
+quadratic 1: C >= 0 coefficientwise: False
+quadratic 2: C >= 0 coefficientwise: False
+T = 4: 27083 values; candidates: 0 linear, 3 quadratic
+{'single': 26635, None: 448} (3s)
+Terminated
+448 open values; settled by division by a quadratic: 9; still open 439
+   max(root - W*) on n <= 8: -0.2894 at (3, 1, 8, 1);  -2*W**2*(W + n3 + 1)*(-W + n0*n1*n2 + n0*n2 + n2 - 1)
+   max(root - W*) on n <= 8: -0.2894 at (3, 1, 8, 1);  -W**2*(2*W + n3 + 2)*(-W + n0*n1*n2 + n0*n2 + n2 - 1)
+   max(root - W*) on n <= 8: -0.2894 at (3, 1, 8, 1);  -2*W**2*(-W + n0*n1*n2 + n0*n2 + n2 - 1)
+T = 4, phos = ['P', 'Q', 'Q', 'P']: 599976 raw patterns, 10982 law-feasible; check vs exact on 600 random: 0 disagreements (18s)
+nonzero universal formulas: 10982 (51s)
+distinct symbolic vertex values: 28435 (57s)
+== P,Q,Q,P
+  W**2 - W*n0*n1*n2*n3 - W*n0*n1*n3 - W*n0*n2*n3 - W*n0*n3 - W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - W*n1 - W*n2*n3 + W*n2 - 2*W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n3 - n0*n2*n3 - n0*n3 - n1*n2 - n1 - 2*n2*n3 + n2 - 2*n3 + 1   formulas [4705
+  W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 - W**2*n1*n2 - W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - W*n0*n1*n2 - 2*W*n0*n1*n3 - W*n0*
+  W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - W*n1*n2*n3 - W*n1*n2 - W*n1*n3 - 2*W*n1 + W*n3 + 2*W - 2*n0*n1*n2*n3 - 2*n0*n1*n2 - n0*n1*n3 - n0*n1 - 2*n1*n2*n3 - 2*n1*n2 - 2*n1*n3 - 2*n1 + n3 + 1   formulas [4524]  
+  -2*W*(-W + n0*n1*n2*n3 + n0*n1*n2 + n0*n2*n3 + n0*n2 + n1*n2*n3 + n1*n2 + n2*n3 + n2 - n3 - 1)   formulas [4714]   wins at 263, e.g. [(1, 1, 2, 1), (1, 1, 3, 1), (1, 1, 4, 1), (1, 1, 4, 2)]
+unhandled critical factor: W**3 - W**2*n0*n1*n2*n3 - W**2*n0*n1*n2 - W**2*n0*n1*n3 - W**2*n0*n1 - W**2*n0*n2*n3 - W**2*n0*n2 - W**2*n0*n3 - 2*W**2*n0 - W**2*n1*n2 - W**2*n1 + W**2*n2 + W**2*n3 + 3*W**2 - 2*W*n0*n1*n2*n3 - W*n0*n1*n2 - 2*W*n0*n1*n3 - W*n0*n1 - 2*W*n0*n2*n3 - 3*W*n0*n2 - 3*W*n0*n3 - 4*W*n0 - W*n1*n2*n3 - 2*W*n1*n2 - W*n1*n3 - 2*W*n1 + W*n2*n3 + 2*W*n2 + 2*W*n3 + 3*W - 2*n0*n2*n3 - 2*n0*n2 - 2*n0*n3 - 2*n0 - n1*n2*n3 - n1*n2 - n1*n3 - n1 + n2*n3 + n2 + n3 + 1
+  linear candidate  K = (n3 + 1)*(n0*n1*n2 + n0*n2 + n1*n2 + n2 - 1)
+  quadratic candidate B = n0*n1*n2*n3 + n0*n1*n3 + n0*n2*n3 + n0*n3 + n1*n2*n3 + n1*n2 + n1*n3 + n1 + n2*n3 - n2 + 2*n3 - 2 ; C = (n2 + 1)*(n0*n1*n3 + n0*n3 + n1 + 2*n3 - 1)
+  quadratic candidate B = n0*n1*n2*n3 + n0*n1*n2 + n0*n1*n3 + n0*n1 + n1*n2*n3 + n1*n2 + n1*n3 + 2*n1 - n3 - 2 ; C = (n3 + 1)*(2*n0*n1*n2 + n0*n1 + 2*n1*n2 + 2*n1 - 1)
+quadratic 0: C >= 0 coefficientwise: True
+quadratic 1: C >= 0 coefficientwise: True
+T = 4: 28435 values; candidates: 1 linear, 2 quadratic
+{'single': 28348, None: 86, 'factorwise': 1} (3s)
+86 open values; settled by division by a quadratic: 4; still open 82
+   max(root - W*) on n <= 8: 1.23 at (8, 1, 1, 1);  W**2 - W*n0*n1*n3 - W*n0*n1 - W*n0*n3 - 2*W*n0 + W*n3 + 2*W - n0*n1*n3 - n0*n1 - 2*n0*n3 - 2*n0 + n3 + 1
+   max(root - W*) on n <= 8: 92.18 at (8, 5, 5, 4);  W**2 - W*n0*n1*n2*n3 - W*n0*n1*n2 - W*n0*n1*n3 - W*n0*n1 - W*n0*n2*n3 - W*n0*n2 - W*n0*n3 - 2*W*n0 + W*n3 + 2*W - n0*n1*n2*n3 - n0*n1*n2 - n0*n1*n3 - 
+   max(root - W*) on n <= 8: 1.23 at (8, 1, 1, 1);  W**2 - W*n0*n2*n3 - W*n0*n2 - W*n0*n3 - 2*W*n0 + W*n3 + 2*W - n0*n2*n3 - n0*n2 - 2*n0*n3 - 2*n0 + n3 + 1

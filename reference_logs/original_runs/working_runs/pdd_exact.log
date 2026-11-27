@@ -1,0 +1,10 @@
+sharedPdd: EXACT certificate at W = 7/1 = 7.00000000; 16 patterns; running 0..15
+   sigma (1, 1, 1, 1, 1, 1, 1, 1): 41713542 monomials, 0 wrong-signed, max |coef| 1120 (2104s)
+   sigma (1, 1, 1, 1, 1, -1, -1, 1): 41715000 monomials, 0 wrong-signed, max |coef| 1120 (1797s)
+   sigma (1, 1, 1, 1, -1, 1, 1, -1): 41715000 monomials, 0 wrong-signed, max |coef| 1120 (2001s)
+   sigma (1, 1, 1, 1, -1, -1, -1, -1): 41713542 monomials, 0 wrong-signed, max |coef| 1120 (1948s)
+   sigma (1, -1, -1, 1, 1, 1, 1, 1): 41715000 monomials, 0 wrong-signed, max |coef| 1197 (1913s)
+   sigma (1, -1, -1, 1, 1, -1, -1, 1): 41715000 monomials, 0 wrong-signed, max |coef| 1134 (1745s)
+   sigma (1, -1, -1, 1, -1, 1, 1, -1): 41715000 monomials, 0 wrong-signed, max |coef| 1134 (1903s)
+   sigma (1, -1, -1, 1, -1, -1, -1, -1): 41715000 monomials, 0 wrong-signed, max |coef| 1197 (1898s)
+killed-first-after-8

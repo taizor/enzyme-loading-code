@@ -1,0 +1,9 @@
+== one phosphatase on five tiers
+D: coef(T) / expected = 1; w(T) = 5; competitors with weight >= w(T): 0
+12859: coef(T) / expected = 1; w(T) = 6; competitors with weight >= w(T): 0
+13238: coef(T) / expected = 1; w(T) = 6; competitors with weight >= w(T): 0
+13171: coef(T) / expected = 1; w(T) = 6; competitors with weight >= w(T): 0
+13531: coef(T) / expected = 1; w(T) = 7; competitors with weight >= w(T): 0
+13631: coef(T) / expected = 1; w(T) = 11; competitors with weight >= w(T): 0
+== one phosphatase on five tiers
+K8: coef(T) / expected = 1; w(T) = 9; competitors with weight >= w(T): 0

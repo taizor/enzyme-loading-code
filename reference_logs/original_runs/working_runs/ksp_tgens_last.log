@@ -1,0 +1,10 @@
+last: n = 1, W = 1.0: 77 extreme letters, union 77
+last: n = 1, W = 3.0: 77 extreme letters, union 77
+last: n = 1, W = 50.0: 77 extreme letters, union 77
+last: n = 2, W = 3.0: 69 extreme letters, union 77
+last: n = 2, W = 7.0: 69 extreme letters, union 77
+last: n = 3, W = 5.0: 69 extreme letters, union 77
+last: n = 3, W = 40.0: 69 extreme letters, union 77
+last: n = 5, W = 9.0: 69 extreme letters, union 77
+last: n = 5, W = 200.0: 69 extreme letters, union 77
+last: n = 8, W = 15.0: 69 extreme letters, union 77

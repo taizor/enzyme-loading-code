@@ -1,0 +1,36 @@
+(1) background letters
+  A restricted to the nine states as stated, no leak: ok
+  B restricted to the nine states as stated, no leak: ok
+(2) middle X letters
+  X kappa (1, 0) x (0, 1): U only, sign +1, f->e1: ok
+  X kappa (1, 0) x (0, 0): U only, sign +1, f->e2: ok
+  X kappa (0, 1) x (1, 0): U only, sign -1, f->e1: ok
+  X kappa (0, 0) x (1, 0): U only, sign -1, f->e2: ok
+(3) prefix and suffix vectors (a = n_{L-2}, b = n_{L-1}, c = n_L)
+  G0 U-part (1, n0 + 1, -n0): ok
+  X0e U-part (1, n0, -n0): ok
+  X0o U-part (1, -n0, n0): ok
+  F0 U-part (1, -n0, n0 + 1): ok
+  F01 U-part (1, -n0*n1, n0*n1 + 2*n1 + 1): ok
+  II U-part (-b*((W + 2)*(c + 1) - 1) + (W + 1)**2, (-b - 1)*((W + 2)*(c + 1) - 1), (W + 1)*(b + 1)): ok
+  Ie U-part ((W + 1)*(W - b + 1), b*((W + 2)*(c + 1) - 1), -b*(W + 1)): ok
+  Io U-part (-b*((W + 2)*(c + 1) - 1) + (W + 1)**2, -b*((W + 2)*(c + 1) - 1), b*(W + 1)): ok
+  III U-part (-b*((W + 2)*(c + 1) - 1) + (W + 1)**2, (W + 1)*(b + 1), (-b - 1)*((W + 2)*(c + 1) - 1)): ok
+  IV U-part (-b*c*(W + 2) + (W + 1)**2, -c*(W + 2)*(b + 1), (W + 1)*(b + 1)): ok
+  V U-part (-c*(W + 2)*(a*b + a + 1) + c*(a + 1) + (W + 1)**2, (a + 1)*(W - c + 1), -c*(a + 1)*((W + 2)*(b + 1) - 1)): ok
+  VI U-part (-b*c*(W + 2) + (W + 1)**2, (W + 1)*(b + 1), -c*(W + 2)*(b + 1)): ok
+(4) no K/P overlap between prefix and suffix
+  X0e x III: shared parts ['U']: ok
+  X0o x III: shared parts ['U']: ok
+  G0 x Ie: shared parts ['U']: ok
+  G0 x Io: shared parts ['U']: ok
+  G0 x IV: shared parts ['U']: ok
+  F0 x V: shared parts ['U']: ok
+  F01 x VI: shared parts ['U']: ok
+  other states absent from prefixes/suffixes: ok
+  (the general tier-i word meets K, P only through the X letter, which kills them: (2))
+(5) reduced U-chain evaluation vs all_forms, T = 4..30, 5 random size vectors each (exact integers)
+  2365 values, mismatches 0: ok
+(6) telescoping identities, k = 1..40 at random sizes
+  telescoping identities, mismatches 0: ok
+ALL CHECKS PASSED

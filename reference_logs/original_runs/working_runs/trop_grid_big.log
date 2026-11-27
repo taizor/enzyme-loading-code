@@ -1,0 +1,5 @@
+(5,1) fwd: lead t^+2.90  (W - 6)/2   /prediction = 1/2  MATCH  (2s)
+(5,1) rev: lead t^+3.50  (W**2 - 12*W - 18)/4   /prediction = 1/4  MATCH  (21s)
+(5,2) fwd: lead t^+2.90  (W - 13)/2   /prediction = 1/2  MATCH  (0s)
+(5,2) rev: lead t^+3.50  (W**2 - 12*W - 18)/4   /prediction = 1/4  MATCH  (64s)
+(4,2) fwd: lead t^+2.90  (W - 11)/2   /prediction = 1/2  MATCH  (0s)

@@ -1,0 +1,2 @@
+sharedPdd: EXACT certificate at W = 7/1 = 7.00000000; 16 patterns; running 15..15
+   sigma (-1, -1, -1, -1, -1, -1, -1, -1): 41715000 monomials, 0 wrong-signed, max |coef| 1330 (2100s)

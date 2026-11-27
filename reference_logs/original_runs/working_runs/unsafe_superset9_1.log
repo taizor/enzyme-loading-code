@@ -1,0 +1,8 @@
+f d m g m g m g m  w(target) = 20 (groups 10, other -10); superset patterns with weight >= w(target): 20684 (incl. target); nonzero competitors: 0 [] (338s)
+f g f0 d m g m g m w(target) = 13 (groups 9, other -9); superset patterns with weight >= w(target): 25790 (incl. target); nonzero competitors: 0 [] (719s)
+f g m g f0 d m g m w(target) = 17 (groups 9, other -9); superset patterns with weight >= w(target): 19172 (incl. target); nonzero competitors: 0 [] (916s)
+f g m g m g f0 d m w(target) = 21 (groups 9, other -9); superset patterns with weight >= w(target): 19130 (incl. target); nonzero competitors: 0 [] (1033s)
+g f0 d g m g m g m w(target) = 20 (groups 10, other -10); superset patterns with weight >= w(target): 19307 (incl. target); nonzero competitors: 0 [] (1341s)
+g m g f0 d g m g m w(target) = 20 (groups 10, other -10); superset patterns with weight >= w(target): 20841 (incl. target); nonzero competitors: 0 [] (1612s)
+g m g m g f0 d g m w(target) = 20 (groups 10, other -10); superset patterns with weight >= w(target): 24725 (incl. target); nonzero competitors: 0 [] (1848s)
+g m g m g m g f0 d w(target) = 20 (groups 10, other -10); superset patterns with weight >= w(target): 41729 (incl. target); nonzero competitors: 0 [] (2045s)

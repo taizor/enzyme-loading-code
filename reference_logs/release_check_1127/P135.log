@@ -1,0 +1,3 @@
+$ for jp in odd even; do bash ksp_k2_certify.sh $jp; tail -n 1 out/k2fin_$jp.log; done
+1636 U parts, 3272 cases; failing U parts 0, failing cases 0
+1636 U parts, 3272 cases; failing U parts 0, failing cases 0

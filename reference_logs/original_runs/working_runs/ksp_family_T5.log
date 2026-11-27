@@ -1,0 +1,22 @@
+T = 5: 960 candidates
+   0 (2s)
+   100 (164s)
+   200 (271s)
+   300 (414s)
+   400 (572s)
+   500 (714s)
+   600 (856s)
+   700 (1003s)
+   800 (1190s)
+   900 (1415s)
+family maximum attained by 5 distinct values over 3011 sizes (1567s)
+    841 sizes, e.g. (1, 1, 1, 1, 1) -> 35.3576; target (0, ('X', 'C0', 'C0', 'C0', 'C0'), 3, 4)
+     W**2 - W*n0*n1*n2*n3*n4 - 2*W*n0*n1*n2*n3 - W*n0*n1*n2*n4 - 2*W*n0*n1*n2 - W*n0*n1*n3*n4 - 2*W*n0*n1*n3 - W*n0*n1*n4 - 2*W*n0*n1 - W*n0*n2*n3*n4 - 2*W*n0*n2*n3 - W*n0*n2*n4 - 2*W*n0*n2 - W*n0*n3*n4 - 2*W*n0*n3 - W*n0*n4 - 2*W*n0 - W*n1*n2*n3*n4 - W*n1*n2*n3 - W*n1*n2*n4 - W*n1*n2 - W*n1*n3*n4 - W*n1*n3 - W*n1*n4 - W*n1 - W*n2*n3 - W*n2 - W*n3*n4 - W*n3 + 2*W - 2*n0*n1*n2*n3*n4 - 2*n0*n1*n2*n3 - 2*n0*n1*n2*n4 - 2*n0*n1*n2 - 2*n0*n1*n3*n4 - 2*n0*n1*n3 - 2*n0*n1*n4 - 2*n0*n1 - 2*n0*n2*n3*n4 - 2*n0*n2*n3 - 2*n0*n2*n4 - 2*n0*n2 - 2*n0*n3*n4 - 2*n0*n3 - 2*n0*n4 - 2*n0 - 2*n1*n2*n3*n4 - n1*n2*n3 - 2*n1*n2*n4 - n1*n2 - 2*n1*n3*n4 - n1*n3 - 2*n1*n4 - n1 - n2*n3 - n2 - 2*n3*n4 - n3 + 1
+    719 sizes, e.g. (1, 2, 1, 1, 1) -> 59.4138; target (1, ('C0', 'X', 'C0', 'C0', 'C0'), 4, 3)
+     W**2 - W*n0*n1*n2*n3*n4 - 2*W*n0*n1*n2*n3 - W*n0*n1*n2*n4 - 2*W*n0*n1*n2 - W*n0*n1*n3*n4 - 2*W*n0*n1*n3 - W*n0*n1*n4 - 2*W*n0*n1 - 2*W*n1*n2*n3*n4 - 2*W*n1*n2*n3 - 2*W*n1*n2*n4 - 2*W*n1*n2 - 2*W*n1*n3*n4 - 2*W*n1*n3 - 2*W*n1*n4 - 2*W*n1 - W*n2*n3 - W*n2 - W*n3*n4 - W*n3 + 2*W - 2*n0*n1*n2*n3*n4 - 2*n0*n1*n2*n3 - 2*n0*n1*n2*n4 - 2*n0*n1*n2 - 2*n0*n1*n3*n4 - 2*n0*n1*n3 - 2*n0*n1*n4 - 2*n0*n1 - 4*n1*n2*n3*n4 - 2*n1*n2*n3 - 4*n1*n2*n4 - 2*n1*n2 - 4*n1*n3*n4 - 2*n1*n3 - 4*n1*n4 - 2*n1 - n2*n3 - n2 - 2*n3*n4 - n3 + 1
+    546 sizes, e.g. (1, 1, 1, 1, 2) -> 51.7955; target (4, ('C0', 'C0', 'C0', 'C0', 'X'), 4, 3)
+     W**2 - W*n0*n1*n2*n3*n4 - W*n0*n1*n2*n3 - W*n0*n1*n2*n4 - W*n0*n1*n2 - W*n0*n1*n3*n4 - W*n0*n1*n3 - W*n0*n1*n4 - W*n0*n1 - W*n0*n2*n3*n4 - W*n0*n2*n3 - W*n0*n2*n4 - W*n0*n2 - W*n0*n3*n4 - W*n0*n3 - W*n0*n4 - W*n0 - 2*W*n1*n2*n3*n4 - 2*W*n1*n2*n4 - 2*W*n1*n3*n4 - 2*W*n1*n4 - W*n2*n3*n4 - W*n2*n3 - W*n2*n4 - W*n2 - 2*W*n3*n4 - W*n4 + 2*W - 2*n0*n1*n2*n3*n4 - n0*n1*n2*n3 - 2*n0*n1*n2*n4 - n0*n1*n2 - 2*n0*n1*n3*n4 - n0*n1*n3 - 2*n0*n1*n4 - n0*n1 - 2*n0*n2*n3*n4 - n0*n2*n3 - 2*n0*n2*n4 - n0*n2 - 2*n0*n3*n4 - n0*n3 - 2*n0*n4 - n0 - 4*n1*n2*n3*n4 - 4*n1*n2*n4 - 4*n1*n3*n4 - 4*n1*n4 - 2*n2*n3*n4 - n2*n3 - 2*n2*n4 - n2 - 4*n3*n4 - 2*n4 + 1
+    473 sizes, e.g. (1, 1, 2, 1, 1) -> 53.3861; target (2, ('C0', 'C0', 'X', 'C0', 'C0'), 4, 3)
+     W**2 - W*n0*n1*n2*n3*n4 - 2*W*n0*n1*n2*n3 - W*n0*n1*n2*n4 - 2*W*n0*n1*n2 - W*n0*n2*n3*n4 - 2*W*n0*n2*n3 - W*n0*n2*n4 - 2*W*n0*n2 - 2*W*n1*n2*n3*n4 - 2*W*n1*n2*n3 - 2*W*n1*n2*n4 - 2*W*n1*n2 - W*n2*n3*n4 - 2*W*n2*n3 - W*n2*n4 - 2*W*n2 - W*n3*n4 - W*n3 + 2*W - 2*n0*n1*n2*n3*n4 - 2*n0*n1*n2*n3 - 2*n0*n1*n2*n4 - 2*n0*n1*n2 - 2*n0*n2*n3*n4 - 2*n0*n2*n3 - 2*n0*n2*n4 - 2*n0*n2 - 4*n1*n2*n3*n4 - 2*n1*n2*n3 - 4*n1*n2*n4 - 2*n1*n2 - 2*n2*n3*n4 - 2*n2*n3 - 2*n2*n4 - 2*n2 - 2*n3*n4 - n3 + 1
+    432 sizes, e.g. (3, 2, 10, 200, 1) -> 83799.4; target (3, ('C0', 'C0', 'C0', 'X', 'C0'), 4, 3)
+     W**2 - W*n0*n1*n2*n3*n4 - 2*W*n0*n1*n2*n3 - W*n0*n1*n3*n4 - 2*W*n0*n1*n3 - W*n0*n2*n3*n4 - 2*W*n0*n2*n3 - W*n0*n3*n4 - 2*W*n0*n3 - 2*W*n1*n2*n3*n4 - 2*W*n1*n2*n3 - 2*W*n1*n3*n4 - 2*W*n1*n3 - W*n2*n3*n4 - 2*W*n2*n3 - 2*W*n3*n4 - 2*W*n3 + 2*W - 2*n0*n1*n2*n3*n4 - 2*n0*n1*n2*n3 - 2*n0*n1*n3*n4 - 2*n0*n1*n3 - 2*n0*n2*n3*n4 - 2*n0*n2*n3 - 2*n0*n3*n4 - 2*n0*n3 - 4*n1*n2*n3*n4 - 2*n1*n2*n3 - 4*n1*n3*n4 - 2*n1*n3 - 2*n2*n3*n4 - 2*n2*n3 - 4*n3*n4 - 2*n3 + 1

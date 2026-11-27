@@ -1,0 +1,7 @@
+2000 {'autocat|forbidden': 5, 'autocat|rescued': 1, 'autocat|stable': 1767, 'no-autocat|stable': 227}
+4000 {'autocat|forbidden': 7, 'autocat|rescued': 3, 'autocat|stable': 3503, 'no-autocat|rescued': 1, 'no-autocat|stable': 486}
+6000 {'autocat|forbidden': 8, 'autocat|rescued': 3, 'autocat|stable': 5266, 'no-autocat|rescued': 4, 'no-autocat|stable': 719}
+8000 {'autocat|forbidden': 10, 'autocat|rescued': 5, 'autocat|stable': 7007, 'no-autocat|rescued': 5, 'no-autocat|stable': 973}
+10000 {'autocat|forbidden': 12, 'autocat|rescued': 6, 'autocat|stable': 8752, 'no-autocat|rescued': 5, 'no-autocat|stable': 1225}
+12000 {'autocat|forbidden': 12, 'autocat|rescued': 10, 'autocat|stable': 10480, 'no-autocat|rescued': 5, 'no-autocat|stable': 1493}
+FINAL {'autocat|forbidden': 12, 'autocat|rescued': 10, 'autocat|stable': 10480, 'no-autocat|rescued': 5, 'no-autocat|stable': 1493}

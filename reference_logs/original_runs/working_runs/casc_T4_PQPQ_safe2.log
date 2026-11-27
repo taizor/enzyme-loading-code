@@ -1,0 +1,9 @@
+core 0 (deg 2): 0 valid lower bounds
+core 1 (deg 2): 0 valid lower bounds
+core 2 (deg 2): 0 valid lower bounds
+core 3 (deg 3): 0 valid lower bounds
+core 4 (deg 3): 1 valid lower bounds
+core 5 (deg 3): 1 valid lower bounds
+6 cores, 2 usable lower bounds
+27082 values to test
+0 112s

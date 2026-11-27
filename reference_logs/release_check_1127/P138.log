@@ -1,0 +1,7 @@
+$ for jp in odd even; do for tp in odd even; do ROWS=coupled bash ksp_k3b_certify.sh $jp $tp; tail -n 1 out/k3bfin_$jp${tp}_cpl.log; done; done; for jp in odd even; do ROWS=coupled bash ksp_k2_certify.sh $jp; tail -n 1 out/k2fin_${jp}_cpl.log; done
+446 U parts, 892 cases; failing U parts 24, failing cases 48
+446 U parts, 892 cases; failing U parts 24, failing cases 48
+446 U parts, 892 cases; failing U parts 24, failing cases 48
+446 U parts, 892 cases; failing U parts 24, failing cases 48
+446 U parts, 892 cases; failing U parts 24, failing cases 48
+446 U parts, 892 cases; failing U parts 24, failing cases 48

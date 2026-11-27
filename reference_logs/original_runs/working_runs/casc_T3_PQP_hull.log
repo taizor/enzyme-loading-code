@@ -1,0 +1,7 @@
+T = 3, phos = ['P', 'Q', 'P']: 1382 formulas; sigma = 1
+   translation invariant per tier: 1382/1382; affine in every position: 1382/1382
+   distinct hull vertex values: 2414
+   sizes [1, 1, 1]: W_hull = 2.732051  from W**2 - W*n0*n1*n2 - W*n1*n2 - W*n1 - W*n2 + 2*W - n0*n1*n2 - n1 - n2 + 1  (formulas [572])
+   sizes [2, 2, 2]: W_hull = 15.000000  from W - n0*n1*n2 - n0*n1 - n0*n2 - n0 + n2 + 1  (formulas [257, 297])
+   sizes [1, 2, 3]: W_hull = 15.639410  from W**2 - W*n0*n1*n2 - W*n1*n2 - W*n1 - W*n2 + 2*W - n0*n1*n2 - n1 - n2 + 1  (formulas [572])
+   sizes [3, 2, 1]: W_hull = 16.000000  from W - n0*n1*n2 - n0*n1 - n0*n2 - n0 + n2 + 1  (formulas [257, 297])

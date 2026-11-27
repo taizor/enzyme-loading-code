@@ -1,0 +1,4 @@
+sharedPdd: 13 remaining patterns; running 1..3
+   sigma (1, 1, 1, 1, -1, 1, 1, -1): 41715000 monomials, 0 wrong-signed (1754s)
+   sigma (1, 1, 1, 1, -1, -1, -1, -1): 41713542 monomials, 0 wrong-signed (1768s)
+   sigma (1, -1, -1, 1, 1, 1, 1, 1): 41715000 monomials, 0 wrong-signed (1450s)

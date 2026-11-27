@@ -1,0 +1,14 @@
+[2, 2, 2] F1 W = 20.9: max loading 0.04784689; stable sign: -1; top eigenvalue real part 1.50054e-11
+[2, 2, 2] F1 W = 21.1: max loading 0.047393365; stable sign: 1; top eigenvalue real part -2.53865e-152
+[1, 2, 1] F2 W = 9.9: max loading 0.1010101; stable sign: -1; top eigenvalue real part 4.77177e-11
+[1, 2, 1] F2 W = 10.1: max loading 0.099009901; stable sign: 1; top eigenvalue real part 2.43958e-132
+[2, 1, 3] F3 W = 16.9: max loading 0.059171598; stable sign: -1; top eigenvalue real part 2.21357e-10
+[2, 1, 3] F3 W = 17.1: max loading 0.058479532; stable sign: 1; top eigenvalue real part 1.21467e-114
+[1, 2, 3] F4 W = 22.9: max loading 0.043668122; stable sign: -1; top eigenvalue real part 1.63625e-10
+[1, 2, 3] F4 W = 23.1: max loading 0.043290043; stable sign: 1; top eigenvalue real part 2.47491e-107
+[1, 1, 1] random states, every loading <= 1/4.0: stable sign 150, wrong sign 0
+[2, 2, 2] random states, every loading <= 1/21.0: stable sign 100, wrong sign 0
+[1, 2, 3] random states, every loading <= 1/23.0: stable sign 100, wrong sign 0
+[3, 2, 2] F1 W = 29.9: max loading 0.033444816; stable sign: -1; top eigenvalue real part 4.64563e-12
+[3, 2, 2] F1 W = 30.1: max loading 0.033222591; stable sign: 1; top eigenvalue real part 1.02249e-126
+[3, 3, 2] F2 W = 41.9: max loading 0.023866348; stable sign: -1; top eigenvalue real part 1.97431e-12

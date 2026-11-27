@@ -1,0 +1,9 @@
+sharedP31: EXACT certificate at W = 7359/1000 = 7.35900000; 16 patterns; running 0..7
+   sigma (1, 1, 1, 1, 1, 1, 1, 1): 38475000 monomials, 0 wrong-signed, max |coef| 1084534817279000 (1602s)
+   sigma (1, 1, 1, 1, 1, 1, -1, -1): 38475000 monomials, 0 wrong-signed, max |coef| 1084534817279000 (1367s)
+   sigma (1, 1, -1, -1, 1, 1, 1, 1): 38475000 monomials, 0 wrong-signed, max |coef| 978225936279000 (1340s)
+   sigma (1, 1, -1, -1, 1, 1, -1, -1): 38475000 monomials, 0 wrong-signed, max |coef| 978225936279000 (1235s)
+   sigma (1, -1, 1, 1, -1, 1, 1, 1): 38475000 monomials, 0 wrong-signed, max |coef| 978225936279000 (1317s)
+   sigma (1, -1, 1, 1, -1, 1, -1, -1): 38475000 monomials, 0 wrong-signed, max |coef| 978225936279000 (1206s)
+   sigma (1, -1, -1, -1, -1, 1, 1, 1): 38475000 monomials, 0 wrong-signed, max |coef| 948789936279000 (1333s)
+   sigma (1, -1, -1, -1, -1, 1, -1, -1): 38475000 monomials, 0 wrong-signed, max |coef| 948789936279000 (1240s)

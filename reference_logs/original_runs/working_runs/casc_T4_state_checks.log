@@ -1,0 +1,14 @@
+PPPP H1 [1, 1, 1, 1] W = 11.99: max loading 0.083402836; stable sign -1; top eigenvalue 6.09055e-31
+PPPP H1 [1, 1, 1, 1] W = 12.01: max loading 0.083263947; stable sign 1; top eigenvalue -8.60407e-255
+PPPP H2 [1, 1, 1, 2] W = 18.99: max loading 0.052659294; stable sign -1; top eigenvalue 2.30527e-30
+PPPP H2 [1, 1, 1, 2] W = 19.01: max loading 0.052603893; stable sign 1; top eigenvalue 2.68394e-194
+PPPP Q3 [3, 1, 1, 1] W = 23.35: max loading 0.042826552; stable sign -1; top eigenvalue 8.60848e-32
+PPPP Q3 [3, 1, 1, 1] W = 23.39: max loading 0.042753313; stable sign 1; top eigenvalue 2.20169e-212
+PPPP H5 [1, 1, 4, 1] W = 37.99: max loading 0.026322717; stable sign -1; top eigenvalue 3.17311e-28
+PPPP H5 [1, 1, 4, 1] W = 38.01: max loading 0.026308866; stable sign 1; top eigenvalue 4.25458e-250
+PPPP H4 [2, 1, 5, 1] W = 57.99: max loading 0.017244352; stable sign -1; top eigenvalue 5.03189e-33
+PPPP H4 [2, 1, 5, 1] W = 58.01: max loading 0.017238407; stable sign 1; top eigenvalue 1.21812e-250
+PPPP H6 [1, 1, 4, 6] W = 136.99: max loading 0.0072998029; stable sign -1; top eigenvalue 2.3444e-27
+PPPP H6 [1, 1, 4, 6] W = 137.01: max loading 0.0072987373; stable sign 1; top eigenvalue 2.97889e-201
+[1, 1, 1, 1] random states, every loading <= 1/12.0: stable sign 80, wrong sign 0
+[3, 1, 1, 1] random states, every loading <= 1/23.37: stable sign 60, wrong sign 0

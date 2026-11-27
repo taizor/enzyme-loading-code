@@ -1,0 +1,5 @@
+T = 4, n = [3, 2, 1, 2]: form roots [78.478, 74.556, 51.533, 66.149, 57.783]
+  class (kL, pL) = (0, 0) at cut L-1: reaches form (2, 51.5329983228432, False) (46s)
+  class (kL, pL) = (1, 0) at cut L-1: reaches form (0, 78.47811901528135, False) (18s)
+  class (kL, pL) = (0, 1) at cut L-1: reaches form (0, 78.47811901528135, False) (18s)
+  class (kL, pL) = (1, 1) at cut L-1: reaches form None (44s)

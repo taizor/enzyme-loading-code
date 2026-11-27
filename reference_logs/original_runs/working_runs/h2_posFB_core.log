@@ -1,0 +1,2 @@
+MAPK+posFB: species 23, reactions 22, laws 7, flux modes 6
+autocatalytic cores |M|<=6: [['KKKp', 'KKpp', 'KKKp:KKp', 'Kpp', 'KKpp:Kp', 'Kpp:KKK']] (30s)

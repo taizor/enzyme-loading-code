@@ -1,0 +1,15 @@
+  sigma (1, 1, 1, 1, 1): 36 wrong; Newton-vertex wrong monomial: (('A', 1), ('Ap:B', 1), ('F1:Ap', 1), ('K:B', 1), ('b0', 1), ('b5', 1), ('b6', 1), ('l1', 2), ('l2', 2), ('u_F2', 1))
+  sigma (1, 1, 1, -1, 1): 18 wrong; Newton-vertex wrong monomial: (('A', 1), ('Ap:B', 1), ('F1:Ap', 1), ('K:B', 1), ('b0', 1), ('b5', 1), ('f6', 1), ('l0', 2), ('l2', 2), ('u_F2', 1))
+  sigma (1, 1, -1, 1, -1): 18 wrong; Newton-vertex wrong monomial: (('A', 1), ('Ap:B', 1), ('F1:Ap', 1), ('K:B', 1), ('b0', 1), ('b7', 1), ('f4', 1), ('l0', 2), ('l2', 2), ('u_F2', 1))
+  sigma (1, 1, -1, -1, -1): 36 wrong; Newton-vertex wrong monomial: (('A', 1), ('Ap:B', 1), ('F1:Ap', 1), ('K:B', 1), ('b0', 1), ('f4', 1), ('f7', 1), ('l1', 2), ('l2', 2), ('u_F2', 1))
+  sigma (-1, -1, 1, 1, 1): 18 wrong; Newton-vertex wrong monomial: (('B', 1), ('F2:Bp', 1), ('K:A', 1), ('K:B', 1), ('b5', 1), ('b7', 1), ('b8', 1), ('f0', 1), ('f2', 1), ('l1', 1), ('l2', 1), ('u_F1', 1))
+  sigma (-1, -1, 1, -1, 1): 192 wrong; Newton-vertex wrong monomial: (('F2:Bp', 1), ('K:A', 1), ('K:B', 1), ('b5', 1), ('b9', 1), ('f0', 1), ('f2', 1), ('f7', 1), ('l1', 1), ('l2', 1), ('u_F1', 1), ('u_F2', 1))
+  sigma (-1, -1, 1, -1, -1): 180 wrong; Newton-vertex wrong monomial: (('F2:Bp', 1), ('K:A', 1), ('K:B', 1), ('b5', 1), ('f0', 1), ('f2', 1), ('f7', 1), ('f9', 1), ('l1', 1), ('l2', 1), ('u_F1', 1), ('u_F2', 1))
+  sigma (-1, -1, -1, 1, 1): 180 wrong; Newton-vertex wrong monomial: (('F2:Bp', 1), ('K:A', 1), ('K:B', 1), ('b6', 1), ('b8', 1), ('f0', 1), ('f2', 1), ('f5', 1), ('l1', 1), ('l2', 1), ('u_F1', 1), ('u_F2', 1))
+  sigma (-1, -1, -1, 1, -1): 192 wrong; Newton-vertex wrong monomial: (('F2:Bp', 1), ('K:A', 1), ('K:B', 1), ('b6', 1), ('f0', 1), ('f2', 1), ('f5', 1), ('f8', 1), ('l1', 1), ('l2', 1), ('u_F1', 1), ('u_F2', 1))
+  sigma (-1, -1, -1, -1, -1): 18 wrong; Newton-vertex wrong monomial: (('Bp', 1), ('F2:Bp', 1), ('K:A', 1), ('K:B', 1), ('f0', 1), ('f2', 1), ('f5', 1), ('f6', 1), ('f9', 1), ('l1', 1), ('l2', 1), ('u_F1', 1))
+sharedK11 at w = 1.9: 888 wrong-signed monomials; patterns with a wrong Newton vertex: 10
+  w = 1.99: coefficients of the found vertices: -0.0299, -0.0299, -0.0299, -0.0299, -0.0299, -0.01, -0.01, -0.01, -0.01, -0.0299
+  w = 2.0: coefficients of the found vertices: 
+  w = 2.01: coefficients of the found vertices: 
+  w = 2.5: coefficients of the found vertices: 
