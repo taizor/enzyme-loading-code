@@ -1,4 +1,4 @@
-"""Figure 3: the critical constants of the forward and the reversed mechanism against the upstream cycle size.
+"""Fig. 3: the critical constants of the forward and the reversed mechanism against the upstream cycle size.
 
 a = n_down (n_up + 2) - 1 (Theorem 11) for n_down = 1 and 2, and W_rev = largest root of
 c(W) = W^2 - 3 (n_up - 1) W - 2 (2 n_up - 1) (Theorem 12).  Circles: the first n_up with W_rev > a.
@@ -20,7 +20,7 @@ def wrev(n):
 
 
 def main(out):
-    plt.rcParams.update({"font.size": 9, "font.family": "serif", "mathtext.fontset": "cm", "font.serif": ["DejaVu Serif"], "axes.edgecolor": INK2,
+    plt.rcParams.update({"font.size": 9, "font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica"], "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic", "mathtext.bf": "Liberation Sans:bold", "mathtext.cal": "Liberation Sans", "pdf.fonttype": 42, "axes.edgecolor": INK2,
                          "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK})
     fig, ax = plt.subplots(figsize=(5.6, 3.5))
     series = [("$a$, single downstream cycle", FWD1, [n + 1 for n in NS], "o"),

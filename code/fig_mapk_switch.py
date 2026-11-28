@@ -1,4 +1,4 @@
-"""Figure 3: the bistable MAPK switch of Section 5 (one phosphatase P on the MEK and ERK tiers).
+"""Fig. 6: the bistable MAPK switch of Section 5 (one phosphatase P on the MEK and ERK tiers).
 
 Rate constants: counterexample_mapk_sharedP.json (written by mapk_dyn.py).  All other totals are kept at their
 values in that file; the total of the shared phosphatase P is varied.
@@ -96,9 +96,9 @@ def main(out):
     print("eigenvalues with positive real part on the unstable branch:", sorted(set(v[1] for v in stv if not v[0])))
     nfold = int(np.sum(st[1:] != st[:-1]))
     print(f"{len(pts)} points; P total range {E1.min():.3g}..{E1.max():.3g}; stability changes {nfold}")
-    plt.rcParams.update({"font.size": 9, "font.family": "serif", "mathtext.fontset": "cm", "font.serif": ["DejaVu Serif"], "axes.edgecolor": INK2,
+    plt.rcParams.update({"font.size": 9, "font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica"], "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic", "mathtext.bf": "Liberation Sans:bold", "mathtext.cal": "Liberation Sans", "pdf.fonttype": 42, "axes.edgecolor": INK2,
                          "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK})
-    fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(width_ratios=[1.45, 1]))
+    fig, ax = plt.subplots(1, 2, figsize=(6.3, 3.0), gridspec_kw=dict(width_ratios=[1.45, 1]))
     a = ax[0]
     seg = 0
     for k in range(1, len(pts) + 1):
@@ -118,7 +118,7 @@ def main(out):
     a.set_xlabel("total of the shared phosphatase P"); a.set_ylabel("ERKpp / total ERK")
     a.plot([], [], color=STAB, lw=2, label="stable"); a.plot([], [], color=UNST, lw=1.6, ls=(0, (4, 2)), label="unstable (saddle)")
     a.plot([], [], "o", ms=6, mfc="white", mec=MARK, mew=1.4, label="saddle of Section 5")
-    a.legend(frameon=False, fontsize=8, loc="lower left")
+    a.legend(frameon=False, fontsize=8, loc="lower right")
     a.set_title("(a)", loc="left", fontsize=9)
     # (b) loadings at the saddle
     b = ax[1]
@@ -128,7 +128,7 @@ def main(out):
     y = np.arange(len(enz))
     b.barh(y, lo, height=0.55, color=STAB)
     for yi, v in zip(y, lo):
-        b.text(v + 0.012, yi, f"{v:.3f}", va="center", fontsize=8, color=INK)
+        b.text(max(v, 1 / 7) + 0.012, yi, f"{v:.3f}", va="center", fontsize=8, color=INK)   # clear of the 1/7 line
     b.axvline(1.0, color=INK, lw=1.0, ls=(0, (4, 2))); b.text(0.98, len(enz) - 0.45, "half bound (1)", ha="right", fontsize=8)
     b.axvline(1 / 7, color=INK2, lw=1.0, ls=":"); b.text(1 / 7 + 0.01, len(enz) - 0.45, "1/7", ha="left", fontsize=8)
     b.set_yticks(y); b.set_yticklabels([names[e] for e in enz]); b.set_xlim(0, 1.05)
