@@ -16,3 +16,5 @@ of the drivers and ended with failing U parts. They were rerun with the drivers 
 In every chunk the merged count of U parts equals the count the core script enumerated for that chunk, and the merge
 step reported equal key sets and entry counts. With the archived logs of the classes even/odd and odd/even
 (`../original_runs/core/`), Propositions 144 and 145 are now supported in all four parity classes.
+
+Also in this directory: `L6_split.log`, the row `L6_split` (Lemma 6, `compose_split_check.py`), PASS on 30 November.
