@@ -1,0 +1,6 @@
+$ python3 ksp_i_fullproof.py
+checked 568 cases; failures 0
+Counter()
+[]
+alive coupled checks: 312 failures: [] 0
+pairs with t_U = 0 and t_f not >= 0: []

@@ -24,7 +24,7 @@ python3 reproduce.py --list                        # the table of checks
 
 `reproduce.py` copies `code/` (and the small files in `data/`) into a fresh working directory (`work/` by default; change it with `--work DIR`), regenerates every intermediate file, runs the selected rows of `checks.tsv` in order, and prints PASS or FAIL for each. Logs go to `work/logs/<id>.log` and a summary to `work/report.md`. Files written by the long cascades go to `work/out/`. Nothing in the repository itself is modified.
 
-A row passes when its command exits normally and its output matches the row's `expect` pattern (terms joined by `&&`; a term starting with `!` must not occur). The patterns are the verdict lines of the scripts, for example `cases: 150 failing: []` for Proposition 165.
+A row passes when its command exits normally and its output matches the row's `expect` pattern (terms joined by `&&`; a term starting with `!` must not occur). The patterns are the verdict lines of the scripts, for example `cases: 150 failing: []` for Proposition 165. Commands run under `bash -e -o pipefail`, so a failing step inside a loop, a `;` sequence or a pipe (for example `... | tail -n 1`) fails the row. Each build row also tests that its output files exist and are nonempty (`test -s`) and checks the counts it prints. If the working directory already exists, the driver stops rather than reuse files of an earlier run; pass `--reuse` to resume a long run in it on purpose.
 
 ## What is checked
 

@@ -1,0 +1,2 @@
+$ bash ksp_transG_pre.sh > /dev/null && echo "pass $(tail -q -n 1 diag_d/transGp_*.log | grep -c 'failing on every domain: 0 \[\]') of $(ls diag_d/transGp_*.log | wc -l)"
+pass 70 of 70

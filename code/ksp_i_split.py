@@ -12,7 +12,8 @@ points) when n0 >= 2 (ksp_i_y0_exact.py), so we take one ratio per line.
              ksp_i_fullproof.py);
     Step 3:  t_f - b(-t_U^K) - b(-t_U^P) + ||lead||_inf (q_k - ||q_l||_1) >= 0 for every alive KP state;
     Step 2:  the abstract dead certificate of ksp_i_deadabs.py with one Bellman chain per part, each with its own
-             chain symbols A, K, S', D obeying the same constraints.
+             chain symbols A, K, S', D obeying the same constraints.  The sign pattern of each part and the order of
+             its two entries, read at a sample point, are then checked exactly on the domain.
 Usage: ksp_i_split.py"""
 import sys, itertools, sympy as sp, numpy as np
 from scipy.optimize import linprog
@@ -98,7 +99,17 @@ def chain_of(p, Asym, K, S):
     sgnM = 1 if Mx.subs(smp) > 0 else -1; Mx, mx = sgnM * Mx, sgnM * mx
     if sgnM < 0: return None
     mixed = mx.subs(smp) < 0
+    if not orient_ok(Mx, mx, mixed): return None      # the sample-point choice, checked exactly on the domain
+    global norient; norient += 1
     return Asym * Mx + ((K + S) * (-mx) if mixed else -S * mx)
+w_ = sp.Symbol("w_", nonnegative=True); norient = 0
+def orient_ok(Mx, mx, mixed):
+    """Mx >= 0, and mx <= 0 <= Mx + mx (mixed) or 0 <= mx <= Mx (same sign), coefficientwise after n0 = 1 + a0,
+    n = 1 + a, X = 2 n0 + 2 + xi, z = n X + 2 n0 + w (this covers both parities)"""
+    zsub = {z: (1 + a) * Xv + 2 * (1 + a0) + w_}
+    def nn(e):
+        e = sp.expand(sp.sympify(e).subs(zsub)); return e == 0 or all(c >= 0 for c in sp.Poly(e, a0, a, xi, w_).coeffs())
+    return nn(Mx) and ((nn(-mx) and nn(Mx + mx)) if mixed else (nn(mx) and nn(Mx - mx)))
 c2 = 0
 for si in BAD:
     for gi in (20, 21, 24, 25):
@@ -125,6 +136,7 @@ for si in BAD:
                 if okk: break
             if okk: break
         if not okk: fails_.append(("step2", LETTERS[si], gi))
-print(f"Prop 161, Step 2 for letters 42-45 with one chain per part: {c2} dead pairs")
+print(f"Prop 161, Step 2 for letters 42-45 with one chain per part: {c2} dead pairs; "
+      f"sign pattern and order of the parts checked exactly: {norient} parts")
 from collections import Counter
 print("failures:", len(fails_), Counter((f[0], f[1]) for f in fails_))

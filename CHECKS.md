@@ -6,18 +6,18 @@ the scripts of every result of those sections.
 
 | id | results | tier | min | command | expected output contains |
 | --- | --- | --- | --- | --- | --- |
-| B_vletters | build: level letters | build | 1 | `python3 ksp_vletters.py` | `.` |
-| B_tgens | build: generator letters (Lemma 77) [draft 70] | build | 4 | `python3 ksp_tgens.py first && python3 ksp_tgens.py mid` | `.` |
-| B_tails | build: canonical tails (Prop 89, Thm 95, 96) [draft 81; 88, 89] | build | 1 | `python3 ksp_tails_sym.py` | `.` |
-| B_lastcone | build: last-cone generators | build | 1 | `python3 ksp_lastcone.py 1 && python3 ksp_lastcone.py 2` | `.` |
-| B_alltails | build: level-1 tails (Thm 98) [draft 91] | build | 1 | `python3 ksp_alltails.py` | `4752 tails` |
-| B_alltails2 | build: level-2 tails (Thm 110) [draft 103] | build | 5 | `python3 ksp_alltails2.py` | `52877 distinct nonzero tails` |
-| B_rise2sym | build: rise at L-2 (Prop 113) [draft 106] | build | 2 | `python3 ksp_rise2_sym.py` | `52877 tails loaded` |
-| B_uhull2 | build: U hull (Prop 114) [draft 109] | build | 1 | `python3 ksp_uhull2.py` | `32866 distinct U parts` |
-| B_rise2num | build: the 48 coupled tails of Prop 113 (numerical selection; every other tail is certified exactly) [draft 106] | build | 1 | `python3 ksp_rise2_num.py 200` | `negatives by parity` |
-| B_tailV | build: canonical tail V (Prop 112) [draft 105] | build | 1 | `python3 ksp_tail_V_build.py` | `== V` |
-| B_tailII | build: canonical tail II at level 1 (Prop 89) [draft 81] | build | 1 | `python3 ksp_tailII.py` | `.` |
-| B_tailIIp | build: second essential tail (Prop 99) [draft 92] | build | 1 | `python3 ksp_tailIIp.py save` | `.` |
+| B_vletters | build: level letters | build | 1 | `python3 ksp_vletters.py && test -s ksp_vletters.pkl` | `first: .* 79 distinct vertex letters && mid: .* 728 distinct vertex letters && last: .* 271 distinct vertex letters` |
+| B_tgens | build: generator letters (Lemma 77) [draft 70] | build | 4 | `python3 ksp_tgens.py first && python3 ksp_tgens.py mid && test -s ksp_tgens_first.pkl && test -s ksp_tgens_mid.pkl` | `(first: .*: 33 extreme letters, union 33[\s\S]*){10} && (mid: .*: 282 extreme letters, union 282[\s\S]*){10}` |
+| B_tails | build: canonical tails (Prop 89, Thm 95, 96) [draft 81; 88, 89] | build | 1 | `python3 ksp_tails_sym.py && test -s ksp_tail_II.pkl` | `== II && s_P2  = \(W \+ 1\)\*\(W \+ b \+ 1\)` |
+| B_lastcone | build: last-cone generators | build | 1 | `python3 ksp_lastcone.py 1 && python3 ksp_lastcone.py 2 && test -s ksp_lastcone_1.pkl && test -s ksp_lastcone_2.pkl` | `level 1: 196 distinct columns, 42 generators && level 1: exact nonnegative representations 153; open 1 \[118\] && level 2: 48 distinct columns, 33 generators && level 2: exact nonnegative representations 14; open 1 \[31\]` |
+| B_alltails | build: level-1 tails (Thm 98) [draft 91] | build | 1 | `python3 ksp_alltails.py && test -s ksp_alltails.pkl` | `^4752 tails` |
+| B_alltails2 | build: level-2 tails (Thm 110) [draft 103] | build | 5 | `python3 ksp_alltails2.py && test -s ksp_alltails2.pkl` | `87120 products, 52877 distinct nonzero tails` |
+| B_rise2sym | build: rise at L-2 (Prop 113) [draft 106] | build | 2 | `python3 ksp_rise2_sym.py && test -s ksp_rise2_sym.pkl` | `52877 tails loaded` |
+| B_uhull2 | build: U hull (Prop 114) [draft 109] | build | 1 | `python3 ksp_uhull2.py && test -s ksp_uhull2.pkl` | `32866 distinct U parts` |
+| B_rise2num | build: the 48 coupled tails of Prop 113 (numerical selection; every other tail is certified exactly) [draft 106] | build | 1 | `python3 ksp_rise2_num.py 200 && test -s ksp_rise2_num.pkl` | `negatives by parity of T \(0 = even\): \{1: 48, 0: 48\}` |
+| B_tailV | build: canonical tail V (Prop 112) [draft 105] | build | 1 | `python3 ksp_tail_V_build.py && test -s ksp_tail_V.pkl` | `== V && s_K1  = -\(-W \+ c - 1\)\*\(W \+ a \+ 1\)` |
+| B_tailII | build: canonical tail II at level 1 (Prop 89) [draft 81] | build | 1 | `python3 ksp_tailII.py && test -s ksp_tailII.pkl` | `s_P2  = \(W \+ 1\)\*\(W \+ b \+ 1\)` |
+| B_tailIIp | build: second essential tail (Prop 99) [draft 92] | build | 1 | `python3 ksp_tailIIp.py save && test -s ksp_tail_IIp.pkl` | `^saved$` |
 | T4_kernel | Thm 4 (kernel, sign rule and loading <= 1/(n-1) on random states, n = 4-6; numerical check) | standard | 3 | `python3 nsite_general_check.py 6` | `n=6: kernel residual max .*stable sign 60/60 && n=4: .*stable sign 60/60` |
 | T4_rates | Thm 4 (per-rate threshold on random rate sets; numerical check) | quick | 1 | `python3 nsite_exact_threshold.py 4` | `n=4: 22 rate sets.*wrong sign 22/22.*stable 22/22` |
 | T4_unsafe | Thm 4, unsafe side (the states of the moment-determinant proof against the true Jacobian, n = 2..6; numerical check) | quick | 1 | `python3 nsite_unsafe_moment.py 6` | `(in 6/6 states[\s\S]*){5}` |
@@ -67,7 +67,7 @@ the scripts of every result of those sections.
 | L122 | Lemma 122 checks (20,000 segments, 99,979 steps; numerical) [draft 113] | quick | 1 | `python3 ksp_lemma113.py 20000` | `99979 steps with beta >= 2 max - min: violations 0 && fails in 16434 of 19430 cases && 100417 steps, violations 0` |
 | C127 | Cor 127 checks (217,750 values; 8,302 cases; numerical) [draft 120] | quick | 1 | `python3 ksp_hdead_rec.py 300` | `217750 values, three-term recursion vs the 14 maps: mismatches 0 && 8302 cases, mismatches 0; the first-letter chain is the minimum in 4217 && 6721 cases, violations 0` |
 | P159_num | Prop 159 survey (the 12 pairs that need the dead support; numerical) [draft 159] | quick | 1 | `python3 ksp_i_kpfull.py 40` | `failing KP pairs: 12 && \[20, 21, 24, 25\]` |
-| L160 | Lemma 160(a) (start ratios exact; letters 42-45 with one ratio per lead row) and Prop 161 for letters 42-45 (Steps 1-3 with one ratio per row) [draft 160; 161] | quick | 4 | `python3 ksp_i_y0.py && python3 ksp_i_y0_exact.py && python3 ksp_i_split.py` | `Y0 in conv\(H_0\) exactly for 17, open \[\] && in conv\(H_0 \+ two extra points\) exactly: letters \[41, 46\] && lead lines of letters 42-45 meeting conv\(H_0 \+ two extra points\) exactly: 8/8 && Steps 1 and 3 for letters 42-45 with one ratio per row: 144 \+ 96 cases && Step 2 for letters 42-45 with one chain per part: 16 dead pairs && failures: 0 Counter\(\)` |
+| L160 | Lemma 160(a) (start ratios exact; letters 42-45 with one ratio per lead row) and Prop 161 for letters 42-45 (Steps 1-3 with one ratio per row) [draft 160; 161] | quick | 4 | `python3 ksp_i_y0.py && python3 ksp_i_y0_exact.py && python3 ksp_i_split.py` | `Y0 in conv\(H_0\) exactly for 17, open \[\] && in conv\(H_0 \+ two extra points\) exactly: letters \[41, 46\] && lead lines of letters 42-45 meeting conv\(H_0 \+ two extra points\) exactly: 8/8 && Steps 1 and 3 for letters 42-45 with one ratio per row: 144 \+ 96 cases && Step 2 for letters 42-45 with one chain per part: 16 dead pairs; sign pattern and order of the parts checked exactly: 16 parts && failures: 0 Counter\(\)` |
 | P161 | Prop 161 Step 2 (dead pairs symbolically for T <= 8) and checks (5,488 cases; class minimum at 40 sizes) [draft 161] | standard | 7 | `python3 ksp_i_deadproof.py && python3 ksp_i_facts.py 1 150 && python3 ksp_i_num.py 1 40` | `(56 dead pairs \(gens 20, 21, 24, 25\), every tau: True[\s\S]*){5} && !every tau: False && \(2\) chain bound >= exact h\^D: 0 violations in 5488 cases && 0 violations in 2240 cases; exact class \(i\) min/scale at W\*: 0\.0` |
 | P162 | Prop 162 (open start with a three-variable first letter; symbolic) [draft 157] | standard | 10 | `python3 ksp_open2_proof.py` | `ALL OK` |
 | P164 | Prop 164 checks (inclusions at 96 points; class minimum at 40 sizes; decoupled margin at 86 sizes; numerical) [draft 163] | standard | 8 | `python3 ksp_iii_incl.py && python3 ksp_iii_num.py 1 40 && python3 ksp_iii_dec.py 1 86` | `violations: 0 && open no-rise: min value/scale at W\*\(n',rest\): 0\.0 && worst decoupled U margin: \(np\.float64\(0\.41` |
@@ -95,8 +95,8 @@ the scripts of every result of those sections.
 | P114_sym | Prop 114 Step 3 (identities and signs) [draft 109] | quick | 1 | `python3 ksp_dead_prop.py sym` | `identity True && !False` |
 | P159 | Prop 159 (closed words that do not rise) [draft 159] | quick | 1 | `python3 ksp_norise_proof.py` | `0 violations && sec 3: VERDICT all mixed U parts certified: True && for rows 26, 27, 29 at every tau: True && !at every tau: False && coupled bound for the dead-certificate rows: True` |
 | P161_13 | Prop 161 Steps 1 and 3 (rise at tier 0) [draft 161] | quick | 1 | `python3 ksp_i_fullproof.py` | `alive coupled checks: 312 failures: \[\] 0` |
-| P161_2 | Prop 161 Step 2 (dead words, X stops) [draft 161] | quick | 1 | `python3 ksp_i_deadabs.py` | `abstract dead certificates: 56 pairs, failures: 0` |
-| P161_2x | Prop 161 Step 2 (dead words, C1/FC stops) [draft 161] | quick | 1 | `python3 ksp_i_deadabs.py extra` | `abstract dead certificates with C1/FC stops: 56 pairs, failures: 0` |
+| P161_2 | Prop 161 Step 2 (dead words, X stops) [draft 161] | quick | 1 | `python3 ksp_i_deadabs.py` | `abstract dead certificates: 56 pairs, failures: 0 && sign pattern and order of the parts checked exactly on the domain: 56 pairs` |
+| P161_2x | Prop 161 Step 2 (dead words, C1/FC stops) [draft 161] | quick | 1 | `python3 ksp_i_deadabs.py extra` | `abstract dead certificates with C1/FC stops: 56 pairs, failures: 0 && sign pattern and order of the parts checked exactly on the domain: 56 pairs` |
 | L163a | Lemma 163(a) [draft 162] | quick | 1 | `python3 ksp_iii_inclsym.py && python3 ksp_iii_incl2.py` | `uncertified: \[\(130, 'R1'\), \(132, 'R1'\), \(172, 'R1'\), \(174, 'R1'\)\] && letter 132: .*endpoints certified: True, True && letter 172: .*endpoints certified: True, True && letter 130 triangle: \[\( && mirror triangle: \[\(` |
 | L163b | Lemma 163(b) [draft 162] | quick | 1 | `python3 ksp_iii_box.py` | `open K/P start rows: 48 failures: \[\]` |
 | L165 | Lemmas 165, 168(b) (hand steps) [draft 164, 167] | quick | 1 | `python3 ksp_iii_handsteps.py` | `ALL HAND STEPS CHECKED: True` |

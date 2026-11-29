@@ -1,0 +1,10 @@
+$ for m in gen j1n1 j1n2; do python3 -u ksp_core_c23.py 0 $m 0 1 hyp; done
+7248 tails; 1663 distinct K rows, 1663 distinct P rows; mode gen chunk (0, 1)
+hypotheses of Lemma 122, K row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []
+hypotheses of Lemma 122, P row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []
+7248 tails; 1663 distinct K rows, 1663 distinct P rows; mode j1n1 chunk (0, 1)
+hypotheses of Lemma 122, K row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []
+hypotheses of Lemma 122, P row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []
+7248 tails; 1663 distinct K rows, 1663 distinct P rows; mode j1n2 chunk (0, 1)
+hypotheses of Lemma 122, K row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []
+hypotheses of Lemma 122, P row: 1663 tails, 39912 cases (similarity x signs): coefficient test passes 39912; failing tails 0; first: []

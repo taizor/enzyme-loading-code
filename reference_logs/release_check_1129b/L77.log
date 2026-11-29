@@ -1,0 +1,4 @@
+$ python3 ksp_tgens.py last > /dev/null && for t in first mid last; do python3 ksp_tcone_proof.py $t | tail -n 1; done
+first: 33 generators; 46 other letters with exact nonnegative representations; open 0: []
+mid: 282 generators; 446 other letters with exact nonnegative representations; open 0: []
+last: 77 generators; 194 other letters with exact nonnegative representations; open 0: []

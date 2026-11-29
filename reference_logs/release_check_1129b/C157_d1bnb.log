@@ -1,0 +1,3 @@
+$ for i in 3 4; do python3 -u ksp_bnb.py "TEV=i KIND=d D1=1 KEXACT=1 DSUB=a LASTX=1 DOMS=B0,Bf,Blast,Bj,Bh $(cat diag_d/bnb/psu_$i.cfg)" A,N0,E2,C,R1E,R1G,R2E,R2G 5 > diag_d/bnb/psu_$i.log 2>&1; tail -n 1 diag_d/bnb/psu_$i.log; done
+RESULT ALL PASS
+RESULT ALL PASS

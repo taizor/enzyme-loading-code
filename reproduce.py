@@ -12,7 +12,10 @@ of the manuscript it supports, a tier, an estimated time, the shell command, and
 the output must match. Build rows (tier "build") regenerate the intermediate data files that later checks read.
 
 The scripts are copied from code/ into a fresh working directory (default work/), so the repository itself
-is never modified. Logs go to <work>/logs/<id>.log and a summary to <work>/report.md.
+is never modified. Logs go to <work>/logs/<id>.log and a summary to <work>/report.md. If the working directory
+already exists the driver stops, so that no file of an earlier run is reused; --reuse allows it explicitly (for
+resuming a long run of the tier full). Each command runs under bash -e -o pipefail: a failing command inside a
+loop or a pipe fails the row, and so does a nonzero exit status of the row.
 """
 import argparse, csv, os, re, shutil, subprocess, sys, time
 
@@ -30,8 +33,13 @@ def load():
     return rows
 
 
-def prepare(work):
-    if not os.path.isdir(work):
+def prepare(work, reuse=False):
+    if os.path.exists(work):
+        if not reuse:
+            sys.exit(f"working directory {work} exists; remove it, choose another with --work, or pass --reuse "
+                     "to resume in it (files of the earlier run are then reused)")
+        print(f"reusing {work}: intermediate files of the earlier run are kept")
+    else:
         shutil.copytree(os.path.join(HERE, "code"), work)
         data = os.path.join(HERE, "data")
         for name in sorted(os.listdir(data)) if os.path.isdir(data) else []:
@@ -50,7 +58,7 @@ def run(row, work, timeout):
         env = dict(os.environ, PYTHONUNBUFFERED="1", OUT=os.path.join(os.path.abspath(work), "out"))
         os.makedirs(env["OUT"], exist_ok=True)
         try:
-            p = subprocess.run(["bash", "-c", row["command"]], cwd=work, stdout=f, stderr=subprocess.STDOUT,
+            p = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", row["command"]], cwd=work, stdout=f, stderr=subprocess.STDOUT,
                                env=env, timeout=timeout)
             code = p.returncode
         except subprocess.TimeoutExpired:
@@ -79,6 +87,7 @@ def main():
     ap.add_argument("--timeout", type=float, default=6 * 3600, help="seconds per row")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--keep-going", action="store_true", help="do not stop when a build step fails")
+    ap.add_argument("--reuse", action="store_true", help="run in an existing working directory (resume)")
     a = ap.parse_args()
     rows = load()
     byid = {r["id"]: r for r in rows}
@@ -104,7 +113,7 @@ def main():
             for y in byid[x]["needs"]:
                 if y not in want: want.add(y); todo.append(y)
         sel = [r for r in rows if r["id"] in want]
-    prepare(a.work)
+    prepare(a.work, a.reuse)
     print(f"{len(sel)} rows; working directory {a.work}")
     res = []
     for r in sel:

@@ -16,7 +16,14 @@ def nonneg(e,vs):
     e=sp.expand(e); return e==0 or all(c>=0 for c in sp.Poly(e,*vs).coeffs())
 sub={n0:1+a0,nL:1+a}
 Xv=2*(1+a0)+2+xi
-fails=[]; cnt=0
+w_=sp.Symbol("w",nonnegative=True)
+def orient_ok(Mx, mx, mixed):
+    """Mx >= 0, mx <= 0 <= Mx + mx (mixed) or 0 <= mx <= Mx (same sign), coefficientwise on the domain"""
+    zsub={z:(1+a)*Xv+2*(1+a0)+w_}
+    def nn(e):
+        e=sp.expand(sp.sympify(e).subs(zsub)); return e==0 or all(c>=0 for c in sp.Poly(e,a0,a,xi,w_).coeffs())
+    return nn(Mx) and (nn(-mx) and nn(Mx+mx) if mixed else nn(mx) and nn(Mx-mx))
+fails=[]; cnt=0; norient=0
 for si in range(len(STARTS)):
     for gi in (20,21,24,25):
         tf,tU=upart(si,gi)
@@ -29,6 +36,10 @@ for si in range(len(STARTS)):
         mixed = mx.subs(smp)<0
         lam=1 if sp.degree(tf,z)==2 else z
         if sgnM<0: fails.append((si,gi,"negative orientation")); continue
+        # the orientation and the order of the parts were read at a sample point: check them exactly on the domain
+        # (n0 = 1+a0, n = 1+a, X = 2n0+2+xi, z = nX + 2n0 + w covers both parities)
+        if not orient_ok(Mx, mx, mixed): fails.append((si,gi,"orientation not exact")); continue
+        norient+=1
         chain = Asym*Mx + ((K+S)*(-mx) if mixed else -S*mx)    # mixed: Lemma 119 chain, stop n(X q + Z p + max side)
         if EXTRA:
             # Dead words ending in a C1 or FC entry at level 2 (referee D): C1 replaces the KP row by the image of the PU row,
@@ -59,4 +70,5 @@ for si in range(len(STARTS)):
         if not okk:
             fails.append((si,gi,sp.factor(k1r),sp.factor(k0r)))
 print("abstract dead certificates"+(" with C1/FC stops" if EXTRA else "")+":",cnt,"pairs, failures:",len(fails))
+print("sign pattern and order of the parts checked exactly on the domain:",norient,"pairs")
 for f in fails[:10]: print(f)
