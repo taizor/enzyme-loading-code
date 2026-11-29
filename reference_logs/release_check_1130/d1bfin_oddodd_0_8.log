@@ -1,0 +1,18 @@
+== odd odd chunk 0/8
+mode gen d1b DOM Bj JPAR odd TPAR odd: 698 distinct U parts of four-letter kind-d tails (chunk (0, 8))
+mode gen: 1396 cases (U part x similarity): pass 1358; undecided sides 194; failing U parts 19; first [(('d', 18, 'X:10/01'), 54, 2), (('d', 18, 'X:10/01'), 106, 2), (('d', 18, 'X:10/01'), 123, 2), (('d', 18, 'FC:10/01', 1, 1), 104, 2), (('d', 20, 'X:10/00'), 106, 2)]
+checked: 1 records, every key of the later records in the full record, equal entry counts
+698 U parts, 1396 cases; failing U parts 19, failing cases 38
+mode gen d1b DOM Bj1x JPAR odd TPAR odd: 19 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 38 cases (U part x similarity): pass 38; undecided sides 0; failing U parts 0; first []
+checked: 2 records, every key of the later records in the full record, equal entry counts
+698 U parts, 1396 cases; failing U parts 0, failing cases 0
+mode gen d1b DOM K3odd JPAR odd TPAR odd: 0 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+checked: 3 records, every key of the later records in the full record, equal entry counts
+698 U parts, 1396 cases; failing U parts 0, failing cases 0
+mode gen d1b DOM Mix:Bj:K3odd:3:4 JPAR odd TPAR odd: 0 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+FINAL:
+checked: 4 records, every key of the later records in the full record, equal entry counts
+698 U parts, 1396 cases; failing U parts 0, failing cases 0
