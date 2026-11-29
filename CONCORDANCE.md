@@ -1,6 +1,6 @@
-# Numbering of the working draft (rev 635) and of the paper
+# Numbering of the working draft (rev 635) and of code release v1.1
 
-| Draft (rev 635) | Paper |
+| Draft (rev 635) | v1.1 |
 | --- | --- |
 | 1 | 1 |
 | 1b | 2 |
@@ -177,3 +177,211 @@
 | 172 | 173 |
 | 10 | 174 |
 | 11 | 175 |
+
+# Numbering of code release v1.1 and of the paper (main text and Online Resource 1)
+
+Code releases v1 and v1.1 used the numbering of a single-document draft of the paper. The paper now has a main text and Online Resource 1, whose results, sections and tables are numbered S1, S2, .... The script docstrings, the log files and the expected output patterns of `checks.tsv` keep the numbers of v1.1; the descriptions in `checks.tsv`, `SECTIONS.md`, `CHECKS.md` and `README.md` use the numbers of the paper. The conjectures of version 1.1 (14, 17, 24, 47, 56 and 71) are no longer numbered: 14 and 17 are superseded by Theorem 17 of the paper, and 24, 47, 56 and 71 are stated as the one-phosphatase, two-end kinase, every-tier kinase and two-enzyme laws, proved by Theorems 19, 21, 22 and 24 of the paper.
+
+| Result (v1.1) | Paper |
+| --- | --- |
+| Lemma S | 3 |
+| 1 | 1 |
+| 2 | 2 |
+| 3 | 4 |
+| 4 | 5 |
+| 5 | 6 |
+| 6 | 7 |
+| 7 | 8 |
+| 8 | 9 |
+| 9 | 10 |
+| 10 | 11 |
+| 11 | 12 |
+| 12 | 13 |
+| 13 | 14 |
+| 15 | 15 |
+| 16 | 16 |
+| 18 | 17 |
+| 19 | 18 (main text), proved as S1 |
+| 20 | S2 |
+| 21 | S3 |
+| 22 | S4 |
+| 23 | S5 |
+| 25 | S6 |
+| 26 | S7 |
+| 27 | S8 |
+| 28 | S9 |
+| 29 | S10 |
+| 30 | S11 |
+| 31 | S12 |
+| 32 | S13 |
+| 33 | S14 |
+| 34 | S15 |
+| 35 | S16 |
+| 36 | S17 |
+| 37 | S18 |
+| 38 | S19 |
+| 39 | S20 |
+| 40 | S21 |
+| 41 | S22 |
+| 42 | 19 (main text), proved as S23 |
+| 43 | S24 |
+| 44 | 20 (main text), proved as S25 |
+| 45 | S26 |
+| 46 | S27 |
+| 48 | S28 |
+| 49 | S29 |
+| 50 | S30 |
+| 51 | S31 |
+| 52 | S32 |
+| 53 | 21 (main text), proved as S33 |
+| 54 | S34 |
+| 55 | S35 |
+| 57 | S36 |
+| 58 | S37 |
+| 59 | S38 |
+| 60 | S39 |
+| 61 | S40 |
+| 62 | S41 |
+| 63 | S42 |
+| 64 | S43 |
+| 65 | S44 |
+| 66 | S45 |
+| 67 | 22 (main text), proved as S46 |
+| 68 | 23 (main text), proved as S47 |
+| 69 | S48 |
+| 70 | S49 |
+| 72 | S50 |
+| 73 | S51 |
+| 74 | S52 |
+| 75 | S53 |
+| 76 | S54 |
+| 77 | S55 |
+| 78 | S56 |
+| 79 | S57 |
+| 80 | S58 |
+| 81 | S59 |
+| 82 | S60 |
+| 83 | S61 |
+| 84 | S62 |
+| 85 | S63 |
+| 86 | S64 |
+| 87 | S65 |
+| 88 | S66 |
+| 89 | S67 |
+| 90 | S68 |
+| 91 | S69 |
+| 92 | S70 |
+| 93 | S71 |
+| 94 | S72 |
+| 95 | S73 |
+| 96 | S74 |
+| 97 | S75 |
+| 98 | S76 |
+| 99 | S77 |
+| 100 | S78 |
+| 101 | S79 |
+| 102 | S80 |
+| 103 | S81 |
+| 104 | S82 |
+| 105 | S83 |
+| 106 | S84 |
+| 107 | S85 |
+| 108 | S86 |
+| 109 | S87 |
+| 110 | S88 |
+| 111 | S89 |
+| 112 | S90 |
+| 113 | S91 |
+| 114 | S92 |
+| 115 | S93 |
+| 116 | S94 |
+| 117 | S95 |
+| 118 | S96 |
+| 119 | S97 |
+| 120 | S98 |
+| 121 | S99 |
+| 122 | S100 |
+| 123 | S101 |
+| 124 | S102 |
+| 125 | S103 |
+| 126 | S104 |
+| 127 | S105 |
+| 128 | S106 |
+| 129 | S107 |
+| 130 | S108 |
+| 131 | S109 |
+| 132 | S110 |
+| 133 | S111 |
+| 134 | S112 |
+| 135 | S113 |
+| 136 | S114 |
+| 137 | S115 |
+| 138 | S116 |
+| 139 | S117 |
+| 140 | S118 |
+| 141 | S119 |
+| 142 | S120 |
+| 143 | S121 |
+| 144 | S122 |
+| 145 | S123 |
+| 146 | S124 |
+| 147 | S125 |
+| 148 | S126 |
+| 149 | S127 |
+| 150 | S128 |
+| 151 | S129 |
+| 152 | S130 |
+| 153 | S131 |
+| 154 | S132 |
+| 155 | S133 |
+| 156 | S134 |
+| 157 | S135 |
+| 158 | S136 |
+| 159 | S137 |
+| 160 | S138 |
+| 161 | S139 |
+| 162 | S140 |
+| 163 | S141 |
+| 164 | S142 |
+| 165 | S143 |
+| 166 | S144 |
+| 167 | S145 |
+| 168 | S146 |
+| 169 | S147 |
+| 170 | S148 |
+| 171 | S149 |
+| 172 | S150 |
+| 173 | 24 (main text), proved as S151 |
+| 174 | 25 |
+| 175 | 26 |
+
+| Section (v1.1) | Paper |
+| --- | --- |
+| 4.8 | S1.1 |
+| 4.9 | S1.2 |
+| 4.10 | S2 |
+| 4.11 | S3 |
+| 4.11.1 | S3.1 |
+| 4.11.2 | S3.2 |
+| 4.11.3 | S3.3 |
+| 4.11.4 | S3.4 |
+| 4.11.5 | S3.5 |
+| 4.11.6 | S3.6 |
+| 4.11.7 | S3.7 |
+| 4.11.8 | S3.8 |
+| 4.11.9 | S3.9 |
+| 4.11.10 | S3.10 |
+| 4.11.11 | S3.11 |
+| 5 | 7 |
+| 6 | 8 |
+| 7 | 9 |
+
+Sections 1 to 4.7 keep their numbers; Sections 5 and 6 of the paper are new overviews.
+
+| Table (v1.1) | Paper |
+| --- | --- |
+| 4 | S1 |
+| 5 | S2 |
+| 6 | S3 |
+| 7 | S4 |
+| 8 | 4 |

@@ -1,11 +1,12 @@
-"""Fig. 6: the bistable MAPK switch of Section 5 (one phosphatase P on the MEK and ERK tiers).
+"""Fig. 6: the bistable MAPK switch of Section 7 (one phosphatase P on the MEK and ERK tiers).
 
-Rate constants: counterexample_mapk_sharedP.json (written by mapk_dyn.py).  All other totals are kept at their
+Rate constants: the data file given as second argument, by default counterexample_mapk_thermo.json (equal cycle
+affinities, written by mapk_thermo_variant.py from counterexample_mapk_sharedP.json, which mapk_dyn.py writes).  All other totals are kept at their
 values in that file; the total of the shared phosphatase P is varied.
 (a) steady states: ERKpp / total ERK against the total of P (pseudo-arclength continuation in log coordinates,
     stability from the eigenvalues of the Jacobian on the stoichiometric class);
 (b) loading (bound / free) of every enzyme at the saddle of the archived state, against 1 (half bound) and 1/7.
-Usage: python3 fig_mapk_switch.py [outfile.pdf]
+Usage: python3 fig_mapk_switch.py [outfile.pdf [data.json]]
 """
 import sys, json
 import numpy as np
@@ -17,12 +18,14 @@ from famlaws import build_ext, family_laws
 INK, INK2 = "#191919", "#666666"
 STAB, UNST, MARK = "#257de0", "#f47230", "#191919"
 
-d = json.load(open("counterexample_mapk_sharedP.json"))
+DATA = sys.argv[2] if len(sys.argv) > 2 else "counterexample_mapk_thermo.json"
+d = json.load(open(DATA))
 conv = [tuple(c) for c in d["conversions"]]
 crn, sp = build_ext(conv)
 assert list(sp) == d["species"]
 L, _, _ = family_laws(crn)
-kp, km, X0 = np.array(d["kplus"]), np.array(d["kminus"]), np.array(d["x"])
+from fractions import Fraction
+kp, km, X0 = (np.array([float(Fraction(str(v))) for v in d[k]]) for k in ("kplus", "kminus", "x"))   # exact rationals as strings
 S, nup, num = crn.S, crn.nu_p, crn.nu_m
 Q = crn.Q                                   # basis of the stoichiometric subspace (columns)
 iE1 = [i for i in range(L.shape[0]) if L[i, sp.index("P")] > .5][0]   # law of the varied total
@@ -117,7 +120,7 @@ def main(out):
     print("folds at P total", [round(f, 3) for f in folds], "archived", round(e1, 3))
     a.set_xlabel("total of the shared phosphatase P"); a.set_ylabel("ERKpp / total ERK")
     a.plot([], [], color=STAB, lw=2, label="stable"); a.plot([], [], color=UNST, lw=1.6, ls=(0, (4, 2)), label="unstable (saddle)")
-    a.plot([], [], "o", ms=6, mfc="white", mec=MARK, mew=1.4, label="saddle of Section 5")
+    a.plot([], [], "o", ms=6, mfc="white", mec=MARK, mew=1.4, label="certified saddle")
     a.legend(frameon=False, fontsize=8, loc="lower right")
     a.set_title("(a)", loc="left", fontsize=9)
     # (b) loadings at the saddle
