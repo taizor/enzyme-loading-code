@@ -9,6 +9,8 @@ two jobs). Every row passed; each log here is the output of the row's command.
 - Section 4.11: `L77`, `L78`, `L79`, `L79_open`, `P80_mono`, `P81`, `L83`, `L84`, `L86`, `L88`, `L90`, `L91`, `T93`, `L94`,
   `T95`, `P113_num`, `L115`, `L117`, `P118`, `P119`, `L122`, `C127`, `P159_num`, `L160`, `P161`, `P162`, `P164`,
   `L165_oct`, `P166_num`, `P170`.
+- Proposition 153: `C157_cpre`, the 70 runs of `ksp_transG_pre.sh` (kind (c), b = 1, j >= 2), with the run logs in
+  `transGp/`: 70 of 70 pass.
 
 The counts agree with the paper, except three numerical checks whose original arguments were not recorded; the paper
 now states the counts of the archived commands: Proposition 161 (5,488 cases), Proposition 166 (423,549 cases, smallest
