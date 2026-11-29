@@ -4,7 +4,9 @@ single-variable first letters, for every n0 >= 1 and W >= 4 n0 + 1 (Lemma 160(c)
 Method: an LP at a sample point fixes a support of at most three hull points; the barycentric coefficients are then
 solved exactly over Q(n0, W), and each numerator and denominator has coefficients of one sign after n0 = 1 + a,
 W = 4 n0 + 1 + s.  The starts for which the LP finds no point of conv(H_0) are reported (Lemma 160(a) treats them with the
-two extra points).  Usage: ksp_i_y0_exact.py"""
+two extra points).  For the letters 42, 43, 44 and 45 the common ratio is outside; Lemma 160(a) then takes one ratio per lead row
+(ksp_i_split.py).
+Usage: ksp_i_y0_exact.py"""
 import sys, numpy as np, sympy as sp
 from scipy.optimize import linprog
 _A = sys.argv[:]; sys.argv = ["x", "4", "1"]

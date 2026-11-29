@@ -7,3 +7,8 @@ n0=3 W=1000.0: starts without Y0 in conv(H0): [12, 13, 14, 15, 16, 17]
 n0=7 W=75.0: starts without Y0 in conv(H0): [12, 13, 14, 15, 16, 17]
 n0=7 W=1000.0: starts without Y0 in conv(H0): [12, 13, 14, 15, 16, 17]
 23 closed level-2 starts, 9 hull points: Y0 in conv(H_0) exactly for 17, open []; not in conv(H_0) at the sample points: letters [41, 42, 43, 44, 45, 46]; of these, in conv(H_0 + two extra points) exactly: letters [41, 46], open: letters [42, 43, 44, 45]
+23 closed level-2 starts, 9 hull points: Y0 in conv(H_0) exactly for 17, open []; not in conv(H_0) at the sample points: letters [41, 42, 43, 44, 45, 46]; of these, in conv(H_0 + two extra points) exactly: letters [41, 46], open: letters [42, 43, 44, 45]
+lead lines of letters 42-45 meeting conv(H_0 + two extra points) exactly: 8/8
+Prop 161, Steps 1 and 3 for letters 42-45 with one ratio per row: 144 + 96 cases
+Prop 161, Step 2 for letters 42-45 with one chain per part: 16 dead pairs
+failures: 0 Counter()

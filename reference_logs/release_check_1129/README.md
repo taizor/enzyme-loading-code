@@ -16,11 +16,9 @@ The counts agree with the paper, except three numerical checks whose original ar
 now states the counts of the archived commands: Proposition 161 (5,488 cases), Proposition 166 (423,549 cases, smallest
 margin 0.17 when e_{j-1} > 0).
 
-`L160` uses the new script `ksp_i_y0_exact.py`. It proves the location of the start ratio of Lemma 160(a) exactly for the
-17 starts without three rows, and for the three-row letters 41 and 46. For the three-row letters 42, 43, 44 and 45 the
-ratio fixed by the KU and PU rows lies outside the hull of H_0 and the two extra points once n_0 >= 2; the paper records
-this step as open.
-
-`driver_report.md` is the report of `reproduce.py --only ...` for the 28 rows of the tier quick above, run with all
-build rows in a fresh working directory: 40 passed (12 builds and 28 rows), 0 failed. The four rows of the tier standard
-(`L79_open`, `P161`, `P162`, `P164`) were run with the same commands in a fresh working directory after the builds.
+`L160` uses the new scripts `ksp_i_y0_exact.py` and `ksp_i_split.py`. The first proves the location of the start ratio
+of Lemma 160(a) exactly for the 17 starts without three rows, and for the three-row letters 41 and 46. For the three-row
+letters 42, 43, 44 and 45 the common ratio of the KU and PU rows lies outside the hull of H_0 and the two extra points once
+n_0 >= 2. The second treats these four starts with one ratio per lead row (the value of a word is linear in the start):
+each of the eight lead lines meets the hull exactly, and Proposition 161, Steps 1-3, pass the same coefficient tests with
+the split bounds (144 + 96 cases and 16 dead pairs).
