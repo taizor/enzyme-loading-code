@@ -1,0 +1,7 @@
+1. rise-letter functionals violating the pattern: 0
+2. level-2 last generators violating the bounds: 0
+3. level-1 last generators with non-dominated blocks for W >= 3n: 0
+4. final inequalities (W - m >= 1; every generator row) : [True, True]
+5a. level-2 letters whose kp action is not a level-1 similarity: 0
+5b. level-2 letters breaking |g| <= n+1 and |g| + |e.v| <= 2n+1 (diagonal e): 0
+ALL OK

@@ -1,0 +1,3 @@
+mixed and axis directions: 217750 values, three-term recursion vs the 14 maps: mismatches 0 (max relative difference 5.7e-16)
+gap on the big side = min of the stop chains: 8302 cases, mismatches 0; the first-letter chain is the minimum in 4217
+gap on the smaller side >= min(w+, s_(t-1), (n+1) G_(t-1)): 6721 cases, violations 0; equality in 1253 (by term: {0: 956, 2: 297})

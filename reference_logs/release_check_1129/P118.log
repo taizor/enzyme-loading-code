@@ -1,0 +1,6 @@
+1. U conditions: 36 distinct; K/P forms violating the pattern: 0
+2. U conditions not implied by W >= 6 n Pi - 2 with h <= 2 Pi - 1: 0
+3a. level-2 start letters with non-dominated leads: 0
+3b. open level-1 starts violating f > 0, |y|_1 <= 2n0+1, c = f or D1 - |D2| >= f (symbolic, W >= 4 n0): 0
+4. closed-start recursion claims violated: 0 of 3000
+ALL OK

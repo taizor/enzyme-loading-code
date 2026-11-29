@@ -1,0 +1,44 @@
+T = 4: identities (A) True, (B) True
+T = 5: identities (A) True, (B) True
+T = 6: identities (A) True, (B) True
+T = 7: identities (A) True, (B) True
+T = 8: identities (A) True, (B) True
+T = 9: identities (A) True, (B) True
+T = 10: identities (A) True, (B) True
+T = 11: identities (A) True, (B) True
+T = 4: identities (C, T even) True
+T = 6: identities (C, T even) True
+T = 8: identities (C, T even) True
+T = 10: identities (C, T even) True
+T = 4: telescoped last_even: True
+T = 5: telescoped last_odd: True
+T = 6: telescoped last_even: True
+T = 7: telescoped last_odd: True
+T = 8: telescoped last_even: True
+T = 9: telescoped last_odd: True
+T = 10: telescoped last_even: True
+T = 11: telescoped last_odd: True
+T = 4: (D) last_odd -> last_even: identities True, 2D - Q >= 0: True
+T = 5: (D) last_even -> last_odd: identities True, 2D - Q >= 0: True
+T = 6: (D) last_odd -> last_even: identities True, 2D - Q >= 0: True
+T = 7: (D) last_even -> last_odd: identities True, 2D - Q >= 0: True
+T = 8: (D) last_odd -> last_even: identities True, 2D - Q >= 0: True
+T = 9: (D) last_even -> last_odd: identities True, 2D - Q >= 0: True
+T = 10: (D) last_odd -> last_even: identities True, 2D - Q >= 0: True
+T = 11: (D) last_even -> last_odd: identities True, 2D - Q >= 0: True
+T = 5: (C') last_even -> rule: identities True
+T = 7: (C') last_even -> rule: identities True
+T = 9: (C') last_even -> rule: identities True
+T = 11: (C') last_even -> rule: identities True
+T = 4: telescoped extra_even True
+T = 5: (E) drop last extra_even->last_odd True, drop first extra_even->last_odd True; K1..K4 >= 0 coefficientwise: [True, False, True, True]
+T = 6: telescoped extra_even True
+T = 7: (E) drop last extra_even->last_odd True, drop first extra_even->last_odd True; K1..K4 >= 0 coefficientwise: [True, False, True, True]
+T = 8: telescoped extra_even True
+T = 9: (E) drop last extra_even->last_odd True, drop first extra_even->last_odd True; K1..K4 >= 0 coefficientwise: [True, False, True, True]
+T = 10: telescoped extra_even True
+T = 11: (E) drop last extra_even->last_odd True, drop first extra_even->last_odd True; K1..K4 >= 0 coefficientwise: [True, False, True, True]
+T = 5: K2 + (2N-1) n_1 >= 0: True;  d_(L-1) - n_1 pr(2, L-2) >= 0: True
+T = 7: K2 + (2N-1) n_1 >= 0: True;  d_(L-1) - n_1 pr(2, L-2) >= 0: True
+T = 9: K2 + (2N-1) n_1 >= 0: True;  d_(L-1) - n_1 pr(2, L-2) >= 0: True
+T = 11: K2 + (2N-1) n_1 >= 0: True;  d_(L-1) - n_1 pr(2, L-2) >= 0: True

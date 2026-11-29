@@ -1,0 +1,6 @@
+1. start rows: 97 distinct (KU/PU); violations: 0
+2. level-2 maps violating |g| <= n+1, |g|+|a|+|b| <= 2n+1: 0
+   generator rows: 29 distinct
+3. final inequalities failing the coefficient test: 0
+4. W - m >= 1, W >= 3 n_L, W >= 4 n_0: True
+ALL OK

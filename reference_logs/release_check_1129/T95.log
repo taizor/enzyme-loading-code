@@ -1,0 +1,6 @@
+T = 4: F3: Q_(L-1) == s_f - b beta_(L-2): True; F2: Q_(L+1) == z^2 - b x' - (b+1) C'_1: True
+T = 5: F3: Q_(L-1) == s_f - b beta_(L-2): True; F2: Q_L == z^2 - b x' - (b+1) beta'_(L-2): True
+T = 6: F3: Q_(L-1) == s_f - b beta_(L-2): True; F2: Q_(L+1) == z^2 - b x' - (b+1) C'_1: True
+T = 7: F3: Q_(L-1) == s_f - b beta_(L-2): True; F2: Q_L == z^2 - b x' - (b+1) beta'_(L-2): True
+T = 8: F3: Q_(L-1) == s_f - b beta_(L-2): True; F2: Q_(L+1) == z^2 - b x' - (b+1) C'_1: True
+T = 9: F3: Q_(L-1) == s_f - b beta_(L-2): True; F2: Q_L == z^2 - b x' - (b+1) beta'_(L-2): True

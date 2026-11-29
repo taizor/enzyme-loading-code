@@ -1,0 +1,10 @@
+attained by: {('relevant', 'stop'): 9546, ('other', 'flip'): 31299, ('other', 'stop'): 9699, ('relevant', 'flip'): 31452}
+min (R_t - O_t)/(x - z) = -25991258.0000
+threshold of the Bellman condition = max_(i<=L-2) W_i: 3000/3000
+(A) T = 4: Q_0 == R_0 - n_0 M_0 (x+z): True
+(A) T = 5: Q_0 == R_0 - n_0 M_0 (x+z): True
+(A) T = 6: Q_0 == R_0 - n_0 M_0 (x+z): True
+(A) T = 7: Q_0 == R_0 - n_0 M_0 (x+z): True
+(A) T = 8: Q_0 == R_0 - n_0 M_0 (x+z): True
+(A) T = 9: Q_0 == R_0 - n_0 M_0 (x+z): True
+(B) 20000 random carrier words: violations: s_K/s_P formulas 0, |s_c| 0, |s_p| 0, sigma 0, s_f >= 0 0, first letters 0

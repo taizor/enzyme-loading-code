@@ -1,0 +1,7 @@
+T = 4: 56 dead pairs (gens 20, 21, 24, 25), every tau: True
+T = 5: 56 dead pairs (gens 20, 21, 24, 25), every tau: True
+T = 6: 56 dead pairs (gens 20, 21, 24, 25), every tau: True
+T = 7: 56 dead pairs (gens 20, 21, 24, 25), every tau: True
+T = 8: 56 dead pairs (gens 20, 21, 24, 25), every tau: True
+(1) chain facts: 0 violations;  (2) chain bound >= exact h^D: 0 violations in 5488 cases
+crude dead chain >= exact point-start h^D: 0 violations in 2240 cases; exact class (i) min/scale at W*: 0.000e+00

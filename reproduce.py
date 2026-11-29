@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-run the computer checks of the manuscript and compare them with the expected output.
 
-    python3 reproduce.py                    # tier "quick" (about 3 h on one core)
+    python3 reproduce.py                    # tier "quick" (about 3.5 h on one core)
     python3 reproduce.py --tier standard    # every check that takes less than about 30 min
     python3 reproduce.py --tier full        # everything (see README for the total time)
     python3 reproduce.py --only P166,P167   # selected checks (the build steps are always run first)

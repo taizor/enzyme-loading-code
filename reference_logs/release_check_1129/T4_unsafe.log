@@ -1,0 +1,5 @@
+n=2: wrong sign (positive real eigenvalue) at kinase loading 1/W, W < n - 1, in 6/6 states; phosphatase loading at most 2.0e-07; -det vs its eps -> 0 limit: relative gap 1.3e-05
+n=3: wrong sign (positive real eigenvalue) at kinase loading 1/W, W < n - 1, in 6/6 states; phosphatase loading at most 3.0e-07; -det vs its eps -> 0 limit: relative gap 5.8e-05
+n=4: wrong sign (positive real eigenvalue) at kinase loading 1/W, W < n - 1, in 6/6 states; phosphatase loading at most 4.0e-07; -det vs its eps -> 0 limit: relative gap 1.6e-04
+n=5: wrong sign (positive real eigenvalue) at kinase loading 1/W, W < n - 1, in 6/6 states; phosphatase loading at most 5.0e-07; -det vs its eps -> 0 limit: relative gap 3.7e-04
+n=6: wrong sign (positive real eigenvalue) at kinase loading 1/W, W < n - 1, in 6/6 states; phosphatase loading at most 6.0e-07; -det vs its eps -> 0 limit: relative gap 7.6e-04

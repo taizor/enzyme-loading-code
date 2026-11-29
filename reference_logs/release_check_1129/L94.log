@@ -1,0 +1,6 @@
+kinds of single-variable first letters: Counter({'X': 3, 'C0': 3, 'FC': 3, 'uK': 1, 'uP': 1}) ; middle: Counter({'X': 7, 'C0': 7, 'C1': 7, 'FC': 7})
+n = 1, W = 50.0: [True, True, True, True, True, True, True]
+n = 2, W = 77.0: [True, True, True, True, True, True, True]
+n = 7, W = 1000.0: [True, True, True, True, True, True, True]
+n = 30, W = 12345.0: [True, True, True, True, True, True, True]
+mirror symmetry of the single-variable letters: True

@@ -1,0 +1,6 @@
+violations: 0
+[]
+open no-rise: min value/scale at W*(n',rest): 0.0 ([5, 30, 30, 30], 1)
+exact open-start support, worst decoupled U margin: (np.float64(0.4155423662030887), 27, (1, 30, 100, 10, 100, 2, 100, 30))
+crude X|u|_1: (np.float64(-0.2099591921542764), 28, (1, 1, 1, 1, 1))
+side-free bound: (np.float64(0.390664188007596), 27, (1, 1, 1, 1, 1))
