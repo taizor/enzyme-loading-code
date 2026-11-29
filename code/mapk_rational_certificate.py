@@ -1,6 +1,6 @@
 # Exact rational certificate of the three steady states of the bistable MAPK switch (Section 5, Table 8).
 #
-# This script was written in an independent audit of an earlier draft and supplied to the author; it is
+# This script was written by an AI system (ChatGPT, OpenAI) in an audit of an earlier draft and supplied to the author; it is
 # archived here unchanged apart from this header. It builds the stoichiometric matrix from the conversions
 # in counterexample_mapk_sharedP.json, reads every decimal of the file as an exact rational, and certifies:
 #   - a unique steady state in a box of radius 1e-9 around each computed state (Krawczyk test, exact),

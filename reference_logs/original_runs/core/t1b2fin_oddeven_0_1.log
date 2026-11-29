@@ -1,0 +1,14 @@
+== odd even chunk 0/1
+mode gen d1b DOM Bj JPAR odd TPAR even: 9960 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 19920 cases (U part x similarity): pass 19605; undecided sides 2907; failing U parts 162; first [(('t', 18, 'X:00/10'), 104, 2), (('t', 18, 'X:00/10'), 106, 2), (('t', 18, 'X:00/10'), 107, 2), (('t', 18, 'X:00/10'), 108, 2), (('t', 18, 'X:00/10'), 109, 2)]
+9960 U parts, 19920 cases; failing U parts 162, failing cases 315
+mode gen d1b DOM BL1x JPAR odd TPAR even: 162 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 324 cases (U part x similarity): pass 324; undecided sides 48; failing U parts 0; first []
+9960 U parts, 19920 cases; failing U parts 0, failing cases 0
+mode gen d1b DOM K3even JPAR odd TPAR even: 0 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+9960 U parts, 19920 cases; failing U parts 0, failing cases 0
+mode gen d1b DOM Mix:Bj:K3even:3:4 JPAR odd TPAR even: 0 distinct U parts of four-letter kind-d tails (chunk (0, 1))
+mode gen: 0 cases (U part x similarity): pass 0; undecided sides 0; failing U parts 0; first []
+FINAL:
+9960 U parts, 19920 cases; failing U parts 0, failing cases 0

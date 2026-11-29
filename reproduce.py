@@ -30,6 +30,9 @@ def load():
             r = {k: (v or "").strip() for k, v in r.items()}
             r["needs"] = [x for x in r.get("needs", "").split(",") if x]
             rows.append(r)
+    weak = [r["id"] for r in rows if not expect_strong(r["expect"])]
+    if weak:
+        sys.exit(f"checks.tsv: the pattern of {', '.join(weak)} names no verdict line")
     return rows
 
 
@@ -64,9 +67,17 @@ def run(row, work, timeout):
         except subprocess.TimeoutExpired:
             code = "timeout"
     dt = time.time() - t0
-    text = open(log, errors="replace").read()
+    text = open(log, errors="replace").read().split("\n", 1)[-1]   # the output only, not the command line
     ok = code == 0 and expect_ok(row["expect"], text)
     return ok, code, dt, log
+
+
+def expect_strong(expect):
+    """A pattern must name a verdict: at least one positive term with five or more literal characters (escaped
+    characters count, regex syntax does not), so that a pattern such as '.' is refused."""
+    def literal(t):
+        return len(re.sub(r"[\[\](){}*+?.|^$]", "", re.sub(r"\\[sSdDwWbB]", "", re.sub(r"\\(.)", lambda m: "x" if m.group(1) not in "sSdDwWbB" else m.group(0), t))))
+    return any(not t.startswith("!") and literal(t) >= 5 for t in expect.split(" && "))
 
 
 def expect_ok(expect, text):

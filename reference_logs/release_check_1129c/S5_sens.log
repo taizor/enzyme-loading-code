@@ -1,0 +1,5 @@
+$ python3 mapk_sensitivity.py counterexample_mapk_sharedP.json 200 1
+reference: rank 15; saddle loadings E1 0.018, E2 0.018, KKKp 0.001, KKpp 0.364, P 0.499
+rate constants perturbed by up to 5%: switch kept in 199 of 200 samples; lost: {'a state not found': 1}
+rate constants perturbed by up to 10%: switch kept in 188 of 200 samples; lost: {'a state not found': 12}
+rate constants perturbed by up to 20%: switch kept in 141 of 200 samples; lost: {'a state not found': 53, 'saddle loading >= 1': 6}

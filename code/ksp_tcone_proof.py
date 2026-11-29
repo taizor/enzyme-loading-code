@@ -1,7 +1,11 @@
 """Exact cone representations: every vertex letter of a tier type is a nonnegative combination of the generators of
 ksp_tgens.py, with coefficients rational in (n, W) that are >= 0 on n >= 1, W >= 2n - 1 (checked: numerator and
 denominator have single-signed coefficients after n = 1 + a, W = 2n - 1 + s).  Support from the LP at a sample point,
-coefficients solved exactly.  Usage: ksp_tcone_proof.py typ"""
+coefficients solved exactly.  A numerator and a denominator with single-signed coefficients, not all zero, have no
+zero on the open orthant a, s > 0, so there the coefficient is a well-defined nonnegative number; where a denominator
+also has a zero constant term it vanishes at the corner a = s = 0, and the inequalities derived from the representation
+(polynomials in n and W) extend to the boundary by continuity.  The number of such coefficients is printed.
+Usage: ksp_tcone_proof.py typ"""
 import sys, pickle, numpy as np, sympy as sp
 from scipy.optimize import linprog
 from sympy.polys.matrices import DomainMatrix
@@ -22,10 +26,14 @@ def single_signed(expr):
     for p in (nu, de):
         p = sp.Poly(sp.expand(p.subs(W, 2 * n - 1 + s).subs(n, 1 + a)), a, s)
         cs = [c for c in p.coeffs() if c != 0]
+        if not cs: return 0
         if all(c > 0 for c in cs): sg.append(1)
         elif all(c < 0 for c in cs): sg.append(-1)
         else: return 0
+    if sp.Poly(sp.expand(de.subs(W, 2 * n - 1 + s).subs(n, 1 + a)), a, s).eval({a: 0, s: 0}) == 0:
+        CORNER.append(expr)
     return sg[0] * sg[1]
+CORNER = []
 samples = [(2, 7.0), (1, 3.0), (3, 40.0), (5, 9.0)]
 GN = {nv_W: np.array([num(g, *nv_W) for g in GEN]) for nv_W in samples}
 proved = 0; failed = []
@@ -51,5 +59,6 @@ for k in range(len(LET)):
     if ok: proved += 1
     else: failed.append(k)
     if (proved + len(failed)) % 25 == 0: print(f"  {proved + len(failed)} done, {len(failed)} open", flush=True)
+print(f"{typ}: coefficients whose denominator vanishes at the corner n = 1, W = 1 (boundary by continuity): {len(CORNER)}")
 print(f"{typ}: {len(GEN)} generators; {proved} other letters with exact nonnegative representations; open {len(failed)}: {failed[:40]}")
 pickle.dump(failed, open(f"ksp_tcone_open_{typ}.pkl", "wb"))

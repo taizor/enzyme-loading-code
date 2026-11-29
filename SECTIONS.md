@@ -11,12 +11,12 @@ original runs are in `reference_logs/original_runs/working_runs/`.
 | --- | --- | --- |
 | Theorem 1 (determinant factorization) | — | `privileged2.py`, `combdet.py`, `pmnorm.py`, `simulate_cex.py`, `pmfast.py`, `rtilde.py` |
 | Proposition 3 (single cycles; computer-assisted) | — | `combdet.py`, `pmnorm.py`, `simulate_cex.py`, `pmfast.py`, `rtilde.py`, `proof_n3.py`, `proof_n3_chain.py`, `n3_marginal.py`, `rung_kernel_sym.py`, `mom_coeffs.py`, `nsite_gen.py`, `nsite_schur.py`, `nsite_general_check.py`, `nsite_exact_threshold.py`, `nsite_clamped_check.py`, `nsite_irr.py`, `nsite_mm.py`, `cert_nsite.py` |
-| Theorem 4 (n-site cycles, every n) | `T4_kernel`, `T4_rates` | `rung_kernel_sym.py`, `mom_coeffs.py`, `nsite_gen.py`, `nsite_schur.py`, `nsite_general_check.py`, `nsite_exact_threshold.py`, `nsite_clamped_check.py`, `nsite_irr.py`, `nsite_mm.py`, `cert_nsite.py` |
+| Theorem 4 (n-site cycles, every n) | `T4_kernel`, `T4_rates`, `T4_unsafe` | `rung_kernel_sym.py`, `mom_coeffs.py`, `nsite_gen.py`, `nsite_schur.py`, `nsite_general_check.py`, `nsite_exact_threshold.py`, `nsite_clamped_check.py`, `nsite_irr.py`, `nsite_mm.py`, `cert_nsite.py` |
 | Theorem 5 (composition) | `T5_mod`, `T5_conv`, `T5_num` | `cascade_cert.py`, `module_cert.py`, `compose_signs.py`, `compose_check.py`, `tree_check.py`, `exact_suite.py` |
-| Lemma 6 (one input) | `T5_num` | `module_cert.py`, `compose_signs.py`, `compose_check.py`, `tree_check.py` |
-| Lemma 7 (k inputs) | `T5_conv`, `T5_num` | `module_cert.py`, `compose_signs.py`, `compose_check.py`, `tree_check.py`, `gencert.py`, `compose_gen.py` |
+| Lemma 6 (one input) | `T5_num`, `L6_7` | `module_cert.py`, `compose_signs.py`, `compose_check.py`, `tree_check.py` |
+| Lemma 7 (k inputs) | `T5_conv`, `T5_num`, `L6_7` | `module_cert.py`, `compose_signs.py`, `compose_check.py`, `tree_check.py`, `gencert.py`, `compose_gen.py` |
 | Lemma 8 (branching) | `T5_mod`, `T5_num` | `module_cert.py`, `compose_signs.py`, `compose_check.py`, `tree_check.py`, `exact_suite.py` |
-| Proposition 9 (sharing off a common path) | `P9` | `sign_hunt.py`, `follow.py`, `percert.py`, `wcert.py`, `mapk_x_cert.py`, `shared_dyn.py`, `gencert.py`, `compose_gen.py`, `exact_suite.py` |
+| Proposition 9 (sharing off a common path) | `P9`, `P9_scope` | `sign_hunt.py`, `follow.py`, `percert.py`, `wcert.py`, `mapk_x_cert.py`, `shared_dyn.py`, `gencert.py`, `compose_gen.py`, `exact_suite.py` |
 | Theorem 10 (weighted composition) | — | `cert_clamped.py`, `mapk_lead.py` |
 | Theorem 11 (forward mechanism) | — | `follow_mp.py`, `gencert.py`, `wbisect.py`, `dominant.py`, `tangent_limit.py`, `regime_search.py`, `family_check.py`, `dominance_check.py`, `mapk_family.py`, `mapk_dyn.py`, `tropdet.py`, `trop_grid.py`, `beta_check.py`, `beta_rev.py`, `reduce_rev.py`, `rev_template.py` |
 | Theorem 12 (reversed mechanism) | — | `patscan.py`, `newton.py`, `newton_verify.py`, `coefW.py`, `target_coef.py`, `regime_rev.py`, `run_patterns.py`, `rev_family.py`, `tropdet.py`, `trop_grid.py`, `beta_check.py`, `beta_rev.py`, `reduce_rev.py`, `rev_template.py` |
