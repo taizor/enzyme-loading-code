@@ -1,0 +1,9 @@
+$ bash driver_negative_tests.sh
+PASS: merge refuses an empty similarity list
+PASS: merge refuses a short similarity list
+PASS: merge refuses a key outside the full record
+PASS: merge reports an uncertified case
+PASS: merge accepts a complete pair of records
+PASS: a cascade driver stops at a failing step
+PASS: the chunk runner reruns a chunk whose log ends with failures
+PASS: the chunk runner skips a clean chunk

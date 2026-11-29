@@ -2,6 +2,7 @@
 # (C1) for the top-tier kind d with a lower word of exactly two tiers (j = L-4; only the parity classes with j, T of different parity occur).
 # Cascade on the U parts that still fail: Bj, BL1x (rule form of tier L-1) (exact rule form of tier j+1, ksp_d1b_domcheck.py), K3odd/K3even, a mixture.
 # Usage: ksp_d1b_certify.sh JPAR TPAR [i m]    (records and logs in $OUT (default ./out), tag _fin)
+set -eo pipefail   # stop at the first failing step (also when started on its own)
 JP=$1; TP=$2; CI=${3:-0}; CM=${4:-1}; O=${OUT:-$PWD/out}; mkdir -p $O; R=$O/t1rec2_${JP}${TP}_; K=K3$TP; L=$O/t1b2fin_${JP}${TP}_${CI}_${CM}.log
 cd "$(dirname "$0")"; export G12=1 MIRROR=1 S1TWO=1
 echo "== $JP $TP chunk $CI/$CM" > $L

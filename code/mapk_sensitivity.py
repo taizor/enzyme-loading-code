@@ -3,10 +3,14 @@ Every rate constant is multiplied by an independent factor drawn uniformly from 
 From the three certified states (Off, saddle, On) Newton's method finds the steady states of the perturbed model on the
 same stoichiometric class (Off and On by following the flow from the certified states). A sample keeps the switch if it has three distinct positive steady states, Off and On have
 every eigenvalue on the class with negative real part, the saddle has exactly one with positive real part, and every
-loading at the saddle is below 1.  Usage: mapk_sensitivity.py data.json [samples] [seed]"""
+loading at the saddle is below 1.  With the fourth argument "affinity", the perturbed rate constants are then corrected
+so that every phosphorylation cycle keeps its affinity (the product of k+/k- over its four reactions): k- of the
+catalytic step of the cycle's first conversion absorbs the change.
+Usage: mapk_sensitivity.py data.json [samples] [seed] [affinity]"""
 import json, sys, numpy as np
 from scipy.optimize import root
 from scipy.integrate import solve_ivp
+KEEP = len(sys.argv) > 4 and sys.argv[4] == "affinity"
 p = sys.argv[1]; NS = int(sys.argv[2]) if len(sys.argv) > 2 else 200; rng = np.random.default_rng(int(sys.argv[3]) if len(sys.argv) > 3 else 1)
 d = json.load(open(p)); names = d["species"]; N = len(names); idx = {v: i for i, v in enumerate(names)}
 x0 = np.array([float(eval(str(v))) for v in d["x"]]); kp0 = np.array([float(eval(str(v))) for v in d["kplus"]]); km0 = np.array([float(eval(str(v))) for v in d["kminus"]])
@@ -35,6 +39,15 @@ def states(kp, km):
         sol = solve_ivp(lambda t, z: f(z, kp, km), (0, 400), z0 + sg * 1e-3 * v, method="BDF", jac=lambda t, z: jz(z, kp, km), rtol=1e-9, atol=1e-12)
         out.append(sol.y[:, -1])
     return out
+cyc = {}
+for i, (e, a, b) in enumerate(d["conversions"]): cyc.setdefault(frozenset((a, b)), []).append(i)
+cycles = list(cyc.values())
+def keep_affinity(kp, km):
+    for v in cycles:
+        q = 2 * v[0] + 1
+        r0 = np.prod([kp0[t] / km0[t] for i in v for t in (2 * i, 2 * i + 1)]); r = np.prod([kp[t] / km[t] for i in v for t in (2 * i, 2 * i + 1)])
+        km[q] *= r / r0
+    return km
 REF = states(kp0, km0)                       # saddle, Off, On of the unperturbed model
 enz = sorted({e for e, a, b in d["conversions"]})
 def loads(x): return {e: sum(x[idx[c]] for c in names if c.startswith(e + ":")) / x[idx[e]] for e in enz}
@@ -43,6 +56,7 @@ for dlt in (0.05, 0.10, 0.20):
     keep = 0; fails = {}
     for _ in range(NS):
         kp = kp0 * rng.uniform(1 - dlt, 1 + dlt, kp0.size); km = km0 * rng.uniform(1 - dlt, 1 + dlt, km0.size)
+        if KEEP: km = keep_affinity(kp, km)
         zs = []
         for i, z in enumerate(REF):
             if i:                            # Off and On: follow the flow from the reference state, then polish
@@ -68,4 +82,4 @@ for dlt in (0.05, 0.10, 0.20):
                 elif max(loads(xs[0]).values()) >= 1: why = "saddle loading >= 1"
         if why is None: keep += 1
         else: fails[why] = fails.get(why, 0) + 1
-    print(f"rate constants perturbed by up to {dlt:.0%}: switch kept in {keep} of {NS} samples; lost: {fails or 'none'}", flush=True)
+    print(f"{'affinities kept, ' if KEEP else ''}rate constants perturbed by up to {dlt:.0%}: switch kept in {keep} of {NS} samples; lost: {fails or 'none'}", flush=True)

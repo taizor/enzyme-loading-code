@@ -1,5 +1,6 @@
 #!/bin/bash
 # kind (c), b = 1, j >= 2: the five open configurations, split by the largest prefix size h and by c.  Logs diag_d/transGp_*.log
+set -eo pipefail   # stop at the first failing step (also when started on its own)
 cd "$(dirname "$0")"
 {
 while read cfg; do

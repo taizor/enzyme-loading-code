@@ -1,6 +1,7 @@
 #!/bin/bash
 # Final (C1) certificate for the k3 family (>= 3 suffix tiers) with ksp_core_c1b.py (single script version).
 # Usage: ksp_k3b_certify.sh JPAR TPAR      (records and logs in $OUT (default ./out), tag _fin)
+set -eo pipefail   # stop at the first failing step (also when started on its own)
 CPL=${ROWS:+_cpl}; JP=$1; TP=$2; O=${OUT:-$PWD/out}; mkdir -p $O; R=$O/c1rec_gen_k3b_0_4_${JP}${TP}_; K=K3$TP; L=$O/k3bfin_${JP}${TP}${CPL}.log
 cd "$(dirname "$0")"
 echo "== $JP $TP" > $L

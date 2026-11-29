@@ -2,6 +2,7 @@
 # (C1) certificate for the top-tier kind-d core tails (12 letters g = +-n, lower word >= 3 tiers, one representative per mirror pair) with ksp_core_t1b.py.
 # Cascade on the U parts that still fail: Bj, BL1x (rule form of tier L-1) (exact rule form of tier j+1, ksp_d1b_domcheck.py), K3odd/K3even, a mixture.
 # Usage: ksp_d1b_certify.sh JPAR TPAR [i m]    (records and logs in $OUT (default ./out), tag _fin)
+set -eo pipefail   # stop at the first failing step (also when started on its own)
 JP=$1; TP=$2; CI=${3:-0}; CM=${4:-1}; O=${OUT:-$PWD/out}; mkdir -p $O; R=$O/t1rec_${JP}${TP}_; K=K3$TP; L=$O/t1bfin_${JP}${TP}_${CI}_${CM}.log
 cd "$(dirname "$0")"; export G12=1 MIRROR=1
 echo "== $JP $TP chunk $CI/$CM" > $L
