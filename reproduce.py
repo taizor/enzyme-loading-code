@@ -14,10 +14,12 @@ the output must match. Build rows (tier "build") regenerate the intermediate dat
 The scripts are copied from code/ into a fresh working directory (default work/), so the repository itself
 is never modified. Logs go to <work>/logs/<id>.log and a summary to <work>/report.md. If the working directory
 already exists the driver stops, so that no file of an earlier run is reused; --reuse allows it explicitly (for
-resuming a long run of the tier full). Each command runs under bash -e -o pipefail: a failing command inside a
+resuming a long run of the tier full), and only if the directory was made from the same version of the archive
+(the file RELEASE_STAMP, a SHA-256 over checks.tsv, code/ and data/). Each row may run for the larger of 6 h and three
+times its estimate in checks.tsv (--timeout sets one limit for all rows). Each command runs under bash -e -o pipefail: a failing command inside a
 loop or a pipe fails the row, and so does a nonzero exit status of the row.
 """
-import argparse, csv, os, re, shutil, subprocess, sys, time
+import hashlib, argparse, csv, os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIERS = {"quick": 0, "standard": 1, "full": 2}
@@ -36,12 +38,33 @@ def load():
     return rows
 
 
+def release_stamp():
+    """SHA-256 over checks.tsv and every file of code/ and data/: identifies the version of the archive."""
+    h = hashlib.sha256()
+    files = [os.path.join(HERE, "checks.tsv")]
+    for top in ("code", "data"):
+        for root, dirs, names in os.walk(os.path.join(HERE, top)):
+            dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+            files += [os.path.join(root, n) for n in sorted(names) if not n.endswith(".pyc")]
+    for fn in files:
+        h.update(os.path.relpath(fn, HERE).encode() + b"\0")
+        with open(fn, "rb") as f:
+            h.update(hashlib.sha256(f.read()).digest())
+    return h.hexdigest()
+
+
 def prepare(work, reuse=False):
+    stamp = release_stamp()
+    sfile = os.path.join(work, "RELEASE_STAMP")
     if os.path.exists(work):
         if not reuse:
             sys.exit(f"working directory {work} exists; remove it, choose another with --work, or pass --reuse "
                      "to resume in it (files of the earlier run are then reused)")
-        print(f"reusing {work}: intermediate files of the earlier run are kept")
+        old = open(sfile).read().strip() if os.path.exists(sfile) else None
+        if old != stamp:
+            sys.exit(f"working directory {work} was not made from this version of the archive (RELEASE_STAMP "
+                     f"{'missing' if old is None else 'differs'}); start a fresh one")
+        print(f"reusing {work}: intermediate files of the earlier run are kept (same archive version)")
     else:
         shutil.copytree(os.path.join(HERE, "code"), work)
         data = os.path.join(HERE, "data")
@@ -49,6 +72,8 @@ def prepare(work, reuse=False):
             src = os.path.join(data, name)
             if os.path.isdir(src): shutil.copytree(src, os.path.join(work, name))
             else: shutil.copy2(src, work)
+        with open(sfile, "w") as f:
+            f.write(stamp + "\n")
     os.makedirs(os.path.join(work, "logs"), exist_ok=True)
 
 
@@ -95,7 +120,8 @@ def main():
     ap.add_argument("--tier", default="quick", choices=list(TIERS))
     ap.add_argument("--only", default="", help="comma-separated ids")
     ap.add_argument("--work", default=os.path.join(HERE, "work"))
-    ap.add_argument("--timeout", type=float, default=6 * 3600, help="seconds per row")
+    ap.add_argument("--timeout", type=float, default=None,
+                    help="seconds per row (default: the larger of 6 h and three times the row's estimate in checks.tsv)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--keep-going", action="store_true", help="do not stop when a build step fails")
     ap.add_argument("--reuse", action="store_true", help="run in an existing working directory (resume)")
@@ -129,7 +155,8 @@ def main():
     res = []
     for r in sel:
         print(f"[{time.strftime('%H:%M:%S')}] {r['id']:<14} {r['results'][:50]:<50} ", end="", flush=True)
-        ok, code, dt, log = run(r, a.work, a.timeout)
+        lim = a.timeout if a.timeout is not None else max(6 * 3600, 3 * 60 * float(r["minutes"] or 0))
+        ok, code, dt, log = run(r, a.work, lim)
         print(("PASS" if ok else f"FAIL (exit {code})") + f"  {dt/60:.1f} min", flush=True)
         res.append((r, ok, code, dt))
         if not ok and r["tier"] == "build" and not a.keep_going:

@@ -6,7 +6,7 @@ This archive accompanies the paper
 
 The paper (PDF and LaTeX source) and this code archive are deposited together in that Zenodo record. The DOI 10.5281/zenodo.24453096 refers to version 1; 10.5281/zenodo.24453095 refers to all versions.
 
-It contains the scripts behind the computer-assisted steps of Section S3 of the paper (kinase and phosphatase together), whose main result is the safe side of the two-enzyme law for every number of tiers (Theorem S151 [main text: Theorem 24]), together with a driver that reruns every step from scratch and compares its output with the expected one.
+It contains the scripts behind the computer-assisted steps of Section S3 of the paper (kinase and phosphatase together), whose main result is the safe side of the two-enzyme law for every number of tiers (Theorem S151 [main text: Theorem 25]), together with a driver that reruns every step from scratch and compares its output with the expected one.
 
 Every check used in a proof is exact: coefficient tests of polynomials with integer or rational coefficients (sympy, python-flint), exact linear algebra, and exact enumeration. A few rows are numerical checks quoted in the text; they are marked "numerical check" in the table and are not used in any proof.
 
@@ -22,6 +22,8 @@ python3 reproduce.py --only P166,P167              # selected checks (the build 
 python3 reproduce.py --list                        # the table of checks
 ```
 
+Each row may run for the larger of 6 h and three times its estimate in `checks.tsv` (`--timeout SECONDS` sets one limit for all rows instead), so `--tier full` needs no extra option. `--reuse` resumes only in a working directory made from the same version of the archive: `reproduce.py` writes a SHA-256 over `checks.tsv`, `code/` and `data/` into `RELEASE_STAMP` and refuses a directory whose stamp differs.
+
 `reproduce.py` copies `code/` (and the small files in `data/`) into a fresh working directory (`work/` by default; change it with `--work DIR`), regenerates every intermediate file, runs the selected rows of `checks.tsv` in order, and prints PASS or FAIL for each. Logs go to `work/logs/<id>.log` and a summary to `work/report.md`. Files written by the long cascades go to `work/out/`. Nothing in the repository itself is modified.
 
 A row passes when its command exits normally and its output matches the row's `expect` pattern (terms joined by `&&`; a term starting with `!` must not occur). The patterns are the verdict lines of the scripts, for example `cases: 150 failing: []` for Proposition S143. Commands run under `bash -e -o pipefail`, so a failing step inside a loop, a `;` sequence or a pipe (for example `... | tail -n 1`) fails the row. Each build row also tests that its output files exist and are nonempty (`test -s`) and checks the counts it prints. If the working directory already exists, the driver stops rather than reuse files of an earlier run; pass `--reuse` to resume a long run in it on purpose. The driver also refuses a pattern that names no verdict (such as `.`), and the patterns of the long cascades require the verdict line of every parity class, mode or chunk with its expected count of cases. In the cascades, `ksp_k3b_merge.py` stops with an error unless every later record covers only keys of the first, full record, and every key has exactly two similarity entries (an empty list is refused). Every cascade driver (`ksp_*_certify.sh`, `ksp_dk2_chunks.sh`, `ksp_certify_classes.sh`, `ksp_transG_pre.sh`) runs under `set -eo pipefail` itself, so it stops at a failing step also when it is started on its own, and the chunk runners skip a chunk on resume only if its log ends with `failing U parts 0, failing cases 0`. `code/driver_negative_tests.sh` (row `DRV_neg`) tests these refusals with artificial records and stub scripts.
@@ -33,11 +35,11 @@ A row passes when its command exits normally and its output matches the row's `e
 | Part of the proof | Results (numbering of the paper) | Rows |
 | --- | --- | --- |
 | §2: n-site cycles | Thm 5 | `T4_kernel`, `T4_rates` |
-| §3: composition | Thm 6, Lemmas 7–9, Prop 10 | `T5_mod`, `T5_conv`, `T5_num`, `P9` |
-| §4.2–4.5: two mechanisms, sharp thresholds | Thms 12, 13; Props 14, 15 | `P13_faces`, `P15_W7` |
-| §4.7: the threshold law for all cycle sizes | Thm 17 | `T18_*` |
+| §3: composition | Thm 7, Lemmas 8–10, Prop 11 | `T5_mod`, `T5_conv`, `T5_num`, `P9` |
+| §4.2–4.5: two mechanisms, sharp thresholds | Thms 13, 14; Props 15, 16 | `P13_faces`, `P15_W7` |
+| §4.7: the threshold law for all cycle sizes | Thm 18 | `T18_*` |
 | §S2: a kinase on every tier | Lemmas S43, S45; Cor S44 | `L64`, `C65`, `L66` |
-| §7: the MAPK switch | Cor 25 | `S5_switch`, `C174_unsafe`, `C174_clamped` |
+| §7: the MAPK switch | Cor 26 | `S5_switch`, `C174_unsafe`, `C174_clamped` |
 | Figures 3, 4 and 6 | | `FIG` |
 | §S3.2–S3.4: letters, generators, tails (builds) | Lemmas S55, S66; Props S67, S77 | `B_*` |
 | §S3.5: words that rise at tier L − 1 | Thms S74, S76; Props S81–S83; Thms S84, S85; Props S86, S87; Thm S88 | `T96`, `T98`, `P103_*`, `P105`, `T106`, `T107`, `P108`, `P109` |
@@ -46,7 +48,7 @@ A row passes when its command exits normally and its output matches the row's `e
 | §S3.8: the inclusion (B) | Lemmas S125, S127–S130; Props S131, S132, S134; Cor S135 | `L147`, `L149`, `L150`, `L152`, `P156x`, `C157_*` |
 | §S3.9: no rise, rise at tier 0 | Props S137, S139 | `P159`, `P161_*` |
 | §S3.10: open starts | Lemmas S141, S143, S146; Props S144, S145, S147, S148 | `L163*`, `L165`, `P166`, `P167`, `L168_*`, `P169*`, `P170*` |
-| §S3.11: short paths and Theorem S151 [main text: Theorem 24] | Prop S150; Thm S151 [main text: Theorem 24] | `P172_*`, `T173` |
+| §S3.11: short paths and Theorem S151 [main text: Theorem 25] | Prop S150; Thm S151 [main text: Theorem 25] | `P172_*`, `T173` |
 
 ## Timings and the release check
 
@@ -62,7 +64,7 @@ The transport tests of Lemmas S127–S130 and Proposition S134 need the options 
 
 - `reproduce.py` — the driver; `checks.tsv` — the table of checks.
 - `code/` — the scripts, flat, as they are run (most of them read and write their intermediate files in the current directory). `code/diag_d/` holds the case lists of Propositions S131, S132 and S134 (Corollary S135), also in the form used in the original runs (`top_cases.txt`, `preh_cases.txt` with the driver `code/ksp_transG_pre.sh`, as named in the paper), their runner `run_lists.py`, the coverage audit and a few auxiliary checks.
-- `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent). `counterexample_mapk_sharedP.json` holds the rate constants and the saddle state of the bistable MAPK switch of Section 7. `code/mapk_rational_certificate.py` (row `S5_cert`) certifies its three steady states in exact rational arithmetic; it was written by an AI system (ChatGPT, OpenAI) in an audit of an earlier draft and is archived unchanged apart from a header. `counterexample_mapk_thermo.json` is a thermodynamically consistent variant (all five cycle affinities exactly equal), made by `code/mapk_thermo_variant.py` and certified by the same script (row `S5_thermo`); it is the example of the article (Table 4 by `code/mapk_table.py`, row `S5_table`; Fig. 6 by `code/fig_mapk_switch.py`, row `FIG`); `code/mapk_sensitivity.py` (row `S5_sens`) is a numerical test of the switch under random changes of the rate constants. `code/compose_split_check.py` (row `L6_split`) checks the identity behind the inductive invariant of Lemmas 7-9. `reference_logs/original_runs/working_runs/ksp_T2_01_unsafe.log` holds the integer weights of the unsafe side of Theorem S47 [main text: Theorem 23]. `code/prop9_multisite.py` (row `P9_scope`) is the exact rational steady state showing that Proposition 10 does not extend to multisite cycles at loading 1.
+- `data/` — small input files that are not regenerated: the forms of the family search (`ksp_family_T*_Q.txt`, used by `ksp_rule.py` for comparison) and the certificate file `ksp_uhull_cert.json` (re-checked by `ksp_uhull_verify.py` only when the regenerated pickle is absent). `counterexample_mapk_sharedP.json` holds the rate constants and the saddle state of the bistable MAPK switch of Section 7. `code/mapk_rational_certificate.py` (row `S5_cert`) certifies its three steady states in exact rational arithmetic; it was written by an AI system (ChatGPT, OpenAI) in an audit of an earlier draft and is archived unchanged apart from a header. `counterexample_mapk_thermo.json` is a thermodynamically consistent variant (all five cycle affinities exactly equal), made by `code/mapk_thermo_variant.py` and certified by the same script (row `S5_thermo`); it is the example of the paper (Table 4 by `code/mapk_table.py`, row `S5_table`; Fig. 6 by `code/fig_mapk_switch.py`, row `FIG`); the rows `S5_sens_thermo` and `S5_sens_box` test it under perturbations that keep every cycle affinity; `code/mapk_sensitivity.py` (row `S5_sens`) is a numerical test of the switch under random changes of the rate constants. `code/compose_split_check.py` (row `L6_split`) checks the identity behind the inductive invariant of Lemmas 8-10. `reference_logs/original_runs/working_runs/ksp_T2_01_unsafe.log` holds the integer weights of the unsafe side of Theorem S47 [main text: Theorem 24]. `code/prop9_multisite.py` (row `P9_scope`) is the exact rational steady state showing that Proposition 11 does not extend to multisite cycles at loading 1.
 - `reference_logs/` — the logs of the two release checks, for comparison with your own run, and of the original runs.
 - `SECTIONS.md` — for every result of Sections 2–4, S1, S2, S3.1, S3.2 and 7: the scripts used in the research and the rows of `checks.tsv` that rerun it.
 - `reference_logs/original_runs/working_runs/` — console logs of the original runs of all sections (October–November 2026).
@@ -71,7 +73,7 @@ The transport tests of Lemmas S127–S130 and Proposition S134 need the options 
 
 ## Scope and limitations
 
-- The checks cover every computer-assisted step of Section S3 and the main computer-assisted steps of Sections 2–4, S1, S2 and 7 (Theorems 5, 6 and 17, Propositions 10, 14 and 15, Lemmas S43 and S45, Corollaries S44 and 25, the MAPK switch). The other scripts of those sections are archived as they were run and listed in `SECTIONS.md`; most of them have not yet been rerun in a fresh environment, and some need intermediate files written by other scripts first.
+- The checks cover every computer-assisted step of Section S3 and the main computer-assisted steps of Sections 2–4, S1, S2 and 7 (Theorems 5, 7 and 18, Propositions 11, 15 and 16, Lemmas S43 and S45, Corollaries S44 and 26, the MAPK switch). The other scripts of those sections are archived as they were run and listed in `SECTIONS.md`; most of them have not yet been rerun in a fresh environment, and some need intermediate files written by other scripts first.
 - Several scripts take their sizes from a random generator with a fixed seed; the numerical checks quoted in the text used the seeds that are now the defaults.
 - The tier `full` takes long. The cascades of Propositions S122–S124 were split into chunks in the original runs; the drivers (`ksp_*_certify.sh`, `ksp_dk2_chunks.sh`) accept a chunk index and count, so they can be run in parallel on several machines.
 

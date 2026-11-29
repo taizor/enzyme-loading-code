@@ -189,19 +189,19 @@ Code releases v1 and v1.1 used the numbering of a single-document draft of the p
 | 2 | 2 |
 | 3 | 4 |
 | 4 | 5 |
-| 5 | 6 |
-| 6 | 7 |
-| 7 | 8 |
-| 8 | 9 |
-| 9 | 10 |
-| 10 | 11 |
-| 11 | 12 |
-| 12 | 13 |
-| 13 | 14 |
-| 15 | 15 |
-| 16 | 16 |
-| 18 | 17 |
-| 19 | 18 (main text), proved as S1 |
+| 5 | 7 |
+| 6 | 8 |
+| 7 | 9 |
+| 8 | 10 |
+| 9 | 11 |
+| 10 | 12 |
+| 11 | 13 |
+| 12 | 14 |
+| 13 | 15 |
+| 15 | 16 |
+| 16 | 17 |
+| 18 | 18 |
+| 19 | 19 (main text), proved as S1 |
 | 20 | S2 |
 | 21 | S3 |
 | 22 | S4 |
@@ -223,9 +223,9 @@ Code releases v1 and v1.1 used the numbering of a single-document draft of the p
 | 39 | S20 |
 | 40 | S21 |
 | 41 | S22 |
-| 42 | 19 (main text), proved as S23 |
+| 42 | 20 (main text), proved as S23 |
 | 43 | S24 |
-| 44 | 20 (main text), proved as S25 |
+| 44 | 21 (main text), proved as S25 |
 | 45 | S26 |
 | 46 | S27 |
 | 48 | S28 |
@@ -233,7 +233,7 @@ Code releases v1 and v1.1 used the numbering of a single-document draft of the p
 | 50 | S30 |
 | 51 | S31 |
 | 52 | S32 |
-| 53 | 21 (main text), proved as S33 |
+| 53 | 22 (main text), proved as S33 |
 | 54 | S34 |
 | 55 | S35 |
 | 57 | S36 |
@@ -246,8 +246,8 @@ Code releases v1 and v1.1 used the numbering of a single-document draft of the p
 | 64 | S43 |
 | 65 | S44 |
 | 66 | S45 |
-| 67 | 22 (main text), proved as S46 |
-| 68 | 23 (main text), proved as S47 |
+| 67 | 23 (main text), proved as S46 |
+| 68 | 24 (main text), proved as S47 |
 | 69 | S48 |
 | 70 | S49 |
 | 72 | S50 |
@@ -351,9 +351,10 @@ Code releases v1 and v1.1 used the numbering of a single-document draft of the p
 | 170 | S148 |
 | 171 | S149 |
 | 172 | S150 |
-| 173 | 24 (main text), proved as S151 |
-| 174 | 25 |
-| 175 | 26 |
+| 173 | 25 (main text), proved as S151 |
+| 174 | 26 |
+| 175 | 27 |
+| 1000 | 6 |
 
 | Section (v1.1) | Paper |
 | --- | --- |
