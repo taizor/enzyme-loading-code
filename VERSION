@@ -1,4 +1,4 @@
-enzyme-loading-code v2.5, 2026-12-01 (Phase B: sound ledger; module certificates of Theorem 7 by kernel determinants; composition identities checked)
+enzyme-loading-code v2.6, 2026-12-02 (Phase B extension: general kernel reduction lemma; shared-enzyme motifs of Proposition 11, Corollary 26, Proposition 16; statement layer)
 Code and certificates for: S. Kaneko, "Half saturation, composition and phosphatase sharing: exact loading
 thresholds for the Jacobian determinant sign in enzymatic cascades", preprint v1, https://doi.org/10.5281/zenodo.24453096
 The SHA-256 checksums of every file of this archive are in MANIFEST.sha256 (check with: sha256sum -c MANIFEST.sha256).

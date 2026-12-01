@@ -1,0 +1,99 @@
+{
+ "machine": "x86_64",
+ "cpu_count": 2,
+ "python": "3.13.18",
+ "cases": {
+  "parallelP/none": {
+   "old": {
+    "log_wall_s": 4,
+    "monomials": 172800
+   },
+   "new": {
+    "k": 5,
+    "species": 11,
+    "parameters": 7,
+    "coefficients": 192,
+    "parameter_terms": 1584,
+    "boxes": 1,
+    "vertex_points": 64,
+    "kappa_check_cpu_s": 0.05,
+    "determinant_cpu_s": 0.05,
+    "vertex_test_cpu_s": 0.0,
+    "peak_rss_MB": 85.4
+   }
+  },
+  "sibP/none": {
+   "old": {
+    "log_wall_s": 1070,
+    "monomials": 30961440
+   },
+   "new": {
+    "k": 6,
+    "species": 15,
+    "parameters": 10,
+    "coefficients": 1148,
+    "parameter_terms": 14251,
+    "boxes": 1,
+    "vertex_points": 512,
+    "kappa_check_cpu_s": 0.71,
+    "determinant_cpu_s": 1.4,
+    "vertex_test_cpu_s": 0.09,
+    "peak_rss_MB": 373.8
+   }
+  },
+  "sharedPdd/none": {
+   "old": {},
+   "new": {
+    "k": 4,
+    "species": 16,
+    "parameters": 13,
+    "coefficients": 824,
+    "parameter_terms": 7992,
+    "boxes": 1,
+    "vertex_points": 4096,
+    "kappa_check_cpu_s": 39.6,
+    "determinant_cpu_s": 0.24,
+    "vertex_test_cpu_s": 0.42,
+    "peak_rss_MB": 881.4
+   }
+  },
+  "sharedPdd/E1": {
+   "old": {
+    "log_wall_s": 5686,
+    "monomials": 231657084
+   },
+   "new": {
+    "k": 3,
+    "species": 15,
+    "parameters": 13,
+    "coefficients": 286,
+    "parameter_terms": 1484,
+    "boxes": 1,
+    "vertex_points": 4096,
+    "kappa_check_cpu_s": 25.34,
+    "determinant_cpu_s": 0.02,
+    "vertex_test_cpu_s": 0.06,
+    "peak_rss_MB": 881.4
+   }
+  },
+  "sharedP31/none": {
+   "old": {
+    "log_wall_s": 30839,
+    "monomials": 615599028
+   },
+   "new": {
+    "k": 4,
+    "species": 16,
+    "parameters": 13,
+    "coefficients": 760,
+    "parameter_terms": 6414,
+    "boxes": 16,
+    "vertex_points": 65536,
+    "kappa_check_cpu_s": 24.74,
+    "determinant_cpu_s": 0.18,
+    "vertex_test_cpu_s": 5.17,
+    "peak_rss_MB": 2018.4
+   }
+  }
+ }
+}

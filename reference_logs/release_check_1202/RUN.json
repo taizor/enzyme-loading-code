@@ -1,0 +1,66 @@
+{
+ "started": "2026-12-02T07:25:15",
+ "python": "3.13.18",
+ "verifiers": [
+  {
+   "script": "verify_theorem18.py",
+   "sha256": "93ca9c6d41aa90b53cb97070c8d98c6ebc37800ce8323a41839efa37a9c4e26c",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: Theorem 18: formulas recomputed (846/120), tables S1 and S2 matched one to one, 179 sign certificates checked, unsafe-side targets and weights checked",
+   "outputs": {
+    "out/ledger_theorem18.json": "ce212d5973bf6dd570f218231b3c6dac86aac04c9d38244581031b80ca39bd26"
+   }
+  },
+  {
+   "script": "verify_modules.py",
+   "sha256": "3d503bd7d9ab80f2e1e064a9fa346728e2b545e0780c4ebbb64c1265804bc957",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: 18 module modes, 936 coefficients, 10832 vertex evaluations per coefficient set (141s)",
+   "outputs": {
+    "out/ledger_modules.json": "1a3c4656a59c5f85ddc2930b80b5c68a31f2ebd888f12e0c85565586de2bca60"
+   }
+  },
+  {
+   "script": "verify_composition.py",
+   "sha256": "4f9ae7e7436fcb1ffca9701df1286633e6c614d524b3c24a01fd070c329703a6",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: Lemmas 8, 9, 10 and the induction step as exact identities; 5 composed networks certified (63s)",
+   "outputs": {
+    "out/composition_networks.json": "ac08eb32912212622c1cf0cf6dc72020647dd6f3bc72f917b2989b70ac2845f7",
+    "out/ledger_composition.json": "8208a7253182c8ee19027faeafc6b069ca6a4910014bb88ea0aa467eae40d7b4"
+   }
+  },
+  {
+   "script": "verify_shared.py",
+   "sha256": "d3b99784776fd08958fee83a6e496c6ba73ea7f31f25bd2c8b727dcd6be731f3",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: 5 shared-enzyme cases, the pattern rule, the scope counterexample (102s)",
+   "outputs": {
+    "out/ledger_shared.json": "11911cac4cc0b7966359ee858b7e5146ca4ad75929351fbfefacb4d9f2fb9ecb"
+   }
+  },
+  {
+   "script": "verify_mapk.py",
+   "sha256": "bcbaa2a8f7ac04c5a9dcbc63725c103117ce40166e71d02aa4b4cfa1e7925fd5",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: MAPK switch (Table 4): three steady states certified independently of code/",
+   "outputs": {
+    "out/ledger_mapk.json": "a003d502821bedddeb7ab39f0e76685018fc3c0b3438c3847321599734bd8985"
+   }
+  },
+  {
+   "script": "regress_theorem18_small.py",
+   "sha256": "61f30932a0329d74c94efbabfc162ea23721081a95947d0b00e77f0b233b6e8a",
+   "kind": "regression (not a proof)",
+   "verdict": "PASS",
+   "last_line": "REGRESSION PASSED: 3200 monomial coefficients of full determinants equal the universal formulas at the positions of Section 2",
+   "outputs": {}
+  }
+ ],
+ "complete": true
+}

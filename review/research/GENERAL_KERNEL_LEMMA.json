@@ -1,0 +1,26 @@
+{
+ "name": "General Kernel Reduction Lemma",
+ "note": "review/notes/GENERAL_KERNEL_LEMMA.md (statement, proof, scope)",
+ "assumptions": [
+  "reversible two-step routes E + S <-> E:S <-> E + Q on steps of ordered substrate chains",
+  "enzymes external (possibly shared over steps and families, possibly clamped) or forms of earlier families (feed-forward)",
+  "one complex per route; at least one kinase and one phosphatase route per step",
+  "all reversible mass-action rate constants (no extra thermodynamic constraint)"
+ ],
+ "conclusions": [
+  "kernel of S K~ given by alpha and v rows; dim = k; the listed laws are all the laws",
+  "kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D; (-1)^r e_r prod x = prod sigma prod D det(L X R~)",
+  "realizable (v, alpha) = product of step polytopes {sum_K max(-v_K,0) + sum_P max(v_P,0) < 1} and (0,1)^routes",
+  "one rank-one update per step: coefficients affine per step block and per alpha; minima at vertices"
+ ],
+ "not_implied": [
+  "safety of a network (the sign of the coefficients is a separate vertex test)",
+  "composition beyond Theorem 7 (Lemmas 8-10 need the forest structure)",
+  "local exponential stability (the lemma is about the sign of e_r)"
+ ],
+ "instances_checked_exactly": {
+  "module_modes": 18,
+  "composed_networks": 5,
+  "shared_enzyme_cases": 5
+ }
+}

@@ -1,0 +1,5 @@
+PASS kernel row of a complex altered in the network code | exact.VerificationError: S K~ R~ = 0
+PASS a family law without the complexes of its forms as enzymes | exact.VerificationError: laws and rank
+PASS kappa without the sign (-1)^r | exact.VerificationError: kappa = (-1)^r prod sigma prod D
+PASS a phosphatase term missing from N_step | exact.VerificationError: S K~ R~ = 0
+4 of 4 composition tests passed

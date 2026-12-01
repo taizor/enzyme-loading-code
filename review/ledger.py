@@ -1,5 +1,7 @@
 """The proof obligations of the archive and the evidence for each (writes review/OBLIGATIONS.tsv and review/EVIDENCE.tsv).
 
+Three layers: STATEMENTS.tsv (the numbered results of the paper, layer 1, with the rows that support them),
+OBLIGATIONS.tsv (computational obligations, layer 2) and EVIDENCE.tsv (evidence for each, layer 3).
 An obligation is one computational statement used by a proof: a row of checks.tsv of kind proof (PROOF_MAP.tsv).
 Rows of kind numerical, build or test are listed with their kind but are not proof obligations. Rows that the paper
 names as independent cross-checks of another row (CROSS_CHECKS below) are listed but not counted as needed.
@@ -41,6 +43,14 @@ COVER = {'T18_univ': ['T18-F1', 'T18-F3'], 'T18_tables': ['T18-F2', 'T18-H1'],
                                                                               for x in ('none', 'K')],
          'T5_conv': ['MOD-KERNEL', 'MOD-POLYTOPE', 'MOD-AFFINE', 'MOD-CLAMP'] + [f'MOD-{m}/{x}' for m in ('conv1', 'prime', 'convdual')
                                                                                for x in ('none', 'Ka', 'Kb', 'KaKb')]}
+COVER.update({
+    'P9': ['SH-LEMMA', 'SH-parallelP/none', 'SH-sibP/none'],
+    'P9_scope': ['SH-LEMMA', 'SH-SCOPE'],
+    'C174_clamped': ['SH-LEMMA', 'SH-sharedPdd/E1'],
+    'P15_W7': ['SH-LEMMA', 'SH-sharedP31/none', 'SH-P31-PATTERNS', 'SH-QSQRT'],
+})
+# P9, C174_clamped, P15_W7 (v2.6): as for T5_mod and T5_conv below, the vertex test proves (I) with coefficients that are
+# functions of the rates; the original programs prove the stronger statement in flux rays.
 # T5_mod and T5_conv: the original programs test the coefficients after expanding the rates in flux rays (a stronger,
 # sufficient test); the kernel verifier proves the property that Lemmas 8-10 use, (I) with coefficients that are
 # functions of the rates, nonnegative at every steady state.
@@ -215,12 +225,75 @@ def build(parts_file=os.path.join(R_, 'RUN_PARTS.tsv'), rdir=R_):
             ev.append([i, f'independent verifier obligation {o}', st, src, w])
         ok = all(o in indep and indep[o][0] in OK for o in cover)
         obl.append([i, 'analytic', 'proved in the paper (not counted)', what, '-',
-                    'ANALYTIC_PROOF + INDEPENDENT_STRUCTURAL_CHECK' if ok else 'ANALYTIC_PROOF'])
+                    'ANALYTIC_PROOF (paper) + FINITE_INSTANCE_CHECKS (not a certification of the general induction)'
+                    if ok else 'ANALYTIC_PROOF (paper)'])
     return obl, ev, indep_note
+
+
+ABBR = {'Thm': 'Theorem', 'Thms': 'Theorem', 'Theorem': 'Theorem', 'Theorems': 'Theorem', 'Lemma': 'Lemma',
+        'Lemmas': 'Lemma', 'Prop': 'Proposition', 'Props': 'Proposition', 'Proposition': 'Proposition',
+        'Cor': 'Corollary', 'Cors': 'Corollary', 'Corollary': 'Corollary'}
+
+
+def cited(results):
+    """the numbered results named in a results field of checks.tsv ("Props S122-S124", "Lemmas 8 and 9", ...)"""
+    out = []
+    for m in re.finditer(r'\b(Thms?|Theorems?|Lemmas?|Props?|Proposition|Cors?|Corollary)\s+((?:S?\d+(?:\([a-z]\))?(?:\s*(?:,|and|-|–)\s*)?)+)', results):
+        typ = ABBR[m.group(1)]
+        toks = re.findall(r'S?\d+|-|–', m.group(2))
+        i = 0
+        while i < len(toks):
+            if i + 2 < len(toks) and toks[i + 1] in '-–':
+                a, b = toks[i], toks[i + 2]
+                pre = 'S' if a.startswith('S') else ''
+                out += [f'{typ} {pre}{n}' for n in range(int(a.lstrip('S')), int(b.lstrip('S')) + 1)]
+                i += 3
+            else:
+                if toks[i] not in '-–':
+                    out.append(f'{typ} {toks[i]}')
+                i += 1
+    if re.search(r'\bSection 7\b', results):
+        out.append('Section 7')
+    return out
+
+
+def statements(obl):
+    """layer 1: the numbered results, with the computational obligations (layer 2) that support each"""
+    res = [r for r in csv.DictReader((l for l in open(os.path.join(R_, 'RESULTS.tsv')) if not l.startswith('#')), delimiter='\t')]
+    by = {}
+    for o in obl:
+        if o[1] == 'analytic':
+            continue
+        for st in cited(o[3]):
+            by.setdefault(st, []).append(o)
+    out = []
+    for r in res:
+        os_ = by.get(r['statement'], [])
+        proof = [o for o in os_ if o[2] == 'needed']
+        if not proof:
+            comp = 'no computational obligation (proved by hand)' if not os_ else 'numerical, build or cross-check rows only'
+        else:
+            worst = min((o[5] for o in proof), key=RANK.index)
+            comp = f'{len(proof)} obligations; weakest evidence {worst}'
+            if all(o[5] == 'INDEPENDENT_VERIFIED' for o in proof):
+                comp += ' (all independently verified)'
+        out.append([r['statement'], r['type'], r['part'], r['section'], ','.join(o[0] for o in proof) or '-',
+                    ','.join(o[0] for o in os_ if o[2] != 'needed') or '-', 'analytic proof in the paper', comp])
+    known = {r['statement'] for r in res}
+    unknown = sorted({st for st in by if st not in known})
+    return out, unknown
 
 
 def main():
     obl, ev, note = build()
+    st, unknown = statements(obl)
+    with open(os.path.join(R_, 'STATEMENTS.tsv'), 'w') as f:
+        f.write('statement\ttype\tpart\tsection\tproof_obligations\tother_rows\tproof\tcomputational_support\n')
+        for o in st:
+            f.write('\t'.join(o) + '\n')
+    nst = sum(1 for o in st if o[4] != '-')
+    print(f'STATEMENTS.tsv: {len(st)} results; {nst} rest partly on computational obligations, {len(st) - nst} on hand proofs '
+          f'(or numerical rows) only' + (f'; rows cite unknown results {unknown}' if unknown else ''))
     with open(os.path.join(R_, 'OBLIGATIONS.tsv'), 'w') as f:
         f.write('obligation\tkind\trole\tstatement\tneeds\tstatus\n')
         for o in obl:

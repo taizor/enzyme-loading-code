@@ -1,0 +1,180 @@
+statement	type	part	section	proof_obligations	other_rows	proof	computational_support
+Theorem 1	Theorem	main text	2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma 2	Lemma	main text	2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma 3	Lemma	main text	2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition 4	Proposition	main text	2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 5	Theorem	main text	2	-	T4_kernel,T4_rates,T4_unsafe	analytic proof in the paper	numerical, build or cross-check rows only
+Corollary 6	Corollary	main text	2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 7	Theorem	main text	3	T5_mod,T5_conv	T5_num	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Lemma 8	Lemma	main text	3	L6_split	T5_num,L6_7	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma 9	Lemma	main text	3	T5_conv	T5_num,L6_7	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Lemma 10	Lemma	main text	3	T5_mod	T5_num	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Proposition 11	Proposition	main text	3	P9,P9_scope	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Theorem 12	Theorem	main text	3	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 13	Theorem	main text	4.2	P13_faces	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem 14	Theorem	main text	4.3	P13_faces	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition 15	Proposition	main text	4.4	P13_faces	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition 16	Proposition	main text	4.5	P15_W7	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Proposition 17	Proposition	main text	4.6	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 18	Theorem	main text	4.7	T18_univ,T18_hull,T18_tables,T18_unsafe	T18_cfg,T18_scan,T18_route,T18_states	analytic proof in the paper	4 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Theorem 19	Theorem	main text	5.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 20	Theorem	main text	5.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 21	Theorem	main text	5.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 22	Theorem	main text	5.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 23	Theorem	main text	6.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 24	Theorem	main text	6.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem 25	Theorem	main text	6.2	T173	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Corollary 26	Corollary	main text	7	C174_unsafe,C174_clamped	-	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Corollary 27	Corollary	main text	7	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S1	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S2	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S3	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S4	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S5	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S6	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S7	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S8	Proposition	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S9	Proposition	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S10	Lemma	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S11	Lemma	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S12	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S13	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S14	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S15	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S16	Proposition	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S17	Lemma	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S18	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S19	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S20	Lemma	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S21	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S22	Lemma	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S23	Theorem	Online Resource 1	S1.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S24	Lemma	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S25	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S26	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S27	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S28	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S29	Lemma	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S30	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S31	Lemma	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S32	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S33	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S34	Lemma	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S35	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S36	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S37	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S38	Lemma	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S39	Proposition	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S40	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S41	Lemma	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S42	Lemma	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S43	Lemma	Online Resource 1	S2	-	L64	analytic proof in the paper	numerical, build or cross-check rows only
+Corollary S44	Corollary	Online Resource 1	S2	-	C65	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S45	Lemma	Online Resource 1	S2	-	L66	analytic proof in the paper	numerical, build or cross-check rows only
+Theorem S46	Theorem	Online Resource 1	S2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S47	Theorem	Online Resource 1	S3.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S48	Theorem	Online Resource 1	S3.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S49	Theorem	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S50	Theorem	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S51	Proposition	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S52	Lemma	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S53	Theorem	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S54	Theorem	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S55	Lemma	Online Resource 1	S3.3	L77	B_tgens	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S56	Lemma	Online Resource 1	S3.3	L78	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S57	Lemma	Online Resource 1	S3.3	L79	L79_open	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S58	Proposition	Online Resource 1	S3.3	P80_mono	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S59	Proposition	Online Resource 1	S3.3	P81	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S60	Proposition	Online Resource 1	S3.3	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S61	Lemma	Online Resource 1	S3.4	L83	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S62	Lemma	Online Resource 1	S3.4	L84	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S63	Lemma	Online Resource 1	S3.4	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S64	Lemma	Online Resource 1	S3.4	-	L86	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S65	Lemma	Online Resource 1	S3.4	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S66	Lemma	Online Resource 1	S3.4	L88	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S67	Proposition	Online Resource 1	S3.5	-	B_tails,B_tailII	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S68	Lemma	Online Resource 1	S3.5	-	L90	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S69	Lemma	Online Resource 1	S3.5	-	L91	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S70	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S71	Theorem	Online Resource 1	S3.5	T93	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S72	Lemma	Online Resource 1	S3.5	L94	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S73	Theorem	Online Resource 1	S3.5	T95	B_tails	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S74	Theorem	Online Resource 1	S3.5	T96	B_tails	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S75	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Theorem S76	Theorem	Online Resource 1	S3.5	T95,T98	B_alltails	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S77	Proposition	Online Resource 1	S3.5	-	B_tailIIp	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S78	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S79	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S80	Proposition	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S81	Proposition	Online Resource 1	S3.5	P103_sym,P103_sym2,P103_verify	P103_uvert2	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S82	Proposition	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S83	Proposition	Online Resource 1	S3.5	P105	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S84	Theorem	Online Resource 1	S3.5	T106	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S85	Theorem	Online Resource 1	S3.5	T107	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S86	Proposition	Online Resource 1	S3.5	P108	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S87	Proposition	Online Resource 1	S3.5	P109	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S88	Theorem	Online Resource 1	S3.5	P103_verify,P105	B_alltails2	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S89	Lemma	Online Resource 1	S3.6	-	L111	analytic proof in the paper	numerical, build or cross-check rows only
+Proposition S90	Proposition	Online Resource 1	S3.6	P112_sym	B_tailV,P112_num	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S91	Proposition	Online Resource 1	S3.6	P113_kp,P113_vert,P113_cert,P113_open,P113_bad	B_rise2sym,B_rise2num,P113_num	analytic proof in the paper	5 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S92	Proposition	Online Resource 1	S3.6	P114_cone,P114_sym	B_uhull2	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S93	Lemma	Online Resource 1	S3.7	L115	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S94	Lemma	Online Resource 1	S3.7	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S95	Lemma	Online Resource 1	S3.7	L117	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S96	Proposition	Online Resource 1	S3.7	P118	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S97	Proposition	Online Resource 1	S3.7	P119	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S98	Theorem	Online Resource 1	S3.7	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S99	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S100	Lemma	Online Resource 1	S3.8	-	L122	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S101	Lemma	Online Resource 1	S3.8	L123	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Corollary S102	Corollary	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S103	Lemma	Online Resource 1	S3.8	L125	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S104	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Corollary S105	Corollary	Online Resource 1	S3.8	-	C127	analytic proof in the paper	numerical, build or cross-check rows only
+Corollary S106	Corollary	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S107	Lemma	Online Resource 1	S3.8	P132	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_VERIFIED
+Lemma S108	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S109	Proposition	Online Resource 1	S3.8	P131	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_VERIFIED
+Proposition S110	Proposition	Online Resource 1	S3.8	P132	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_VERIFIED
+Proposition S111	Proposition	Online Resource 1	S3.8	P133	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S112	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S113	Proposition	Online Resource 1	S3.8	P135	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S114	Proposition	Online Resource 1	S3.8	P136_dom,P136	-	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S115	Lemma	Online Resource 1	S3.8	L137	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S116	Proposition	Online Resource 1	S3.8	P138	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S117	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S118	Proposition	Online Resource 1	S3.8	P140	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S119	Proposition	Online Resource 1	S3.8	P141	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S120	Lemma	Online Resource 1	S3.8	L142	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S121	Proposition	Online Resource 1	S3.8	P143	-	analytic proof in the paper	1 obligations; weakest evidence ORIGINAL_LOG_ONLY
+Proposition S122	Proposition	Online Resource 1	S3.8	P144_dom,P144	-	analytic proof in the paper	2 obligations; weakest evidence ORIGINAL_LOG_ONLY
+Proposition S123	Proposition	Online Resource 1	S3.8	P144_dom,P145_par,P145_c2,P145	-	analytic proof in the paper	4 obligations; weakest evidence ORIGINAL_LOG_ONLY
+Proposition S124	Proposition	Online Resource 1	S3.8	P144_dom,P146a_par,P146a,P146b_c2,P146b_top,P146b_j1	-	analytic proof in the paper	6 obligations; weakest evidence ORIGINAL_LOG_ONLY
+Lemma S125	Lemma	Online Resource 1	S3.8	L147	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S126	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Lemma S127	Lemma	Online Resource 1	S3.8	L149	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S128	Lemma	Online Resource 1	S3.8	L150	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Corollary S129	Corollary	Online Resource 1	S3.8	C157_b4	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_VERIFIED
+Lemma S130	Lemma	Online Resource 1	S3.8	C157_charts,L152	-	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S131	Proposition	Online Resource 1	S3.8	C157_b4,C157_btop,C157_cb3,C157_cb12,C157_cpre,C157_charts	-	analytic proof in the paper	6 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S132	Proposition	Online Resource 1	S3.8	C157_e	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S133	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S134	Proposition	Online Resource 1	S3.8	C157_d2,C157_d1,C157_d1bnb,C157_cover,P156x	-	analytic proof in the paper	5 obligations; weakest evidence ORIGINAL_LOG_ONLY
+Corollary S135	Corollary	Online Resource 1	S3.8	-	C157_audit	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S136	Lemma	Online Resource 1	S3.9	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S137	Proposition	Online Resource 1	S3.9	P159	P159_num	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S138	Lemma	Online Resource 1	S3.9	L160	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_VERIFIED
+Proposition S139	Proposition	Online Resource 1	S3.9	L160,P161,P161_13,P161_2,P161_2x	-	analytic proof in the paper	5 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S140	Proposition	Online Resource 1	S3.10	P162	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S141	Lemma	Online Resource 1	S3.10	L163a,L163b	-	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S142	Proposition	Online Resource 1	S3.10	-	P164	analytic proof in the paper	numerical, build or cross-check rows only
+Lemma S143	Lemma	Online Resource 1	S3.10	L165	L165_oct	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S144	Proposition	Online Resource 1	S3.10	P166	P166_num	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S145	Proposition	Online Resource 1	S3.10	P167	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S146	Lemma	Online Resource 1	S3.10	L165,L168_0,L168_a	-	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S147	Proposition	Online Resource 1	S3.10	P169a_0,P169a_1,P169b_0,P169b_1	-	analytic proof in the paper	4 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S148	Proposition	Online Resource 1	S3.10	P170,P170b,P170a	-	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S149	Theorem	Online Resource 1	S3.10	-	-	analytic proof in the paper	no computational obligation (proved by hand)
+Proposition S150	Proposition	Online Resource 1	S3.11	P172_1,P172_c2,P172_o2,P172_c3,P172_o3	-	analytic proof in the paper	5 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S151	Theorem	Online Resource 1	S3.11	T173	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Section 7	example	main text	7	S5_switch,S5_cert,S5_thermo	S5_table,S5_sens,S5_sens_thermo,S5_sens_box,FIG	analytic proof in the paper	3 obligations; weakest evidence RERUN_VERIFIED

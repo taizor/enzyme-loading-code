@@ -1,0 +1,546 @@
+{
+ "rows": [
+  {
+   "row": "P143",
+   "results": "Prop S121 ((C2), (C3) for the four-letter kind (d) on tier j+1) [draft 136]",
+   "minutes_estimate": 360,
+   "python_lines": 1038,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_d23.py",
+    "ksp_core_dec.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_hdead.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 14,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 48,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P144",
+   "results": "Prop S122 ((C1) for the four-letter kind (d) on tier j+1) [draft 137]",
+   "minutes_estimate": 480,
+   "python_lines": 1122,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_d1b.py",
+    "ksp_core_dec.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_d1b_certify.sh",
+    "ksp_hdead.py",
+    "ksp_k3b_merge.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 30,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 50,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P144_dom",
+   "results": "Props S122-S124 (exact domains Bj1x, BL1x; 600 sizes) [draft 137-139]",
+   "minutes_estimate": 1,
+   "python_lines": 135,
+   "builds": [
+    ""
+   ],
+   "scripts": [
+    "ksp_d1b_domcheck.py",
+    "ksp_rule.py"
+   ],
+   "evidence": "RERUN_OUTPUT_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 29,
+    "Bellman chain / dynamic programming": 0,
+    "cone generators / nonnegative generators": 0,
+    "dominance": 0,
+    "dead / pruned states": 0,
+    "hull / vertex values": 0,
+    "transfer / letters": 0,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P145",
+   "results": "Prop S123 ((C1), top-tier kind (d), lower word >= 3 tiers) [draft 138]",
+   "minutes_estimate": 600,
+   "python_lines": 1124,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_dec.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_core_t1b.py",
+    "ksp_hdead.py",
+    "ksp_k3b_merge.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_t1b_certify.sh",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 37,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 53,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P145_c2",
+   "results": "Prop S123 ((C2), top-tier kind (d)) [draft 138]",
+   "minutes_estimate": 180,
+   "python_lines": 1032,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_dec.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_core_t23.py",
+    "ksp_hdead.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 14,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 49,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P146a",
+   "results": "Prop S124(a) ((C1), top family with a two-tier lower word) [draft 139]",
+   "minutes_estimate": 120,
+   "python_lines": 1124,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_dec.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_core_t1b.py",
+    "ksp_hdead.py",
+    "ksp_k3b_merge.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_t1b2_certify.sh",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 39,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 52,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P146b_c2",
+   "results": "Prop S124(b) ((C2) with a one-tier word, both families) [draft 139]",
+   "minutes_estimate": 360,
+   "python_lines": 1150,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_d23.py",
+    "ksp_core_dec.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_core_t23.py",
+    "ksp_hdead.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 14,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 50,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P146b_top",
+   "results": "Prop S124(b) ((C1), top family, j = L-3) [draft 139]",
+   "minutes_estimate": 120,
+   "python_lines": 1147,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_dec.py",
+    "ksp_core_dk2.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_dk2_certify.sh",
+    "ksp_hdead.py",
+    "ksp_k3b_merge.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 46,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 51,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "P146b_j1",
+   "results": "Prop S124(b) ((C1), tier-(j+1) family, j = L-3; 2 x 8 chunks) [draft 139]",
+   "minutes_estimate": 1500,
+   "python_lines": 1147,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "ksp_core_dec.py",
+    "ksp_core_dk2.py",
+    "ksp_core_sym.py",
+    "ksp_core_symd.py",
+    "ksp_core_symd_fl.py",
+    "ksp_dk2_certify.sh",
+    "ksp_dk2_chunks.sh",
+    "ksp_hdead.py",
+    "ksp_k3b_merge.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_tletters.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 46,
+    "Bellman chain / dynamic programming": 5,
+    "cone generators / nonnegative generators": 24,
+    "dominance": 0,
+    "dead / pruned states": 19,
+    "hull / vertex values": 24,
+    "transfer / letters": 51,
+    "change of variables / shift": 0
+   }
+  },
+  {
+   "row": "C157_d2",
+   "results": "Prop S134: kind (d), exit letters (24 configurations) [draft 149]",
+   "minutes_estimate": 240,
+   "python_lines": 954,
+   "builds": [
+    "B_lastcone",
+    "B_tgens",
+    "B_vletters"
+   ],
+   "scripts": [
+    "diag_d/run_lists.py",
+    "ksp_l12class.py",
+    "ksp_l1class.py",
+    "ksp_rcone2.py",
+    "ksp_risej_dec2.py",
+    "ksp_rule.py",
+    "ksp_shull.py",
+    "ksp_tletters.py",
+    "ksp_transG.py"
+   ],
+   "evidence": "ORIGINAL_LOG_ONLY",
+   "techniques": {
+    "parity / even-odd classes": 57,
+    "Bellman chain / dynamic programming": 0,
+    "cone generators / nonnegative generators": 28,
+    "dominance": 0,
+    "dead / pruned states": 12,
+    "hull / vertex values": 24,
+    "transfer / letters": 41,
+    "change of variables / shift": 0
+   }
+  }
+ ],
+ "shared_building_blocks": {
+  "ksp_core_dec.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1"
+   ],
+   "description": "Decoupled criterion (C1)-(C3) for the tails of the SMALL CORE only (kinds a, b, c with the alternating word on the whole"
+  },
+  "ksp_core_sym.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1"
+   ],
+   "description": "Symbolic small-core generators (kinds a, b, c of Lemma 112 with the alternating word on the whole suffix) and their"
+  },
+  "ksp_core_symd.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1"
+   ],
+   "description": "Symbolic small-core generators of kind d (Lemma 112) with the non-C0 letter on tier j+1 and the alternating word on"
+  },
+  "ksp_core_symd_fl.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1"
+   ],
+   "description": "Fast flint version of the kind-d symbolic tails (ksp_core_symd.py): generators and rise matrices as fmpz_mpoly in"
+  },
+  "ksp_hdead.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1"
+   ],
+   "description": "Support function of the U ratios of DEAD words (last non-carrier letter X, carriers above), h^D_t, compared with the full"
+  },
+  "ksp_k3b_merge.py": {
+   "rows": [
+    "P144",
+    "P145",
+    "P146a",
+    "P146b_top",
+    "P146b_j1"
+   ],
+   "description": "OR-combine c1 record pickles (per U part and similarity index) and write the still-failing keys."
+  },
+  "ksp_l12class.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1",
+    "C157_d2"
+   ],
+   "description": "Threshold of the class of connected words with ONE rise: level 1 on tiers 0..j-1 (single-variable letters), a"
+  },
+  "ksp_l1class.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1",
+    "C157_d2"
+   ],
+   "description": "Threshold of the PURE LEVEL-1 class of connected words: single-variable first and middle letters, a three-variable last"
+  },
+  "ksp_rcone2.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1",
+    "C157_d2"
+   ],
+   "description": "Level-2 right cone C_t = cone{ M_e ... col_L } (single-variable generator letters on tiers t+1..L-1, 33 last"
+  },
+  "ksp_risej_dec2.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1",
+    "C157_d2"
+   ],
+   "description": "Lemma 112 test: the level-2 right cone C_j is inside the explicit cone Chat_j generated by"
+  },
+  "ksp_rule.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P144_dom",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1",
+    "C157_d2"
+   ],
+   "description": "Conjectured closed forms for K and P on every tier (fit from T = 2..6):  Q_i(W) = (W+1)^2 - beta_i (W+2) + delta_i."
+  },
+  "ksp_shull.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1",
+    "C157_d2"
+   ],
+   "description": "Hull of the suffix similarity set S = {(G, V)} (free start, Lemma 110): letters y -> g y + (a, b) on tiers j+1..L-1."
+  },
+  "ksp_tletters.py": {
+   "rows": [
+    "P143",
+    "P144",
+    "P145",
+    "P145_c2",
+    "P146a",
+    "P146b_c2",
+    "P146b_top",
+    "P146b_j1",
+    "C157_d2"
+   ],
+   "description": "Tier letters of the 20-state transfer (Lemma 67) for K and P on every tier."
+  }
+ },
+ "reading": "keyword counts locate techniques in the scripts; they are not an analysis. The building blocks used by three or more of these rows are the first candidates for one independent implementation in Phase C."
+}

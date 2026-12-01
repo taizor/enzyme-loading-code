@@ -1,0 +1,192 @@
+{
+ "status": "preliminary (C0): a structural identification, not yet used in any proof",
+ "identification": "Lemma S52 writes each coefficient of the universal vertex formula (K and P on every tier) as a product of 20 x 20 tier matrices. In the language of the General Kernel Reduction Lemma, the ring coordinates are the kernel coordinates (laws K, P, U_0..U_L; rows z_K, z_P and one coordinate P_t per tier), and the formula is a generalized Laplace expansion of the kernel determinant det(L X R~) along the tiers: each tier touches only {U_(t-1), U_t, K, P} x {P_(t-1), P_t, z_K, z_P}, so a cut after tier t is described by which of K, P, U_t and which of z_K, z_P, P_t are already used, with equal numbers (the determinant needs square blocks).",
+ "count": "sum_j C(3, j)^2 = 1 + 9 + 9 + 1 = 20 of the 2^6 = 64 subsets; the other 44 vanish by cardinality alone",
+ "states": [
+  {
+   "laws": [],
+   "rows": []
+  },
+  {
+   "laws": [
+    "K"
+   ],
+   "rows": [
+    "zK"
+   ]
+  },
+  {
+   "laws": [
+    "K"
+   ],
+   "rows": [
+    "zP"
+   ]
+  },
+  {
+   "laws": [
+    "K"
+   ],
+   "rows": [
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "P"
+   ],
+   "rows": [
+    "zK"
+   ]
+  },
+  {
+   "laws": [
+    "P"
+   ],
+   "rows": [
+    "zP"
+   ]
+  },
+  {
+   "laws": [
+    "P"
+   ],
+   "rows": [
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "U"
+   ],
+   "rows": [
+    "zK"
+   ]
+  },
+  {
+   "laws": [
+    "U"
+   ],
+   "rows": [
+    "zP"
+   ]
+  },
+  {
+   "laws": [
+    "U"
+   ],
+   "rows": [
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "K",
+    "P"
+   ],
+   "rows": [
+    "zK",
+    "zP"
+   ]
+  },
+  {
+   "laws": [
+    "K",
+    "P"
+   ],
+   "rows": [
+    "zK",
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "K",
+    "P"
+   ],
+   "rows": [
+    "zP",
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "K",
+    "U"
+   ],
+   "rows": [
+    "zK",
+    "zP"
+   ]
+  },
+  {
+   "laws": [
+    "K",
+    "U"
+   ],
+   "rows": [
+    "zK",
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "K",
+    "U"
+   ],
+   "rows": [
+    "zP",
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "P",
+    "U"
+   ],
+   "rows": [
+    "zK",
+    "zP"
+   ]
+  },
+  {
+   "laws": [
+    "P",
+    "U"
+   ],
+   "rows": [
+    "zK",
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "P",
+    "U"
+   ],
+   "rows": [
+    "zP",
+    "Pt"
+   ]
+  },
+  {
+   "laws": [
+    "K",
+    "P",
+    "U"
+   ],
+   "rows": [
+    "zK",
+    "zP",
+    "Pt"
+   ]
+  }
+ ],
+ "questions_for_phase_C": [
+  "which states are unreachable or unobservable for the vertex letters (exact, for all parameters, not by rank at a size)",
+  "whether the three 3-state blocks of the proof of Theorem S53 are the cardinality-1 and -2 levels with a fixed U/P bit",
+  "whether the parity classes of P144-P146 are the alternation of the U_t / P_t bits along the word",
+  "whether the vertex test of the General Lemma (multi-affine coefficients, box vertices) gives the vertex letters directly",
+  "equivalence of states with the same terminal evaluation (an exact quotient of the transfer)"
+ ]
+}

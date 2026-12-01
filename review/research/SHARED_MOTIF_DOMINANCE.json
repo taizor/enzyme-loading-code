@@ -1,0 +1,114 @@
+{
+ "note": "threshold of the vertex test (smallest W with every coefficient >= 0 at every vertex of the pattern box), found by floating-point bisection: research data, not a proof; the proofs are the exact checks at the certified W",
+ "thresholds": {
+  "parallelP/none": [
+   {
+    "pattern": "all",
+    "threshold": "<= 0 (no positive bound needed)"
+   }
+  ],
+  "sibP/none": [
+   {
+    "pattern": "all",
+    "threshold_numerical": 1.0,
+    "certified_at": "1"
+   }
+  ],
+  "sharedPdd/none": [
+   {
+    "pattern": "all",
+    "threshold_numerical": 6.999996,
+    "certified_at": "7"
+   }
+  ],
+  "sharedPdd/E1": [
+   {
+    "pattern": "all",
+    "threshold_numerical": 6.999999,
+    "certified_at": "7"
+   }
+  ],
+  "sharedP31/none": [
+   {
+    "pattern": "1,1,1,1",
+    "threshold_numerical": 3.999999,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "1,1,1,-1",
+    "threshold_numerical": 3.999999,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "1,1,-1,1",
+    "threshold_numerical": 3.0,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "1,1,-1,-1",
+    "threshold_numerical": 3.0,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "1,-1,1,1",
+    "threshold_numerical": 3.0,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "1,-1,1,-1",
+    "threshold_numerical": 3.0,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "1,-1,-1,1",
+    "threshold_numerical": 4.372281,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "1,-1,-1,-1",
+    "threshold_numerical": 4.372281,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "-1,1,1,1",
+    "threshold_numerical": 3.0,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "-1,1,1,-1",
+    "threshold_numerical": 3.0,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "-1,1,-1,1",
+    "threshold_numerical": 4.372281,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "-1,1,-1,-1",
+    "threshold_numerical": 4.372281,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "-1,-1,1,1",
+    "threshold_numerical": 4.372281,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "-1,-1,1,-1",
+    "threshold_numerical": 4.372281,
+    "certified_at": "7"
+   },
+   {
+    "pattern": "-1,-1,-1,1",
+    "threshold_numerical": 7.358898,
+    "certified_at": "3 + 1*sqrt(19)"
+   },
+   {
+    "pattern": "-1,-1,-1,-1",
+    "threshold_numerical": 7.358898,
+    "certified_at": "3 + 1*sqrt(19)"
+   }
+  ]
+ }
+}

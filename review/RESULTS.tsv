@@ -1,0 +1,182 @@
+# The numbered results of the paper (main text and Online Resource 1), extracted from the manuscript sources of
+# release v2.5 (read by review/ledger.py for STATEMENTS.tsv). "Section 7" stands for the worked MAPK example.
+statement	type	part	section
+Theorem 1	Theorem	main text	2
+Lemma 2	Lemma	main text	2
+Lemma 3	Lemma	main text	2
+Proposition 4	Proposition	main text	2
+Theorem 5	Theorem	main text	2
+Corollary 6	Corollary	main text	2
+Theorem 7	Theorem	main text	3
+Lemma 8	Lemma	main text	3
+Lemma 9	Lemma	main text	3
+Lemma 10	Lemma	main text	3
+Proposition 11	Proposition	main text	3
+Theorem 12	Theorem	main text	3
+Theorem 13	Theorem	main text	4.2
+Theorem 14	Theorem	main text	4.3
+Proposition 15	Proposition	main text	4.4
+Proposition 16	Proposition	main text	4.5
+Proposition 17	Proposition	main text	4.6
+Theorem 18	Theorem	main text	4.7
+Theorem 19	Theorem	main text	5.1
+Theorem 20	Theorem	main text	5.1
+Theorem 21	Theorem	main text	5.2
+Theorem 22	Theorem	main text	5.2
+Theorem 23	Theorem	main text	6.1
+Theorem 24	Theorem	main text	6.2
+Theorem 25	Theorem	main text	6.2
+Corollary 26	Corollary	main text	7
+Corollary 27	Corollary	main text	7
+Theorem S1	Theorem	Online Resource 1	S1.1
+Theorem S2	Theorem	Online Resource 1	S1.1
+Theorem S3	Theorem	Online Resource 1	S1.1
+Theorem S4	Theorem	Online Resource 1	S1.1
+Theorem S5	Theorem	Online Resource 1	S1.1
+Theorem S6	Theorem	Online Resource 1	S1.1
+Theorem S7	Theorem	Online Resource 1	S1.1
+Proposition S8	Proposition	Online Resource 1	S1.1
+Proposition S9	Proposition	Online Resource 1	S1.1
+Lemma S10	Lemma	Online Resource 1	S1.2
+Lemma S11	Lemma	Online Resource 1	S1.2
+Theorem S12	Theorem	Online Resource 1	S1.2
+Theorem S13	Theorem	Online Resource 1	S1.2
+Theorem S14	Theorem	Online Resource 1	S1.2
+Theorem S15	Theorem	Online Resource 1	S1.2
+Proposition S16	Proposition	Online Resource 1	S1.2
+Lemma S17	Lemma	Online Resource 1	S1.2
+Theorem S18	Theorem	Online Resource 1	S1.2
+Theorem S19	Theorem	Online Resource 1	S1.2
+Lemma S20	Lemma	Online Resource 1	S1.2
+Theorem S21	Theorem	Online Resource 1	S1.2
+Lemma S22	Lemma	Online Resource 1	S1.2
+Theorem S23	Theorem	Online Resource 1	S1.2
+Lemma S24	Lemma	Online Resource 1	S2
+Theorem S25	Theorem	Online Resource 1	S2
+Theorem S26	Theorem	Online Resource 1	S2
+Theorem S27	Theorem	Online Resource 1	S2
+Theorem S28	Theorem	Online Resource 1	S2
+Lemma S29	Lemma	Online Resource 1	S2
+Theorem S30	Theorem	Online Resource 1	S2
+Lemma S31	Lemma	Online Resource 1	S2
+Theorem S32	Theorem	Online Resource 1	S2
+Theorem S33	Theorem	Online Resource 1	S2
+Lemma S34	Lemma	Online Resource 1	S2
+Theorem S35	Theorem	Online Resource 1	S2
+Theorem S36	Theorem	Online Resource 1	S2
+Theorem S37	Theorem	Online Resource 1	S2
+Lemma S38	Lemma	Online Resource 1	S2
+Proposition S39	Proposition	Online Resource 1	S2
+Theorem S40	Theorem	Online Resource 1	S2
+Lemma S41	Lemma	Online Resource 1	S2
+Lemma S42	Lemma	Online Resource 1	S2
+Lemma S43	Lemma	Online Resource 1	S2
+Corollary S44	Corollary	Online Resource 1	S2
+Lemma S45	Lemma	Online Resource 1	S2
+Theorem S46	Theorem	Online Resource 1	S2
+Theorem S47	Theorem	Online Resource 1	S3.1
+Theorem S48	Theorem	Online Resource 1	S3.1
+Theorem S49	Theorem	Online Resource 1	S3.2
+Theorem S50	Theorem	Online Resource 1	S3.2
+Proposition S51	Proposition	Online Resource 1	S3.2
+Lemma S52	Lemma	Online Resource 1	S3.2
+Theorem S53	Theorem	Online Resource 1	S3.2
+Theorem S54	Theorem	Online Resource 1	S3.2
+Lemma S55	Lemma	Online Resource 1	S3.3
+Lemma S56	Lemma	Online Resource 1	S3.3
+Lemma S57	Lemma	Online Resource 1	S3.3
+Proposition S58	Proposition	Online Resource 1	S3.3
+Proposition S59	Proposition	Online Resource 1	S3.3
+Proposition S60	Proposition	Online Resource 1	S3.3
+Lemma S61	Lemma	Online Resource 1	S3.4
+Lemma S62	Lemma	Online Resource 1	S3.4
+Lemma S63	Lemma	Online Resource 1	S3.4
+Lemma S64	Lemma	Online Resource 1	S3.4
+Lemma S65	Lemma	Online Resource 1	S3.4
+Lemma S66	Lemma	Online Resource 1	S3.4
+Proposition S67	Proposition	Online Resource 1	S3.5
+Lemma S68	Lemma	Online Resource 1	S3.5
+Lemma S69	Lemma	Online Resource 1	S3.5
+Lemma S70	Lemma	Online Resource 1	S3.5
+Theorem S71	Theorem	Online Resource 1	S3.5
+Lemma S72	Lemma	Online Resource 1	S3.5
+Theorem S73	Theorem	Online Resource 1	S3.5
+Theorem S74	Theorem	Online Resource 1	S3.5
+Lemma S75	Lemma	Online Resource 1	S3.5
+Theorem S76	Theorem	Online Resource 1	S3.5
+Proposition S77	Proposition	Online Resource 1	S3.5
+Lemma S78	Lemma	Online Resource 1	S3.5
+Lemma S79	Lemma	Online Resource 1	S3.5
+Proposition S80	Proposition	Online Resource 1	S3.5
+Proposition S81	Proposition	Online Resource 1	S3.5
+Proposition S82	Proposition	Online Resource 1	S3.5
+Proposition S83	Proposition	Online Resource 1	S3.5
+Theorem S84	Theorem	Online Resource 1	S3.5
+Theorem S85	Theorem	Online Resource 1	S3.5
+Proposition S86	Proposition	Online Resource 1	S3.5
+Proposition S87	Proposition	Online Resource 1	S3.5
+Theorem S88	Theorem	Online Resource 1	S3.5
+Lemma S89	Lemma	Online Resource 1	S3.6
+Proposition S90	Proposition	Online Resource 1	S3.6
+Proposition S91	Proposition	Online Resource 1	S3.6
+Proposition S92	Proposition	Online Resource 1	S3.6
+Lemma S93	Lemma	Online Resource 1	S3.7
+Lemma S94	Lemma	Online Resource 1	S3.7
+Lemma S95	Lemma	Online Resource 1	S3.7
+Proposition S96	Proposition	Online Resource 1	S3.7
+Proposition S97	Proposition	Online Resource 1	S3.7
+Theorem S98	Theorem	Online Resource 1	S3.7
+Lemma S99	Lemma	Online Resource 1	S3.8
+Lemma S100	Lemma	Online Resource 1	S3.8
+Lemma S101	Lemma	Online Resource 1	S3.8
+Corollary S102	Corollary	Online Resource 1	S3.8
+Lemma S103	Lemma	Online Resource 1	S3.8
+Lemma S104	Lemma	Online Resource 1	S3.8
+Corollary S105	Corollary	Online Resource 1	S3.8
+Corollary S106	Corollary	Online Resource 1	S3.8
+Lemma S107	Lemma	Online Resource 1	S3.8
+Lemma S108	Lemma	Online Resource 1	S3.8
+Proposition S109	Proposition	Online Resource 1	S3.8
+Proposition S110	Proposition	Online Resource 1	S3.8
+Proposition S111	Proposition	Online Resource 1	S3.8
+Lemma S112	Lemma	Online Resource 1	S3.8
+Proposition S113	Proposition	Online Resource 1	S3.8
+Proposition S114	Proposition	Online Resource 1	S3.8
+Lemma S115	Lemma	Online Resource 1	S3.8
+Proposition S116	Proposition	Online Resource 1	S3.8
+Lemma S117	Lemma	Online Resource 1	S3.8
+Proposition S118	Proposition	Online Resource 1	S3.8
+Proposition S119	Proposition	Online Resource 1	S3.8
+Lemma S120	Lemma	Online Resource 1	S3.8
+Proposition S121	Proposition	Online Resource 1	S3.8
+Proposition S122	Proposition	Online Resource 1	S3.8
+Proposition S123	Proposition	Online Resource 1	S3.8
+Proposition S124	Proposition	Online Resource 1	S3.8
+Lemma S125	Lemma	Online Resource 1	S3.8
+Lemma S126	Lemma	Online Resource 1	S3.8
+Lemma S127	Lemma	Online Resource 1	S3.8
+Lemma S128	Lemma	Online Resource 1	S3.8
+Corollary S129	Corollary	Online Resource 1	S3.8
+Lemma S130	Lemma	Online Resource 1	S3.8
+Proposition S131	Proposition	Online Resource 1	S3.8
+Proposition S132	Proposition	Online Resource 1	S3.8
+Lemma S133	Lemma	Online Resource 1	S3.8
+Proposition S134	Proposition	Online Resource 1	S3.8
+Corollary S135	Corollary	Online Resource 1	S3.8
+Lemma S136	Lemma	Online Resource 1	S3.9
+Proposition S137	Proposition	Online Resource 1	S3.9
+Lemma S138	Lemma	Online Resource 1	S3.9
+Proposition S139	Proposition	Online Resource 1	S3.9
+Proposition S140	Proposition	Online Resource 1	S3.10
+Lemma S141	Lemma	Online Resource 1	S3.10
+Proposition S142	Proposition	Online Resource 1	S3.10
+Lemma S143	Lemma	Online Resource 1	S3.10
+Proposition S144	Proposition	Online Resource 1	S3.10
+Proposition S145	Proposition	Online Resource 1	S3.10
+Lemma S146	Lemma	Online Resource 1	S3.10
+Proposition S147	Proposition	Online Resource 1	S3.10
+Proposition S148	Proposition	Online Resource 1	S3.10
+Theorem S149	Theorem	Online Resource 1	S3.10
+Proposition S150	Proposition	Online Resource 1	S3.11
+Theorem S151	Theorem	Online Resource 1	S3.11
+Section 7	example	main text	7

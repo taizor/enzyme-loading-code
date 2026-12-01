@@ -1,0 +1,76 @@
+{
+ "arithmetic": "review/lib/qsqrt.py: Q(sqrt d), sign of a + b sqrt d by the signs of a and b and, if they differ, a^2 against d b^2; review/lib/shared.py exact_signs: (3 + sqrt 19)^k = A_k + B_k sqrt 19 in integers, no floating point in any sign",
+ "thresholds": [
+  {
+   "motif": "sharedP31",
+   "W": "3 + sqrt 19",
+   "minimal_polynomial": "W^2 - 6W - 10",
+   "role": "Proposition 16, all directions; the critical coefficient x_A0 x_A3:B x_E1:A2 x_P:Bp vanishes there at 32 vertex points of each fully reversed box"
+  },
+  {
+   "motif": "sharedPdd",
+   "W": "7",
+   "minimal_polynomial": "W - 7",
+   "role": "Corollary 26 safe side (standalone and E1 clamped)"
+  },
+  {
+   "motif": "sibP",
+   "W": "1",
+   "minimal_polynomial": "W - 1",
+   "role": "Proposition 11"
+  },
+  {
+   "motif": "parallelP",
+   "W": "none",
+   "role": "the vertex test passes for every W > 0 checked (no threshold)"
+  },
+  {
+   "motif": "sharedP31",
+   "pattern_class": 0,
+   "W": "4",
+   "bracket": [
+    "3999/1000",
+    "4"
+   ],
+   "factors": [
+    "W - 4"
+   ]
+  },
+  {
+   "motif": "sharedP31",
+   "pattern_class": 1,
+   "W": "3",
+   "bracket": [
+    "2999/1000",
+    "3"
+   ],
+   "factors": [
+    "W - 3"
+   ]
+  },
+  {
+   "motif": "sharedP31",
+   "pattern_class": 2,
+   "W": "(3 + sqrt 33)/2, root of W^2 - 3W - 6",
+   "bracket": [
+    "21861/5000",
+    "43723/10000"
+   ],
+   "factors": [
+    "W**2 - 3*W - 6"
+   ]
+  },
+  {
+   "motif": "sharedP31",
+   "pattern_class": 3,
+   "W": "3 + sqrt 19, root of W^2 - 6W - 10",
+   "bracket": [
+    "18397/2500",
+    "73589/10000"
+   ],
+   "factors": [
+    "W**2 - 6*W - 10"
+   ]
+  }
+ ]
+}

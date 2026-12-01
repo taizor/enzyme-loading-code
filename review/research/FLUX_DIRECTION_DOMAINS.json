@@ -1,0 +1,84 @@
+{
+ "motif": "sharedP31 (Proposition 16): routes E1 A0->A1->A2->A3, P back, A3 B->Bp, P Bp->B",
+ "domains": "one sign per step (single-kinase steps: all routes of a step carry the same net flux sign at a steady state); forward: v in [0, 1], reversed: v in [-1, 0]; zero flux v = 0 belongs to both closed boxes (harmless: each closed box is certified); the 16 boxes cover [-1, 1]^4",
+ "paper": "W = 7 on the 14 patterns whose three upstream steps are not all reversed, W = 3 + sqrt 19 on the other 2 (certified)",
+ "classes": [
+  {
+   "reversed_upstream_steps": 0,
+   "patterns": [
+    "1,1,1,1",
+    "1,1,1,-1"
+   ],
+   "passes_at_upper": true,
+   "fails_at_lower": true,
+   "bracket": [
+    "3999/1000",
+    "4"
+   ],
+   "critical_factors": [
+    "W - 4"
+   ],
+   "threshold": "4"
+  },
+  {
+   "reversed_upstream_steps": 1,
+   "patterns": [
+    "1,1,-1,1",
+    "1,1,-1,-1",
+    "1,-1,1,1",
+    "1,-1,1,-1",
+    "-1,1,1,1",
+    "-1,1,1,-1"
+   ],
+   "passes_at_upper": true,
+   "fails_at_lower": true,
+   "bracket": [
+    "2999/1000",
+    "3"
+   ],
+   "critical_factors": [
+    "W - 3"
+   ],
+   "threshold": "3"
+  },
+  {
+   "reversed_upstream_steps": 2,
+   "patterns": [
+    "1,-1,-1,1",
+    "1,-1,-1,-1",
+    "-1,1,-1,1",
+    "-1,1,-1,-1",
+    "-1,-1,1,1",
+    "-1,-1,1,-1"
+   ],
+   "passes_at_upper": true,
+   "fails_at_lower": true,
+   "bracket": [
+    "21861/5000",
+    "43723/10000"
+   ],
+   "critical_factors": [
+    "W**2 - 3*W - 6"
+   ],
+   "threshold": "(3 + sqrt 33)/2, root of W^2 - 3W - 6"
+  },
+  {
+   "reversed_upstream_steps": 3,
+   "patterns": [
+    "-1,-1,-1,1",
+    "-1,-1,-1,-1"
+   ],
+   "passes_at_upper": true,
+   "fails_at_lower": true,
+   "bracket": [
+    "18397/2500",
+    "73589/10000"
+   ],
+   "critical_factors": [
+    "W**2 - 6*W - 10"
+   ],
+   "threshold": "3 + sqrt 19, root of W^2 - 6W - 10"
+  }
+ ],
+ "observation": "the threshold of the vertex test depends only on the number of reversed upstream steps (0: 4, 1: 3, 2: (3 + sqrt 33)/2, 3: 3 + sqrt 19), not on which steps nor on the direction of the downstream step; the certified W = 7 of the 14 patterns is therefore not sharp for the vertex test (research data, not a claim of the paper)"
+}

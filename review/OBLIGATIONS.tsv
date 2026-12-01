@@ -20,10 +20,10 @@ T5_num	numerical	numerical	Thm 7, Lemmas 8-10 (identities and cascades of 30 and
 L6_7	numerical	numerical	Lemmas 8 and 9 (the elimination identity on random matrices, k = 1, 2, 3 inputs; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 L6_split	proof	needed	Lemma 8 (P0 and P1 are the x_y-free part and the x_y part of the upstream polynomial; exact, random points)	-	RERUN_OUTPUT_ONLY
 DRV_neg	test	test	Driver negative tests (merge refuses empty, short and foreign records; a cascade stops at a failing step; resume skips only clean chunks)	-	RERUN_VERIFIED (not a proof obligation)
-P9	proof	needed	Prop 11 (parallel and sibling sharing of single-site cycles; exact certificates)	-	RERUN_OUTPUT_ONLY
-P9_scope	proof	needed	Prop 11 (scope: a 3-site and a single cycle sharing P, wrong sign at loading <= 1; exact)	-	RERUN_OUTPUT_ONLY
+P9	proof	needed	Prop 11 (parallel and sibling sharing of single-site cycles; exact certificates)	-	INDEPENDENT_VERIFIED
+P9_scope	proof	needed	Prop 11 (scope: a 3-site and a single cycle sharing P, wrong sign at loading <= 1; exact)	-	INDEPENDENT_VERIFIED
 P13_faces	proof	needed	Prop 15, Thms 13, 14 (exact leading faces along the families: unsafe sides of four thresholds)	-	RERUN_OUTPUT_ONLY
-P15_W7	proof	needed	Prop 16 (3-site -> single: the 14 patterns not fully reversed at W = 7, the two fully reversed at W = 3 + sqrt 19 in Z[sqrt 19]; exact)	-	ORIGINAL_LOG_ONLY
+P15_W7	proof	needed	Prop 16 (3-site -> single: the 14 patterns not fully reversed at W = 7, the two fully reversed at W = 3 + sqrt 19 in Z[sqrt 19]; exact)	-	INDEPENDENT_VERIFIED
 T18_univ	proof	needed	Thm 18 (the 120 universal formulas of 846 type patterns)	-	INDEPENDENT_VERIFIED
 T18_hull	proof	needed	Thm 18 (hull lemma: 179 vertex values, all >= 0 at W*)	T18_univ	INDEPENDENT_VERIFIED
 T18_tables	proof	needed	Thm 18 (tables of the formulas and the vertex values)	T18_univ	INDEPENDENT_VERIFIED
@@ -43,7 +43,7 @@ S5_sens	numerical	numerical	Section 7 (numerical sensitivity of the switch to th
 S5_sens_thermo	numerical	numerical	Section 7 (numerical sensitivity of the thermodynamically consistent switch with every cycle affinity kept, 200 samples per level; not a proof; also reports the factors of the corrected rate constants)	-	RERUN_VERIFIED (not a proof obligation)
 S5_sens_box	numerical	numerical	Section 7 (numerical sensitivity with every cycle affinity kept and every rate constant within d of its value, 200 samples per level; not a proof)	-	RERUN_VERIFIED (not a proof obligation)
 C174_unsafe	proof	needed	Cor 26 (unsafe side: exact leading coefficient (W - 7)/2 in the 21-species cascade)	-	RERUN_OUTPUT_ONLY
-C174_clamped	proof	needed	Cor 26 (safe side: shared-phosphatase dual -> dual module with its input clamped at W = 7, 16 patterns; exact)	-	ORIGINAL_LOG_ONLY
+C174_clamped	proof	needed	Cor 26 (safe side: shared-phosphatase dual -> dual module with its input clamped at W = 7, 16 patterns; exact)	-	INDEPENDENT_VERIFIED
 FIG	numerical	numerical	Figures 3, 4 and 6 (drawn from the exact formulas and from the data file of Section 7 with equal cycle affinities)	-	RERUN_VERIFIED (not a proof obligation)
 L77	proof	needed	Lemma S55 (cone generators: 46 + 446 + 194 letters with exact nonnegative representations) [draft 70]	B_tgens	RERUN_OUTPUT_ONLY
 L78	proof	needed	Lemma S56 (levels; sign statements on all 1,078 vertex letters) [draft 71]	B_vletters	RERUN_OUTPUT_ONLY
@@ -160,4 +160,4 @@ P138	proof	needed	Prop S116 ((C1) for the coupled core tails; 24 exceptions) [dr
 P140	proof	needed	Prop S118 ((D) for the 24 U parts, j or T odd) [draft 133]	P138	RERUN_OUTPUT_ONLY
 P141	proof	needed	Prop S119 ((D) for the 24 U parts, j and T even) [draft 134]	P138	RERUN_OUTPUT_ONLY
 L142	proof	needed	Lemma S120 (exact-integer check of every step; 160,000 prefixes) [draft 135]	-	RERUN_OUTPUT_ONLY
-Thm7_composition	analytic	proved in the paper (not counted)	Thm 7: Lemmas 8-10, the invariant (I) and the forest induction (proved in Section 3)	-	ANALYTIC_PROOF + INDEPENDENT_STRUCTURAL_CHECK
+Thm7_composition	analytic	proved in the paper (not counted)	Thm 7: Lemmas 8-10, the invariant (I) and the forest induction (proved in Section 3)	-	ANALYTIC_PROOF (paper) + FINITE_INSTANCE_CHECKS (not a certification of the general induction)

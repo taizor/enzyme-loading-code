@@ -1,0 +1,20 @@
+{
+ "failed": [
+  {
+   "what": "a single uniform W for all flux directions of sharedP31 at W = 7",
+   "reason": "the two fully reversed patterns fail at W = 7 and at 147/20 < 3 + sqrt 19 (exact); they need 3 + sqrt 19"
+  },
+  {
+   "what": "Proposition 11 for multi-site cycles",
+   "reason": "3-site + single sharing P: exact steady state with loadings <= 1 and F < 0 (verify_shared.py, row P9_scope); the vertex test at W = 1 also has negative values"
+  },
+  {
+   "what": "the vertex test below the bounds",
+   "reason": "sibP fails at W = 9/10, sharedPdd (standalone and clamped) at 69/10: W = 1 and W = 7 are where the test stops passing"
+  },
+  {
+   "what": "several phosphatase routes per step in the code",
+   "reason": "the lemma allows them; lib/compose.py implements one phosphatase route per step (no motif of the paper needs more)"
+  }
+ ]
+}

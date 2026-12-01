@@ -1,0 +1,20 @@
+PASS the archived partial log P143.log (two start lines) is rejected
+PASS P143 supported only by P143.log is not credited
+PASS a log with the start line only is rejected
+PASS a log with the right output but a failing exit status is rejected
+PASS a timed-out run is rejected
+PASS a log of another command is rejected
+PASS a log whose report gives FAIL is rejected
+PASS a complete log with the end line counts as RERUN_VERIFIED (control)
+PASS a chunked class with one chunk missing is rejected
+PASS a chunk listed twice (duplicate evidence) is rejected
+PASS a part with a failing class log (the earlier even/even run of P144) is rejected
+PASS the same part listed twice in place of another is rejected
+PASS the driver writes the end line; a failing command is recorded and rejected
+PASS verifier results are read when RUN.json lists them (control)
+PASS a stale verifier result not listed in RUN.json is ignored
+PASS a verifier result changed after the run is refused
+PASS an incomplete verifier run counts for nothing
+PASS a run of other verifier versions counts for nothing
+PASS no RUN.json: no independent evidence
+19 of 19 ledger tests passed

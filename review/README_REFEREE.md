@@ -38,20 +38,21 @@ once and writes the SHA-256 of the executed part into the log; the computation i
 ```text
 python3 review/verify.py --smoke          # 12 representative checks of the main text: about 2 minutes
 python3 review/verify.py --main           # every exact check of the main text that runs in minutes: about 1.5 h
-python3 review/verify.py --certificates   # the independent verifiers below: about 7 minutes
+python3 review/verify.py --certificates   # the independent verifiers below: about 8 minutes
 python3 review/verify.py --regenerate     # everything (python3 reproduce.py --tier full): about 100 CPU hours
 python3 review/verify.py --only ID,ID     # chosen rows, with only the build steps they need
 python3 review/tests/test_verifiers.py    # damaged certificates must be rejected (from review/)
 python3 review/tests/test_runner.py       # a damaged setup must be rejected (from review/)
 python3 review/tests/test_modules.py      # damaged module certificates and kernels must be rejected (15 cases)
 python3 review/tests/test_composition.py  # damaged composition code must be rejected (4 cases)
+python3 review/tests/test_shared.py       # damaged shared-motif certificates, rules and arithmetic must be rejected (15 cases)
 python3 review/tests/test_ledger.py       # partial, failed or stale records must not count (19 cases)
-python3 review/ledger.py                  # OBLIGATIONS.tsv and EVIDENCE.tsv
+python3 review/ledger.py                  # STATEMENTS.tsv, OBLIGATIONS.tsv and EVIDENCE.tsv
 ```
 
-`--main` leaves out three checks of main-text results that take hours (`T5_conv`, convergence modules of
-Theorem 7, 10 h; `P15_W7`, Proposition 16, 10 h; `C174_clamped`, Corollary 26, 2 h) and every check of Online
-Resource 1. Measured times are on one core of a 2-core Linux machine.
+`--main` leaves out three checks of main-text results that take hours with the original programs (`T5_conv`,
+convergence modules of Theorem 7, 10 h; `P15_W7`, Proposition 16, 10 h; `C174_clamped`, Corollary 26, 2 h) and every
+check of Online Resource 1. Since v2.5/v2.6 these three are also proved by `--certificates` in minutes. Measured times are on one core of a 2-core Linux machine.
 
 ## Independent verifiers
 
@@ -68,6 +69,7 @@ Every check of the verifiers raises an explicit exception (`lib/exact.py`), so n
 | `verify_theorem18.py` | Theorem 18 | the determinant rebuilt from the paper (`lib/motif18.py`: laws, kernel rows of Section 2 and 4.6, loading substitution, Cauchy–Binet); the 846 patterns enumerated and their coefficients recomputed (120 nonzero, 726 zero); tables S1 and S2 matched one to one (ids, monomials, formulas, vertex values, formula ids); shift invariance and affinity; 179 sign certificates (`certificates/theorem18.json`) checked as exact identities over three proved base inequalities; unsafe-side targets and the weight argument | 10 s |
 | `verify_modules.py` | Theorem 7, module certificates (rows `T5_mod`, `T5_conv`) | kernel determinants of size k <= 4 in effective coordinates (see Phase B below); every coefficient multi-affine and >= 0 at every vertex | 220 s |
 | `verify_composition.py` | Theorem 7, Lemmas 8-10 and the induction step | exact identities of kernel determinants of composed networks; direct certificates of five composed networks; a second implementation (python-flint) of all module kernels | 95 s |
+| `verify_shared.py` | Proposition 11 (rows `P9`, `P9_scope`), Corollary 26 safe side (`C174_clamped`), Proposition 16 (`P15_W7`) | the General Kernel Reduction Lemma (`notes/GENERAL_KERNEL_LEMMA.md`) for shared enzymes: k x k determinants (k <= 6) with W symbolic; Proposition 16 per flux-direction box (14 at W = 7, 2 at W = 3 + sqrt 19, exact signs in Q(sqrt 19)); controls below every bound; the scope counterexample of Proposition 11 recomputed | 160 s |
 | `verify_mapk.py` | Section 7, Table 4 | Krawczyk inclusion, disjoint positive boxes, Lyapunov diagonal dominance, inertia by exact LDLᵀ, saddle loadings, equal affinities; `fractions` only | 2 s |
 | `regress_theorem18_small.py` | regression, not a proof | the formulas against the full determinant of the networks (1,1), (2,1), (1,2), (2,2), built from the reactions, with positions from the flux ratios by the formulas of Section 2 (3,200 coefficients) | 85 s |
 
@@ -76,25 +78,29 @@ not search and does not import the generator. The recomputed formulas agree with
 program (`code/univ_coef.py`), which uses a different algorithm (a symbolic 4 × 4 determinant), so two independent
 implementations give the same 120 formulas.
 
-## Obligations and evidence
+## Statements, obligations and evidence
 
-`review/ledger.py` writes `OBLIGATIONS.tsv` (one line per row of `checks.tsv`: kind, whether it is needed or a
-cross-check, the statement, its dependencies and its status) and `EVIDENCE.tsv` (one line per piece of evidence, with
-its source and, for a rejected log, the reason). A rerun log counts only if its recorded command equals the row's
-command, its output satisfies the row's pattern, and it does not record a failure; it is RERUN_VERIFIED only if the
-exit status is recorded too (the driver now ends every log with `#@ end exit=... verdict=...`). Rows whose runs were
-split or interrupted are judged part by part (`RUN_PARTS.tsv`: every part must pass, chunk counts must add up, no part
-twice); logs of the original runs count only where `RUN_PARTS.tsv` links them. Verifier results count only if listed,
-with their SHA-256, in `out/RUN.json` of a complete run with the current verifier versions; `verify.py --certificates`
-empties `out/` first. A log with only start lines, such as `reference_logs/release_check/P143.log`, supports nothing
-(permanent test in `tests/test_ledger.py`).
+`review/ledger.py` writes three layers. `STATEMENTS.tsv` lists the 179 numbered results of the paper (and the
+example of Section 7), each with the computational obligations that support it; 101 rest on hand proofs (or numerical
+rows) only. `OBLIGATIONS.tsv` has one line per row of `checks.tsv` (kind, whether it is needed or a cross-check, the
+statement, its dependencies and its status), plus the analytic steps of Theorem 7 with their finite checks.
+`EVIDENCE.tsv` has one line per piece of evidence, with its source and, for a rejected log, the reason. A rerun log
+counts only if its recorded command equals the row's command, its output satisfies the row's pattern, and it does not
+record a failure; it is RERUN_VERIFIED only if the exit status is recorded too (the driver ends every log with
+`#@ end exit=... verdict=...`). Rows whose runs were split or interrupted are judged part by part (`RUN_PARTS.tsv`:
+every part must pass, chunk counts must add up, no part twice); logs of the original runs count only where
+`RUN_PARTS.tsv` links them. Verifier results count only if listed, with their SHA-256, in `out/RUN.json` of a complete
+run with the current verifier versions; `verify.py --certificates` empties `out/` first. A log with only start lines,
+such as `reference_logs/release_check/P143.log`, supports nothing (permanent test in `tests/test_ledger.py`).
 
-Today, of the 116 needed proof obligations (119 exact rows; `T18_cfg`, `T18_route` and `T18_scan` are independent
-cross-checks of `T18_hull` and not counted): 8 are verified independently (Theorem 18: 4 rows; Section 7: 2;
-Theorem 7 modules: 2), 10 rest on reruns with command, output and exit status recorded, 87 on reruns whose logs record
-the output but not the exit status (or not the command), and 11 on the logs of the original runs alone. The archive as
-a whole is therefore **not** independently verified. (v2.4 reported 129/108/11 by counting the existence of a log file;
-those figures are superseded.)
+Today, of the 116 needed computational obligations (119 exact rows; `T18_cfg`, `T18_route` and `T18_scan` are
+independent cross-checks of `T18_hull` and not counted): 12 are verified independently (Theorem 18: 4 rows; Section 7:
+2; Theorem 7 modules: 2; Proposition 11: 2; Corollary 26 safe side: 1; Proposition 16: 1), 10 rest on reruns with
+command, output and exit status recorded, 85 on reruns whose logs record the output but not the exit status (or not
+the command), and 9 on the logs of the original runs alone. The archive as a whole is therefore **not**
+independently verified. The composition argument of Theorem 7 (Lemmas 8-10, the forest induction) is an analytic proof;
+`verify_composition.py` checks it on five networks, which is not a certification of the general induction
+(`notes/COMPOSITION_AUDIT.md`). (v2.4 reported 129/108/11 by counting the existence of a log file; superseded.)
 
 ## Phase B: the module certificates by kernel determinants
 
@@ -129,9 +135,21 @@ COMPRESSION_CANDIDATES (generators in `generators/`). Benchmarks: `benchmarks/BE
 `research/theorem18_structure.json` keeps the
 patterns, formulas and critical equalities of Theorem 18 for later work on shorter proofs.
 
+## Shared enzymes (v2.6)
+
+`notes/GENERAL_KERNEL_LEMMA.md` proves, for every feed-forward network of reversible two-step routes (external enzymes
+may be shared and clamped): the kernel rows, kappa = (-1)^r prod sigma prod D (so the sign normalization is exact),
+the product structure of the realizable (v, alpha) and the multi-affinity of the coefficients. The vertex test then
+certifies parallelP and sibP at W = 1, the dual -> dual module with a shared phosphatase at W = 7 (standalone and
+with E1 clamped), and the 3-site -> single motif per flux-direction box. Relation to the original certificates: those
+expand the rates in flux rays and test a stronger, sufficient statement; the vertex test proves (I) with coefficients
+that are functions of the rates, which is what the proofs use. Research data (not claims of the paper): the threshold of
+the vertex test for the 3-site -> single motif depends only on the number of reversed upstream steps (0: 4, 1: 3,
+2: (3 + sqrt 33)/2, 3: 3 + sqrt 19; `research/FLUX_DIRECTION_DOMAINS.json`), and the critical coefficient at
+3 + sqrt 19 carries the factor W^2 - 6W - 10.
+
 ## What still needs the original programs
 
-The module certificates of Theorem 7, the long checks of Propositions 16 and Corollary 26, and the proof of the safe side of
-Theorem 25 (Online Resource 1, Section S3) are checked only by regenerating them with `code/`. Turning these into
-stored certificates with small verifiers is work in progress; `PROOF_MAP.tsv` shows, for each, the files a reader
-has to trust today.
+The proof of the safe side of Theorem 25 and the other long checks of Online Resource 1 (Section S3) are checked only
+by regenerating them with `code/`. `notes/PHASE_C_PLAN.md` and `research/PHASE_C_SURVEY.json` prepare their
+independent verification; `PROOF_MAP.tsv` shows, for each, the files a reader has to trust today.

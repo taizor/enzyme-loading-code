@@ -1,0 +1,25 @@
+{
+ "candidates": [
+  {
+   "rows": [
+    "P9_scope-like counterexamples"
+   ],
+   "idea": "the vertex test at W = 1 on sharedP31 has negative vertex values; a negative vertex value of the exact closure gives steady states near that vertex where the coefficient is negative, but a negative coefficient is not yet a wrong-sign state: a realization needs concentrations too",
+   "status": "open"
+  },
+  {
+   "rows": [
+    "Theorem 18 family (n_up -> n_down)"
+   ],
+   "idea": "the shared-phosphatase path for every (n_up, n_down): the kernel is 4 x 4 for all sizes (laws E1, P, A, B); the coefficient structure in (v, alpha) is the same as the universal formulas of Theorem 18 in other coordinates; a uniform-in-size vertex argument would replace the 846-pattern enumeration",
+   "status": "not attempted"
+  },
+  {
+   "rows": [
+    "P143-P146, C157_d2 (Section S3)"
+   ],
+   "idea": "see TRANSFER_KERNEL_CONNECTION: the long case analyses use transfer systems in other variables; whether they are vertex tests of kernel determinants in disguise is the first question of Phase C",
+   "status": "open"
+  }
+ ]
+}
