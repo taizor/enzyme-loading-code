@@ -1,0 +1,431 @@
+{
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "cpu_count": 2,
+ "A_logs": {
+  "1site/standalone": {
+   "core_terms": 48,
+   "patterns": 2,
+   "seconds": 0,
+   "monomials": 480
+  },
+  "1site/clamped": {
+   "core_terms": 28,
+   "patterns": 2,
+   "seconds": 0,
+   "monomials": 240
+  },
+  "2site/standalone": {
+   "core_terms": 660,
+   "patterns": 4,
+   "seconds": 0,
+   "monomials": 50580
+  },
+  "2site/clamped": {
+   "core_terms": 284,
+   "patterns": 4,
+   "seconds": 0,
+   "monomials": 17820
+  },
+  "3site/standalone": {
+   "core_terms": 6528,
+   "patterns": 8,
+   "seconds": 61,
+   "monomials": 3664872
+  },
+  "3site/clamped": {
+   "core_terms": 2240,
+   "patterns": 8,
+   "seconds": 13,
+   "monomials": 997380
+  },
+  "conv1/none": {
+   "core_terms": 336,
+   "patterns": 6,
+   "seconds": 0,
+   "monomials": 23040
+  },
+  "conv1/Ka": {
+   "core_terms": 192,
+   "patterns": 6,
+   "seconds": 0,
+   "monomials": 11520
+  },
+  "conv1/Kb": {
+   "core_terms": 192,
+   "patterns": 6,
+   "seconds": 0,
+   "monomials": 11520
+  },
+  "conv1/KaKb": {
+   "core_terms": 108,
+   "patterns": 6,
+   "seconds": 0,
+   "monomials": 5760
+  },
+  "prime/none": {
+   "core_terms": 916,
+   "patterns": 4,
+   "seconds": 0,
+   "monomials": 71676
+  },
+  "prime/Ka": {
+   "core_terms": 512,
+   "patterns": 4,
+   "seconds": 0,
+   "monomials": 35748
+  },
+  "prime/Kb": {
+   "core_terms": 512,
+   "patterns": 4,
+   "seconds": 0,
+   "monomials": 35748
+  },
+  "prime/KaKb": {
+   "core_terms": 284,
+   "patterns": 4,
+   "seconds": 0,
+   "monomials": 17820
+  },
+  "parallelP": {
+   "core_terms": 1904,
+   "patterns": 4,
+   "seconds": 4,
+   "monomials": 172800
+  },
+  "sibP": {
+   "core_terms": 45312,
+   "patterns": 8,
+   "seconds": 1156,
+   "monomials": 30961440
+  },
+  "convdual/KaKb": {
+   "core_terms": 3440,
+   "patterns": 36,
+   "seconds": 111,
+   "monomials": 8584866
+  },
+  "convdual/Ka": {
+   "core_terms": 8736,
+   "patterns": 36,
+   "seconds": 384,
+   "monomials": 24708924
+  },
+  "convdual/none": {
+   "core_terms": 20928,
+   "patterns": 36,
+   "seconds": 2666,
+   "monomials": 71093646
+  }
+ },
+ "A_measured": {
+  "convdual/KaKb": {
+   "exit": 0,
+   "cpu_s": 78.2,
+   "peak_rss_MB": 315.0,
+   "wall_s": 78.7,
+   "verdict": "CERTIFIED",
+   "monomials": 8584866
+  },
+  "convdual/Ka": {
+   "exit": 0,
+   "cpu_s": 330.6,
+   "peak_rss_MB": 686.1,
+   "wall_s": 333.0,
+   "verdict": "CERTIFIED",
+   "monomials": 24708924
+  },
+  "conv1/none": {
+   "exit": 0,
+   "cpu_s": 1.4,
+   "peak_rss_MB": 133.8,
+   "wall_s": 1.4,
+   "verdict": "CERTIFIED",
+   "monomials": 23040
+  },
+  "conv1/Ka": {
+   "exit": 0,
+   "cpu_s": 1.4,
+   "peak_rss_MB": 132.6,
+   "wall_s": 1.5,
+   "verdict": "CERTIFIED",
+   "monomials": 11520
+  },
+  "conv1/KaKb": {
+   "exit": 0,
+   "cpu_s": 1.3,
+   "peak_rss_MB": 131.7,
+   "wall_s": 1.3,
+   "verdict": "CERTIFIED",
+   "monomials": 5760
+  },
+  "prime/none": {
+   "exit": 0,
+   "cpu_s": 2.6,
+   "peak_rss_MB": 143.6,
+   "wall_s": 2.6,
+   "verdict": "CERTIFIED",
+   "monomials": 71676
+  },
+  "2site/standalone": {
+   "exit": 0,
+   "cpu_s": 2.0,
+   "peak_rss_MB": 138.8,
+   "wall_s": 2.0,
+   "verdict": "CERTIFIED",
+   "monomials": 50580
+  },
+  "3site/clamped": {
+   "exit": 0,
+   "cpu_s": 13.2,
+   "peak_rss_MB": 232.0,
+   "wall_s": 13.3,
+   "verdict": "CERTIFIED",
+   "monomials": 997380
+  },
+  "3site/standalone": {
+   "exit": 0,
+   "cpu_s": 57.1,
+   "peak_rss_MB": 543.4,
+   "wall_s": 57.3,
+   "verdict": "CERTIFIED",
+   "monomials": 3664872
+  }
+ },
+ "BC": {
+  "1site/none": {
+   "k": 3,
+   "species": 6,
+   "parameters": 3,
+   "vertices": 8,
+   "coefficients": 16,
+   "parameter_terms": 40,
+   "evaluations": 320,
+   "B_cpu_s": 0.1,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 64.1
+  },
+  "1site/K": {
+   "k": 2,
+   "species": 5,
+   "parameters": 3,
+   "vertices": 8,
+   "coefficients": 8,
+   "parameter_terms": 14,
+   "evaluations": 112,
+   "B_cpu_s": 0.01,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 64.1
+  },
+  "2site/none": {
+   "k": 3,
+   "species": 9,
+   "parameters": 6,
+   "vertices": 64,
+   "coefficients": 57,
+   "parameter_terms": 181,
+   "evaluations": 11584,
+   "B_cpu_s": 0.3,
+   "C_cpu_s": 0.01,
+   "certified": true,
+   "peak_rss_MB": 64.9
+  },
+  "2site/K": {
+   "k": 2,
+   "species": 8,
+   "parameters": 6,
+   "vertices": 64,
+   "coefficients": 20,
+   "parameter_terms": 43,
+   "evaluations": 2752,
+   "B_cpu_s": 0.05,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 64.9
+  },
+  "3site/none": {
+   "k": 3,
+   "species": 12,
+   "parameters": 9,
+   "vertices": 512,
+   "coefficients": 136,
+   "parameter_terms": 508,
+   "evaluations": 260096,
+   "B_cpu_s": 0.95,
+   "C_cpu_s": 0.11,
+   "certified": true,
+   "peak_rss_MB": 66.1
+  },
+  "3site/K": {
+   "k": 2,
+   "species": 11,
+   "parameters": 9,
+   "vertices": 512,
+   "coefficients": 37,
+   "parameter_terms": 92,
+   "evaluations": 47104,
+   "B_cpu_s": 0.07,
+   "C_cpu_s": 0.03,
+   "certified": true,
+   "peak_rss_MB": 66.1
+  },
+  "conv1/none": {
+   "k": 4,
+   "species": 8,
+   "parameters": 5,
+   "vertices": 48,
+   "coefficients": 40,
+   "parameter_terms": 168,
+   "evaluations": 8064,
+   "B_cpu_s": 0.62,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 66.6
+  },
+  "conv1/Ka": {
+   "k": 3,
+   "species": 7,
+   "parameters": 5,
+   "vertices": 48,
+   "coefficients": 20,
+   "parameter_terms": 70,
+   "evaluations": 3360,
+   "B_cpu_s": 0.1,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 66.6
+  },
+  "conv1/Kb": {
+   "k": 3,
+   "species": 7,
+   "parameters": 5,
+   "vertices": 48,
+   "coefficients": 20,
+   "parameter_terms": 70,
+   "evaluations": 3360,
+   "B_cpu_s": 0.09,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 66.6
+  },
+  "conv1/KaKb": {
+   "k": 2,
+   "species": 6,
+   "parameters": 5,
+   "vertices": 48,
+   "coefficients": 10,
+   "parameter_terms": 28,
+   "evaluations": 1344,
+   "B_cpu_s": 0.02,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 66.6
+  },
+  "prime/none": {
+   "k": 4,
+   "species": 10,
+   "parameters": 6,
+   "vertices": 64,
+   "coefficients": 80,
+   "parameter_terms": 402,
+   "evaluations": 25728,
+   "B_cpu_s": 0.94,
+   "C_cpu_s": 0.01,
+   "certified": true,
+   "peak_rss_MB": 67.2
+  },
+  "prime/Ka": {
+   "k": 3,
+   "species": 9,
+   "parameters": 6,
+   "vertices": 64,
+   "coefficients": 40,
+   "parameter_terms": 140,
+   "evaluations": 8960,
+   "B_cpu_s": 0.16,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 67.2
+  },
+  "prime/Kb": {
+   "k": 3,
+   "species": 9,
+   "parameters": 6,
+   "vertices": 64,
+   "coefficients": 40,
+   "parameter_terms": 127,
+   "evaluations": 8128,
+   "B_cpu_s": 0.13,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 67.2
+  },
+  "prime/KaKb": {
+   "k": 2,
+   "species": 8,
+   "parameters": 6,
+   "vertices": 64,
+   "coefficients": 20,
+   "parameter_terms": 43,
+   "evaluations": 2752,
+   "B_cpu_s": 0.04,
+   "C_cpu_s": 0.0,
+   "certified": true,
+   "peak_rss_MB": 67.2
+  },
+  "convdual/none": {
+   "k": 4,
+   "species": 12,
+   "parameters": 10,
+   "vertices": 2304,
+   "coefficients": 216,
+   "parameter_terms": 1870,
+   "evaluations": 4308480,
+   "B_cpu_s": 8.34,
+   "C_cpu_s": 1.91,
+   "certified": true,
+   "peak_rss_MB": 84.6
+  },
+  "convdual/Ka": {
+   "k": 3,
+   "species": 11,
+   "parameters": 10,
+   "vertices": 2304,
+   "coefficients": 75,
+   "parameter_terms": 433,
+   "evaluations": 997632,
+   "B_cpu_s": 0.5,
+   "C_cpu_s": 0.45,
+   "certified": true,
+   "peak_rss_MB": 84.6
+  },
+  "convdual/Kb": {
+   "k": 3,
+   "species": 11,
+   "parameters": 10,
+   "vertices": 2304,
+   "coefficients": 75,
+   "parameter_terms": 433,
+   "evaluations": 997632,
+   "B_cpu_s": 0.47,
+   "C_cpu_s": 0.43,
+   "certified": true,
+   "peak_rss_MB": 84.6
+  },
+  "convdual/KaKb": {
+   "k": 2,
+   "species": 10,
+   "parameters": 10,
+   "vertices": 2304,
+   "coefficients": 26,
+   "parameter_terms": 96,
+   "evaluations": 221184,
+   "B_cpu_s": 0.07,
+   "C_cpu_s": 0.1,
+   "certified": true,
+   "peak_rss_MB": 84.6
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "conv1": {
+  "mode_Kb_is_image_of_mode_Ka": true,
+  "mode_none_invariant": true,
+  "saving": "mode Kb follows from mode Ka (and none, KaKb map to themselves)",
+  "swap_Ka_Kb_is_automorphism": true
+ },
+ "convdual": {
+  "mode_Kb_is_image_of_mode_Ka": true,
+  "mode_none_invariant": true,
+  "saving": "mode Kb follows from mode Ka (and none, KaKb map to themselves)",
+  "swap_Ka_Kb_is_automorphism": true
+ },
+ "prime": {
+  "reason": "Ka acts on step 1 and Kb on step 2: no relabelling maps the module to itself",
+  "swap_Ka_Kb_is_automorphism": false
+ }
+}

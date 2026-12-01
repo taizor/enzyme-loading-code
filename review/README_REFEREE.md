@@ -38,12 +38,15 @@ once and writes the SHA-256 of the executed part into the log; the computation i
 ```text
 python3 review/verify.py --smoke          # 12 representative checks of the main text: about 2 minutes
 python3 review/verify.py --main           # every exact check of the main text that runs in minutes: about 1.5 h
-python3 review/verify.py --certificates   # the independent verifiers below: about 2 minutes
+python3 review/verify.py --certificates   # the independent verifiers below: about 7 minutes
 python3 review/verify.py --regenerate     # everything (python3 reproduce.py --tier full): about 100 CPU hours
 python3 review/verify.py --only ID,ID     # chosen rows, with only the build steps they need
 python3 review/tests/test_verifiers.py    # damaged certificates must be rejected (from review/)
 python3 review/tests/test_runner.py       # a damaged setup must be rejected (from review/)
-python3 review/ledger.py                  # the ledger of proof obligations
+python3 review/tests/test_modules.py      # damaged module certificates and kernels must be rejected (15 cases)
+python3 review/tests/test_composition.py  # damaged composition code must be rejected (4 cases)
+python3 review/tests/test_ledger.py       # partial, failed or stale records must not count (19 cases)
+python3 review/ledger.py                  # OBLIGATIONS.tsv and EVIDENCE.tsv
 ```
 
 `--main` leaves out three checks of main-text results that take hours (`T5_conv`, convergence modules of
@@ -63,6 +66,8 @@ Every check of the verifiers raises an explicit exception (`lib/exact.py`), so n
 | Verifier | Result | Method | Time |
 | --- | --- | --- | --- |
 | `verify_theorem18.py` | Theorem 18 | the determinant rebuilt from the paper (`lib/motif18.py`: laws, kernel rows of Section 2 and 4.6, loading substitution, Cauchy–Binet); the 846 patterns enumerated and their coefficients recomputed (120 nonzero, 726 zero); tables S1 and S2 matched one to one (ids, monomials, formulas, vertex values, formula ids); shift invariance and affinity; 179 sign certificates (`certificates/theorem18.json`) checked as exact identities over three proved base inequalities; unsafe-side targets and the weight argument | 10 s |
+| `verify_modules.py` | Theorem 7, module certificates (rows `T5_mod`, `T5_conv`) | kernel determinants of size k <= 4 in effective coordinates (see Phase B below); every coefficient multi-affine and >= 0 at every vertex | 220 s |
+| `verify_composition.py` | Theorem 7, Lemmas 8-10 and the induction step | exact identities of kernel determinants of composed networks; direct certificates of five composed networks; a second implementation (python-flint) of all module kernels | 95 s |
 | `verify_mapk.py` | Section 7, Table 4 | Krawczyk inclusion, disjoint positive boxes, Lyapunov diagonal dominance, inertia by exact LDLᵀ, saddle loadings, equal affinities; `fractions` only | 2 s |
 | `regress_theorem18_small.py` | regression, not a proof | the formulas against the full determinant of the networks (1,1), (2,1), (1,2), (2,2), built from the reactions, with positions from the flux ratios by the formulas of Section 2 (3,200 coefficients) | 85 s |
 
@@ -71,12 +76,57 @@ not search and does not import the generator. The recomputed formulas agree with
 program (`code/univ_coef.py`), which uses a different algorithm (a symbolic 4 × 4 determinant), so two independent
 implementations give the same 120 formulas.
 
-`LEDGER.tsv` (from `review/ledger.py`) gives the state of every proof obligation: ANALYTIC_PROOF,
-INDEPENDENT_CERTIFICATE_VERIFIED, INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED (from the last verifier run),
-ORIGINAL_REPRODUCTION_ONLY (rows of `checks.tsv` rerun from scratch with the original programs) and
-REFERENCE_LOG_ONLY (only the logs of the original runs). Today 10 obligations are verified independently or by
-hand (Theorem 18 and Section 7), 108 rest on reruns of the original programs and 11 on the original logs alone;
-the archive as a whole is therefore **not** independently verified. `research/theorem18_structure.json` keeps the
+## Obligations and evidence
+
+`review/ledger.py` writes `OBLIGATIONS.tsv` (one line per row of `checks.tsv`: kind, whether it is needed or a
+cross-check, the statement, its dependencies and its status) and `EVIDENCE.tsv` (one line per piece of evidence, with
+its source and, for a rejected log, the reason). A rerun log counts only if its recorded command equals the row's
+command, its output satisfies the row's pattern, and it does not record a failure; it is RERUN_VERIFIED only if the
+exit status is recorded too (the driver now ends every log with `#@ end exit=... verdict=...`). Rows whose runs were
+split or interrupted are judged part by part (`RUN_PARTS.tsv`: every part must pass, chunk counts must add up, no part
+twice); logs of the original runs count only where `RUN_PARTS.tsv` links them. Verifier results count only if listed,
+with their SHA-256, in `out/RUN.json` of a complete run with the current verifier versions; `verify.py --certificates`
+empties `out/` first. A log with only start lines, such as `reference_logs/release_check/P143.log`, supports nothing
+(permanent test in `tests/test_ledger.py`).
+
+Today, of the 116 needed proof obligations (119 exact rows; `T18_cfg`, `T18_route` and `T18_scan` are independent
+cross-checks of `T18_hull` and not counted): 8 are verified independently (Theorem 18: 4 rows; Section 7: 2;
+Theorem 7 modules: 2), 10 rest on reruns with command, output and exit status recorded, 87 on reruns whose logs record
+the output but not the exit status (or not the command), and 11 on the logs of the original runs alone. The archive as
+a whole is therefore **not** independently verified. (v2.4 reported 129/108/11 by counting the existence of a log file;
+those figures are superseded.)
+
+## Phase B: the module certificates by kernel determinants
+
+For a route E + S <-> E:S <-> E + Q write sigma = f1 + b2, phi = f1 f2/sigma, beta = b1 b2/sigma, alpha = f1/sigma, and for
+a step with kinase routes K and one phosphatase route P, D = sum_K beta + phi_P and v_K = (phi_K - beta_K)/D. Then
+(`lib/modkernel.py`, checked in `verify_modules.py`):
+
+1. *Kernel.* The rows z_{E:S} = z_E + alpha z_S + (1 - alpha) z_Q and z_Q - z_S = sum_K v_K (z_K - z_P) span ker S K~ (checked
+   exactly; dimension k because kappa != 0).
+2. *Factorization.* kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D exactly, so
+   (-1)^r e_r(M) prod x = prod sigma prod D * det(L X R~(v, alpha)), a k x k determinant (k = 4, 3, 2 for both kinases
+   conserved, one clamped, both clamped). The factor is positive: the sign normalization is exact, and at detailed
+   balance (v = 0) every coefficient is positive, as it must be.
+3. *Effective-flux polytopes.* The realizable (v, alpha) are exactly the product over steps of (-1, 1) (one kinase) or the
+   open hexagon |v_a|, |v_b|, |v_a + v_b| < 1 (two kinases), times (0, 1) for every alpha: necessity is |J| < D, sufficiency
+   an explicit construction (checked exactly near every vertex). The hexagon is the exact closure, not an outer hull.
+4. *Multi-affinity.* R~ is a constant matrix plus one rank-one update per step, so every coefficient (after
+   x_E = u_E + W sum of E's complexes) is affine in each step's v and in each alpha, and is >= 0 on the realizable set iff
+   it is >= 0 at the vertices of the closure (conv1: 48, prime: 64, convdual: 2,304, 3-site: 512).
+5. *Result.* All 18 modes of the single, dual and 3-site cycles (W = 1, 1, 2) and of conv1, prime and convdual (W = 1)
+   pass; (I) at W0 implies (I) at every W >= W0 (u -> u + (W - W0) sum C). Below the bounds the same test fails
+   (3-site at W < 2, dual, prime and convdual at W < 1), so the bounds are where the test says.
+   This proves (I) in the sense used by Lemmas 8-10 (coefficients that are functions of the rates, nonnegative at every
+   steady state); the original programs prove the stronger statement with the rates expanded in flux rays.
+
+`verify_composition.py` checks Lemmas 8, 9 and 10 and one induction step as exact polynomial identities between these
+determinants (before the substitution of the connecting form, all with sign +), and certifies five composed networks
+directly. Datasets in `research/`: MODULE_KERNELS, EFFECTIVE_FLUX_POLYTOPES, RANK_ONE_UPDATES, MULTIAFFINE_CERTIFICATES,
+MODULE_COEFFICIENTS, MODE_SYMMETRIES, CRITICAL_EQUALITIES, FAILED_REDUCTIONS, COMPOSITION_IDENTITIES,
+COMPRESSION_CANDIDATES (generators in `generators/`). Benchmarks: `benchmarks/BENCHMARKS.md`.
+
+`research/theorem18_structure.json` keeps the
 patterns, formulas and critical equalities of Theorem 18 for later work on shorter proofs.
 
 ## What still needs the original programs

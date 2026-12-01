@@ -1,0 +1,182 @@
+{
+ "1site/K": {
+  "W": 1,
+  "minimum": "1",
+  "multiaffine": true,
+  "n_coefficients": 8,
+  "n_vertices": 8,
+  "negative": 0,
+  "seconds": 0.01,
+  "zero_at_some_vertex": 0
+ },
+ "1site/none": {
+  "W": 1,
+  "minimum": "1",
+  "multiaffine": true,
+  "n_coefficients": 16,
+  "n_vertices": 8,
+  "negative": 0,
+  "seconds": 0.08,
+  "zero_at_some_vertex": 0
+ },
+ "2site/K": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 20,
+  "n_vertices": 64,
+  "negative": 0,
+  "seconds": 0.04,
+  "zero_at_some_vertex": 4
+ },
+ "2site/none": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 57,
+  "n_vertices": 64,
+  "negative": 0,
+  "seconds": 0.27,
+  "zero_at_some_vertex": 18
+ },
+ "3site/K": {
+  "W": 2,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 37,
+  "n_vertices": 512,
+  "negative": 0,
+  "seconds": 0.1,
+  "zero_at_some_vertex": 4
+ },
+ "3site/none": {
+  "W": 2,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 136,
+  "n_vertices": 512,
+  "negative": 0,
+  "seconds": 0.87,
+  "zero_at_some_vertex": 20
+ },
+ "conv1/Ka": {
+  "W": 1,
+  "minimum": "1",
+  "multiaffine": true,
+  "n_coefficients": 20,
+  "n_vertices": 48,
+  "negative": 0,
+  "seconds": 0.08,
+  "zero_at_some_vertex": 0
+ },
+ "conv1/KaKb": {
+  "W": 1,
+  "minimum": "1",
+  "multiaffine": true,
+  "n_coefficients": 10,
+  "n_vertices": 48,
+  "negative": 0,
+  "seconds": 0.02,
+  "zero_at_some_vertex": 0
+ },
+ "conv1/Kb": {
+  "W": 1,
+  "minimum": "1",
+  "multiaffine": true,
+  "n_coefficients": 20,
+  "n_vertices": 48,
+  "negative": 0,
+  "seconds": 0.08,
+  "zero_at_some_vertex": 0
+ },
+ "conv1/none": {
+  "W": 1,
+  "minimum": "1",
+  "multiaffine": true,
+  "n_coefficients": 40,
+  "n_vertices": 48,
+  "negative": 0,
+  "seconds": 0.51,
+  "zero_at_some_vertex": 0
+ },
+ "convdual/Ka": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 75,
+  "n_vertices": 2304,
+  "negative": 0,
+  "seconds": 1.05,
+  "zero_at_some_vertex": 30
+ },
+ "convdual/KaKb": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 26,
+  "n_vertices": 2304,
+  "negative": 0,
+  "seconds": 0.2,
+  "zero_at_some_vertex": 6
+ },
+ "convdual/Kb": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 75,
+  "n_vertices": 2304,
+  "negative": 0,
+  "seconds": 1.02,
+  "zero_at_some_vertex": 30
+ },
+ "convdual/none": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 216,
+  "n_vertices": 2304,
+  "negative": 0,
+  "seconds": 9.85,
+  "zero_at_some_vertex": 114
+ },
+ "prime/Ka": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 40,
+  "n_vertices": 64,
+  "negative": 0,
+  "seconds": 0.15,
+  "zero_at_some_vertex": 6
+ },
+ "prime/KaKb": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 20,
+  "n_vertices": 64,
+  "negative": 0,
+  "seconds": 0.04,
+  "zero_at_some_vertex": 4
+ },
+ "prime/Kb": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 40,
+  "n_vertices": 64,
+  "negative": 0,
+  "seconds": 0.13,
+  "zero_at_some_vertex": 6
+ },
+ "prime/none": {
+  "W": 1,
+  "minimum": "0",
+  "multiaffine": true,
+  "n_coefficients": 80,
+  "n_vertices": 64,
+  "negative": 0,
+  "seconds": 0.84,
+  "zero_at_some_vertex": 8
+ }
+}

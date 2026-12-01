@@ -1,49 +1,246 @@
-"""The verification ledger: the state of every proof obligation (writes review/LEDGER.tsv).
+"""The proof obligations of the archive and the evidence for each (writes review/OBLIGATIONS.tsv and review/EVIDENCE.tsv).
 
-Sources, in this order of strength:
-  - review/out/ledger_*.json, written by the independent verifiers in the last run of verify.py --certificates
-    (INDEPENDENT_CERTIFICATE_VERIFIED, INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED, ANALYTIC_PROOF);
-  - logs of checks.tsv rows rerun from scratch in a release check (reference_logs/release_check*/):
-    ORIGINAL_REPRODUCTION_ONLY (the original programs, rerun);
-  - otherwise REFERENCE_LOG_ONLY (only the logs of the original runs).
-A row of checks.tsv that is numerical (PROOF_MAP.tsv) is not a proof obligation and is listed as such.
-Nothing is marked verified unless a log or a verifier output of this archive says so.
+An obligation is one computational statement used by a proof: a row of checks.tsv of kind proof (PROOF_MAP.tsv).
+Rows of kind numerical, build or test are listed with their kind but are not proof obligations. Rows that the paper
+names as independent cross-checks of another row (CROSS_CHECKS below) are listed but not counted as needed.
+
+Evidence, one line of EVIDENCE.tsv each, never counted twice for an obligation:
+  - INDEPENDENT: an obligation of an independent verifier (review/verifiers/), read from review/out/ only if the
+    file is listed, with its SHA-256, in review/out/RUN.json of a complete run of verify.py --certificates whose
+    verifier versions equal VERIFIERS.json. COVER below states which verifier obligations together cover a row.
+  - RERUN: a log of a release check (reference_logs/release_check*/) of the original programs. A log counts only if
+      * its first line, when it records a command, equals the row's command (or the part's, RUN_PARTS.tsv);
+      * its output satisfies the row's pattern of checks.tsv (all positive terms, no negative term);
+      * for a row split over several logs (RUN_PARTS.tsv), every listed part passes, and chunk counts add up;
+      * its exit status: "recorded" when the log ends with the driver's end line (exit=0, verdict=PASS) or a
+        report*.md of its folder gives PASS for the row; otherwise "not recorded".
+    A log with only a start line, an interrupted or timed-out run, a failed pattern or a different command is
+    rejected (it is listed in EVIDENCE.tsv as REJECTED, with the reason, and supports nothing).
+  - ORIGINAL_LOG: logs of the original runs (reference_logs/original_runs/), only where RUN_PARTS.tsv links them to a
+    row part by part; they must satisfy the same patterns.
+
+Status of an obligation (the strongest evidence that covers it completely):
+  INDEPENDENT_VERIFIED > RERUN_VERIFIED (command, output and exit status recorded) > RERUN_OUTPUT_ONLY (command or
+  exit status not recorded in the log) > ORIGINAL_LOG_ONLY > NO_ACCEPTED_LOG.
 Usage: python3 review/ledger.py   (after python3 review/verify.py --certificates)
 """
-import csv, glob, io, json, os, re
+import csv, glob, hashlib, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R_ = os.path.join(HERE, 'review')
-rows = []
-for f in sorted(glob.glob(os.path.join(R_, 'out', 'ledger_*.json'))):
-    for e in json.load(open(f)):
-        rows.append((e['id'], e['status'], 'independent verifier: ' + os.path.basename(f)[7:-5], e['what']))
-rerun = {}
-for d in sorted(glob.glob(os.path.join(HERE, 'reference_logs', 'release_check*'))):
-    for f in glob.glob(os.path.join(d, '**', '*.log'), recursive=True):
-        rerun.setdefault(os.path.basename(f)[:-4], os.path.relpath(d, HERE))
-pm = list(csv.DictReader(io.StringIO(open(os.path.join(R_, 'PROOF_MAP.tsv')).read()), delimiter='\t'))
-for r in pm:
-    if r['kind'] == 'numerical':
-        st, src = 'NUMERICAL_CHECK (not a proof obligation)', rerun.get(r['id'], 'reference_logs/original_runs')
-    elif r['kind'] in ('build', 'test'):
-        st, src = ('BUILD_STEP' if r['kind'] == 'build' else 'DRIVER_TEST'), rerun.get(r['id'], '')
-    elif r['id'] in rerun:
-        st, src = 'ORIGINAL_REPRODUCTION_ONLY', rerun[r['id']]
-    else:
-        st, src = 'REFERENCE_LOG_ONLY', 'reference_logs/original_runs'
-        if r['id'] in ('P144', 'P145'):
-            src += '; parity classes even/even and odd/odd rerun with the final drivers (reference_logs/release_check_1130)'
-    rows.append(('row:' + r['id'], st, src, r['results']))
-with open(os.path.join(R_, 'LEDGER.tsv'), 'w') as f:
-    f.write('obligation\tstatus\tsource\tdescription\n')
+sys.path.insert(0, HERE)
+import reproduce as RP
+
+# Rows that Section 8 calls an independent route or a direct scan for a statement proved by another row.
+CROSS_CHECKS = {'T18_cfg': 'T18_hull', 'T18_route': 'T18_hull', 'T18_scan': 'T18_hull'}
+# Verifier obligations that together cover a row completely (all must be verified).
+COVER = {'T18_univ': ['T18-F1', 'T18-F3'], 'T18_tables': ['T18-F2', 'T18-H1'],
+         'T18_hull': ['T18-HULL', 'T18-H1', 'T18-H2', 'T18-X'], 'T18_unsafe': ['T18-U1', 'T18-U2'],
+         'S5_cert': ['MAPK-1'], 'S5_thermo': ['MAPK-1'],
+         'T5_mod': ['MOD-KERNEL', 'MOD-POLYTOPE', 'MOD-AFFINE', 'MOD-CLAMP'] + [f'MOD-{m}/{x}' for m in ('1site', '2site', '3site')
+                                                                              for x in ('none', 'K')],
+         'T5_conv': ['MOD-KERNEL', 'MOD-POLYTOPE', 'MOD-AFFINE', 'MOD-CLAMP'] + [f'MOD-{m}/{x}' for m in ('conv1', 'prime', 'convdual')
+                                                                               for x in ('none', 'Ka', 'Kb', 'KaKb')]}
+# T5_mod and T5_conv: the original programs test the coefficients after expanding the rates in flux rays (a stronger,
+# sufficient test); the kernel verifier proves the property that Lemmas 8-10 use, (I) with coefficients that are
+# functions of the rates, nonnegative at every steady state.
+OK = ('INDEPENDENT_CERTIFICATE_VERIFIED', 'INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED', 'ANALYTIC_PROOF')
+# Analytic steps of the paper with an independent structural check (not rows of checks.tsv; listed, not counted).
+ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the forest induction (proved in Section 3)',
+             ['COMP-L8', 'COMP-L9', 'COMP-L10', 'COMP-FOREST', 'COMP-DIRECT', 'COMP-MOD2'])]
+RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
+END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
+
+
+def sha(p):
+    return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+
+def read_log(path):
+    """(recorded command or None, output without the command and end lines, end record or None)."""
+    t = open(path, errors='replace').read()
+    cmd = None
+    if t.startswith('$ '):
+        first, _, t = t.partition('\n')
+        cmd = first[2:].strip()
+    m = END.search(t)
+    end = m.groups() if m else None
+    body = END.sub('', t)
+    return cmd, body, end
+
+
+def report_verdicts(folder):
+    v = {}
+    for f in glob.glob(os.path.join(folder, 'report*.md')):
+        for line in open(f):
+            c = [x.strip() for x in line.strip().strip('|').split('|')]
+            if len(c) >= 3 and c[2] in ('PASS', 'FAIL'):
+                v[c[0]] = c[2]
+    return v
+
+
+def segment(body, start, stop):
+    if start != '-':
+        m = re.search(start, body, re.M)
+        if not m:
+            return None
+        body = body[m.end():]
+    if stop != '-':
+        m = re.search(stop, body, re.M)
+        if m:
+            body = body[:m.start()]
+    return body
+
+
+def check_log(path, want_cmd, pattern, row_id, start='-', stop='-'):
+    """Evaluate one log. Returns (accepted, kind, cmd_state, exit_state, reason)."""
+    rel = os.path.relpath(path, HERE)
+    kind = 'ORIGINAL_LOG' if '/original_runs/' in '/' + rel else 'RERUN'
+    if not os.path.isfile(path):
+        return False, kind, '', '', 'log missing'
+    cmd, body, end = read_log(path)
+    if cmd is not None and want_cmd != '-' and cmd != want_cmd:
+        return False, kind, 'different command', '', 'the log records another command'
+    cmd_state = 'recorded' if cmd is not None else 'not recorded'
+    if end is not None and (end[0] != '0' or end[1] != 'PASS'):
+        return False, kind, cmd_state, f'exit {end[0]}', 'the end line records a failure or timeout'
+    seg = segment(body, start, stop)
+    if seg is None:
+        return False, kind, cmd_state, '', 'segment start not found'
+    if not seg.strip():
+        return False, kind, cmd_state, '', 'no output (start line only)'
+    if not RP.expect_ok(pattern, seg):
+        return False, kind, cmd_state, '', 'output does not satisfy the pattern (partial, interrupted or failed run)'
+    rep = report_verdicts(os.path.dirname(path)).get(row_id)
+    if rep == 'FAIL':
+        return False, kind, cmd_state, 'FAIL in report', 'the report of the run gives FAIL'
+    exit_state = 'recorded 0' if end is not None or rep == 'PASS' else 'not recorded'
+    return True, kind, cmd_state, exit_state, ''
+
+
+def level(kind, cmd_state, exit_state):
+    if kind == 'ORIGINAL_LOG':
+        return 'ORIGINAL_LOG_ONLY'
+    return 'RERUN_VERIFIED' if cmd_state == 'recorded' and exit_state == 'recorded 0' else 'RERUN_OUTPUT_ONLY'
+
+
+def run_evidence(rdir=R_):
+    """Verifier obligations from the last complete, unaltered run of verify.py --certificates (else none)."""
+    out = os.path.join(rdir, 'out')
+    runf = os.path.join(out, 'RUN.json')
+    if not os.path.isfile(runf):
+        return {}, 'no review/out/RUN.json: verifiers not run'
+    run = json.load(open(runf))
+    man = json.load(open(os.path.join(rdir, 'VERIFIERS.json')))
+    cur = {v['script']: v['sha256']['verifiers/' + v['script']] for v in man['verifiers']}
+    if not run.get('complete'):
+        return {}, 'the last verifier run was not complete'
+    if {v['script']: v['sha256'] for v in run['verifiers']} != cur:
+        return {}, 'the last verifier run used other verifier versions than VERIFIERS.json'
+    res = {}
+    for v in run['verifiers']:
+        if v['verdict'] != 'PASS':
+            return {}, f'{v["script"]} failed in the last run'
+        for rel, h in v['outputs'].items():
+            p = os.path.join(rdir, rel)
+            if not os.path.isfile(p) or sha(p) != h:
+                return {}, f'{rel} changed after the verifier run'
+            if os.path.basename(p).startswith('ledger_'):
+                for e in json.load(open(p)):
+                    res[e['id']] = (e['status'], e['what'], f'{v["script"]} ({run["started"]})')
+    return res, f'verifier run of {run["started"]}'
+
+
+def build(parts_file=os.path.join(R_, 'RUN_PARTS.tsv'), rdir=R_):
+    rows = RP.load()
+    byid = {r['id']: r for r in rows}
+    pm = {r['id']: r for r in csv.DictReader(io.StringIO(open(os.path.join(R_, 'PROOF_MAP.tsv')).read()), delimiter='\t')}
+    parts = {}
+    for r in csv.DictReader((l for l in open(parts_file) if not l.startswith('#')), delimiter='\t'):
+        parts.setdefault(r['row'], []).append(r)
+    logs = {}
+    for f in sorted(glob.glob(os.path.join(HERE, 'reference_logs', 'release_check*', '**', '*.log'), recursive=True)):
+        logs.setdefault(os.path.basename(f)[:-4], []).append(f)
+    indep, indep_note = run_evidence(rdir)
+    ev, obl = [], []
     for r in rows:
-        f.write('\t'.join(x.replace('\t', ' ') for x in r) + '\n')
-cnt = {}
-for r in rows:
-    cnt[r[1]] = cnt.get(r[1], 0) + 1
-proof = [r for r in rows if not r[1].startswith(('NUMERICAL', 'BUILD', 'DRIVER'))]
-indep = [r for r in proof if r[1].startswith('INDEPENDENT') or r[1] == 'ANALYTIC_PROOF']
-print('LEDGER.tsv:', cnt)
-print(f'proof obligations: {len(proof)}; independently verified or by hand: {len(indep)}; '
-      f'the others rest on the original programs (rerun or logged). Overall: NOT ALL INDEPENDENTLY VERIFIED')
+        i = r['id']
+        kind = pm[i]['kind']
+        cands = []   # (level, evidence index)
+        # single logs named after the row (rows listed in RUN_PARTS.tsv are judged by their parts only)
+        for f in ([] if i in parts else logs.get(i, [])):
+            ok, k, cs, es, why = check_log(f, r['command'], r['expect'], i)
+            lv = level(k, cs, es) if ok else 'REJECTED'
+            ev.append([i, k.lower().replace('_', ' ') + ' of the original programs', lv,
+                       os.path.relpath(f, HERE), f'command {cs or "-"}; exit status {es or "-"}' + (f'; {why}' if why else '')])
+            if ok:
+                cands.append(lv)
+        if i in parts:
+            lvls, bad, sums, detail = [], [], {}, []
+            for p in parts[i]:
+                f = os.path.join(HERE, p['log'])
+                ok, k, cs, es, why = check_log(f, p['command'], p['pattern'], i, p['seg_start'], p['seg_end'])
+                if ok and p['sum']:
+                    g, rx = p['sum'].split(':', 1)
+                    m = re.search(rx, segment(read_log(f)[1], p['seg_start'], p['seg_end']), re.M)
+                    sums.setdefault(g, [0, int(p['total'])])[0] += int(m.group(1))
+                lvls.append(level(k, cs, es) if ok else 'REJECTED')
+                if not ok:
+                    bad.append(f'{p["part"]}: {why}')
+            keys = [(p['log'], p['seg_start']) for p in parts[i]]
+            if len(set(keys)) != len(keys) or len({p['part'] for p in parts[i]}) != len(parts[i]):
+                bad.append('a log segment or a part name is listed twice')
+            for g, (s, t) in sums.items():
+                if s != t:
+                    bad.append(f'class {g}: chunks add up to {s}, not {t}')
+            lv = 'REJECTED' if bad else min(lvls, key=RANK.index)
+            kinds = sorted({p['log'].split('/')[1] for p in parts[i]})
+            ev.append([i, f'{len(parts[i])} logs of parts (RUN_PARTS.tsv)', lv, ', '.join(kinds),
+                       '; '.join(bad) if bad else 'every part passes' + (f'; chunk sums {sorted(sums)} complete' if sums else '')])
+            if not bad:
+                cands.append(lv)
+        # independent verifiers
+        cover = COVER.get(i, [])
+        for o in cover:
+            st, what, src = indep.get(o, ('NOT_RUN', '', indep_note))
+            ev.append([i, f'independent verifier obligation {o}', st, src, what])
+        if cover and all(o in indep and indep[o][0] in OK for o in cover):
+            cands.append('INDEPENDENT_VERIFIED')
+        best = max(cands, key=RANK.index) if cands else 'NO_ACCEPTED_LOG'
+        role = ('cross-check of ' + CROSS_CHECKS[i]) if i in CROSS_CHECKS else ('needed' if kind == 'proof' else kind)
+        obl.append([i, kind, role, r['results'], ','.join(r['needs']) or '-', best if kind == 'proof' else best + ' (not a proof obligation)'])
+    for i, what, cover in ANALYTIC:
+        for o in cover:
+            st, w, src = indep.get(o, ('NOT_RUN', '', indep_note))
+            ev.append([i, f'independent verifier obligation {o}', st, src, w])
+        ok = all(o in indep and indep[o][0] in OK for o in cover)
+        obl.append([i, 'analytic', 'proved in the paper (not counted)', what, '-',
+                    'ANALYTIC_PROOF + INDEPENDENT_STRUCTURAL_CHECK' if ok else 'ANALYTIC_PROOF'])
+    return obl, ev, indep_note
+
+
+def main():
+    obl, ev, note = build()
+    with open(os.path.join(R_, 'OBLIGATIONS.tsv'), 'w') as f:
+        f.write('obligation\tkind\trole\tstatement\tneeds\tstatus\n')
+        for o in obl:
+            f.write('\t'.join(x.replace('\t', ' ') for x in o) + '\n')
+    with open(os.path.join(R_, 'EVIDENCE.tsv'), 'w') as f:
+        f.write('obligation\tmethod\tstatus\tsource\tdetail\n')
+        for e in ev:
+            f.write('\t'.join(x.replace('\t', ' ') for x in e) + '\n')
+    needed = [o for o in obl if o[2] == 'needed']
+    cnt = {}
+    for o in needed:
+        cnt[o[5]] = cnt.get(o[5], 0) + 1
+    print(f'OBLIGATIONS.tsv: {len(obl)} rows, {len(needed)} needed proof obligations '
+          f'({sum(o[2].startswith("cross") for o in obl)} cross-checks not counted); independent evidence: {note}')
+    for k in reversed(RANK):
+        print(f'  {k:22s} {cnt.get(k, 0)}')
+    print(f'EVIDENCE.tsv: {len(ev)} lines, {sum(e[2] == "REJECTED" for e in ev)} rejected logs. '
+          'Overall: NOT ALL INDEPENDENTLY VERIFIED')
+    return obl, ev
+
+
+if __name__ == '__main__':
+    main()

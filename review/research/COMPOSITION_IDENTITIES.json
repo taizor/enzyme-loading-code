@@ -1,0 +1,84 @@
+{
+ "convention": "F = det(L X R~) with laws ordered (conserved external enzymes, then families) and free coordinates in the same order; (-1)^r e_r prod x = prod sigma prod D * F for modules and composed networks alike (kappa identity)",
+ "identities": {
+  "Lemma 8": "F = F_down^clamped * F_up|_{x_y=0} + F_down^standalone * dF_up/dx_y",
+  "Lemma 9": "F = sum_S F_down(S) prod_{i in S} dF_i/dx_{y_i} prod_{i not in S} F_i|_{x_{y_i}=0}",
+  "Lemma 10": "F = F_up|0 prod_j F_j^c + dF_up/dx_y (x_y prod_j F_j^c + sum_j gamma_j prod_{i != j} F_i^c), F_j^s = x_y F_j^c + gamma_j",
+  "induction": "Lemma 8 with a composed upstream part (chain of three single cycles)"
+ },
+ "substituted_vs_unsubstituted": "the identities hold before the loading substitution of the connecting form y; x_y has degree <= 1 in F_up and occurs downstream only in y's law row of the standalone F (coefficient: the clamped F); the substitution x_y = u_y + W sum of its complexes is made once, after all branches are attached",
+ "verified": [
+  {
+   "id": "COMP-L8",
+   "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+   "what": "Lemma 8 as an exact identity of kernel determinants (single and dual upstream), sign +"
+  },
+  {
+   "id": "COMP-L10",
+   "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+   "what": "Lemma 10 (one form driving two modules) as an exact identity, before the substitution of y"
+  },
+  {
+   "id": "COMP-L9",
+   "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+   "what": "Lemma 9 with two inputs into conv1: the four modes D(S), exact identity, sign +"
+  },
+  {
+   "id": "COMP-FOREST",
+   "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+   "what": "induction step: Lemma 8 with a two-module upstream part (chain of three), exact identity"
+  },
+  {
+   "id": "COMP-MOD2",
+   "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+   "what": "second implementation (polynomial arithmetic, python-flint): kernel, kappa and F of all 18 module modes agree"
+  },
+  {
+   "id": "COMP-DIRECT",
+   "status": "INDEPENDENT_CERTIFICATE_VERIFIED",
+   "what": "direct (I) certificates at W = 1 of the 5 composed networks: L8: single -> single (160 coefficients, 64 vertices); L8: dual (top form) -> single (528 coefficients, 512 vertices); L10: single -> two singles (1536 coefficients, 512 vertices); L9: two singles -> conv1 (4000 coefficients, 3072 vertices); induction: single -> single -> single (1600 coefficients, 512 vertices)"
+  }
+ ],
+ "networks": [
+  {
+   "network": "L8: single -> single",
+   "species": 11,
+   "k": 5,
+   "coefficients": 160,
+   "vertices": 64,
+   "zero_minima": 0
+  },
+  {
+   "network": "L8: dual (top form) -> single",
+   "species": 14,
+   "k": 5,
+   "coefficients": 528,
+   "vertices": 512,
+   "zero_minima": 176
+  },
+  {
+   "network": "L10: single -> two singles",
+   "species": 16,
+   "k": 7,
+   "coefficients": 1536,
+   "vertices": 512,
+   "zero_minima": 0
+  },
+  {
+   "network": "L9: two singles -> conv1",
+   "species": 18,
+   "k": 8,
+   "coefficients": 4000,
+   "vertices": 3072,
+   "zero_minima": 0
+  },
+  {
+   "network": "induction: single -> single -> single",
+   "species": 16,
+   "k": 7,
+   "coefficients": 1600,
+   "vertices": 512,
+   "zero_minima": 0
+  }
+ ]
+}

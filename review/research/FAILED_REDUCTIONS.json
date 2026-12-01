@@ -1,0 +1,60 @@
+{
+ "controls_below_the_bound": [
+  {
+   "W": "1",
+   "example": {
+    "u_K*x_C*x_P:Cppp": -1,
+    "u_K*x_Cppp*x_P:Cp": -1,
+    "u_K*x_K:C*x_P:Cppp": -1
+   },
+   "module": "3site",
+   "negative": 24
+  },
+  {
+   "W": "19/10",
+   "example": {
+    "u_K*x_C*x_P:Cppp": "-1/10",
+    "u_K*x_Cppp*x_P:Cp": "-1/10",
+    "u_K*x_K:C*x_P:Cppp": "-1/10"
+   },
+   "module": "3site",
+   "negative": 20
+  },
+  {
+   "W": "9/10",
+   "example": {
+    "u_K*x_C*x_P:Cpp": "-1/10",
+    "u_K*x_Cpp*x_P:Cp": "-1/10",
+    "u_K*x_K:C*x_P:Cpp": "-1/10"
+   },
+   "module": "2site",
+   "negative": 18
+  },
+  {
+   "W": "9/10",
+   "example": {
+    "u_Ka*u_Kb*x_C*x_P:Cpp": "-1/10",
+    "u_Ka*u_Kb*x_Cpp*x_P:Cp": "-1/10",
+    "u_Ka*u_Kb*x_Ka:C*x_P:Cpp": "-1/10"
+   },
+   "module": "prime",
+   "negative": 8
+  },
+  {
+   "W": "9/10",
+   "example": {
+    "u_Ka*u_Kb*x_C*x_P:Cpp": "-1/10",
+    "u_Ka*u_Kb*x_Cpp*x_P:Cp": "-1/10",
+    "u_Ka*u_Kb*x_Ka:C*x_P:Cpp": "-1/10"
+   },
+   "module": "convdual",
+   "negative": 114
+  }
+ ],
+ "failed_modules": [],
+ "not_reduced": [
+  "steps with more than one phosphatase route (none in Theorem 7)",
+  "modules with internal sharing (Theorem 12 assumes their certificates)",
+  "motifs of Sections 4-6 (shared enzymes along a path): not attempted in this phase"
+ ]
+}

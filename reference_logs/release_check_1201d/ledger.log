@@ -1,0 +1,7 @@
+OBLIGATIONS.tsv: 162 rows, 116 needed proof obligations (3 cross-checks not counted); independent evidence: verifier run of 2026-12-01T22:54:44
+  INDEPENDENT_VERIFIED   8
+  RERUN_VERIFIED         10
+  RERUN_OUTPUT_ONLY      87
+  ORIGINAL_LOG_ONLY      11
+  NO_ACCEPTED_LOG        0
+EVIDENCE.tsv: 293 lines, 17 rejected logs. Overall: NOT ALL INDEPENDENTLY VERIFIED

@@ -1,0 +1,163 @@
+obligation	kind	role	statement	needs	status
+B_vletters	build	build	build: level letters	-	RERUN_VERIFIED (not a proof obligation)
+B_tgens	build	build	build: generator letters (Lemma S55) [draft 70]	B_vletters	RERUN_VERIFIED (not a proof obligation)
+B_tails	build	build	build: canonical tails (Prop S67, Thm S73, S74) [draft 81; 88, 89]	-	RERUN_VERIFIED (not a proof obligation)
+B_lastcone	build	build	build: last-cone generators	-	RERUN_VERIFIED (not a proof obligation)
+B_alltails	build	build	build: level-1 tails (Thm S76) [draft 91]	B_lastcone,B_tgens	RERUN_VERIFIED (not a proof obligation)
+B_alltails2	build	build	build: level-2 tails (Thm S88) [draft 103]	B_alltails	RERUN_VERIFIED (not a proof obligation)
+B_rise2sym	build	build	build: rise at L-2 (Prop S91) [draft 106]	B_alltails2	RERUN_VERIFIED (not a proof obligation)
+B_uhull2	build	build	build: U hull (Prop S92) [draft 109]	B_rise2sym	RERUN_VERIFIED (not a proof obligation)
+B_rise2num	build	build	build: the 48 coupled tails of Prop S91 (numerical selection; every other tail is certified exactly) [draft 106]	B_rise2sym	RERUN_VERIFIED (not a proof obligation)
+B_tailV	build	build	build: canonical tail V (Prop S90) [draft 105]	B_vletters	RERUN_VERIFIED (not a proof obligation)
+B_tailII	build	build	build: canonical tail II at level 1 (Prop S67) [draft 81]	B_vletters	RERUN_VERIFIED (not a proof obligation)
+B_tailIIp	build	build	build: second essential tail (Prop S77) [draft 92]	B_tails	RERUN_VERIFIED (not a proof obligation)
+T4_kernel	numerical	numerical	Thm 5 (kernel, sign rule and loading <= 1/(n-1) on random states, n = 4-6; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+T4_rates	numerical	numerical	Thm 5 (per-rate threshold on random rate sets; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+T4_unsafe	numerical	numerical	Thm 5, unsafe side (the states of the moment-determinant proof against the true Jacobian, n = 2..6; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+T5_mod	proof	needed	Thm 7, Lemma 10 (module certificates: single, dual and 3-site cycles, standalone and clamped; exact)	-	INDEPENDENT_VERIFIED
+T5_conv	proof	needed	Thm 7, Lemma 9 (two-kinase and convergence modules, all input modes; exact)	-	INDEPENDENT_VERIFIED
+T5_num	numerical	numerical	Thm 7, Lemmas 8-10 (identities and cascades of 30 and 43 species at 40 digits; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+L6_7	numerical	numerical	Lemmas 8 and 9 (the elimination identity on random matrices, k = 1, 2, 3 inputs; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+L6_split	proof	needed	Lemma 8 (P0 and P1 are the x_y-free part and the x_y part of the upstream polynomial; exact, random points)	-	RERUN_OUTPUT_ONLY
+DRV_neg	test	test	Driver negative tests (merge refuses empty, short and foreign records; a cascade stops at a failing step; resume skips only clean chunks)	-	RERUN_VERIFIED (not a proof obligation)
+P9	proof	needed	Prop 11 (parallel and sibling sharing of single-site cycles; exact certificates)	-	RERUN_OUTPUT_ONLY
+P9_scope	proof	needed	Prop 11 (scope: a 3-site and a single cycle sharing P, wrong sign at loading <= 1; exact)	-	RERUN_OUTPUT_ONLY
+P13_faces	proof	needed	Prop 15, Thms 13, 14 (exact leading faces along the families: unsafe sides of four thresholds)	-	RERUN_OUTPUT_ONLY
+P15_W7	proof	needed	Prop 16 (3-site -> single: the 14 patterns not fully reversed at W = 7, the two fully reversed at W = 3 + sqrt 19 in Z[sqrt 19]; exact)	-	ORIGINAL_LOG_ONLY
+T18_univ	proof	needed	Thm 18 (the 120 universal formulas of 846 type patterns)	-	INDEPENDENT_VERIFIED
+T18_hull	proof	needed	Thm 18 (hull lemma: 179 vertex values, all >= 0 at W*)	T18_univ	INDEPENDENT_VERIFIED
+T18_tables	proof	needed	Thm 18 (tables of the formulas and the vertex values)	T18_univ	INDEPENDENT_VERIFIED
+T18_unsafe	proof	needed	Thm 18 (unsafe side: Newton-polytope vertices at the two mechanisms)	T18_univ	INDEPENDENT_VERIFIED
+T18_cfg	proof	cross-check of T18_hull	Thm 18 (configuration route: 385 configurations)	T18_univ	RERUN_OUTPUT_ONLY
+T18_scan	proof	cross-check of T18_hull	Thm 18 (direct vertex scan of all 96 sizes with n_up <= 12, n_down <= 8)	T18_cfg	RERUN_OUTPUT_ONLY
+T18_route	proof	cross-check of T18_hull	Thm 18 (configuration route: 29,275,536 cases, 217 polynomials, 434 LP certificates re-verified in exact rationals)	T18_cfg	RERUN_OUTPUT_ONLY
+T18_states	numerical	numerical	Thm 18 (true Jacobians at 150 digits between 1/W_rr and 1/a; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+L64	numerical	numerical	Lemma S43 (dominant tier, T = 4-7, and the threshold band; numerical check)	-	RERUN_VERIFIED (not a proof obligation)
+C65	numerical	numerical	Cor S44 (entered part, T = 4-7 and 9; numerical check)	-	RERUN_VERIFIED (not a proof obligation)
+L66	numerical	numerical	Lemma S45 (sub-path monotonicity: 41,107 pairs to T = 24, numerical; forms symbolic for T <= 12)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+S5_switch	proof	needed	Section 7 (the bistable MAPK switch: eigenvalues, loadings, the two stable states; rebuilds the data file)	-	RERUN_VERIFIED
+S5_cert	proof	needed	Section 7 (exact rational certificate of the three states for the rate constants of the family member, counterexample_mapk_sharedP.json: Krawczyk boxes, Lyapunov inertia 0/1/0, saddle loadings < 1)	-	INDEPENDENT_VERIFIED
+S5_thermo	proof	needed	Section 7 (the example of Table 4: all five cycle affinities exactly equal; exact rational certificate of its three states)	-	INDEPENDENT_VERIFIED
+S5_table	numerical	numerical	Section 7 (Table 4: ERKpp fraction, loading of P and leading eigenvalue of the three states; floating point)	-	RERUN_VERIFIED (not a proof obligation)
+S5_sens	numerical	numerical	Section 7 (numerical sensitivity of the switch to the rate constants, 200 samples per level; not a proof)	-	RERUN_VERIFIED (not a proof obligation)
+S5_sens_thermo	numerical	numerical	Section 7 (numerical sensitivity of the thermodynamically consistent switch with every cycle affinity kept, 200 samples per level; not a proof; also reports the factors of the corrected rate constants)	-	RERUN_VERIFIED (not a proof obligation)
+S5_sens_box	numerical	numerical	Section 7 (numerical sensitivity with every cycle affinity kept and every rate constant within d of its value, 200 samples per level; not a proof)	-	RERUN_VERIFIED (not a proof obligation)
+C174_unsafe	proof	needed	Cor 26 (unsafe side: exact leading coefficient (W - 7)/2 in the 21-species cascade)	-	RERUN_OUTPUT_ONLY
+C174_clamped	proof	needed	Cor 26 (safe side: shared-phosphatase dual -> dual module with its input clamped at W = 7, 16 patterns; exact)	-	ORIGINAL_LOG_ONLY
+FIG	numerical	numerical	Figures 3, 4 and 6 (drawn from the exact formulas and from the data file of Section 7 with equal cycle affinities)	-	RERUN_VERIFIED (not a proof obligation)
+L77	proof	needed	Lemma S55 (cone generators: 46 + 446 + 194 letters with exact nonnegative representations) [draft 70]	B_tgens	RERUN_OUTPUT_ONLY
+L78	proof	needed	Lemma S56 (levels; sign statements on all 1,078 vertex letters) [draft 71]	B_vletters	RERUN_OUTPUT_ONLY
+L79	proof	needed	Lemma S57 (the 727 final columns) [draft 72]	B_vletters	RERUN_OUTPUT_ONLY
+L79_open	numerical	numerical	remark after Lemma S57 (open-start thresholds: length 2 at 11 size pairs, length 3 at six sizes; numerical check) [draft 72]	B_vletters	RERUN_OUTPUT_ONLY (not a proof obligation)
+P80_mono	proof	needed	remark after Prop S58 (sub-path monotonicity symbolically for T = 4..9) [draft 73]	-	RERUN_OUTPUT_ONLY
+P81	proof	needed	Prop S59 (the identities (A)-(E) for T = 4..11) [draft 107]	-	RERUN_OUTPUT_ONLY
+L83	proof	needed	Lemma S61 (the 28 single-variable middle letters at level 1) [draft 74]	B_vletters	RERUN_OUTPUT_ONLY
+L84	proof	needed	Lemma S62 (the 28 single-variable middle letters at level 2) [draft 75]	B_vletters	RERUN_OUTPUT_ONLY
+L86	numerical	numerical	Lemma S64 check (the support recursion against all 28 maps, 360,634 steps; numerical) [draft 77]	B_vletters	RERUN_OUTPUT_ONLY (not a proof obligation)
+L88	proof	needed	Lemma S66 (the two last-cone columns closed by hand) [draft 79]	B_lastcone	RERUN_OUTPUT_ONLY
+L90	numerical	numerical	Lemma S68 (the identity with Q_t symbolically for T = 4..10, and 8,400 numerical threshold comparisons) [draft 82]	-	RERUN_VERIFIED (not a proof obligation)
+L91	numerical	numerical	Lemma S69 checks (11,945 pairs; entering letters at 2,550 pairs; numerical) [draft 84]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+T93	proof	needed	Thm S71 checks (3,000 sizes; 20,000 carrier words; the identity for Q_0 symbolically) [draft 86]	-	RERUN_OUTPUT_ONLY
+L94	proof	needed	Lemma S72 (mirror symmetry of the single-variable letters) [draft 87]	B_vletters	RERUN_OUTPUT_ONLY
+T95	proof	needed	Thms S73 and S76 (the identities with Q_(L-1), Q_L, Q_(L+1), symbolically for T = 4..9) [draft 88; 91]	-	RERUN_OUTPUT_ONLY
+P113_num	numerical	numerical	Prop S91 (ingredients: tails at 8 sizes, region facts at 60 sizes, K box at 50 sizes; numerical) [draft 106]	B_rise2sym	RERUN_OUTPUT_ONLY (not a proof obligation)
+L115	proof	needed	Lemma S93 (level-2 single-variable letters as projected level-1 maps; symbolic) [draft 110]	B_vletters	RERUN_OUTPUT_ONLY
+L117	proof	needed	Lemma S95 (bounces factor out; symbolic) [draft 153]	B_vletters	RERUN_OUTPUT_ONLY
+P118	proof	needed	Prop S96 ((F_L) for every T; symbolic) [draft 154]	B_vletters	RERUN_OUTPUT_ONLY
+P119	proof	needed	Prop S97 ((F_R) for every T; symbolic) [draft 155]	B_vletters	RERUN_OUTPUT_ONLY
+L122	numerical	numerical	Lemma S100 checks (20,000 segments, 99,979 steps; numerical) [draft 113]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+C127	numerical	numerical	Cor S105 checks (217,750 values; 8,302 cases; numerical) [draft 120]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+P159_num	numerical	numerical	Prop S137 survey (the 12 pairs that need the dead support; numerical) [draft 159]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+L160	proof	needed	Lemma S138(a) (start ratios exact; letters 42-45 with one ratio per lead row) and Prop S139 for letters 42-45 (Steps 1-3 with one ratio per row) [draft 160; 161]	B_vletters	RERUN_VERIFIED
+P161	proof	needed	Prop S139 Step 2 (dead pairs symbolically for T <= 8) and checks (5,488 cases; class minimum at 40 sizes) [draft 161]	-	RERUN_OUTPUT_ONLY
+P162	proof	needed	Prop S140 (open start with a three-variable first letter; symbolic) [draft 157]	B_vletters	RERUN_OUTPUT_ONLY
+P164	numerical	numerical	Prop S142 checks (inclusions at 96 points; class minimum at 40 sizes; decoupled margin at 86 sizes; numerical) [draft 163]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+L165_oct	numerical	numerical	Lemma S143 remark (open prefixes inside the octagon; numerical) [draft 164]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+P166_num	numerical	numerical	Prop S144 checks (sharpness on a grid; 423,549 random cases; numerical) [draft 165]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+P170	proof	needed	Prop S148, the case T = 3 (exact, python-flint) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
+P103_sym	proof	needed	Prop S81 (U hull certificates, pass 1) [draft 96]	B_alltails	RERUN_OUTPUT_ONLY
+P103_sym2	proof	needed	Prop S81 (U hull certificates, pass 2) [draft 96]	P103_sym	RERUN_OUTPUT_ONLY
+P103_verify	proof	needed	Prop S81, Thm S88 (independent re-check of the 1,310 certificates) [draft 96; 103]	P103_sym2	RERUN_OUTPUT_ONLY
+P103_uvert2	numerical	numerical	Prop S81 (identities and bounds, 3,000 sizes; numerical check) [draft 96]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+P105	proof	needed	Prop S83, Thm S88 (1,178 K/P parts) [draft 98; 103]	B_alltails	RERUN_OUTPUT_ONLY
+T106	proof	needed	Thm S84 (first-family tails: 204 direct, 16 by a generator, 20 open) [draft 99]	B_alltails,B_tails,B_tailIIp	RERUN_OUTPUT_ONLY
+T107	proof	needed	Thm S85 (18 of the 20 open tails) [draft 100]	T106	RERUN_OUTPUT_ONLY
+P108	proof	needed	Prop S86 (second essential tail, 23 conditions) [draft 101]	B_tailIIp	RERUN_OUTPUT_ONLY
+P109	proof	needed	Prop S87 (the last pair of tails) [draft 102]	B_alltails	RERUN_OUTPUT_ONLY
+L111	numerical	numerical	Lemma S89 (three vertex formulas, 300 sizes; numerical check) [draft 104]	B_rise2sym	RERUN_OUTPUT_ONLY (not a proof obligation)
+P112_sym	proof	needed	Prop S90 (identity, T = 4, 6, 8, 10) [draft 105]	B_tailV	RERUN_OUTPUT_ONLY
+P112_num	numerical	numerical	Prop S90 (300 sizes; numerical check) [draft 105]	B_tailV	RERUN_OUTPUT_ONLY (not a proof obligation)
+P113_kp	proof	needed	Prop S91 (24 K/P rows) [draft 106]	B_rise2sym	RERUN_OUTPUT_ONLY
+P113_vert	proof	needed	Prop S91 (diagnostic, not used in the proof: the vertex test applied to the hull taken with the 48 coupled parts included; its four vertices 13284, 14163, 19098 and 19944 come from coupled parts and are left open here, as expected; the 44 vertices of the proof are row P113_cert) [draft 106]	B_rise2sym	RERUN_OUTPUT_ONLY
+P113_cert	proof	needed	Prop S91 (the 44 hull vertices without the coupled parts, each proved for both parities; 3,789 U parts in cones of proved ones) [draft 106]	B_rise2num	RERUN_OUTPUT_ONLY
+P113_open	proof	needed	Prop S91 (the last 125 U parts) [draft 106]	P113_cert	RERUN_OUTPUT_ONLY
+P113_bad	proof	needed	Prop S91 (48 coupled tails, entering words) [draft 106]	B_rise2num	RERUN_OUTPUT_ONLY
+P114_cone	proof	needed	Prop S92 (42 cone certificates) [draft 109]	P113_cert	RERUN_OUTPUT_ONLY
+P114_sym	proof	needed	Prop S92 Step 3 (identities and signs) [draft 109]	B_uhull2	RERUN_OUTPUT_ONLY
+P159	proof	needed	Prop S137 (closed words that do not rise) [draft 159]	B_tgens	RERUN_OUTPUT_ONLY
+P161_13	proof	needed	Prop S139 Steps 1 and 3 (rise at tier 0) [draft 161]	B_tgens	RERUN_VERIFIED
+P161_2	proof	needed	Prop S139 Step 2 (dead words, X stops) [draft 161]	B_tgens	RERUN_VERIFIED
+P161_2x	proof	needed	Prop S139 Step 2 (dead words, C1/FC stops) [draft 161]	B_tgens	RERUN_VERIFIED
+L163a	proof	needed	Lemma S141(a) [draft 162]	B_tgens	RERUN_OUTPUT_ONLY
+L163b	proof	needed	Lemma S141(b) [draft 162]	B_tgens	RERUN_OUTPUT_ONLY
+L165	proof	needed	Lemmas S143, S146(b) (hand steps) [draft 164, 167]	-	RERUN_OUTPUT_ONLY
+P166	proof	needed	Prop S144 (final step of the rise, 150 cases) [draft 165]	B_tgens	RERUN_OUTPUT_ONLY
+P167	proof	needed	Prop S145 (dead post-rise rows, 144 cases) [draft 166]	B_tgens	RERUN_OUTPUT_ONLY
+L168_0	proof	needed	Lemma S146 (base case) [draft 167]	B_tgens	RERUN_OUTPUT_ONLY
+L168_a	proof	needed	Lemma S146(a) (support recursion) [draft 167]	B_tgens	RERUN_OUTPUT_ONLY
+P169a_0	proof	needed	Prop S147(a), even parity (288 cases) [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
+P169a_1	proof	needed	Prop S147(a), odd parity (288 cases) [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
+P169b_0	proof	needed	Prop S147(b), even parity [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
+P169b_1	proof	needed	Prop S147(b), odd parity [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
+P170b	proof	needed	Prop S148(b) (open T = 2) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
+P170a	proof	needed	Prop S148(a) (open T = 3, rise at j = 1) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
+P172_1	proof	needed	Prop S150 (one-tier open last letters) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
+P172_c2	proof	needed	Prop S150 (closed T = 2) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
+P172_o2	proof	needed	Prop S150 (open T = 2) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
+P172_c3	proof	needed	Prop S150 (closed T = 3) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
+P172_o3	proof	needed	Prop S150 (open T = 3) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
+T173	proof	needed	Thm S151 [main text: Theorem 25] (3 -> 2 tier monotonicity; closed one-tier problems) [draft 172]	-	RERUN_OUTPUT_ONLY
+T96	proof	needed	Thm S74(a) (steps of the every-odd-T proof, T = 5..13) [draft 89]	-	RERUN_OUTPUT_ONLY
+T98	proof	needed	Thm S76, tau = 1 (P_1 = Q_{L+1}, T = 4..12) [draft 91]	-	RERUN_OUTPUT_ONLY
+C157_b4	proof	needed	Cor S129, Prop S131: kind (b), j <= L-4 (four parities) [draft 144; 146]	-	RERUN_VERIFIED
+C157_btop	proof	needed	Prop S131: kind (b), j = L-3 (6 configurations) [draft 146]	-	RERUN_OUTPUT_ONLY
+C157_cb3	proof	needed	Prop S131: kind (c), largest suffix size >= 3 (18 configurations) [draft 146]	-	RERUN_OUTPUT_ONLY
+C157_cb12	proof	needed	Prop S131: kind (c), largest suffix size 1 or 2 (266 runs) [draft 146]	-	RERUN_OUTPUT_ONLY
+C157_cpre	proof	needed	Prop S131: kind (c), b = 1, j >= 2, the five configurations split by the largest prefix size (70 runs) [draft 146]	-	RERUN_VERIFIED
+C157_e	proof	needed	Prop S132: kind (e) (18 configurations) [draft 147]	-	RERUN_OUTPUT_ONLY
+C157_d2	proof	needed	Prop S134: kind (d), exit letters (24 configurations) [draft 149]	-	ORIGINAL_LOG_ONLY
+C157_d1	proof	needed	Prop S134: kind (d), non-exit letters (604 runs; the 85 that do not pass are base configurations covered by split lines, see the coverage row) [draft 149]	-	RERUN_OUTPUT_ONLY
+C157_d1bnb	proof	needed	Prop S134: kind (d), branch-and-bound splits (bnb/psu_3, psu_4) [draft 149]	-	RERUN_VERIFIED
+C157_cover	proof	needed	Prop S134: coverage of the kind (d) splits (73 bases, 142,536 words) and base enumeration [draft 149]	C157_d1,C157_d1bnb	RERUN_OUTPUT_ONLY
+C157_charts	proof	needed	Lemma S130, Prop S131: chart identities of ksp_transG.py [draft 145; 146]	-	RERUN_OUTPUT_ONLY
+C157_audit	numerical	numerical	Cor S135: independent numerical audit with exact transport intervals (150 random sizes) [draft 150]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+L123	proof	needed	Lemma S101 (51 scalar conditions) [draft 115]	-	RERUN_OUTPUT_ONLY
+L125	proof	needed	Lemma S103 (closed-form boxes) [draft 117]	-	RERUN_OUTPUT_ONLY
+L147	proof	needed	Lemma S125 (sided boxes) [draft 140]	-	RERUN_OUTPUT_ONLY
+L149	proof	needed	Lemma S127 (transport invariant, 96 cases; start for j even, 48 + 44 cases) [draft 142]	-	RERUN_OUTPUT_ONLY
+L150	proof	needed	Lemma S128 (defect shrink, 88 cases) [draft 143]	-	RERUN_OUTPUT_ONLY
+L152	proof	needed	Lemma S130 (C0 non-carriers with n = 1) [draft 145]	-	RERUN_OUTPUT_ONLY
+P156x	proof	needed	Prop S134 (the extra 1 on the side that carries DX) [draft 149]	-	RERUN_OUTPUT_ONLY
+P131	proof	needed	Prop S109 ((C2), (C3) for the core tails of kinds a-c; three domains) [draft 124]	-	RERUN_VERIFIED
+P135	proof	needed	Prop S113 ((C1), lacking-row core tails, two suffix tiers) [draft 128]	-	RERUN_OUTPUT_ONLY
+P136_dom	proof	needed	Prop S114 (exact domain identities, 3,000 sizes) [draft 129]	-	RERUN_OUTPUT_ONLY
+P136	proof	needed	Prop S114 ((C1), lacking-row core tails, >= 3 suffix tiers) [draft 129]	-	RERUN_OUTPUT_ONLY
+P143	proof	needed	Prop S121 ((C2), (C3) for the four-letter kind (d) on tier j+1) [draft 136]	-	ORIGINAL_LOG_ONLY
+P144_dom	proof	needed	Props S122-S124 (exact domains Bj1x, BL1x; 600 sizes) [draft 137-139]	-	RERUN_OUTPUT_ONLY
+P144	proof	needed	Prop S122 ((C1) for the four-letter kind (d) on tier j+1) [draft 137]	-	ORIGINAL_LOG_ONLY
+P145_par	proof	needed	Prop S123 (parametrization, 8,000 similarities) [draft 138]	-	RERUN_OUTPUT_ONLY
+P145_c2	proof	needed	Prop S123 ((C2), top-tier kind (d)) [draft 138]	-	ORIGINAL_LOG_ONLY
+P145	proof	needed	Prop S123 ((C1), top-tier kind (d), lower word >= 3 tiers) [draft 138]	-	ORIGINAL_LOG_ONLY
+P146a_par	proof	needed	Prop S124(a) (parametrization, 8,000 similarities) [draft 139]	-	RERUN_OUTPUT_ONLY
+P146a	proof	needed	Prop S124(a) ((C1), top family with a two-tier lower word) [draft 139]	-	ORIGINAL_LOG_ONLY
+P146b_c2	proof	needed	Prop S124(b) ((C2) with a one-tier word, both families) [draft 139]	-	ORIGINAL_LOG_ONLY
+P146b_top	proof	needed	Prop S124(b) ((C1), top family, j = L-3) [draft 139]	-	ORIGINAL_LOG_ONLY
+P146b_j1	proof	needed	Prop S124(b) ((C1), tier-(j+1) family, j = L-3; 2 x 8 chunks) [draft 139]	-	ORIGINAL_LOG_ONLY
+P132	proof	needed	Prop S110 (hypotheses of Lemma S107 for the core tails) [draft 125; 122]	-	RERUN_VERIFIED
+P133	proof	needed	Prop S111 (alive words of the core tails with a K or P row) [draft 126]	-	RERUN_OUTPUT_ONLY
+L137	proof	needed	Lemma S115 (axis supports against the full recursions at 300 random sizes; exact integers) [draft 130]	-	RERUN_OUTPUT_ONLY
+P138	proof	needed	Prop S116 ((C1) for the coupled core tails; 24 exceptions) [draft 131]	-	RERUN_OUTPUT_ONLY
+P140	proof	needed	Prop S118 ((D) for the 24 U parts, j or T odd) [draft 133]	P138	RERUN_OUTPUT_ONLY
+P141	proof	needed	Prop S119 ((D) for the 24 U parts, j and T even) [draft 134]	P138	RERUN_OUTPUT_ONLY
+L142	proof	needed	Lemma S120 (exact-integer check of every step; 160,000 prefixes) [draft 135]	-	RERUN_OUTPUT_ONLY
+Thm7_composition	analytic	proved in the paper (not counted)	Thm 7: Lemmas 8-10, the invariant (I) and the forest induction (proved in Section 3)	-	ANALYTIC_PROOF + INDEPENDENT_STRUCTURAL_CHECK

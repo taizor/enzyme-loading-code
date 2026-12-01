@@ -1,0 +1,3661 @@
+{
+ "1site/K": {
+  "W": 1,
+  "negative_at_W_times_9_10": 0,
+  "zero_at_vertex": {}
+ },
+ "1site/none": {
+  "W": 1,
+  "negative_at_W_times_9_10": 0,
+  "zero_at_vertex": {}
+ },
+ "2site/K": {
+  "W": 1,
+  "negative_at_W_times_9_10": 4,
+  "zero_at_vertex": {
+   "x_C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 8
+   },
+   "x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "x_K:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_K:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   }
+  }
+ },
+ "2site/none": {
+  "W": 1,
+  "negative_at_W_times_9_10": 18,
+  "zero_at_vertex": {
+   "u_K*x_C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_K*x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_K*x_K:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_K*x_K:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_P*x_C*x_K:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_P*x_Cpp*x_K:C": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_P*x_K:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_P*x_K:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_C*x_K:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_C*x_K:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Cp*x_K:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Cp*x_K:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Cpp*x_K:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Cpp*x_K:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_K:C*x_P:Cpp^2": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_K:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_K:Cp*x_P:Cp^2": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_K:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   }
+  }
+ },
+ "3site/K": {
+  "W": 2,
+  "negative_at_W_times_9_10": 4,
+  "zero_at_vertex": {
+   "x_C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 32
+   },
+   "x_Cppp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 32
+   },
+   "x_K:C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_K:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   }
+  }
+ },
+ "3site/none": {
+  "W": 2,
+  "negative_at_W_times_9_10": 20,
+  "zero_at_vertex": {
+   "u_K*x_C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 32
+   },
+   "u_K*x_Cppp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 32
+   },
+   "u_K*x_K:C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_K*x_K:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_P*x_C*x_K:Cpp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 32
+   },
+   "u_P*x_Cppp*x_K:C": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 32
+   },
+   "u_P*x_K:C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_P*x_K:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_C*x_K:C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_C*x_K:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cp*x_K:C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cp*x_K:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cpp*x_K:C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cpp*x_K:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cppp*x_K:C*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cppp*x_K:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_K:C*x_P:Cppp^2": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_K:C^2*x_P:Cppp": {
+    "example": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_K:Cpp*x_P:Cp^2": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_K:Cpp^2*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   }
+  }
+ },
+ "conv1/Ka": {
+  "W": 1,
+  "negative_at_W_times_9_10": 0,
+  "zero_at_vertex": {}
+ },
+ "conv1/KaKb": {
+  "W": 1,
+  "negative_at_W_times_9_10": 0,
+  "zero_at_vertex": {}
+ },
+ "conv1/Kb": {
+  "W": 1,
+  "negative_at_W_times_9_10": 0,
+  "zero_at_vertex": {}
+ },
+ "conv1/none": {
+  "W": 1,
+  "negative_at_W_times_9_10": 0,
+  "zero_at_vertex": {}
+ },
+ "convdual/Ka": {
+  "W": 1,
+  "negative_at_W_times_9_10": 30,
+  "zero_at_vertex": {
+   "u_Kb*x_C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Kb*x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Kb*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_C*x_Kb:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_P*x_Cpp*x_Kb:C": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_P*x_Ka:C*x_Kb:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Kb:C*x_Ka:Cp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Kb:C*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 96
+   },
+   "x_Cp*x_Kb:C*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cpp*x_Kb:C*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 96
+   },
+   "x_Cpp*x_Kb:C*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_Cpp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_P:Cpp^2": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Kb:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Kb:Cp*x_P:Cp^2": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Kb:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   }
+  }
+ },
+ "convdual/KaKb": {
+  "W": 1,
+  "negative_at_W_times_9_10": 6,
+  "zero_at_vertex": {
+   "x_C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 128
+   },
+   "x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   }
+  }
+ },
+ "convdual/Kb": {
+  "W": 1,
+  "negative_at_W_times_9_10": 30,
+  "zero_at_vertex": {
+   "u_Ka*x_C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Ka*x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Ka*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_C*x_Ka:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_P*x_Cpp*x_Ka:C": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_P*x_Ka:C*x_Kb:Cp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Kb:C*x_Ka:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_C*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 96
+   },
+   "x_Cp*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cp*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Cpp*x_Ka:C*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 96
+   },
+   "x_Cpp*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_Cpp*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_P:Cpp^2": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Ka:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:Cp*x_P:Cp^2": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Ka:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   }
+  }
+ },
+ "convdual/none": {
+  "W": 1,
+  "negative_at_W_times_9_10": 114,
+  "zero_at_vertex": {
+   "u_Ka*u_Kb*x_C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Ka*u_Kb*x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Ka*u_Kb*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*u_Kb*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*u_Kb*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*u_Kb*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*u_P*x_C*x_Kb:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Ka*u_P*x_Cpp*x_Kb:C": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Ka*u_P*x_Ka:C*x_Kb:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*u_P*x_Kb:C*x_Ka:Cp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*u_P*x_Kb:C*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*u_P*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*x_C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Ka*x_C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Ka*x_C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 96
+   },
+   "u_Ka*x_Cp*x_Kb:C*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_Ka*x_Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_Ka*x_Cpp*x_Kb:C*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 96
+   },
+   "u_Ka*x_Cpp*x_Kb:C*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Ka*x_Cpp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Ka*x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Ka*x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Ka*x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Ka*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Ka*x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Ka*x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Ka*x_Kb:C*x_P:Cpp^2": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*x_Kb:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*x_Kb:Cp*x_P:Cp^2": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Ka*x_Kb:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*u_P*x_C*x_Ka:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Kb*u_P*x_Cpp*x_Ka:C": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 128
+   },
+   "u_Kb*u_P*x_Ka:C*x_Kb:Cp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*u_P*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*u_P*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*u_P*x_Kb:C*x_Ka:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_C*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Kb*x_C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Kb*x_C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 96
+   },
+   "u_Kb*x_Cp*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_Kb*x_Cp*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_Kb*x_Cpp*x_Ka:C*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 96
+   },
+   "u_Kb*x_Cpp*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Kb*x_Cpp*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_Kb*x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Kb*x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Kb*x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Kb*x_Ka:C*x_P:Cpp^2": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_Ka:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Kb*x_Ka:Cp*x_P:Cp^2": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_Ka:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_Kb*x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_Kb*x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_P*x_C*x_Ka:C*x_Kb:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_P*x_C*x_Ka:Cp*x_Kb:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 96
+   },
+   "u_P*x_C*x_Kb:C*x_Ka:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_P*x_Cp*x_Ka:C*x_Kb:Cp": {
+    "example": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_P*x_Cp*x_Kb:C*x_Ka:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "u_P*x_Cpp*x_Ka:C*x_Kb:C": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 96
+   },
+   "u_P*x_Cpp*x_Ka:C*x_Kb:Cp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_P*x_Cpp*x_Kb:C*x_Ka:Cp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 80
+   },
+   "u_P*x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_P*x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_P*x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_P*x_Ka:C*x_Kb:Cp^2": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Ka:C^2*x_Kb:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_P*x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_P*x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "u_P*x_Kb:C*x_Ka:Cp^2": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "u_P*x_Kb:C^2*x_Ka:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 64
+   },
+   "x_C*x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_C*x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_C*x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_C*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_C*x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_C*x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cp*x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cp*x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cp*x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cp*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cp*x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cp*x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cpp*x_Ka:C*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cpp*x_Ka:C*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cpp*x_Ka:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cpp*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cpp*x_Kb:C*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Cpp*x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Ka:C*x_Kb:C*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Ka:C*x_Kb:C*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Ka:C*x_Kb:C*x_P:Cpp^2": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp*x_P:Cp^2": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp*x_P:Cpp*x_P:Cp": {
+    "example": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Ka:C*x_Kb:Cp*x_P:Cpp^2": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp^2*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C*x_Kb:Cp^2*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C^2*x_Kb:C*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C^2*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:C^2*x_Kb:Cp*x_P:Cpp": {
+    "example": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:Cp*x_Kb:Cp*x_P:Cp^2": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:Cp*x_Kb:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Ka:Cp^2*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_Ka:Cp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Kb:C*x_Ka:Cp*x_P:Cp^2": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_Ka:Cp*x_P:Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 16
+   },
+   "x_Kb:C*x_Ka:Cp*x_P:Cpp^2": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_Ka:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C*x_Ka:Cp^2*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C^2*x_Ka:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 48
+   },
+   "x_Kb:C^2*x_Ka:Cp*x_P:Cpp": {
+    "example": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 48
+   }
+  }
+ },
+ "prime/Ka": {
+  "W": 1,
+  "negative_at_W_times_9_10": 6,
+  "zero_at_vertex": {
+   "u_Kb*x_C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_Kb*x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_Kb*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_Kb*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Cpp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Kb:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   }
+  }
+ },
+ "prime/KaKb": {
+  "W": 1,
+  "negative_at_W_times_9_10": 4,
+  "zero_at_vertex": {
+   "x_C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 8
+   },
+   "x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   }
+  }
+ },
+ "prime/Kb": {
+  "W": 1,
+  "negative_at_W_times_9_10": 6,
+  "zero_at_vertex": {
+   "u_Ka*x_C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_Ka*x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_Ka*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_Ka*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_C*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "x_Ka:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   }
+  }
+ },
+ "prime/none": {
+  "W": 1,
+  "negative_at_W_times_9_10": 8,
+  "zero_at_vertex": {
+   "u_Ka*u_Kb*x_C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_Ka*u_Kb*x_Cpp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 8
+   },
+   "u_Ka*u_Kb*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_Ka*u_Kb*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_Ka*x_Cpp*x_Kb:Cp*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_Ka*x_Kb:Cp^2*x_P:Cp": {
+    "example": [
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_Kb*x_C*x_Ka:C*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   },
+   "u_Kb*x_Ka:C^2*x_P:Cpp": {
+    "example": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "vertices": 4
+   }
+  }
+ },
+ "theorem18": {
+  "by_kind": {
+   "C": 3,
+   "S": 5,
+   "T": 171
+  },
+  "divisible_by_c_rr": [
+   "T18-V064"
+  ],
+  "source": "research/theorem18_structure.json",
+  "vertex_values": 179,
+  "zero_at_W_eq_a_for_all_sizes": [
+   "T18-V157"
+  ]
+ }
+}

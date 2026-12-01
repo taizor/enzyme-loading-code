@@ -55,6 +55,12 @@ def certificates(update=False):
     if not listed:
         sys.exit('no verifier listed: nothing would be checked')
     bad = 0; ran = 0
+    outd = os.path.join(R_, 'out')
+    os.makedirs(outd, exist_ok=True)
+    for name in sorted(os.listdir(outd)):   # no result of an earlier run may survive into this one
+        if os.path.isfile(os.path.join(outd, name)):
+            os.remove(os.path.join(outd, name))
+    record = {'started': time.strftime('%Y-%m-%dT%H:%M:%S'), 'python': sys.version.split()[0], 'verifiers': []}
     for v in man['verifiers']:
         files = ['verifiers/' + v['script']] + v['inputs']
         for f in files:
@@ -81,6 +87,9 @@ def certificates(update=False):
         last = (p.stdout.strip().splitlines() or ['(no output)'])[-1]
         ok = p.returncode == 0 and last.startswith(v['success']) and not read_code and not undeclared and not bad_write
         bad += not ok
+        outs = {os.path.relpath(f, R_): sha(f) for f in sorted(set(written)) if f.startswith(outdir) and os.path.exists(f)}
+        record['verifiers'].append({'script': v['script'], 'sha256': sha(os.path.join(vdir, v['script'])), 'kind': v['kind'],
+                                    'verdict': 'PASS' if ok else 'FAIL', 'last_line': last, 'outputs': outs})
         print(f'{v["script"]:32s} {"PASS" if ok else "FAIL"} {time.time() - t0:6.1f} s  [{v["kind"]}] {last}', flush=True)
         if read_code: print('   reads code/:', read_code[:5])
         if undeclared: print('   reads undeclared files:', undeclared[:5])
@@ -89,6 +98,8 @@ def certificates(update=False):
     if update:
         json.dump(man, open(os.path.join(R_, 'VERIFIERS.json'), 'w'), indent=1)
         print('VERIFIERS.json: hashes recorded')
+    record['complete'] = bad == 0 and ran == len(listed)
+    json.dump(record, open(os.path.join(outd, 'RUN.json'), 'w'), indent=1)   # read by review/ledger.py
     print(f'\n{ran - bad} of {ran} verifiers passed ({len(listed)} expected)')
     return bad == 0 and ran == len(listed)
 

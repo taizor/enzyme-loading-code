@@ -1,0 +1,47 @@
+{
+ "done": [
+  {
+   "rows": [
+    "T5_mod",
+    "T5_conv"
+   ],
+   "before": "exact_suite.py: up to 71 M monomials per mode, flux rays per pattern; T5_conv estimated at 600 min",
+   "after": "k x k kernel determinants (k <= 4) and a vertex check of multi-affine coefficients: all 18 modes in about 16 s of computation, 220 s with the symbolic kernel check (verify_modules.py)"
+  }
+ ],
+ "candidates": [
+  {
+   "rows": [
+    "P9"
+   ],
+   "what": "Proposition 11 (parallel and sibling sharing of single-site cycles)",
+   "idea": "a shared phosphatase across two families: one law for P, one balance per step; the kernel is still affine in each step's v (rank one per step), so the same vertex check applies",
+   "status": "not attempted"
+  },
+  {
+   "rows": [
+    "C174_clamped",
+    "P15_W7"
+   ],
+   "what": "shared phosphatase along a path at W = 7 and W = 3 + sqrt 19",
+   "idea": "kernel determinant of the shared-phosphatase network in (v, alpha); the vertex check at a fixed W; irrational W needs exact arithmetic in Z[sqrt 19]",
+   "status": "not attempted"
+  },
+  {
+   "rows": [
+    "T18_*"
+   ],
+   "what": "Theorem 18",
+   "idea": "already reduced by the paper to 4 x 4 determinants with symbolic positions (verify_theorem18.py)",
+   "status": "independent verifier exists"
+  },
+  {
+   "rows": [
+    "Section 4.11 / S3 rows (P1xx, L1xx, B_*)"
+   ],
+   "what": "the long case analyses of Online Resource 1",
+   "idea": "no reduction of this kind is known; they rest on the original programs",
+   "status": "open"
+  }
+ ]
+}

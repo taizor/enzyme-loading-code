@@ -1,5 +1,5 @@
 {
- "version": "v2.4",
+ "version": "v2.5",
  "note": "Independent verifiers: each reads only its inputs (paths relative to review/) and review/lib; none reads code/.",
  "verifiers": [
   {
@@ -20,6 +20,40 @@
     "../data/supp_S2_hull_vertex_values.csv": "62fe65005df293fd0766e2b2ca1f90b2b778322f52cfd0b7c6899574b008c1e1",
     "certificates/theorem18.json": "e1db37a4d87f8206255877778bc129ef430d6db2830c975014f59844bd80a834",
     "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_modules.py",
+   "kind": "proof",
+   "results": "Theorem 7 (module certificates): single, dual and 3-site cycles and the two-kinase modules conv1, prime, convdual in every input mode, by kernel determinants of size k <= 4",
+   "inputs": [
+    "certificates/modules.json",
+    "lib/modkernel.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_modules.py": "3d503bd7d9ab80f2e1e064a9fa346728e2b545e0780c4ebbb64c1265804bc957",
+    "certificates/modules.json": "edcc82167f2e6a610fcba2f436444d9b51c3d697692251c210516f57efcafa72",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_composition.py",
+   "kind": "proof",
+   "results": "Theorem 7 (Lemmas 8-10, induction step) as exact identities of kernel determinants of composed networks; direct certificates of five composed networks; second implementation of the module kernels",
+   "inputs": [
+    "lib/compose.py",
+    "lib/modkernel.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_composition.py": "4f9ae7e7436fcb1ffca9701df1286633e6c614d524b3c24a01fd070c329703a6",
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
    }
   },

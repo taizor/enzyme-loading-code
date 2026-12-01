@@ -1,0 +1,1330 @@
+{
+ "1site/K": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "P",
+   "C"
+  ],
+  "k": 2,
+  "kernel_rows": {
+   "C": "[0, 1]",
+   "Cp": "[-v_K:C, 1]",
+   "K:C": "[-v_K:C*(1 - alpha_K:C), 1]",
+   "P": "[1, 0]",
+   "P:Cp": "[-alpha_P:Cp*v_K:C + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 3,
+  "species": [
+   "P",
+   "C",
+   "Cp",
+   "K:C",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ]
+  ]
+ },
+ "1site/none": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "K",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_K:C, -v_K:C, 1]",
+   "K": "[1, 0, 0]",
+   "K:C": "[v_K:C*(1 - alpha_K:C) + 1, -v_K:C*(1 - alpha_K:C), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_K:C, -alpha_P:Cp*v_K:C + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 3,
+  "species": [
+   "K",
+   "P",
+   "C",
+   "Cp",
+   "K:C",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ]
+  ]
+ },
+ "2site/K": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "P",
+   "C"
+  ],
+  "k": 2,
+  "kernel_rows": {
+   "C": "[0, 1]",
+   "Cp": "[-v_K:C, 1]",
+   "Cpp": "[-v_K:C - v_K:Cp, 1]",
+   "K:C": "[-v_K:C*(1 - alpha_K:C), 1]",
+   "K:Cp": "[-alpha_K:Cp*v_K:C + (1 - alpha_K:Cp)*(-v_K:C - v_K:Cp), 1]",
+   "P": "[1, 0]",
+   "P:Cp": "[-alpha_P:Cp*v_K:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(-v_K:C - v_K:Cp) - v_K:C*(1 - alpha_P:Cpp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 6,
+  "species": [
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "K:C",
+   "K:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "2site/none": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "K",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_K:C, -v_K:C, 1]",
+   "Cpp": "[v_K:C + v_K:Cp, -v_K:C - v_K:Cp, 1]",
+   "K": "[1, 0, 0]",
+   "K:C": "[v_K:C*(1 - alpha_K:C) + 1, -v_K:C*(1 - alpha_K:C), 1]",
+   "K:Cp": "[alpha_K:Cp*v_K:C + (1 - alpha_K:Cp)*(v_K:C + v_K:Cp) + 1, -alpha_K:Cp*v_K:C + (1 - alpha_K:Cp)*(-v_K:C - v_K:Cp), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_K:C, -alpha_P:Cp*v_K:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(v_K:C + v_K:Cp) + v_K:C*(1 - alpha_P:Cpp), alpha_P:Cpp*(-v_K:C - v_K:Cp) - v_K:C*(1 - alpha_P:Cpp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 6,
+  "species": [
+   "K",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "K:C",
+   "K:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "3site/K": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "P",
+   "C"
+  ],
+  "k": 2,
+  "kernel_rows": {
+   "C": "[0, 1]",
+   "Cp": "[-v_K:C, 1]",
+   "Cpp": "[-v_K:C - v_K:Cp, 1]",
+   "Cppp": "[-v_K:C - v_K:Cp - v_K:Cpp, 1]",
+   "K:C": "[-v_K:C*(1 - alpha_K:C), 1]",
+   "K:Cp": "[-alpha_K:Cp*v_K:C + (1 - alpha_K:Cp)*(-v_K:C - v_K:Cp), 1]",
+   "K:Cpp": "[alpha_K:Cpp*(-v_K:C - v_K:Cp) + (1 - alpha_K:Cpp)*(-v_K:C - v_K:Cp - v_K:Cpp), 1]",
+   "P": "[1, 0]",
+   "P:Cp": "[-alpha_P:Cp*v_K:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(-v_K:C - v_K:Cp) - v_K:C*(1 - alpha_P:Cpp) + 1, 1]",
+   "P:Cppp": "[alpha_P:Cppp*(-v_K:C - v_K:Cp - v_K:Cpp) + (1 - alpha_P:Cppp)*(-v_K:C - v_K:Cp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 9,
+  "species": [
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Cppp",
+   "K:C",
+   "K:Cp",
+   "K:Cpp",
+   "P:Cppp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ],
+   [
+    "Cpp",
+    "Cppp"
+   ]
+  ]
+ },
+ "3site/none": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "K",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_K:C, -v_K:C, 1]",
+   "Cpp": "[v_K:C + v_K:Cp, -v_K:C - v_K:Cp, 1]",
+   "Cppp": "[v_K:C + v_K:Cp + v_K:Cpp, -v_K:C - v_K:Cp - v_K:Cpp, 1]",
+   "K": "[1, 0, 0]",
+   "K:C": "[v_K:C*(1 - alpha_K:C) + 1, -v_K:C*(1 - alpha_K:C), 1]",
+   "K:Cp": "[alpha_K:Cp*v_K:C + (1 - alpha_K:Cp)*(v_K:C + v_K:Cp) + 1, -alpha_K:Cp*v_K:C + (1 - alpha_K:Cp)*(-v_K:C - v_K:Cp), 1]",
+   "K:Cpp": "[alpha_K:Cpp*(v_K:C + v_K:Cp) + (1 - alpha_K:Cpp)*(v_K:C + v_K:Cp + v_K:Cpp) + 1, alpha_K:Cpp*(-v_K:C - v_K:Cp) + (1 - alpha_K:Cpp)*(-v_K:C - v_K:Cp - v_K:Cpp), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_K:C, -alpha_P:Cp*v_K:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(v_K:C + v_K:Cp) + v_K:C*(1 - alpha_P:Cpp), alpha_P:Cpp*(-v_K:C - v_K:Cp) - v_K:C*(1 - alpha_P:Cpp) + 1, 1]",
+   "P:Cppp": "[alpha_P:Cppp*(v_K:C + v_K:Cp + v_K:Cpp) + (1 - alpha_P:Cppp)*(v_K:C + v_K:Cp), alpha_P:Cppp*(-v_K:C - v_K:Cp - v_K:Cpp) + (1 - alpha_P:Cppp)*(-v_K:C - v_K:Cp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 9,
+  "species": [
+   "K",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Cppp",
+   "K:C",
+   "K:Cp",
+   "K:Cpp",
+   "P:Cppp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ],
+   [
+    "Cpp",
+    "Cppp"
+   ]
+  ]
+ },
+ "conv1/Ka": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Kb",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_Kb:C, -v_Ka:C - v_Kb:C, 1]",
+   "Ka:C": "[v_Kb:C*(1 - alpha_Ka:C), (1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb": "[1, 0, 0]",
+   "Kb:C": "[v_Kb:C*(1 - alpha_Kb:C) + 1, (1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Kb:C, alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 4,
+  "species": [
+   "Kb",
+   "P",
+   "C",
+   "Cp",
+   "Ka:C",
+   "Kb:C",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ]
+  ]
+ },
+ "conv1/KaKb": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "P",
+   "C"
+  ],
+  "k": 2,
+  "kernel_rows": {
+   "C": "[0, 1]",
+   "Cp": "[-v_Ka:C - v_Kb:C, 1]",
+   "Ka:C": "[(1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb:C": "[(1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "P": "[1, 0]",
+   "P:Cp": "[alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 4,
+  "species": [
+   "P",
+   "C",
+   "Cp",
+   "Ka:C",
+   "Kb:C",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ]
+  ]
+ },
+ "conv1/Kb": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Ka",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_Ka:C, -v_Ka:C - v_Kb:C, 1]",
+   "Ka": "[1, 0, 0]",
+   "Ka:C": "[v_Ka:C*(1 - alpha_Ka:C) + 1, (1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb:C": "[v_Ka:C*(1 - alpha_Kb:C), (1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Ka:C, alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 4,
+  "species": [
+   "Ka",
+   "P",
+   "C",
+   "Cp",
+   "Ka:C",
+   "Kb:C",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ]
+  ]
+ },
+ "conv1/none": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Ka",
+   "Kb",
+   "P",
+   "C"
+  ],
+  "k": 4,
+  "kernel_rows": {
+   "C": "[0, 0, 0, 1]",
+   "Cp": "[v_Ka:C, v_Kb:C, -v_Ka:C - v_Kb:C, 1]",
+   "Ka": "[1, 0, 0, 0]",
+   "Ka:C": "[v_Ka:C*(1 - alpha_Ka:C) + 1, v_Kb:C*(1 - alpha_Ka:C), (1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb": "[0, 1, 0, 0]",
+   "Kb:C": "[v_Ka:C*(1 - alpha_Kb:C), v_Kb:C*(1 - alpha_Kb:C) + 1, (1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "P": "[0, 0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Ka:C, alpha_P:Cp*v_Kb:C, alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 4,
+  "species": [
+   "Ka",
+   "Kb",
+   "P",
+   "C",
+   "Cp",
+   "Ka:C",
+   "Kb:C",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ]
+  ]
+ },
+ "convdual/Ka": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Kb",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_Kb:C, -v_Ka:C - v_Kb:C, 1]",
+   "Cpp": "[v_Kb:C + v_Kb:Cp, -v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp, 1]",
+   "Ka:C": "[v_Kb:C*(1 - alpha_Ka:C), (1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Ka:Cp": "[alpha_Ka:Cp*v_Kb:C + (1 - alpha_Ka:Cp)*(v_Kb:C + v_Kb:Cp), alpha_Ka:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Ka:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "Kb": "[1, 0, 0]",
+   "Kb:C": "[v_Kb:C*(1 - alpha_Kb:C) + 1, (1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb:Cp": "[alpha_Kb:Cp*v_Kb:C + (1 - alpha_Kb:Cp)*(v_Kb:C + v_Kb:Cp) + 1, alpha_Kb:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Kb:C, alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(v_Kb:C + v_Kb:Cp) + v_Kb:C*(1 - alpha_P:Cpp), alpha_P:Cpp*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp) + (1 - alpha_P:Cpp)*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 8,
+  "species": [
+   "Kb",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:C",
+   "Ka:Cp",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "convdual/KaKb": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "P",
+   "C"
+  ],
+  "k": 2,
+  "kernel_rows": {
+   "C": "[0, 1]",
+   "Cp": "[-v_Ka:C - v_Kb:C, 1]",
+   "Cpp": "[-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp, 1]",
+   "Ka:C": "[(1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Ka:Cp": "[alpha_Ka:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Ka:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "Kb:C": "[(1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb:Cp": "[alpha_Kb:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "P": "[1, 0]",
+   "P:Cp": "[alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp) + (1 - alpha_P:Cpp)*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 8,
+  "species": [
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:C",
+   "Ka:Cp",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "convdual/Kb": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Ka",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_Ka:C, -v_Ka:C - v_Kb:C, 1]",
+   "Cpp": "[v_Ka:C + v_Ka:Cp, -v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp, 1]",
+   "Ka": "[1, 0, 0]",
+   "Ka:C": "[v_Ka:C*(1 - alpha_Ka:C) + 1, (1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Ka:Cp": "[alpha_Ka:Cp*v_Ka:C + (1 - alpha_Ka:Cp)*(v_Ka:C + v_Ka:Cp) + 1, alpha_Ka:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Ka:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "Kb:C": "[v_Ka:C*(1 - alpha_Kb:C), (1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb:Cp": "[alpha_Kb:Cp*v_Ka:C + (1 - alpha_Kb:Cp)*(v_Ka:C + v_Ka:Cp), alpha_Kb:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Ka:C, alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(v_Ka:C + v_Ka:Cp) + v_Ka:C*(1 - alpha_P:Cpp), alpha_P:Cpp*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp) + (1 - alpha_P:Cpp)*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 8,
+  "species": [
+   "Ka",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:C",
+   "Ka:Cp",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "convdual/none": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Ka",
+   "Kb",
+   "P",
+   "C"
+  ],
+  "k": 4,
+  "kernel_rows": {
+   "C": "[0, 0, 0, 1]",
+   "Cp": "[v_Ka:C, v_Kb:C, -v_Ka:C - v_Kb:C, 1]",
+   "Cpp": "[v_Ka:C + v_Ka:Cp, v_Kb:C + v_Kb:Cp, -v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp, 1]",
+   "Ka": "[1, 0, 0, 0]",
+   "Ka:C": "[v_Ka:C*(1 - alpha_Ka:C) + 1, v_Kb:C*(1 - alpha_Ka:C), (1 - alpha_Ka:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Ka:Cp": "[alpha_Ka:Cp*v_Ka:C + (1 - alpha_Ka:Cp)*(v_Ka:C + v_Ka:Cp) + 1, alpha_Ka:Cp*v_Kb:C + (1 - alpha_Ka:Cp)*(v_Kb:C + v_Kb:Cp), alpha_Ka:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Ka:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "Kb": "[0, 1, 0, 0]",
+   "Kb:C": "[v_Ka:C*(1 - alpha_Kb:C), v_Kb:C*(1 - alpha_Kb:C) + 1, (1 - alpha_Kb:C)*(-v_Ka:C - v_Kb:C), 1]",
+   "Kb:Cp": "[alpha_Kb:Cp*v_Ka:C + (1 - alpha_Kb:Cp)*(v_Ka:C + v_Ka:Cp), alpha_Kb:Cp*v_Kb:C + (1 - alpha_Kb:Cp)*(v_Kb:C + v_Kb:Cp) + 1, alpha_Kb:Cp*(-v_Ka:C - v_Kb:C) + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp), 1]",
+   "P": "[0, 0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Ka:C, alpha_P:Cp*v_Kb:C, alpha_P:Cp*(-v_Ka:C - v_Kb:C) + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(v_Ka:C + v_Ka:Cp) + v_Ka:C*(1 - alpha_P:Cpp), alpha_P:Cpp*(v_Kb:C + v_Kb:Cp) + v_Kb:C*(1 - alpha_P:Cpp), alpha_P:Cpp*(-v_Ka:C - v_Ka:Cp - v_Kb:C - v_Kb:Cp) + (1 - alpha_P:Cpp)*(-v_Ka:C - v_Kb:C) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 8,
+  "species": [
+   "Ka",
+   "Kb",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:C",
+   "Ka:Cp",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "prime/Ka": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Kb",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[0, -v_Ka:C, 1]",
+   "Cpp": "[v_Kb:Cp, -v_Ka:C - v_Kb:Cp, 1]",
+   "Ka:C": "[0, -v_Ka:C*(1 - alpha_Ka:C), 1]",
+   "Kb": "[1, 0, 0]",
+   "Kb:Cp": "[v_Kb:Cp*(1 - alpha_Kb:Cp) + 1, -alpha_Kb:Cp*v_Ka:C + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Kb:Cp), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[0, -alpha_P:Cp*v_Ka:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*v_Kb:Cp, alpha_P:Cpp*(-v_Ka:C - v_Kb:Cp) - v_Ka:C*(1 - alpha_P:Cpp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 6,
+  "species": [
+   "Kb",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "prime/KaKb": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "P",
+   "C"
+  ],
+  "k": 2,
+  "kernel_rows": {
+   "C": "[0, 1]",
+   "Cp": "[-v_Ka:C, 1]",
+   "Cpp": "[-v_Ka:C - v_Kb:Cp, 1]",
+   "Ka:C": "[-v_Ka:C*(1 - alpha_Ka:C), 1]",
+   "Kb:Cp": "[-alpha_Kb:Cp*v_Ka:C + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Kb:Cp), 1]",
+   "P": "[1, 0]",
+   "P:Cp": "[-alpha_P:Cp*v_Ka:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*(-v_Ka:C - v_Kb:Cp) - v_Ka:C*(1 - alpha_P:Cpp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 6,
+  "species": [
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "prime/Kb": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Ka",
+   "P",
+   "C"
+  ],
+  "k": 3,
+  "kernel_rows": {
+   "C": "[0, 0, 1]",
+   "Cp": "[v_Ka:C, -v_Ka:C, 1]",
+   "Cpp": "[v_Ka:C, -v_Ka:C - v_Kb:Cp, 1]",
+   "Ka": "[1, 0, 0]",
+   "Ka:C": "[v_Ka:C*(1 - alpha_Ka:C) + 1, -v_Ka:C*(1 - alpha_Ka:C), 1]",
+   "Kb:Cp": "[alpha_Kb:Cp*v_Ka:C + v_Ka:C*(1 - alpha_Kb:Cp), -alpha_Kb:Cp*v_Ka:C + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Kb:Cp), 1]",
+   "P": "[0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Ka:C, -alpha_P:Cp*v_Ka:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*v_Ka:C + v_Ka:C*(1 - alpha_P:Cpp), alpha_P:Cpp*(-v_Ka:C - v_Kb:Cp) - v_Ka:C*(1 - alpha_P:Cpp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 6,
+  "species": [
+   "Ka",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ },
+ "prime/none": {
+  "factorization": "(-1)^r e_r(M) prod x = prod_routes sigma * prod_steps D * det(L X R~(v, alpha)); kappa = det (S K~)[dep, dep] = (-1)^r prod sigma prod D (exact symbolic identity)",
+  "free_coordinates": [
+   "Ka",
+   "Kb",
+   "P",
+   "C"
+  ],
+  "k": 4,
+  "kernel_rows": {
+   "C": "[0, 0, 0, 1]",
+   "Cp": "[v_Ka:C, 0, -v_Ka:C, 1]",
+   "Cpp": "[v_Ka:C, v_Kb:Cp, -v_Ka:C - v_Kb:Cp, 1]",
+   "Ka": "[1, 0, 0, 0]",
+   "Ka:C": "[v_Ka:C*(1 - alpha_Ka:C) + 1, 0, -v_Ka:C*(1 - alpha_Ka:C), 1]",
+   "Kb": "[0, 1, 0, 0]",
+   "Kb:Cp": "[alpha_Kb:Cp*v_Ka:C + v_Ka:C*(1 - alpha_Kb:Cp), v_Kb:Cp*(1 - alpha_Kb:Cp) + 1, -alpha_Kb:Cp*v_Ka:C + (1 - alpha_Kb:Cp)*(-v_Ka:C - v_Kb:Cp), 1]",
+   "P": "[0, 0, 1, 0]",
+   "P:Cp": "[alpha_P:Cp*v_Ka:C, 0, -alpha_P:Cp*v_Ka:C + 1, 1]",
+   "P:Cpp": "[alpha_P:Cpp*v_Ka:C + v_Ka:C*(1 - alpha_P:Cpp), alpha_P:Cpp*v_Kb:Cp, alpha_P:Cpp*(-v_Ka:C - v_Kb:Cp) - v_Ka:C*(1 - alpha_P:Cpp) + 1, 1]"
+  },
+  "laws": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "r": 6,
+  "species": [
+   "Ka",
+   "Kb",
+   "P",
+   "C",
+   "Cp",
+   "Cpp",
+   "Ka:C",
+   "Kb:Cp",
+   "P:Cpp",
+   "P:Cp"
+  ],
+  "steps": [
+   [
+    "C",
+    "Cp"
+   ],
+   [
+    "Cp",
+    "Cpp"
+   ]
+  ]
+ }
+}

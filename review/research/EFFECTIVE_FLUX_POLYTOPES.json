@@ -1,0 +1,46 @@
+{
+ "definition": "step S -> Q with kinase routes K and one phosphatase route P: D = sum_K beta_K + phi_P = sum_K phi_K + beta_P, v_K = J_K / D, J = phi - beta; alpha = f1 / sigma per route, independent of (phi, beta)",
+ "exactness": "the realizable set of (v, alpha) of a module is the product over steps of these open sets times (0, 1)^routes (necessity: |J_K| < D, |J_P| < D; sufficiency: explicit positive one-way fluxes with D = 1, review/lib/modkernel.py realize_step). Its closure is the product of the closed polytopes and [0, 1]^routes, so the hull is exact, not an outer bound: a negative vertex value would be a true failure of (I) near that vertex.",
+ "one_kinase": {
+  "points_realized": 2,
+  "set": "(-1, 1)",
+  "vertices": [
+   [
+    -1
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "two_kinases": {
+  "points_realized": 6,
+  "set": "open hexagon |v_a| < 1, |v_b| < 1, |v_a + v_b| < 1",
+  "vertices": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ]
+  ]
+ }
+}

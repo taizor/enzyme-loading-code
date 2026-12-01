@@ -1,0 +1,7 @@
+verify_theorem18.py              PASS   10.5 s  [proof] VERIFIED: Theorem 18: formulas recomputed (846/120), tables S1 and S2 matched one to one, 179 sign certificates checked, unsafe-side targets and weights checked
+verify_modules.py                PASS  228.3 s  [proof] VERIFIED: 18 module modes, 936 coefficients, 10832 vertex evaluations per coefficient set (228s)
+verify_composition.py            PASS  115.9 s  [proof] VERIFIED: Lemmas 8, 9, 10 and the induction step as exact identities; 5 composed networks certified (115s)
+verify_mapk.py                   PASS    2.2 s  [proof] VERIFIED: MAPK switch (Table 4): three steady states certified independently of code/
+regress_theorem18_small.py       PASS   90.0 s  [regression (not a proof)] REGRESSION PASSED: 3200 monomial coefficients of full determinants equal the universal formulas at the positions of Section 2
+
+5 of 5 verifiers passed (5 expected)

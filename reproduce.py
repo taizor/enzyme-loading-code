@@ -12,7 +12,8 @@ of the manuscript it supports, a tier, an estimated time, the shell command, and
 the output must match. Build rows (tier "build") regenerate the intermediate data files that later checks read.
 
 The scripts are copied from code/ into a fresh working directory (default work/), so the repository itself
-is never modified. Logs go to <work>/logs/<id>.log and a summary to <work>/report.md. If the working directory
+is never modified. Logs go to <work>/logs/<id>.log, each ending with a line "#@ end exit=... verdict=... seconds=... stamp=..." (the
+exit status, the verdict, the time and the RELEASE_STAMP), and a summary to <work>/report.md. If the working directory
 already exists the driver stops, so that no file of an earlier run is reused; --reuse allows it explicitly (for
 resuming a long run of the tier full), and only if the directory was made from the same version of the archive
 (the file RELEASE_STAMP, a SHA-256 over checks.tsv, code/ and data/). Each row may run for the larger of 6 h and three
@@ -94,6 +95,10 @@ def run(row, work, timeout):
     dt = time.time() - t0
     text = open(log, errors="replace").read().split("\n", 1)[-1]   # the output only, not the command line
     ok = code == 0 and expect_ok(row["expect"], text)
+    stamp = open(os.path.join(work, "RELEASE_STAMP")).read().strip() if os.path.exists(os.path.join(work, "RELEASE_STAMP")) else "none"
+    with open(log, "a") as f:   # the end record: review/ledger.py credits a log only with "exit=0" and "verdict=PASS"
+        f.write(f"{'' if text.endswith(chr(10)) or not text else chr(10)}#@ end exit={code} verdict={'PASS' if ok else 'FAIL'} "
+                f"seconds={dt:.0f} stamp={stamp}\n")
     return ok, code, dt, log
 
 
