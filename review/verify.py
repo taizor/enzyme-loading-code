@@ -35,22 +35,62 @@ def main_rows(pm):
             and not re.search(r'\bS\d', r['results'])]
 
 
-def certificates():
-    vdir = os.path.join(HERE, 'review', 'verifiers')
-    vs = sorted(f for f in os.listdir(vdir) if f.startswith('verify_') and f.endswith('.py'))
-    bad = 0
-    for v in vs:
+def sha(path):
+    import hashlib
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+
+def certificates(update=False):
+    """Run every verifier of VERIFIERS.json under an audit hook; check versions, inputs and the files actually read."""
+    import json, tempfile
+    if sys.flags.optimize:
+        sys.exit('refusing to run under python -O')
+    R_ = os.path.join(HERE, 'review')
+    man = json.load(open(os.path.join(R_, 'VERIFIERS.json')))
+    vdir = os.path.join(R_, 'verifiers')
+    present = sorted(f for f in os.listdir(vdir) if f.endswith('.py'))
+    listed = sorted(v['script'] for v in man['verifiers'])
+    if present != listed:
+        sys.exit(f'verifiers present {present} differ from VERIFIERS.json {listed}')
+    if not listed:
+        sys.exit('no verifier listed: nothing would be checked')
+    bad = 0; ran = 0
+    for v in man['verifiers']:
+        files = ['verifiers/' + v['script']] + v['inputs']
+        for f in files:
+            h = sha(os.path.join(R_, f))
+            if update:
+                v.setdefault('sha256', {})[f] = h
+            elif v['sha256'].get(f) != h:
+                print(f'{v["script"]}: {f} differs from the version recorded in VERIFIERS.json'); bad += 1
+        log = tempfile.mktemp(suffix='.json')
         t0 = time.time()
-        p = subprocess.run([sys.executable, os.path.join(vdir, v)], cwd=os.path.join(HERE, 'review'),
-                           capture_output=True, text=True)
+        p = subprocess.run([sys.executable, '-I', '-B', os.path.join(R_, 'lib', 'audit_run.py'), log, os.path.join(vdir, v['script'])],
+                           cwd=R_, capture_output=True, text=True)
+        ran += 1
+        acc = json.load(open(log)) if os.path.exists(log) else []
+        opened = [f for f in acc if not f.startswith('w:')]
+        written = [f[2:] for f in acc if f.startswith('w:')]
+        outdir = os.path.realpath(os.path.join(R_, 'out')) + os.sep
+        bad_write = [f for f in written if not f.startswith(outdir) and not f.startswith(os.path.realpath(tempfile.gettempdir()))]
+        code_dir = os.path.realpath(os.path.join(HERE, 'code')) + os.sep
+        read_code = [f for f in opened if f.startswith(code_dir)]
+        allowed = {os.path.realpath(os.path.join(R_, f)) for f in files}
+        undeclared = [f for f in opened if f.startswith(os.path.realpath(HERE) + os.sep) and f not in allowed
+                      and not f.endswith('.pyc') and os.sep + 'review' + os.sep + 'lib' + os.sep not in f and '__pycache__' not in f]
         last = (p.stdout.strip().splitlines() or ['(no output)'])[-1]
-        ok = p.returncode == 0 and last.startswith('VERIFIED')
+        ok = p.returncode == 0 and last.startswith(v['success']) and not read_code and not undeclared and not bad_write
         bad += not ok
-        print(f'{v:40s} {"PASS" if ok else "FAIL"} {time.time() - t0:6.1f} s  {last}', flush=True)
-        if not ok:
-            print(p.stdout[-2000:], p.stderr[-2000:])
-    print(f'\n{len(vs) - bad} passed, {bad} failed')
-    return bad == 0
+        print(f'{v["script"]:32s} {"PASS" if ok else "FAIL"} {time.time() - t0:6.1f} s  [{v["kind"]}] {last}', flush=True)
+        if read_code: print('   reads code/:', read_code[:5])
+        if undeclared: print('   reads undeclared files:', undeclared[:5])
+        if bad_write: print('   writes outside review/out:', bad_write[:5])
+        if not ok and p.returncode: print(p.stdout[-1500:], p.stderr[-1500:])
+    if update:
+        json.dump(man, open(os.path.join(R_, 'VERIFIERS.json'), 'w'), indent=1)
+        print('VERIFIERS.json: hashes recorded')
+    print(f'\n{ran - bad} of {ran} verifiers passed ({len(listed)} expected)')
+    return bad == 0 and ran == len(listed)
 
 
 def main():
@@ -62,9 +102,10 @@ def main():
     ap.add_argument('--work', default='work_review')
     ap.add_argument('--reuse', action='store_true')
     ap.add_argument('--list', action='store_true')
+    ap.add_argument('--record-hashes', action='store_true', help='with --certificates: write the current hashes into VERIFIERS.json')
     a = ap.parse_args()
     if a.certificates:
-        sys.exit(0 if certificates() else 1)
+        sys.exit(0 if certificates(a.record_hashes) else 1)
     if a.regenerate:
         sys.exit(subprocess.call([sys.executable, os.path.join(HERE, 'reproduce.py'), '--tier', 'full', '--work', a.work]
                                  + (['--reuse'] if a.reuse else [])))

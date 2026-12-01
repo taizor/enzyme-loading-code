@@ -1,4 +1,4 @@
-enzyme-loading-code v2.3, 2026-12-01 (review/: proof map, short runs, independent verifiers; prefix_loader)
+enzyme-loading-code v2.4, 2026-12-01 (Phase A: independent verification of Theorem 18; verifier runner with audit; ledger)
 Code and certificates for: S. Kaneko, "Half saturation, composition and phosphatase sharing: exact loading
 thresholds for the Jacobian determinant sign in enzymatic cascades", preprint v1, https://doi.org/10.5281/zenodo.24453096
 The SHA-256 checksums of every file of this archive are in MANIFEST.sha256 (check with: sha256sum -c MANIFEST.sha256).

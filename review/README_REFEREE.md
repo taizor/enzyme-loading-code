@@ -38,10 +38,12 @@ once and writes the SHA-256 of the executed part into the log; the computation i
 ```text
 python3 review/verify.py --smoke          # 12 representative checks of the main text: about 2 minutes
 python3 review/verify.py --main           # every exact check of the main text that runs in minutes: about 1.5 h
-python3 review/verify.py --certificates   # the independent verifiers below: under a minute
+python3 review/verify.py --certificates   # the independent verifiers below: about 2 minutes
 python3 review/verify.py --regenerate     # everything (python3 reproduce.py --tier full): about 100 CPU hours
 python3 review/verify.py --only ID,ID     # chosen rows, with only the build steps they need
-python3 review/tests/test_verifiers.py    # damaged certificates must be rejected
+python3 review/tests/test_verifiers.py    # damaged certificates must be rejected (from review/)
+python3 review/tests/test_runner.py       # a damaged setup must be rejected (from review/)
+python3 review/ledger.py                  # the ledger of proof obligations
 ```
 
 `--main` leaves out three checks of main-text results that take hours (`T5_conv`, convergence modules of
@@ -50,15 +52,36 @@ Resource 1. Measured times are on one core of a 2-core Linux machine.
 
 ## Independent verifiers
 
-| Verifier | Result | What the certificate gives | What is checked here |
+`python3 review/verify.py --certificates` runs every verifier listed in `VERIFIERS.json` under an audit hook
+(`lib/audit_run.py`) and fails if a listed verifier is missing or an unlisted one is present, if no verifier runs,
+if a verifier, certificate or model differs from the SHA-256 recorded in `VERIFIERS.json`, if a verifier reads any
+file under `code/` or a file not declared as its input, or writes outside `review/out/`, and under `python -O`.
+Every check of the verifiers raises an explicit exception (`lib/exact.py`), so none is removed by `-O`.
+`tests/test_verifiers.py` damages tables and certificates (20 cases) and `tests/test_runner.py` damages the setup
+(6 cases); each must be rejected by a deliberate check.
+
+| Verifier | Result | Method | Time |
 | --- | --- | --- | --- |
-| `verify_mapk.py` | Section 7, Table 4 (both rate-constant sets) | centres, radius, preconditioners R, matrices H | Krawczyk inclusion, disjoint positive boxes, Lyapunov diagonal dominance on the boxes, inertia of H by exact LDLᵀ, saddle loadings, equal affinities; `fractions` only |
-| `verify_theorem18_hull.py` | Theorem 18, safe side, last step | the 120 universal formulas and the 179 hull vertex values (`data/supp_S1_*`, `supp_S2_*`) | each formula is affine in each position; the vertex values are exactly those of the formulas on the position box; each vertex value is ≥ 0 for all W ≥ max(a, W_rr) by an explicit nonnegative-coefficient certificate found here |
+| `verify_theorem18.py` | Theorem 18 | the determinant rebuilt from the paper (`lib/motif18.py`: laws, kernel rows of Section 2 and 4.6, loading substitution, Cauchy–Binet); the 846 patterns enumerated and their coefficients recomputed (120 nonzero, 726 zero); tables S1 and S2 matched one to one (ids, monomials, formulas, vertex values, formula ids); shift invariance and affinity; 179 sign certificates (`certificates/theorem18.json`) checked as exact identities over three proved base inequalities; unsafe-side targets and the weight argument | 10 s |
+| `verify_mapk.py` | Section 7, Table 4 | Krawczyk inclusion, disjoint positive boxes, Lyapunov diagonal dominance, inertia by exact LDLᵀ, saddle loadings, equal affinities; `fractions` only | 2 s |
+| `regress_theorem18_small.py` | regression, not a proof | the formulas against the full determinant of the networks (1,1), (2,1), (1,2), (2,2), built from the reactions, with positions from the flux ratios by the formulas of Section 2 (3,200 coefficients) | 85 s |
+
+The generator of the sign certificates (`generators/gen_theorem18_certificates.py`) searches; the verifier does
+not search and does not import the generator. The recomputed formulas agree with the table written by the original
+program (`code/univ_coef.py`), which uses a different algorithm (a symbolic 4 × 4 determinant), so two independent
+implementations give the same 120 formulas.
+
+`LEDGER.tsv` (from `review/ledger.py`) gives the state of every proof obligation: ANALYTIC_PROOF,
+INDEPENDENT_CERTIFICATE_VERIFIED, INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED (from the last verifier run),
+ORIGINAL_REPRODUCTION_ONLY (rows of `checks.tsv` rerun from scratch with the original programs) and
+REFERENCE_LOG_ONLY (only the logs of the original runs). Today 10 obligations are verified independently or by
+hand (Theorem 18 and Section 7), 108 rest on reruns of the original programs and 11 on the original logs alone;
+the archive as a whole is therefore **not** independently verified. `research/theorem18_structure.json` keeps the
+patterns, formulas and critical equalities of Theorem 18 for later work on shorter proofs.
 
 ## What still needs the original programs
 
-The correctness of the universal formulas themselves (that each is the coefficient of the determinant), the module
-certificates of Theorem 7, the long checks of Propositions 16 and Corollary 26, and the proof of the safe side of
+The module certificates of Theorem 7, the long checks of Propositions 16 and Corollary 26, and the proof of the safe side of
 Theorem 25 (Online Resource 1, Section S3) are checked only by regenerating them with `code/`. Turning these into
 stored certificates with small verifiers is work in progress; `PROOF_MAP.tsv` shows, for each, the files a reader
 has to trust today.

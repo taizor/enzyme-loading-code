@@ -10,6 +10,7 @@ def run_with(cert_name, mutate, verifier, args):
     tmp = tempfile.mkdtemp()
     try:
         shutil.copytree(os.path.join(HERE, 'verifiers'), os.path.join(tmp, 'review', 'verifiers'))
+        shutil.copytree(os.path.join(HERE, 'lib'), os.path.join(tmp, 'review', 'lib'))
         shutil.copytree(os.path.join(HERE, 'certificates'), os.path.join(tmp, 'review', 'certificates'))
         shutil.copytree(os.path.join(HERE, '..', 'data'), os.path.join(tmp, 'data'))
         if cert_name.endswith('.csv'):                      # a table of data/: mutate(text) returns the new text
@@ -21,7 +22,8 @@ def run_with(cert_name, mutate, verifier, args):
             c = json.load(open(p)); mutate(c); json.dump(c, open(p, 'w'))
         r = subprocess.run([sys.executable, os.path.join(tmp, 'review', 'verifiers', verifier)] + args,
                            cwd=os.path.join(tmp, 'review'), capture_output=True, text=True)
-        return r.returncode != 0 and 'VERIFIED' not in r.stdout
+        # rejected by a deliberate check (VerificationError), not by an unrelated crash
+        return r.returncode != 0 and 'VERIFIED' not in r.stdout and 'VerificationError' in r.stderr
     finally:
         shutil.rmtree(tmp)
 

@@ -1,0 +1,63 @@
+{
+ "version": "v2.4",
+ "note": "Independent verifiers: each reads only its inputs (paths relative to review/) and review/lib; none reads code/.",
+ "verifiers": [
+  {
+   "script": "verify_theorem18.py",
+   "kind": "proof",
+   "results": "Theorem 18 (main text): universal formulas, tables S1 and S2, hull step, sign certificates, unsafe-side weights",
+   "inputs": [
+    "../data/supp_S1_universal_formulas.csv",
+    "../data/supp_S2_hull_vertex_values.csv",
+    "certificates/theorem18.json",
+    "lib/motif18.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_theorem18.py": "93ca9c6d41aa90b53cb97070c8d98c6ebc37800ce8323a41839efa37a9c4e26c",
+    "../data/supp_S1_universal_formulas.csv": "84e6f305e233022d68cf702ccbf6c17ba3dec663298c2572406f681a9cc312b0",
+    "../data/supp_S2_hull_vertex_values.csv": "62fe65005df293fd0766e2b2ca1f90b2b778322f52cfd0b7c6899574b008c1e1",
+    "certificates/theorem18.json": "e1db37a4d87f8206255877778bc129ef430d6db2830c975014f59844bd80a834",
+    "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_mapk.py",
+   "kind": "proof",
+   "results": "Section 7, Table 4: the three steady states (both rate-constant sets)",
+   "inputs": [
+    "../data/counterexample_mapk_thermo.json",
+    "../data/counterexample_mapk_sharedP.json",
+    "certificates/mapk_thermo_states.json",
+    "certificates/mapk_sharedP_states.json",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_mapk.py": "bcbaa2a8f7ac04c5a9dcbc63725c103117ce40166e71d02aa4b4cfa1e7925fd5",
+    "../data/counterexample_mapk_thermo.json": "94f971ca7da7769ddeed71106308ce12e42aeb22224dad0feac8fbaa9c72e955",
+    "../data/counterexample_mapk_sharedP.json": "8d931420c856c3919bd0ceea770e05d2eb44dccddedc082bac58f6d1eaa0ee18",
+    "certificates/mapk_thermo_states.json": "0ecbd0999e41a213fed7463395156443a6f8854a04d46bb4d4770c12103d000a",
+    "certificates/mapk_sharedP_states.json": "4700cbddcf81b8f7aa81081bccac8ca9c27d2ec0fec0269f96a2cd3dcfb56e4e",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "regress_theorem18_small.py",
+   "kind": "regression (not a proof)",
+   "results": "Theorem 18: formulas against full determinants of small networks",
+   "inputs": [
+    "lib/motif18.py",
+    "lib/exact.py"
+   ],
+   "success": "REGRESSION PASSED",
+   "sha256": {
+    "verifiers/regress_theorem18_small.py": "61f30932a0329d74c94efbabfc162ea23721081a95947d0b00e77f0b233b6e8a",
+    "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  }
+ ]
+}

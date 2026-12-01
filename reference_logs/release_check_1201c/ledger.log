@@ -1,0 +1,2 @@
+LEDGER.tsv: {'INDEPENDENT_CERTIFICATE_VERIFIED': 2, 'INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED': 5, 'ANALYTIC_PROOF': 3, 'BUILD_STEP': 12, 'NUMERICAL_CHECK (not a proof obligation)': 29, 'ORIGINAL_REPRODUCTION_ONLY': 108, 'REFERENCE_LOG_ONLY': 11, 'DRIVER_TEST': 1}
+proof obligations: 129; independently verified or by hand: 10; the others rest on the original programs (rerun or logged). Overall: NOT ALL INDEPENDENTLY VERIFIED

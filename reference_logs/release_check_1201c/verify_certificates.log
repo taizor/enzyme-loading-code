@@ -1,0 +1,5 @@
+verify_theorem18.py              PASS   10.2 s  [proof] VERIFIED: Theorem 18: formulas recomputed (846/120), tables S1 and S2 matched one to one, 179 sign certificates checked, unsafe-side targets and weights checked
+verify_mapk.py                   PASS    1.8 s  [proof] VERIFIED: MAPK switch (Table 4): three steady states certified independently of code/
+regress_theorem18_small.py       PASS   85.3 s  [regression (not a proof)] REGRESSION PASSED: 3200 monomial coefficients of full determinants equal the universal formulas at the positions of Section 2
+
+3 of 3 verifiers passed (3 expected)

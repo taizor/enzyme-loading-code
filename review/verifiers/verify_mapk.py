@@ -19,6 +19,9 @@ Usage: python3 verifiers/verify_mapk.py [thermo|sharedP ...]   (run from review/
 import json, os, sys
 from fractions import Fraction as Q
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
+from exact import check
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -32,7 +35,7 @@ def model(name):
         c = f'{e}:{a}'
         for ra, pa in (([e, a], [c]), ([c], [e, b])):
             reac.append(([ix[t] for t in ra], [ix[t] for t in pa], kp[q], km[q])); q += 1
-    assert q == len(kp) == len(km)
+    check(q == len(kp) == len(km), 'check failed: q == len(kp) == len(km)')
     return d, sp, ix, reac
 
 
@@ -73,11 +76,11 @@ mm = lambda A, B: [[sum(a * b for a, b in zip(r, c)) for c in zip(*B)] for r in 
 T = lambda A: [list(c) for c in zip(*A)]
 
 
-def check(name):
+def check_model(name):
     d, sp, ix, reac = model(name)
     C = json.load(open(os.path.join(HERE, 'certificates', f'mapk_{name}_states.json')))
     N = len(sp)
-    assert all(k > 0 for _, _, kf, kb in reac for k in (kf, kb)), 'nonpositive rate constant'
+    check(all(k > 0 for _, _, kf, kb in reac for k in (kf, kb)), 'nonpositive rate constant')
     # 1. affinities of the cycles: a cycle is the two conversions (four reactions) with the same substrate pair
     cyc = {}
     for q, (e, a, b) in enumerate(d['conversions']):
@@ -91,7 +94,7 @@ def check(name):
                 prod *= reac[j][2] / reac[j][3]
         aff.append(prod if d['conversions'][qs[0]][1] == key[0] else 1 / prod)
     if name == 'thermo':
-        assert len(set(aff)) == 1 and len(aff) == 5, f'cycle affinities differ: {aff}'
+        check(len(set(aff)) == 1 and len(aff) == 5, f'cycle affinities differ: {aff}')
     # coordinates: z = x[rows]; x = xref + B (z - xref[rows]), the columns of B spanning the stoichiometric space
     S = stoich(sp, reac)
     rows = [ix[s] for s in C['rows']]
@@ -99,10 +102,10 @@ def check(name):
     Bc = [[S[i][j] for j in cols] for i in range(N)]                    # basis of the column space of S
     Bc = mm(Bc, inv([Bc[i] for i in rows]))                           # normalized: B[rows] = I
     r = len(rows)
-    assert r == len(cols), 'certificate coordinates do not match the rank'
+    check(r == len(cols), 'certificate coordinates do not match the rank')
     A = [S[i] for i in rows]
     # S = B A: the reduced system z' = A v(x(z)) has the same steady states as the full one on the class
-    assert all(sum(Bc[i][k] * A[k][j] for k in range(r)) == S[i][j] for i in range(N) for j in range(len(reac)))
+    check(all(sum(Bc[i][k] * A[k][j] for k in range(r)) == S[i][j] for i in range(N) for j in range(len(reac))), 'check failed: all(sum(Bc[i][k] * A[k][j] for k in range(r)) == S[i][j] for')
     xref = [Q(str(v)) for v in d['x']]
     rad = Q(C['radius'])
 
@@ -144,41 +147,45 @@ def check(name):
         Cm = [[abs(IRJ[a][b]) + sum(abs(R[a][k]) * E[k][b] for k in range(r)) for b in range(r)] for a in range(r)]
         bound = [abs(RF[a]) + sum(Cm[a]) * rad for a in range(r)]
         ratio = max(bound) / rad
-        assert ratio < 1, f'Krawczyk inclusion fails: ratio {float(ratio)}'
+        check(ratio < 1, f'Krawczyk inclusion fails: ratio {float(ratio)}')
         # 3. disjoint boxes, positive concentrations on the box
-        assert all(max(abs(a - b) for a, b in zip(z0, zb)) > 2 * rad for zb in boxes), 'boxes overlap'
+        check(all(max(abs(a - b) for a, b in zip(z0, zb)) > 2 * rad for zb in boxes), 'boxes overlap')
         boxes.append(z0)
         x0 = X(z0); xrad = [sum(abs(Bc[i][k]) for k in range(r)) * rad for i in range(N)]
-        assert all(x0[i] - xrad[i] > 0 for i in range(N)), 'box not in the positive orthant'
+        check(all(x0[i] - xrad[i] > 0 for i in range(N)), 'box not in the positive orthant')
         # 4. Lyapunov: Q(z) = -(J^T H + H J) diagonally dominant on the box
         Qm = [[-(sum(J0[k][a] * H[k][b] for k in range(r)) + sum(H[a][k] * J0[k][b] for k in range(r))) for b in range(r)] for a in range(r)]
         Qe = [[sum(E[k][a] * abs(H[k][b]) for k in range(r)) + sum(abs(H[a][k]) * E[k][b] for k in range(r)) for b in range(r)] for a in range(r)]
-        assert all(H[a][b] == H[b][a] for a in range(r) for b in range(r)), 'H not symmetric'
+        check(all(H[a][b] == H[b][a] for a in range(r) for b in range(r)), 'H not symmetric')
         margin = min(Qm[a][a] - Qe[a][a] - sum(abs(Qm[a][b]) + Qe[a][b] for b in range(r) if b != a) for a in range(r))
-        assert margin > 0, 'Q not diagonally dominant on the box'
+        check(margin > 0, 'Q not diagonally dominant on the box')
         # inertia of H by exact LDL^T
         M = [row[:] for row in H]; nn = 0
         for i in range(r):
-            p = M[i][i]; assert p != 0, 'zero pivot'
+            p = M[i][i]; check(p != 0, 'zero pivot')
             nn += p < 0
             for a in range(i + 1, r):
                 f = M[a][i] / p
                 for b in range(i + 1, r):
                     M[a][b] -= f * M[i][b]
-        assert nn == st['negative_eigenvalues_of_H'], 'inertia differs from the certificate'
+        check(nn == st['negative_eigenvalues_of_H'], 'inertia differs from the certificate')
         neg.append(nn)
         # 5. loadings on the box (upper bound of bound over lower bound of free)
         if nn == 1:
             for e in sorted(set(e for e, a, b in d['conversions'])):
                 cpx = [ix[s] for s in sp if s.startswith(e + ':')]
                 up = sum(x0[i] + xrad[i] for i in cpx); lo = x0[ix[e]] - xrad[ix[e]]
-                assert up < lo, f'loading of {e} not below 1 at the saddle'
+                check(up < lo, f'loading of {e} not below 1 at the saddle')
         print(f'  {name}: state with {nn} negative eigenvalue(s) of H: Krawczyk ratio {float(ratio):.3g}, Lyapunov margin {float(margin):.3g}')
-    assert sorted(neg) == [0, 0, 1], f'inertias {neg}'
+    check(sorted(neg) == [0, 0, 1], f'inertias {neg}')
     print(f'  {name}: three disjoint positive boxes, each with one steady state: two stable, one saddle with one unstable eigenvalue; saddle loadings < 1')
 
 
 if __name__ == '__main__':
     for nm in (sys.argv[1:] or ['thermo', 'sharedP']):
-        check(nm)
+        check_model(nm)
+    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+    json.dump([{'id': 'MAPK-1', 'status': 'INDEPENDENT_CERTIFICATE_VERIFIED',
+                'what': 'Section 7, Table 4: three steady states (stable, saddle, stable) for both rate-constant sets'}],
+              open(os.path.join(HERE, 'out', 'ledger_mapk.json'), 'w'), indent=1)
     print('VERIFIED: MAPK switch (Table 4): three steady states certified independently of code/')

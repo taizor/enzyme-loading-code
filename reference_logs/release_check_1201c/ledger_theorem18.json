@@ -1,0 +1,47 @@
+[
+ {
+  "id": "T18-F1",
+  "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+  "what": "846 patterns enumerated; 120 nonzero formulas, 726 identically zero (Cauchy-Binet)"
+ },
+ {
+  "id": "T18-F2",
+  "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+  "what": "table S1 equals the recomputed formulas one to one (no missing, extra, repeated or different row)"
+ },
+ {
+  "id": "T18-F3",
+  "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+  "what": "every formula is shift invariant (upstream, downstream) and affine in each position"
+ },
+ {
+  "id": "T18-H1",
+  "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+  "what": "179 vertex values on the hull box, equal to table S2 with their formula ids"
+ },
+ {
+  "id": "T18-HULL",
+  "status": "ANALYTIC_PROOF",
+  "what": "hull lemma: positions in intervals of length n_up, n_down (main text, Theorem 18, step 2); effective positions (Section 2)"
+ },
+ {
+  "id": "T18-H2",
+  "status": "INDEPENDENT_CERTIFICATE_VERIFIED",
+  "what": "every vertex value >= 0 for W >= max(a, W_rr): certificates {'T': 171, 'S': 5, 'C': 3}; base inequalities proved"
+ },
+ {
+  "id": "T18-U1",
+  "status": "INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED",
+  "what": "targets W - a and c_rr(W) are vertex values; with the weights of the proof each target is the unique nonzero pattern of maximal weight"
+ },
+ {
+  "id": "T18-U2",
+  "status": "ANALYTIC_PROOF",
+  "what": "unsafe side: Newton-polytope vertex and limit x = exp(tau w) with free effective positions (main text, Theorem 18)"
+ },
+ {
+  "id": "T18-X",
+  "status": "ANALYTIC_PROOF",
+  "what": "W_rr > a iff 2 n_up >= 3 n_down (identity c_rr(a) = a(3m + 1 - 2n) - C checked here; case argument by hand)"
+ }
+]
