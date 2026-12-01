@@ -1,0 +1,669 @@
+file	role	lines	rows
+autocore.py	exploration	46	
+base_T1_check.py	archived	17	
+beta_check.py	archived	37	
+beta_rev.py	archived	40	
+c19_cover.py	archived	32	
+c19_letters.py	archived	27	
+c19_odd.py	archived	95	
+c19_reduced.py	archived	95	
+c19_set.py	archived	12	
+canon_test.py	archived	44	
+canon_test2.py	archived	25	
+casc_PQP_safe.py	archived	22	
+casc_PQP_safe_full.py	archived	38	
+casc_T3_safe.py	archived	21	
+casc_T3_unsafe.py	archived	19	
+casc_T3_unsafe_proof.py	archived	66	
+casc_T4_assign_forms.py	archived	20	
+casc_T4_safe.py	archived	45	
+casc_T4_safe2.py	archived	32	
+casc_T4_unsafe_proof.py	archived	17	
+casc_T5_rest2.py	archived	16	
+casc_T5_safe_flint.py	archived	44	
+casc_T5_unsafe_proof.py	archived	28	
+casc_T6_chaincheck.py	archived	15	
+casc_T6_nonchain.py	archived	64	
+casc_T6_rest.py	archived	20	
+casc_T6_sample.py	archived	35	
+casc_T6_unsafe_proof.py	archived	47	
+casc_T6_wordsdom.py	archived	14	
+casc_assign.py	archived	31	
+casc_assign_rest.py	archived	45	
+casc_assign_safe.py	archived	86	
+casc_assign_safe2.py	archived	71	
+casc_assign_safe3.py	archived	100	
+casc_assign_safe3_rest.py	archived	16	
+casc_assign_safe4.py	archived	49	
+casc_assign_safe5.py	archived	37	
+casc_assign_sizefree.py	archived	26	
+casc_assign_split.py	archived	46	
+casc_assign_split2.py	archived	64	
+casc_assign_unsafe.py	archived	91	
+casc_assign_unsafe2.py	archived	106	
+casc_assign_unsafe3.py	archived	118	
+casc_assign_unsafe_core.py	exploration	18	
+casc_chain_safe2.py	archived	49	
+casc_chain_safe3.py	archived	58	
+casc_chain_univ.py	archived	43	
+casc_convex_lb.py	archived	56	
+casc_cut_formula.py	archived	35	
+casc_cut_identify.py	archived	46	
+casc_cut_lemma_check.py	archived	24	
+casc_decoupled_jac.py	archived	41	
+casc_decoupled_newton.py	archived	83	
+casc_decoupled_newton_lib.py	exploration	40	
+casc_decoupled_sizefree.py	archived	147	
+casc_decoupled_sizefree2.py	archived	54	
+casc_exactfeas.py	archived	42	
+casc_fastfeas.py	archived	36	
+casc_grammar.py	archived	41	
+casc_grammar2.py	exploration	51	
+casc_hull.py	archived	71	
+casc_hull_fast.py	archived	38	
+casc_hull_fast2.py	exploration	54	
+casc_hull_fast3.py	archived	52	
+casc_hull_scan.py	archived	27	
+casc_hull_scan2.py	archived	38	
+casc_hull_scan3.py	archived	42	
+casc_hull_scan4.py	archived	56	
+casc_monotone.py	archived	24	
+casc_newton.py	archived	65	
+casc_newton_tie.py	archived	24	
+casc_occupancy.py	archived	48	
+casc_pair_avg.py	archived	33	
+casc_pair_safe.py	archived	46	
+casc_pair_unsafe.py	archived	23	
+casc_pair_weights.py	archived	20	
+casc_pos.py	archived	92	
+casc_quad_vs_core.py	archived	35	
+casc_reversed.py	archived	32	
+casc_sizefree_core.py	archived	113	
+casc_state_check.py	archived	75	
+casc_state_check2.py	archived	27	
+casc_state_check4.py	archived	25	
+casc_state_check5.py	archived	26	
+casc_sub_safe.py	archived	49	
+casc_sub_safe_rest.py	archived	61	
+casc_transfer.py	archived	46	
+casc_univ.py	archived	136	
+casc_univ_fast.py	archived	48	
+casc_univ_se.py	archived	98	
+casc_univ_se_v1.py	archived	90	
+casc_unsafe_proof.py	archived	84	
+casc_validate.py	archived	80	
+casc_validate_num.py	archived	65	
+casc_word_jac.py	archived	52	
+casc_word_mech.py	archived	68	
+cascade_cert.py	archived	16	
+cert_clamped.py	proof	13	C174_clamped
+cert_nsite.py	archived	13	
+cert_quad_clamped.py	exploration	16	
+chain_hankel.py	archived	47	
+chain_transfer4.py	archived	102	
+chain_xi.py	archived	42	
+coefW.py	archived	63	
+coef_types.py	archived	23	
+coeff_structure.py	archived	45	
+coeffpoly.py	archived	60	
+combdet.py	proof	75	C174_clamped,C174_unsafe,P13_faces,P15_W7,P9,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_conv,T5_mod
+comp_words.py	archived	19	
+compose_check.py	numerical	120	T5_num
+compose_gen.py	numerical	76	T5_num
+compose_identity_check.py	numerical	30	L6_7
+compose_signs.py	archived	33	
+compose_split_check.py	proof	49	L6_split
+crn.py	proof	89	C174_clamped,C174_unsafe,FIG,P13_faces,P15_W7,P9,S5_switch,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_conv,T5_mod,T5_num
+crn_partial.py	proof	104	C174_clamped,C174_unsafe,FIG,P13_faces,P15_W7,P9,S5_switch,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_conv,T5_mod,T5_num
+crossover.py	archived	13	
+cut2_check.py	archived	38	
+cut2_factors.py	archived	61	
+deficiency.py	exploration	28	
+depth_weights.py	archived	48	
+depth_weights_bases.py	archived	62	
+depth_weights_fast.py	archived	95	
+depth_weights_fast_lib.py	exploration	29	
+depth_weights_shapes.py	archived	65	
+diag_d/audit_bases.py	proof	34	C157_cover
+diag_d/audit_cover2.py	proof	72	C157_cover
+diag_d/audit_cover_sem2.py	proof	109	C157_cover
+diag_d/audit_transint.py	numerical	11	C157_audit
+diag_d/bindform.py	exploration	18	
+diag_d/bnb/psu_1.cfg	exploration	1	
+diag_d/bnb/psu_2.cfg	exploration	1	
+diag_d/bnb/psu_3.cfg	exploration	1	
+diag_d/bnb/psu_4.cfg	exploration	1	
+diag_d/bnb/psu_5.cfg	exploration	1	
+diag_d/bnb/psu_6.cfg	exploration	1	
+diag_d/boxfail.py	exploration	31	
+diag_d/c_rerun.txt	exploration	266	
+diag_d/conjbox_check.py	exploration	34	
+diag_d/d2_cases.txt	exploration	24	
+diag_d/kindb_top.txt	exploration	6	
+diag_d/kindc_b3.txt	exploration	24	
+diag_d/kinde.txt	exploration	24	
+diag_d/lemC_proof.py	proof	44	L142
+diag_d/pointwise.py	exploration	33	
+diag_d/preh_cases.txt	exploration	5	
+diag_d/preh_check.py	proof	22	C157_charts
+diag_d/ps_II_even.txt	exploration	24	
+diag_d/ps_II_first.txt	exploration	16	
+diag_d/ps_II_odd.txt	exploration	36	
+diag_d/ps_II_odd_split.txt	exploration	93	
+diag_d/ps_II_split.txt	exploration	144	
+diag_d/ps_I_even.txt	exploration	4	
+diag_d/ps_I_odd.txt	exploration	9	
+diag_d/ps_I_odd_split.txt	exploration	87	
+diag_d/ps_c1.txt	exploration	4	
+diag_d/ps_c2.txt	exploration	12	
+diag_d/ps_co.txt	exploration	21	
+diag_d/ps_first.txt	exploration	10	
+diag_d/ps_pre_all.txt	exploration	78	
+diag_d/ps_pre_r2.txt	exploration	38	
+diag_d/ps_r1.txt	exploration	8	
+diag_d/ps_r2.txt	exploration	9	
+diag_d/ps_so1.txt	exploration	4	
+diag_d/ps_so2.txt	exploration	7	
+diag_d/pw_superset.py	exploration	95	
+diag_d/run_lists.py	proof	56	C157_btop,C157_cb12,C157_cb3,C157_cover,C157_d1,C157_d2,C157_e
+diag_d/samecol.py	exploration	54	
+diag_d/supcheck.py	exploration	17	
+diag_d/top_cases.txt	exploration	6	
+diag_d/transG_domcheck.py	proof	34	C157_charts
+diag_d/transint.py	numerical	111	C157_audit
+diag_d/wneed.py	exploration	55	
+diag_d/wneed2.py	exploration	16	
+dominance_check.py	archived	16	
+dominant.py	archived	64	
+driver_negative_tests.sh	test	27	DRV_neg
+effpos.py	numerical	95	T4_kernel,T4_rates,T4_unsafe
+embed_lead.py	archived	28	
+envelope.py	archived	19	
+envelope2.py	archived	20	
+envelope3.py	archived	36	
+enzymatic.py	proof	98	C174_clamped,C174_unsafe,FIG,P13_faces,P15_W7,P9,S5_switch,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_conv,T5_mod,T5_num
+exact_suite.py	proof	37	P9,T5_conv,T5_mod
+face_gen.py	proof	50	C174_unsafe,T18_states
+face_run.py	proof	47	P13_faces
+facepoly.py	proof	81	C174_unsafe,P13_faces,T18_states
+family_check.py	archived	66	
+famlaws.py	proof	59	C174_unsafe,FIG,S5_switch,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_num
+fe_split.py	archived	51	
+fig_constants.py	numerical	49	FIG
+fig_mapk_switch.py	numerical	149	FIG
+fig_threshold_map.py	numerical	76	FIG
+follow.py	archived	17	
+follow_mp.py	archived	64	
+fwd_newton.py	archived	40	
+gencert.py	proof	107	C174_clamped,C174_unsafe,P13_faces,P15_W7,P9,T18_states,T5_conv,T5_mod
+gencert2.py	proof	101	C174_clamped,C174_unsafe,P13_faces,P15_W7,P9,T18_states,T5_conv,T5_mod
+gencert3.py	proof	78	C174_clamped,P15_W7,P9,T5_conv,T5_mod
+gencert4.py	proof	94	P15_W7
+hull_classify.py	archived	15	
+hull_proof.py	proof	54	T18_hull
+hull_tables.py	proof	37	T18_tables
+hull_test.py	archived	26	
+hull_vertex.py	archived	36	
+hunt2_nets.py	numerical	3	T5_num
+jobA.sh	archived	4	
+jobB.sh	archived	15	
+ks34_closed.py	archived	26	
+ks34_proof_check.py	archived	86	
+ks34_unsafe.py	archived	30	
+ks_alive_brute.py	archived	35	
+ks_alive_by_entry.py	archived	39	
+ks_alive_decouple.py	archived	58	
+ks_alive_exact.py	archived	82	
+ks_alive_thr.py	archived	57	
+ks_allT4_scan.py	archived	21	
+ks_allT5_scan.py	archived	21	
+ks_allW.py	archived	49	
+ks_allW2.py	archived	59	
+ks_band_probe.py	numerical	18	L64
+ks_blocks.py	archived	85	
+ks_blocks_T56.py	archived	31	
+ks_box_cand.py	archived	28	
+ks_box_lemma.py	archived	121	
+ks_box_ratio.py	archived	21	
+ks_c1_target.py	archived	17	
+ks_catalogue.py	archived	92	
+ks_catalogue2.py	archived	73	
+ks_cone_proof.py	archived	44	
+ks_dead_exact.py	archived	83	
+ks_dead_fb.py	archived	28	
+ks_dead_paths.py	archived	98	
+ks_dead_paths_flint.py	archived	246	
+ks_dead_thr.py	archived	48	
+ks_depth_ab.py	archived	96	
+ks_depth_lib.py	exploration	84	
+ks_dlemma.py	archived	32	
+ks_dom2.py	archived	33	
+ks_dom3.py	numerical	56	L64
+ks_dominant.py	archived	34	
+ks_elemma.py	archived	31	
+ks_entered_phase.py	numerical	80	C65
+ks_family.py	archived	76	
+ks_form_bounds.py	archived	23	
+ks_form_mono.py	numerical	34	L66
+ks_last_gens.py	archived	25	
+ks_lastlemma.py	archived	17	
+ks_letters.py	archived	63	
+ks_letters2.py	archived	72	
+ks_local_transitions.py	archived	31	
+ks_mech_all.py	archived	49	
+ks_mech_check.py	archived	54	
+ks_mech_collect.py	archived	29	
+ks_mo_stats.py	archived	21	
+ks_newton.py	archived	36	
+ks_nondom.py	archived	29	
+ks_ochain.py	archived	86	
+ks_path_one.py	archived	16	
+ks_phase.py	numerical	43	C65,L64
+ks_phase2.py	numerical	66	C65,L64
+ks_pos.py	archived	41	
+ks_pos2.py	archived	55	
+ks_probe_ab.py	archived	79	
+ks_props.py	archived	37	
+ks_ratio_mono.py	archived	37	
+ks_reldef.py	archived	27	
+ks_reldef2.py	archived	30	
+ks_reldef_cond.py	archived	20	
+ks_reldef_target.py	archived	36	
+ks_req_canon.py	archived	34	
+ks_req_inv.py	archived	28	
+ks_ring.py	archived	145	
+ks_ring_check4.py	archived	19	
+ks_ring_gen.py	archived	117	
+ks_ring_gen_sector.py	archived	52	
+ks_rule.py	numerical	22	C65,L64,L66
+ks_rule_scan.py	archived	90	
+ks_safe.py	archived	28	
+ks_safe_exact.py	archived	79	
+ks_safe_seg.py	archived	295	
+ks_safe_univ.py	archived	299	
+ks_scan.py	archived	39	
+ks_seg_dom.py	archived	67	
+ks_sign.py	archived	29	
+ks_split_check.py	archived	9	
+ks_split_scan.py	archived	13	
+ks_submono_num.py	numerical	14	L66
+ks_sumcheck.py	archived	52	
+ks_t4_safe.py	archived	100	
+ks_t4_safe_lowered.py	archived	100	
+ks_t5_safe.py	archived	88	
+ks_tail_cone.py	archived	43	
+ks_tcone_proof.py	archived	55	
+ks_tgens.py	archived	31	
+ks_tight_check.py	archived	96	
+ks_tight_class.py	archived	29	
+ks_tight_numeric.py	archived	37	
+ks_tight_proof_checks.py	archived	50	
+ks_tletters.py	archived	93	
+ks_tletters_vert.py	archived	29	
+ks_transfer.py	archived	72	
+ks_univ.py	archived	96	
+ks_unsafe.py	archived	68	
+ks_validate.py	archived	65	
+ks_verify_assign.py	archived	91	
+ks_yext.py	archived	23	
+ks_ylemma.py	archived	53	
+ks_ylemma_probe.py	archived	23	
+ks_yranges.py	archived	44	
+kshare.py	archived	98	
+kshare_bb.py	archived	133	
+kshare_check.py	archived	75	
+kshare_compete.py	archived	95	
+kshare_factor.py	archived	61	
+kshare_gen.py	archived	43	
+kshare_mech_check.py	archived	70	
+kshare_probe.py	archived	44	
+kshare_probe2.py	archived	92	
+kshare_rest.py	archived	32	
+kshare_safe.py	archived	40	
+kshare_scan.py	archived	70	
+kshare_scan2.py	archived	46	
+kshare_stream.py	archived	297	
+kshare_univ.py	archived	158	
+kshare_unsafe.py	archived	110	
+kshare_vertex.py	archived	95	
+ksp_FL_proof.py	proof	122	P118
+ksp_FR_proof.py	proof	139	P119
+ksp_V_checks.py	proof	39	P112_num,P112_sym
+ksp_alltails.py	proof	29	B_alltails,B_alltails2,B_rise2num,B_rise2sym,B_uhull2,L111,P103_sym,P103_sym2,P103_verify,P105,P109,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,T106,T107
+ksp_alltails2.py	proof	51	B_alltails2,B_rise2num,B_rise2sym,B_uhull2,L111,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym
+ksp_axis_dead.py	proof	29	L137
+ksp_bad_cone.py	proof	35	P114_cone
+ksp_bad_split.py	exploration	26	
+ksp_bad_sym.py	proof	52	P113_bad
+ksp_bnb.py	proof	26	C157_cover,C157_d1bnb
+ksp_bounce.py	exploration	55	
+ksp_bounce_dom.py	exploration	52	
+ksp_bounce_red.py	proof	65	L117
+ksp_boxB.py	exploration	69	
+ksp_c2_sym.py	proof	32	P105,P109,T106,T107
+ksp_cert.py	exploration	26	
+ksp_certify.py	archived	72	
+ksp_certify_classes.sh	test	14	DRV_neg
+ksp_classmap.py	exploration	119	
+ksp_connclass.py	exploration	47	
+ksp_core_c1.py	proof	180	P135,P138,P140,P141
+ksp_core_c1b.py	proof	137	P136,P138,P140,P141
+ksp_core_c23.py	proof	129	P131,P132,P133
+ksp_core_d.py	exploration	167	
+ksp_core_d1b.py	proof	160	C157_b4,DRV_neg,P144
+ksp_core_d2.py	proof	137	P140
+ksp_core_d23.py	proof	118	P143,P146b_c2
+ksp_core_d3.py	proof	121	P141
+ksp_core_d_merge3.py	exploration	18	
+ksp_core_dec.py	proof	91	C157_b4,DRV_neg,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top
+ksp_core_dk2.py	proof	185	P146b_j1,P146b_top
+ksp_core_sym.py	proof	72	C157_b4,DRV_neg,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P146a,P146b_c2,P146b_j1,P146b_top
+ksp_core_symd.py	proof	70	C157_b4,DRV_neg,P143,P144,P145,P145_c2,P146a,P146b_c2,P146b_j1,P146b_top
+ksp_core_symd_fl.py	proof	44	C157_b4,DRV_neg,P143,P144,P145,P145_c2,P146a,P146b_c2,P146b_j1,P146b_top
+ksp_core_symt.py	exploration	55	
+ksp_core_t1b.py	proof	162	DRV_neg,P145,P146a
+ksp_core_t23.py	proof	112	P145_c2,P146b_c2
+ksp_core_virt.py	exploration	119	
+ksp_corecone.py	exploration	112	
+ksp_corner.py	archived	36	
+ksp_corner_eval.py	archived	32	
+ksp_corner_proof.py	archived	152	
+ksp_corner_real.py	archived	14	
+ksp_corner_search.py	archived	41	
+ksp_corner_words.py	archived	32	
+ksp_critical.py	exploration	51	
+ksp_d1b_certify.sh	proof	17	DRV_neg,P144
+ksp_d1b_domcheck.py	proof	68	P144_dom
+ksp_dead_prop.py	proof	96	P114_sym
+ksp_decouple.py	exploration	83	
+ksp_depth.py	archived	76	
+ksp_dk2_certify.sh	proof	16	P146b_j1,P146b_top
+ksp_dk2_chunks.sh	proof	10	P146b_j1
+ksp_entry_bounds.py	numerical	28	L91
+ksp_entrypart.py	numerical	30	L91
+ksp_f1_checks.py	proof	39	T93
+ksp_f1_gen.py	proof	47	T107
+ksp_f1_sym.py	proof	76	P109,T106,T107
+ksp_f23_checks.py	proof	133	T95
+ksp_family.py	archived	163	
+ksp_famthr.py	exploration	46	
+ksp_fastscan.py	archived	43	
+ksp_fl.py	proof	71	B_rise2num,B_rise2sym,B_uhull2,L111,L123,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym
+ksp_form_struct.py	archived	26	
+ksp_gamma.py	proof	44	T93
+ksp_hdead.py	proof	40	C127,C157_b4,DRV_neg,L137,L165_oct,P114_sym,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P159,P161,P164,P166_num
+ksp_hdead_rec.py	numerical	57	C127
+ksp_hrec.py	numerical	40	L86
+ksp_i_dead.py	proof	48	P161
+ksp_i_deadabs.py	proof	74	P161_2,P161_2x
+ksp_i_deadproof.py	proof	42	P161
+ksp_i_dec.py	proof	54	P159_num,P161
+ksp_i_facts.py	proof	42	P161
+ksp_i_fullproof.py	proof	108	L160,P161_13
+ksp_i_kpfull.py	numerical	31	P159_num
+ksp_i_num.py	proof	38	P161
+ksp_i_split.py	proof	142	L160
+ksp_i_sym.py	proof	33	L160,P159_num,P161,P161_13,P161_2,P161_2x
+ksp_i_y0.py	proof	23	L160
+ksp_i_y0_exact.py	proof	75	L160
+ksp_id89.py	proof	28	T96
+ksp_id91.py	proof	20	T98
+ksp_iii_T2f.py	proof	42	P170b
+ksp_iii_T3f.py	proof	56	P170
+ksp_iii_T3r.py	proof	63	P170a
+ksp_iii_Y0size.py	exploration	28	
+ksp_iii_absgrid3.py	numerical	29	P166_num
+ksp_iii_box.py	proof	20	L163b
+ksp_iii_closedcheck2.py	numerical	32	P166_num
+ksp_iii_dec.py	numerical	56	P164
+ksp_iii_finalcert_e.py	proof	64	P166
+ksp_iii_handsteps.py	proof	79	L165
+ksp_iii_incl.py	numerical	41	P164
+ksp_iii_incl2.py	proof	33	L163a
+ksp_iii_inclsym.py	proof	100	L163a
+ksp_iii_kpboxcert.py	proof	60	P169b_0,P169b_1
+ksp_iii_l1maps.py	exploration	17	
+ksp_iii_num.py	numerical	19	P164
+ksp_iii_oct0.py	proof	40	L168_0
+ksp_iii_octproof.py	proof	53	L168_a
+ksp_iii_prefpoly.py	numerical	30	L165_oct
+ksp_iii_riseY0.py	exploration	46	
+ksp_iii_risedec.py	exploration	41	
+ksp_iii_risetab.py	proof	23	P167,P169a_0,P169a_1,P169b_0,P169b_1
+ksp_iii_sigalivecert.py	proof	58	P169a_0,P169a_1
+ksp_iii_sigdeadcert.py	proof	36	P167
+ksp_iip_E.py	proof	75	P108,P109
+ksp_iip_E_checks.py	proof	68	P109
+ksp_k2_certify.sh	proof	19	P135,P138,P140,P141
+ksp_k3b_certify.sh	proof	16	P136,P138,P140,P141
+ksp_k3b_domcheck.py	proof	53	P136_dom
+ksp_k3b_merge.py	proof	42	DRV_neg,P135,P136,P138,P140,P141,P144,P145,P146a,P146b_j1,P146b_top
+ksp_l12class.py	proof	64	B_alltails,B_alltails2,B_rise2num,B_rise2sym,B_uhull2,C157_audit,C157_b4,C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e,DRV_neg,L111,L115,L117,L123,L125,L147,L149,L150,L152,L160,L163a,L165_oct,P103_sym,P103_sym2,P103_verify,P105,P109,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,P118,P119,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P156x,P159,P159_num,P161,P161_13,P161_2,P161_2x,P162,P164,P166,P166_num,P167,P169a_0,P169a_1,P169b_0,P169b_1,P170,P170a,P172_1,P172_c2,P172_c3,P172_o2,P172_o3,T106,T107,T173
+ksp_l1class.py	proof	93	B_alltails,B_alltails2,B_rise2num,B_rise2sym,B_uhull2,C127,C157_audit,C157_b4,C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e,DRV_neg,L111,L115,L117,L122,L123,L125,L137,L147,L149,L150,L152,L160,L163a,L163b,L165,L165_oct,L168_0,L168_a,L91,L94,P103_sym,P103_sym2,P103_verify,P105,P109,P112_num,P112_sym,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,P118,P119,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P156x,P159,P159_num,P161,P161_13,P161_2,P161_2x,P162,P164,P166,P166_num,P167,P169a_0,P169a_1,P169b_0,P169b_1,P170,P170a,P170b,P172_1,P172_c2,P172_c3,P172_o2,P172_o3,T106,T107,T173,T93
+ksp_l1cone.py	exploration	89	
+ksp_lastcone.py	proof	64	B_alltails,B_alltails2,B_lastcone,B_rise2num,B_rise2sym,B_uhull2,L111,L88,P103_sym,P103_sym2,P103_verify,P105,P109,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,T106,T107
+ksp_lastcone_open.py	proof	46	L88
+ksp_lastpair.py	proof	47	P109
+ksp_lemma113.py	numerical	62	L122
+ksp_lemma115.py	proof	49	L123
+ksp_lemma117.py	proof	111	L125,L147
+ksp_lemma117s.py	proof	142	L147
+ksp_lev2pi.py	exploration	22	
+ksp_lev2proj.py	proof	45	L115
+ksp_level1.py	proof	37	L83
+ksp_level2.py	proof	38	L84
+ksp_levels.py	proof	27	L78
+ksp_mech_discover.py	archived	89	
+ksp_mech_form.py	archived	57	
+ksp_mirror.py	proof	18	L94
+ksp_mitm.py	proof	69	L117,L160,L163a,L165_oct,P118,P119,P159,P159_num,P161,P162,P164,P166_num,P172_1,T173
+ksp_mono_AB.py	proof	159	P81
+ksp_mono_fl.py	proof	61	P81
+ksp_mono_sym.py	proof	20	P80_mono
+ksp_norise_dec.py	exploration	52	
+ksp_norise_proof.py	proof	217	L165_oct,P159,P161,P164,P166_num
+ksp_open2_proof.py	proof	79	P162
+ksp_open_test.py	numerical	46	L79_open
+ksp_openconn.py	exploration	44	
+ksp_openred.py	exploration	28	
+ksp_orient.py	archived	30	
+ksp_p1.py	proof	50	L91,T93
+ksp_p1g.py	exploration	51	
+ksp_prefix_end.py	proof	44	L79
+ksp_rcone2.py	proof	52	C157_audit,C157_b4,C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e,DRV_neg,L149,L150,L152,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P156x
+ksp_ring.py	archived	108	
+ksp_rise0.py	proof	99	P159_num,P161
+ksp_rise0c.py	exploration	85	
+ksp_rise2.py	exploration	82	
+ksp_rise2_cert.py	proof	69	P113_cert,P113_open,P114_cone
+ksp_rise2_checks.py	numerical	68	P113_num
+ksp_rise2_kp.py	proof	34	P113_kp
+ksp_rise2_num.py	proof	40	B_rise2num,L123,P113_bad,P113_cert,P113_open,P114_cone,P114_sym
+ksp_rise2_open.py	proof	13	P113_open
+ksp_rise2_sym.py	proof	61	B_rise2num,B_rise2sym,B_uhull2,L111,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym
+ksp_risej.py	exploration	59	
+ksp_risej_crit.py	exploration	58	
+ksp_risej_dec.py	exploration	43	
+ksp_risej_dec2.py	proof	136	C157_audit,C157_b4,C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e,DRV_neg,L149,L150,L152,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P156x
+ksp_risej_tight.py	exploration	29	
+ksp_risepos.py	exploration	42	
+ksp_riseshift.py	exploration	47	
+ksp_riseshift2.py	exploration	67	
+ksp_rule.py	proof	67	B_alltails,B_alltails2,B_rise2num,B_rise2sym,B_tailIIp,B_uhull2,C127,C157_audit,C157_b4,C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e,DRV_neg,L111,L115,L117,L122,L123,L125,L137,L147,L149,L150,L152,L160,L163a,L163b,L165,L165_oct,L168_0,L168_a,L79_open,L90,L91,L94,P103_sym,P103_sym2,P103_uvert2,P103_verify,P105,P108,P109,P112_num,P112_sym,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,P118,P119,P131,P132,P133,P135,P136,P136_dom,P138,P140,P141,P143,P144,P144_dom,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P156x,P159,P159_num,P161,P161_13,P161_2,P161_2x,P162,P164,P166,P166_num,P167,P169a_0,P169a_1,P169b_0,P169b_1,P170,P170a,P170b,P172_1,P172_c2,P172_c3,P172_o2,P172_o3,P80_mono,T106,T107,T173,T93,T95,T96,T98
+ksp_safe_scan.py	numerical	118	L79_open
+ksp_samesign.py	exploration	54	
+ksp_samesign_closure.py	exploration	56	
+ksp_samesign_dom.py	exploration	34	
+ksp_sdirs.py	exploration	45	
+ksp_short.py	proof	97	P172_c2,P172_c3,P172_o2,P172_o3
+ksp_short1.py	proof	13	P172_1
+ksp_short_mono.py	proof	35	T173
+ksp_shull.py	proof	70	C157_audit,C157_b4,C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e,DRV_neg,L149,L150,L152,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P156x
+ksp_ssupport.py	exploration	24	
+ksp_start_corners.py	archived	44	
+ksp_stream_certify.py	archived	123	
+ksp_t1b2_certify.sh	proof	17	P146a
+ksp_t1b2_parcheck.py	proof	28	P146a_par
+ksp_t1b_certify.sh	proof	17	DRV_neg,P145
+ksp_t1b_parcheck.py	proof	28	P145_par
+ksp_t6_cert.py	exploration	27	
+ksp_tailII.py	proof	19	B_tailII
+ksp_tailIIp.py	proof	65	B_tailIIp,P108,T106,T107
+ksp_tail_V_build.py	proof	16	B_tailV,P112_num,P112_sym
+ksp_taildir.py	exploration	34	
+ksp_tails.py	exploration	37	
+ksp_tails_sym.py	proof	33	B_tailIIp,B_tailV,B_tails,P108,P112_num,P112_sym,T106,T107
+ksp_tcone_proof.py	proof	64	L77
+ksp_tgens.py	proof	30	B_alltails,B_alltails2,B_rise2num,B_rise2sym,B_tgens,B_uhull2,L111,L163a,L163b,L168_0,L168_a,L77,P103_sym,P103_sym2,P103_verify,P105,P109,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,P159,P161_13,P161_2,P161_2x,P166,P167,P169a_0,P169a_1,P169b_0,P169b_1,P170,P170a,P170b,P172_1,P172_c2,P172_c3,P172_o2,P172_o3,T106,T107
+ksp_tier0.py	exploration	46	
+ksp_tighttails.py	exploration	34	
+ksp_tletters.py	proof	121	B_alltails,B_alltails2,B_lastcone,B_rise2num,B_rise2sym,B_tailII,B_tailIIp,B_tailV,B_tails,B_tgens,B_uhull2,B_vletters,C127,C157_audit,C157_b4,C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e,DRV_neg,L111,L115,L117,L122,L123,L125,L137,L147,L149,L150,L152,L160,L163a,L163b,L165,L165_oct,L168_0,L168_a,L77,L78,L79,L79_open,L83,L84,L86,L88,L91,L94,P103_sym,P103_sym2,P103_verify,P105,P108,P109,P112_num,P112_sym,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,P118,P119,P131,P132,P133,P135,P136,P138,P140,P141,P143,P144,P145,P145_c2,P145_par,P146a,P146a_par,P146b_c2,P146b_j1,P146b_top,P156x,P159,P159_num,P161,P161_13,P161_2,P161_2x,P162,P164,P166,P166_num,P167,P169a_0,P169a_1,P169b_0,P169b_1,P170,P170a,P170b,P172_1,P172_c2,P172_c3,P172_o2,P172_o3,T106,T107,T173,T93
+ksp_transB.py	proof	74	C157_b4
+ksp_transF.py	exploration	67	
+ksp_transG.py	proof	295	C157_btop,C157_cb12,C157_cb3,C157_charts,C157_cover,C157_cpre,C157_d1,C157_d1bnb,C157_d2,C157_e
+ksp_transG_pre.sh	proof	13	C157_cpre
+ksp_transport.py	proof	56	L149,L150,L152,P156x
+ksp_uhull.py	proof	30	P103_sym,P103_sym2,P103_verify,P105,P108,P109,T106,T107
+ksp_uhull2.py	proof	49	B_uhull2,P113_cert,P113_open,P114_cone,P114_sym
+ksp_uhull_sym.py	proof	51	P103_sym,P103_sym2,P103_verify,P105,P109,T106,T107
+ksp_uhull_sym2.py	proof	35	P103_sym2,P103_verify
+ksp_uhull_verify.py	proof	20	P103_verify
+ksp_univ_gen.py	archived	18	
+ksp_unsafe_general.py	archived	118	
+ksp_unsafe_targets.py	archived	69	
+ksp_uvert.py	numerical	40	P103_uvert2
+ksp_uvert2.py	numerical	39	P103_uvert2
+ksp_uvert3_sym.py	proof	136	L111,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone
+ksp_vletters.py	proof	61	B_alltails,B_alltails2,B_rise2num,B_rise2sym,B_tailII,B_tailV,B_tgens,B_uhull2,B_vletters,L111,L115,L117,L160,L163a,L163b,L168_0,L168_a,L77,L78,L79,L79_open,L83,L84,L86,L94,P103_sym,P103_sym2,P103_verify,P105,P109,P112_num,P112_sym,P113_bad,P113_cert,P113_kp,P113_num,P113_open,P113_vert,P114_cone,P114_sym,P118,P119,P159,P161_13,P161_2,P161_2x,P162,P166,P167,P169a_0,P169a_1,P169b_0,P169b_1,P170,P170a,P170b,P172_1,P172_c2,P172_c3,P172_o2,P172_o3,T106,T107
+ksp_vletters_check.py	exploration	43	
+ksp_word_sym.py	exploration	31	
+ksp_xpart.py	numerical	41	L90
+ksp_xpart_sym.py	numerical	19	L90
+kx_only_check.py	archived	73	
+lemma_P.py	archived	48	
+lyap_check.py	proof	58	C174_clamped,C174_unsafe,FIG,P13_faces,P15_W7,P9,S5_switch,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_conv,T5_mod,T5_num
+mapk_dyn.py	proof	39	S5_switch
+mapk_family.py	archived	58	
+mapk_lead.py	proof	17	C174_unsafe
+mapk_rational_certificate.py	proof	76	S5_cert,S5_table,S5_thermo
+mapk_sensitivity.py	numerical	117	S5_sens,S5_sens_box,S5_sens_thermo
+mapk_struct.py	exploration	32	
+mapk_table.py	numerical	32	S5_table
+mapk_thermo_variant.py	proof	43	S5_table,S5_thermo
+mapk_tight_adv.py	exploration	42	
+mapk_tight_mp.py	exploration	37	
+mapk_x_cert.py	archived	64	
+mech_ksp_T4_all.py	archived	1	
+mech_ksp_T5_all.py	archived	1	
+mech_rule_allT.py	archived	48	
+mech_rule_pkl.py	archived	21	
+mech_transfer.py	archived	52	
+mech_verify_univ.py	archived	35	
+mkmech.py	archived	14	
+module_cert.py	archived	61	
+mom_coeffs.py	archived	23	
+mono_edit.py	archived	15	
+mono_rule_check.py	archived	47	
+mono_step.py	archived	14	
+mono_univ.py	archived	12	
+motif_check.py	archived	24	
+motif_coeffs.py	archived	47	
+motif_exact.py	archived	46	
+motif_hunt2.py	archived	26	
+motif_pos.py	numerical	76	T18_states
+motif_verify_state.py	archived	50	
+motif_vertex2.py	proof	44	T18_route,T18_scan
+n3_marginal.py	archived	30	
+newton.py	archived	42	
+newton_verify.py	archived	52	
+nsite_clamped_check.py	archived	38	
+nsite_exact_threshold.py	numerical	29	T4_rates
+nsite_gen.py	archived	8	
+nsite_general_check.py	numerical	66	T4_kernel,T4_rates,T4_unsafe
+nsite_irr.py	archived	51	
+nsite_mm.py	archived	56	
+nsite_scan.py	exploration	30	
+nsite_schur.py	archived	20	
+nsite_trop.py	exploration	17	
+nsite_unsafe_moment.py	numerical	34	T4_unsafe
+patscan.py	archived	13	
+percert.py	archived	39	
+phi_test.py	archived	27	
+pmfast.py	archived	48	
+pmnorm.py	archived	46	
+poscheck.py	proof	76	C174_clamped,C174_unsafe,P13_faces,P15_W7,P9,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_conv,T5_mod
+prefix_loader.py	proof	26	C157_b4,C157_cover,L160,L163a,L88,S5_table
+privileged2.py	archived	84	
+proof_n3.py	archived	85	
+proof_n3_chain.py	archived	52	
+prop9_multisite.py	proof	47	P9_scope
+qT_transfer.py	archived	27	
+qc_dom.py	archived	34	
+qw_roots.py	archived	32	
+qw_roots2.py	archived	35	
+qw_roots3.py	archived	47	
+reduce_rev.py	archived	51	
+reduction_check.py	archived	150	
+regime_rev.py	archived	72	
+regime_search.py	archived	67	
+restricted_lp2.py	archived	29	
+rev_family.py	archived	55	
+rev_template.py	archived	40	
+rr_newton.py	archived	60	
+rr_state_check.py	numerical	43	T18_states
+rr_symbolic.py	archived	19	
+rtilde.py	archived	59	
+run_decoupled_newton_A.sh	archived	3	
+run_decoupled_sizefree2.sh	archived	9	
+run_patterns.py	archived	14	
+run_us9.sh	archived	2	
+rung_kernel_sym.py	archived	19	
+satdet.py	exploration	60	
+se_nonneg.py	archived	15	
+shared_dyn.py	archived	37	
+sign_hunt.py	archived	64	
+simulate_cex.py	archived	34	
+spacer_family.py	exploration	50	
+split_I2.py	archived	56	
+split_check.py	archived	32	
+stability.py	proof	116	C174_clamped,C174_unsafe,FIG,P13_faces,P15_W7,P9,S5_switch,T18_states,T4_kernel,T4_rates,T4_unsafe,T5_conv,T5_mod,T5_num
+step5_test.py	archived	56	
+superset_sanity.py	archived	12	
+tangent_limit.py	archived	61	
+target_coef.py	archived	107	
+target_shape.py	archived	27	
+tight_check.py	archived	154	
+tight_data.py	archived	32	
+tight_rest.py	archived	25	
+tree_check.py	numerical	37	T5_num
+trop_grid.py	archived	14	
+tropdet.py	proof	133	C174_unsafe
+univ_coef.py	proof	105	T18_cfg,T18_hull,T18_route,T18_scan,T18_tables,T18_univ,T18_unsafe
+univ_lp2.py	proof	104	T18_route
+univ_prove.py	proof	78	T18_route
+univ_reduce.py	proof	88	T18_cfg,T18_route,T18_scan
+univ_scan.py	proof	76	T18_scan
+univ_validate.py	archived	36	
+univ_verify_certs.py	proof	34	T18_route
+unsafe_superset.py	archived	127	
+unsafe_superset_v1.py	archived	120	
+unsafe_vertex_proof.py	proof	35	T18_unsafe
+verify_ratio.py	exploration	47	
+vertex_fast.py	archived	45	
+vertex_roots.py	archived	31	
+vertex_test.py	archived	32	
+wbisect.py	archived	11	
+wcert.py	archived	37	
+words_crit.py	archived	32	
+words_crit_fl.py	archived	37	
+data/counterexample_mapk_sharedP.json	proof	146	S5_cert,S5_sens,S5_switch,S5_table,S5_thermo
+data/counterexample_mapk_thermo.json	proof	147	FIG,S5_sens_box,S5_sens_thermo,S5_table,S5_thermo
+data/counterexample_sharedP.json	exploration	47	
+data/ksp_T4_all_Q5.txt	exploration	5	
+data/ksp_T5_all_Q.txt	exploration	5	
+data/ksp_family_T4_Q.txt	exploration	5	
+data/ksp_family_T5_Q.txt	exploration	5	
+data/ksp_family_T6_Q.txt	exploration	7	
+data/ksp_uhull_cert.json	proof	1	P103_verify
+data/supp_S1_universal_formulas.csv	proof	121	T18_tables
+data/supp_S2_hull_vertex_values.csv	proof	180	T18_tables

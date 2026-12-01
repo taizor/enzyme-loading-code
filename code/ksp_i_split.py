@@ -15,6 +15,7 @@ points) when n0 >= 2 (ksp_i_y0_exact.py), so we take one ratio per line.
              chain symbols A, K, S', D obeying the same constraints.  The sign pattern of each part and the order of
              its two entries, read at a sample point, are then checked exactly on the domain.
 Usage: ksp_i_split.py"""
+from prefix_loader import prefix_src
 import sys, itertools, sympy as sp, numpy as np
 from scipy.optimize import linprog
 sys.argv = ["x", "4", "1"]
@@ -46,10 +47,9 @@ for si in BAD:
         if not ok: fails.append(("line", LETTERS[si]))
 print(f"lead lines of letters 42-45 meeting conv(H_0 + two extra points) exactly: {lines_ok}/8")
 # ---- (2) Proposition 161 with one ratio per row
-src = open("ksp_i_fullproof.py").read()
-exec(src[src.index("def sub_for("):src.index("def bound(")])
-exec(src[src.index("def bound("):src.index("fails=[]; cnt=0")])
-exec(src[src.index("def absmax("):src.index("bad=[]; nchk=0")])
+exec(prefix_src("ksp_i_fullproof.py", "def bound(", start="def sub_for("))
+exec(prefix_src("ksp_i_fullproof.py", "fails=[]; cnt=0", start="def bound("))
+exec(prefix_src("ksp_i_fullproof.py", "bad=[]; nchk=0", start="def absmax("))
 fails_ = fails
 def parts(si, gi):
     v, g = STARTS[si], GENS[gi]

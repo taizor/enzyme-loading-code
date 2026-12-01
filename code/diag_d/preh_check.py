@@ -13,7 +13,7 @@ for it in range(25):
     vals = dict(A=ns[j]-1, N0=ns[0]-1, R1E=eR1, R1G=QR1-1-eR1, H=ns[h]-1, R2E=eR2, R2G=QR2-1-eR2, N1=ns[j+1]-1, E1=e1, G1=Q1-1-e1,
                 B=ns[f]-ns[j+1], E2=e2, G2=Q2-1-e2, C=ns[L]-1, w=0)
     env = dict(os.environ, PREH="1", HPAR="odd" if h % 2 else "even", PARAM="II", JPAR="odd" if j % 2 else "even", FPAR="odd" if f % 2 else "even", TPAR="odd" if T % 2 else "even", PYTHONPATH=".")
-    code = ("import os,sys,json; sys.argv=['x','1,1','1'];exec(open('ksp_transG.py').read().split('def pos(q)')[0]);"
+    code = ("import os,sys,json; sys.argv=['x','1,1','1'];from prefix_loader import prefix_src;exec(prefix_src('ksp_transG.py','def pos(q)'));"
             "pt=json.loads(sys.stdin.read());print(json.dumps({k:int(v(*[pt.get(n,0) for n in names])) for k,v in DOMS.items()}))")
     out = subprocess.run([sys.executable, "-c", code], input=json.dumps(vals), capture_output=True, text=True, env=env)
     got = json.loads(out.stdout.strip().splitlines()[-1]); rf = [int(b) for b, d in R.rule_forms([sp.Integer(x) for x in ns])]

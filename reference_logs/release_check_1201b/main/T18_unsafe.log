@@ -1,0 +1,5 @@
+$ python3 unsafe_vertex_proof.py
+doubly reversed: w(T) = 4; competing all-special monomials in the support: none; T in support: True
+forward: w(T) = 6; competing all-special monomials in the support: none; T in support: True
+doubly reversed: coef(T) at V* = W**2 - W*m*n + W*m - 2*W*n + 2*W - 2*m*n + m - 2*n + 1 ; equals c_rr: True
+forward: coef(T) at the all-forward vertex = W - m*n - 2*m + 1 ; equals W - a: True

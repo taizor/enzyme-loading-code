@@ -1,0 +1,12 @@
+$ python3 ksp_iii_inclsym.py && python3 ksp_iii_incl2.py
+72 open letters, |H'_1| = 155, |D'_1| = 47;  uncertified: [(130, 'R1'), (132, 'R1'), (172, 'R1'), (174, 'R1')]
+letter 130: y0 = [1, -a - 1] + eps*([1, -a - 1]), linear in eps: True; endpoints certified: True, False
+letter 132: y0 = [-a, 0] + eps*([1, -a - 1]), linear in eps: True; endpoints certified: True, True
+letter 172: y0 = [0, -a] + eps*([-a - 1, 1]), linear in eps: True; endpoints certified: True, True
+letter 174: y0 = [-a - 1, 1] + eps*([-a - 1, 1]), linear in eps: True; endpoints certified: True, False
+still uncertified: [130, 174]
+letter 130: endpoint at eps = 1/2 (3/2, -3*a/2 - 3/2) certified: False
+letter 174: endpoint at eps = 1/2 (-3*a/2 - 3/2, 3/2) certified: False
+[prefix_src] ksp_iii_inclsym.py [None .. 'bad=[]') sha256 2d6ab5fdeb094b0e
+letter 130 triangle: [(a*b + 2*a + b + 2, -a*b - a - b - 1), (1, -a - 1), (1, -2*a - 2)]
+mirror triangle: [(-a*b - a - b - 1, a*b + 2*a + b + 2), (-2*a - 2, 1), (-a - 1, 1)]

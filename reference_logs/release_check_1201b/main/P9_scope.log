@@ -1,0 +1,4 @@
+$ python3 prop9_multisite.py
+3-site + single, shared P: loadings E 1, F 1/100, P 1/250; r = 12; (-1)^r det M = -1238653616479428861768080891034/6103515625
+3-site + single: wrong sign with every loading <= 1: True
+single + single, shared P: loadings E 1, F 1/100, P 1/500; r = 6; stable sign: True

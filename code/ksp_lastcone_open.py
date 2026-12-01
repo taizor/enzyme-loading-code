@@ -1,7 +1,8 @@
+from prefix_loader import prefix_src
 import sys; sys.path.insert(0, '.')
 import sys, pickle, numpy as np, sympy as sp
 sys.argv=['x','1']
-src=open('ksp_lastcone.py').read(); src=src[:src.index('GEN = set()')]
+src=prefix_src('ksp_lastcone.py', 'GEN = set()')
 for lev,k in ((1,118),(2,31)):
     sys.argv=['x',str(lev)]; g={}; exec(src,g)
     COLS,PROV,num,samples=g['COLS'],g['PROV'],g['num'],g['samples']

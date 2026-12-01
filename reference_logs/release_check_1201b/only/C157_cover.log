@@ -1,0 +1,6 @@
+$ cd diag_d && python3 audit_cover_sem2.py && python3 audit_bases.py
+[prefix_src] audit_cover2.py [None .. 'def chart_complete') sha256 94faa40e3e80805d
+{'checked words': 142536, 'base covered': 73} bases 73
+[prefix_src] audit_cover_sem2.py [None .. 'tot = collections.Counter()') sha256 b61cdbc8e526eaf5
+[prefix_src] audit_cover2.py [None .. 'def chart_complete') sha256 94faa40e3e80805d
+needed 73 have 73 missing 0 extra 0

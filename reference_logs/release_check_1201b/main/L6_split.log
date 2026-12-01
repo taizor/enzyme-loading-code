@@ -1,0 +1,8 @@
+$ python3 compose_split_check.py
+single cycle, y = A1, fluxes seed 1: split identity holds at 4 random points
+single cycle, y = A1, fluxes seed 2: split identity holds at 4 random points
+single cycle, y = A1, fluxes seed 3: split identity holds at 4 random points
+dual cycle, y = A2, fluxes seed 1: split identity holds at 4 random points
+dual cycle, y = A2, fluxes seed 2: split identity holds at 4 random points
+dual cycle, y = A2, fluxes seed 3: split identity holds at 4 random points
+ALL OK

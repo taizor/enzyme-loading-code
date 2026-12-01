@@ -1,0 +1,17 @@
+$ python3 univ_prove.py && python3 univ_lp2.py && python3 univ_verify_certs.py
+stage 1: 29275536 (config, host vertex, sign) cases; failing coefficient-positivity at W = a + t: 79632 in 25 configurations (203s)
+failing configs: {39: 64, 40: 64, 41: 16, 56: 576, 57: 576, 58: 144, 194: 576, 195: 576, 198: 7488, 199: 7488, 200: 1152, 201: 1152, 202: 1152, 203: 288, 221: 576, 222: 576, 223: 144, 261: 10368, 262: 10368, 263: 2592, 264: 10368, 265: 10368, 266: 2592, 320: 5184, 321: 5184}
+distinct failing polynomials: 217
+0 1 0 0s
+20 21 0 1s
+40 41 0 4s
+60 61 0 6s
+80 81 0 8s
+100 101 0 9s
+120 121 0 11s
+140 141 0 13s
+160 161 0 15s
+180 181 0 16s
+200 201 0 18s
+[0,217) certified 217; uncertified 0 (20s)
+verified 434 region certificates for 217 polynomials; failures: 0; without positive mu constant: 0

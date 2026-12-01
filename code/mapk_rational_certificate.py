@@ -50,7 +50,7 @@ for q,(ra,pa) in enumerate(pairs):
    for i in range(r):
     if A[i,q]:H[i]+=A[i,q]*h
 ones=s.ones(r,1); rad=s.Rational(1,10**9); E=s.Matrix.vstack(*[(absM(h)*ones*rad).T for h in H]); I=s.eye(r)
-boxes=[]; inertias=[]
+boxes=[]; inertias=[]; CERT=[]
 for z in roots:
  z0=roundM(z.reshape(-1,1)); assert all(max(absM(z0-prev))>2*rad for prev in boxes); boxes.append(z0); x=xref+B*(z0-xref[rows,:]); F=A*s.Matrix([kp[q]*s.prod(x[i] for i in ra)-km[q]*s.prod(x[i] for i in pa) for q,(ra,pa) in enumerate(pairs)])
  G=s.zeros(len(pairs),N)
@@ -63,7 +63,14 @@ for z in roots:
  T=P.copy(); piv=[]
  for i in range(r):
   a=T[i,i]; assert a!=0; piv.append(a); vv=T[i+1:,i]; T[i+1:,i+1:]=T[i+1:,i+1:]-vv*vv.T/a
- neg=sum(int(bool(v<0)) for v in piv); assert neg in (0,1); inertias.append(neg); enz=sorted(set(e for e,a,b in d['conversions'])); loading={e:(sum((x[idx[f'{ee}:{a}']]+xrad[idx[f'{ee}:{a}']] for ee,a,b in d['conversions'] if ee==e),s.S.Zero)/(x[idx[e]]-xrad[idx[e]])) for e in enz}; assert neg==0 or max(loading.values())<1; print('CERT', 'ratio',float(ratio),'contraction',float(contraction),'Qmargin',float(margin),'RHP',neg,'loading upper (approx)',{e:float(v) for e,v in loading.items()}, 'min x',float(min(x-xrad)),flush=True)
+ neg=sum(int(bool(v<0)) for v in piv); assert neg in (0,1); inertias.append(neg); CERT.append((z0,R,P,neg)); enz=sorted(set(e for e,a,b in d['conversions'])); loading={e:(sum((x[idx[f'{ee}:{a}']]+xrad[idx[f'{ee}:{a}']] for ee,a,b in d['conversions'] if ee==e),s.S.Zero)/(x[idx[e]]-xrad[idx[e]])) for e in enz}; assert neg==0 or max(loading.values())<1; print('CERT', 'ratio',float(ratio),'contraction',float(contraction),'Qmargin',float(margin),'RHP',neg,'loading upper (approx)',{e:float(v) for e,v in loading.items()}, 'min x',float(min(x-xrad)),flush=True)
 
 assert sorted(inertias)==[0,0,1]
+import os
+if os.environ.get('CERT_OUT'):        # the certificate data, for the independent verifier review/verifiers/verify_mapk.py
+ json.dump({'model': os.path.basename(p), 'rows': [names[i] for i in rows], 'radius': str(rad),
+            'states': [{'z0': [str(v) for v in z0_], 'R': [[str(v) for v in R_.row(i)] for i in range(r)],
+                        'H': [[str(v) for v in P_.row(i)] for i in range(r)], 'negative_eigenvalues_of_H': ng}
+                       for z0_, R_, P_, ng in CERT]}, open(os.environ['CERT_OUT'], 'w'), indent=0)
+ print('certificate written to', os.environ['CERT_OUT'])
 print("PASS: three distinct positive equilibria, two Hurwitz and one index-one saddle; saddle loadings < 1.")

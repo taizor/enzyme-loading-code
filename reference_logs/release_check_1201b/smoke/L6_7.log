@@ -1,0 +1,2 @@
+$ python3 compose_identity_check.py
+100 random cases with k = 1, 2, 3 inputs: largest relative error 2.4e-14 PASS

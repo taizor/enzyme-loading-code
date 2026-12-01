@@ -1,4 +1,4 @@
-# Scripts of Sections 2–4, S1, S2, S3.1, S3.2 and Section 9
+# Scripts of Sections 2–4, S1, S2, S3.1, S3.2 and Section 7
 
 For each result of these sections: the scripts in `code/` that produced or checked it during the research, taken from
 the working notes, and the rows of `checks.tsv` that rerun it from scratch (`python3 reproduce.py --only ID`).

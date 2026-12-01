@@ -1,5 +1,7 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+from prefix_loader import prefix_src
 # completeness of the kind-(d1) base enumeration: every (PARAM, parities, segment modes, J1, NOX) that a word can realize is a base
-exec(open("audit_cover_sem2.py").read().split("tot = collections.Counter()")[0])
+exec(prefix_src("audit_cover_sem2.py", "tot = collections.Counter()"))
 have = {tuple(sorted((k, v) for k, v in dict(kb).items() if k != "BFREE")) for kb in BB}
 need = set()
 def modes(ending, a_par_eq):   # segment of tiers a..b with b of parity `ending`; a_par_eq: start index has the parity of the end?

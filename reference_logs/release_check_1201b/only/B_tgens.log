@@ -1,0 +1,21 @@
+$ python3 ksp_tgens.py first && python3 ksp_tgens.py mid && test -s ksp_tgens_first.pkl && test -s ksp_tgens_mid.pkl
+first: n = 1, W = 1.0: 33 extreme letters, union 33
+first: n = 1, W = 3.0: 33 extreme letters, union 33
+first: n = 1, W = 50.0: 33 extreme letters, union 33
+first: n = 2, W = 3.0: 33 extreme letters, union 33
+first: n = 2, W = 7.0: 33 extreme letters, union 33
+first: n = 3, W = 5.0: 33 extreme letters, union 33
+first: n = 3, W = 40.0: 33 extreme letters, union 33
+first: n = 5, W = 9.0: 33 extreme letters, union 33
+first: n = 5, W = 200.0: 33 extreme letters, union 33
+first: n = 8, W = 15.0: 33 extreme letters, union 33
+mid: n = 1, W = 1.0: 282 extreme letters, union 282
+mid: n = 1, W = 3.0: 282 extreme letters, union 282
+mid: n = 1, W = 50.0: 282 extreme letters, union 282
+mid: n = 2, W = 3.0: 282 extreme letters, union 282
+mid: n = 2, W = 7.0: 282 extreme letters, union 282
+mid: n = 3, W = 5.0: 282 extreme letters, union 282
+mid: n = 3, W = 40.0: 282 extreme letters, union 282
+mid: n = 5, W = 9.0: 282 extreme letters, union 282
+mid: n = 5, W = 200.0: 282 extreme letters, union 282
+mid: n = 8, W = 15.0: 282 extreme letters, union 282

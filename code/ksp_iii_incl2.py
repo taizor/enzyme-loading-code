@@ -1,8 +1,9 @@
 """(iii): letters 130 and 174: find ONE triangle of H'_1 points containing both (1, -n0) and (3/2)(1, -n0) (mirror for 174)
 for all n' >= 1, n0 >= 1 (symbolic weights, coefficient test).  Then y0 = (1+eps)(1, -n0), eps <= 1/2, lies in it."""
+from prefix_loader import prefix_src
 import sys
 sys.path.insert(0,".")
-exec(open("ksp_iii_inclsym.py").read().split("bad=[]")[0])
+exec(prefix_src("ksp_iii_inclsym.py", "bad=[]"))
 import numpy as np
 def tri_ok(sub,targets):
     pts=[H1[i] for i in sub]; lam=sp.symbols("l0:3")

@@ -4,10 +4,11 @@
    D = 1 + 2(a+1)X'/(W+1), rho = X_j D/(W+1), k = P (D [j even] + 2 rho) (>= kappa_{L-1}).
 Suffix of >= 3 tiers (parametrization of ksp_core_d1b.py).  Exact coefficient tests after clearing (W+1)^2; domain cascade.
 Usage: JPAR=.. TPAR=.. ksp_transB.py"""
+from prefix_loader import prefix_src
 import sys, os
 _a = sys.argv[:]
 os.environ.setdefault("D4", "1")
-src = open("ksp_core_d1b.py").read().split("def parts(e):")[0]
+src = prefix_src("ksp_core_d1b.py", "def parts(e):")
 sys.argv = ["x", "1,1", "1"]
 import ksp_risej_dec2 as Dm
 B_ = Dm.B

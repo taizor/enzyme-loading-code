@@ -1,8 +1,10 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+from prefix_loader import prefix_src
 # semantic word-level coverage audit of the kind-(d1) prefix/c/b splits: for every base config that fails directly, every concrete
 # prefix (tiers 1..j-1, sizes 1..4), every c = n_L and b = n_s in 1..4 must be matched by some PASSING line (exact chart membership)
 import os, re, itertools, collections
 from fractions import Fraction as F
-exec(open("audit_cover2.py").read().split("def chart_complete")[0])          # loads runs, parse, ok, BASEK
+exec(prefix_src("audit_cover2.py", "def chart_complete"))          # loads runs, parse, ok, BASEK
 def seg_eg(ns, a, b):   # tiers a..b (1-based positions), exact (e, g)
     Q, e = 1, 0
     for t in range(a, b + 1):

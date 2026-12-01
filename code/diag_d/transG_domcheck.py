@@ -19,7 +19,7 @@ for it in range(60):
     env = dict(os.environ, PARAM="II", JPAR="odd" if j % 2 else "even", FPAR="odd" if f % 2 else "even", TPAR="odd" if T % 2 else "even")
     if j == 1: env["J1"] = "1"
     vals = dict(A=ns[j] - 1, N0=ns[0] - 1, S0=S0v, S1=S1v, N1=ns[j + 1] - 1, E1=e1, G1=Q1 - 1 - e1, B=ns[f] - ns[j + 1], E2=e2, G2=Q2 - 1 - e2, C=ns[L] - 1, w=0)
-    code = ("import os,sys; sys.argv=['x','1,1','1'];os.environ['DOMS']='B0';exec(open('ksp_transG.py').read().split('def pos(q)')[0]);"
+    code = ("import os,sys; sys.argv=['x','1,1','1'];os.environ['DOMS']='B0';from prefix_loader import prefix_src;exec(prefix_src('ksp_transG.py','def pos(q)'));"
             "import json;pt=json.loads(sys.stdin.read());print(json.dumps({k:int(v(*[pt.get(n,0) for n in names])) for k,v in DOMS.items()}))")
     out = subprocess.run([sys.executable, "-c", code], input=__import__('json').dumps(vals), capture_output=True, text=True, env=env, cwd='.')
     got = __import__('json').loads(out.stdout.strip().splitlines()[-1])

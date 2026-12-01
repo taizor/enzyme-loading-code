@@ -8,11 +8,11 @@ states in exact rational arithmetic), and prints for each state the free ERKpp f
 of the shared phosphatase P and the largest real part of the eigenvalues on the stoichiometric class.
 Floating point; the certified statements are those of mapk_rational_certificate.py.
 """
+from prefix_loader import prefix_src
 import sys
 import numpy as np
 
-src = open(__file__.replace('mapk_table.py', 'mapk_rational_certificate.py')).read()
-src = src.split('# exact rational box')[0]
+src = prefix_src(__file__.replace('mapk_table.py', 'mapk_rational_certificate.py'), '# exact rational box')
 sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'counterexample_mapk_thermo.json']
 exec(src)   # defines names, idx, xn, Bn, zn, jac, roots (saddle first, then the two integrations)
 

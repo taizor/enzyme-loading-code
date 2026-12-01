@@ -1,0 +1,9 @@
+$ python3 compose_check.py && python3 compose_gen.py && python3 tree_check.py 30
+level-1 identity det G3 = Dc3*P0 + Ds3*P1 : max relative error 2.0e-11
+level-2 identity P_s = Dc2_s*Q0 + Ds2_s*Q1 : max relative error 4.8e-10
+sign(det G3) * sign((-1)^r e_r) over samples: {(1,)}  (constant => det G3 carries the stability sign)
+conv1: identity det G = sum_ab D_C(a,b) A[a] B[b]: max relative error of |det G| vs |sum| 9.2e-15 (global sign = ordering constant)
+   sign tuples (4 terms, det G) at loading<=1 states: {(1, 1, 1, 1, -1)}
+4tier: species 30, rank 21, 30 loading<=1 states: min normalised (-1)^r e_r = 1.1571e-47  -> all stable sign
+branch2: species 22, rank 15, 30 loading<=1 states: min normalised (-1)^r e_r = 1.242e-31  -> all stable sign
+tree3: species 43, rank 30, 30 loading<=1 states: min normalised (-1)^r e_r = 1.4875e-64  -> all stable sign
