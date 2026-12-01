@@ -1,0 +1,10 @@
+$ python3 mapk_thermo_variant.py counterexample_mapk_sharedP.json counterexample_mapk_thermo.json && python3 mapk_table.py counterexample_mapk_thermo.json
+cycle KK/KKp: affinity 14.1428 -> 18.8091; reaction P:KKp -> P+KK, one-way fluxes 28.3/27.3 -> 1.009/0.009158
+five cycle affinities equal exactly: A/RT = log of one rational = 18.809053
+rank 15
+saddle residual 0.0 eig [np.float64(-4.883996445228469), np.float64(-1.4510566741427515), np.float64(0.04651373473686424)]
+int -1 True 6.283862319378386e-14 0.00038628353057967857 [np.float64(-5.2103245048796545), np.float64(-2.7598099941335157), np.float64(-0.07932861679875795)]
+int 1 True 6.572520305780927e-14 0.00785658021675286 [np.float64(-6.0121870232724195), np.float64(-1.5175340520666585), np.float64(-0.049212003408425936)]
+TABLE Off    free ERKpp/total ERK 0.57 %   P bound/free 0.193   leading eigenvalue -0.049
+TABLE Saddle free ERKpp/total ERK 1.7 %   P bound/free 0.499   leading eigenvalue +0.047
+TABLE On     free ERKpp/total ERK 76 %   P bound/free 20.8   leading eigenvalue -0.079

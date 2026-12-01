@@ -1,0 +1,10 @@
+$ python3 fig_constants.py fig3_constants.pdf && python3 fig_threshold_map.py fig4_threshold_map.pdf && python3 fig_mapk_switch.py fig6_mapk_switch.pdf
+n_down = 1: W_rev first exceeds a at n_up = 2 (4.3723)
+n_down = 2: W_rev first exceeds a at n_up = 5 (13.3485)
+written fig3_constants.pdf
+written fig4_threshold_map.pdf
+eigenvalues with positive real part on the unstable branch: [1]
+1282 points; P total range 0.158..194; stability changes 2
+folds at P total [np.float64(14.048), np.float64(29.953)] archived 14.326
+loadings {'E1': np.float64(0.0177), 'E2': np.float64(0.0177), 'KKKp': np.float64(0.0015), 'KKpp': np.float64(0.3642), 'P': np.float64(0.499)}
+written fig6_mapk_switch.pdf

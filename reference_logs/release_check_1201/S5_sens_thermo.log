@@ -1,0 +1,8 @@
+$ python3 mapk_sensitivity.py counterexample_mapk_thermo.json 200 1 affinity
+reference: rank 15; saddle loadings E1 0.018, E2 0.018, KKKp 0.001, KKpp 0.364, P 0.499
+affinities kept, rate constants perturbed by up to 5%: switch kept in 170 of 200 samples; lost: {'a state not found': 30}
+  corrected constants at 5%: factor range 0.797..1.288 (theoretical 0.704..1.418), 5-95 % 0.880..1.135; samples with a corrected factor outside [1 - d, 1 + d]: 193 of 200; in the kept samples: range 0.797..1.288, 5-95 % 0.880..1.136
+affinities kept, rate constants perturbed by up to 10%: switch kept in 137 of 200 samples; lost: {'a state not found': 62, 'saddle loading >= 1': 1}
+  corrected constants at 10%: factor range 0.619..1.632 (theoretical 0.493..2.008), 5-95 % 0.782..1.265; samples with a corrected factor outside [1 - d, 1 + d]: 194 of 200; in the kept samples: range 0.621..1.632, 5-95 % 0.792..1.268
+affinities kept, rate constants perturbed by up to 20%: switch kept in 102 of 200 samples; lost: {'a state not found': 80, 'saddle loading >= 1': 18}
+  corrected constants at 20%: factor range 0.308..2.319 (theoretical 0.237..4.050), 5-95 % 0.598..1.644; samples with a corrected factor outside [1 - d, 1 + d]: 196 of 200; in the kept samples: range 0.406..2.319, 5-95 % 0.596..1.664

@@ -1,0 +1,8 @@
+$ python3 mapk_dyn.py
+steady-state residual |dx/dt|/x: 0.0
+largest class eigenvalues: [ 0.082174 -1.508173 -4.762395]
+loadings (bound/free): {'E1': np.float64(0.0177), 'E2': np.float64(0.0177), 'KKKp': np.float64(0.0015), 'P': np.float64(0.499), 'KKpp': np.float64(0.3642)}
+perturb +: success True, residual 6.2e-13, Kpp/K_tot = 0.0026, free P = 12.92, P loading = 0.109
+perturb -: success True, residual 3.5e-14, Kpp/K_tot = 0.7611, free P = 0.6559, P loading = 20.8
+saddle: Kpp/K_tot = 0.0166
+conservation laws kept: [2.09847031870737e-15, 2.4854478961631574e-15]

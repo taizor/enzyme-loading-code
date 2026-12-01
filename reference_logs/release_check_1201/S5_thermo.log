@@ -1,0 +1,11 @@
+$ python3 mapk_thermo_variant.py counterexample_mapk_sharedP.json counterexample_mapk_thermo.json && python3 mapk_rational_certificate.py counterexample_mapk_thermo.json
+cycle KK/KKp: affinity 14.1428 -> 18.8091; reaction P:KKp -> P+KK, one-way fluxes 28.3/27.3 -> 1.009/0.009158
+five cycle affinities equal exactly: A/RT = log of one rational = 18.809053
+rank 15
+saddle residual 0.0 eig [np.float64(-4.883996445228469), np.float64(-1.4510566741427515), np.float64(0.04651373473686424)]
+int -1 True 6.283862319378386e-14 0.00038628353057967857 [np.float64(-5.2103245048796545), np.float64(-2.7598099941335157), np.float64(-0.07932861679875795)]
+int 1 True 6.572520305780927e-14 0.00785658021675286 [np.float64(-6.0121870232724195), np.float64(-1.5175340520666585), np.float64(-0.049212003408425936)]
+CERT ratio 2.1531583389378148e-05 contraction 1.3723674776738661e-05 Qmargin 0.9999491155050859 RHP 1 loading upper (approx) {'E1': 0.017668422995755672, 'E2': 0.017668422995755672, 'KKKp': 0.0014887260145272046, 'KKpp': 0.3641777971030508, 'P': 0.49904173514982103} min x 0.01831562888873495
+CERT ratio 8.141564725222721e-06 contraction 8.693035013885191e-07 Qmargin 0.9999988740462921 RHP 0 loading upper (approx) {'E1': 0.017689826267110006, 'E2': 0.017689826267110006, 'KKKp': 0.00027433434513300187, 'KKpp': 0.20499265502652061, 'P': 20.846215062924482} min x 0.0003862825305796774
+CERT ratio 4.9506664854772856e-05 contraction 1.6476722134310987e-05 Qmargin 0.999928290655469 RHP 0 loading upper (approx) {'E1': 0.017668119956741543, 'E2': 0.017668119956741543, 'KKKp': 0.001505941148554704, 'KKpp': 0.30115982294331, 'P': 0.19317504967404228} min x 0.00785657021675318
+PASS: three distinct positive equilibria, two Hurwitz and one index-one saddle; saddle loadings < 1.

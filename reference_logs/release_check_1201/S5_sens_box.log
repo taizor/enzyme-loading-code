@@ -1,0 +1,8 @@
+$ python3 mapk_sensitivity.py counterexample_mapk_thermo.json 200 1 affinity-box
+reference: rank 15; saddle loadings E1 0.018, E2 0.018, KKKp 0.001, KKpp 0.364, P 0.499
+affinities kept and every constant within d, rate constants perturbed by up to 5%: switch kept in 173 of 200 samples; lost: {'a state not found': 27}
+  every rate constant within 5% of its value and every affinity kept (largest relative change 0.0500); rejected draws: 651
+affinities kept and every constant within d, rate constants perturbed by up to 10%: switch kept in 133 of 200 samples; lost: {'a state not found': 67}
+  every rate constant within 10% of its value and every affinity kept (largest relative change 0.1000); rejected draws: 754
+affinities kept and every constant within d, rate constants perturbed by up to 20%: switch kept in 99 of 200 samples; lost: {'a state not found': 82, 'saddle loading >= 1': 18, 'states merged': 1}
+  every rate constant within 20% of its value and every affinity kept (largest relative change 0.2000); rejected draws: 783
