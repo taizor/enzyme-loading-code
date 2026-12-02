@@ -1,0 +1,114 @@
+{
+ "version": "v2.8",
+ "id": "C6-GRAMMAR",
+ "status": "exact (finite automaton, all lengths)",
+ "alphabet": {
+  "first": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "mid": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "last": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "automaton_states": 682,
+ "accepting_states": 229,
+ "classes_used": {
+  "S150": 13,
+  "R0": 128,
+  "R3": 124,
+  "S149": 12,
+  "S140": 3,
+  "S98": 23,
+  "S137": 1,
+  "S88": 1,
+  "S91/92": 1,
+  "S139": 1,
+  "S135": 1
+ },
+ "note": "coverage of words by proof classes only; the values are the cited statements; Proposition S59 separate",
+ "later_use": "connects Lemmas S56, S57 and Propositions S58, S59 to the proof classes of Section S3; the value statements stay with them"
+}

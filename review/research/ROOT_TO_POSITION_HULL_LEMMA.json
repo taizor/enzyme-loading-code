@@ -1,0 +1,19 @@
+{
+ "id": "C3A-HULL",
+ "status": "proved; exact-finite checks (verify_letter_algebra.py HULL)",
+ "note": "notes/POSITION_HULL_LEMMA.md",
+ "statement": "hexagon of a two-kinase step = Delta_1 - Delta_1; with v_i = p_i - q_i and c = sum q_i, every translated position y(T_k) + c = sum_{i<=k} p_i + sum_{i>k} q_i and kappa + c lie in n Delta_1; letters are translation invariant",
+ "domain": "every tier of a Theorem 25 path, every n",
+ "sets": {
+  "A": "exactly realizable positions",
+  "B": "correlated translated positions",
+  "C": "independent hull, product of n Delta_1"
+ },
+ "use": "safe side only (vertex letters); a negative value at a vertex of C is not a wrong-sign state",
+ "dependencies": [
+  "ROOT_POLYTOPE_LEMMA",
+  "GENERAL_KERNEL_LEMMA",
+  "EXTERIOR_TRANSFER_THEOREM"
+ ],
+ "later_use": "C3D cone certificates, C6"
+}

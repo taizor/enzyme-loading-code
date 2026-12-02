@@ -24,3 +24,22 @@ programs (evidence RERUN_OUTPUT_ONLY or ORIGINAL_LOG_ONLY in OBLIGATIONS.tsv; es
 4. Independent verifier for one long row (P144_dom first: 1 min; then P143 with its three parts), then the others.
 5. In parallel, mathematical compression: whether the box/vertex structure of the General Lemma gives the vertex
    letters directly, which would replace the enumeration over U parts.
+
+## Status after v2.8 (Phase C2) and the plan for C3/D
+
+Done in v2.8 (independent of code/): step 1 (letters from the kernel rows: `lib/letters.py`, templates checked against
+the kernel, all 1,078 vertex letters regenerated, `notes/POSITION_HULL_LEMMA.md`); the sign convention fixed
+(`notes/TRANSFER_SIGN_GAUGE.md`); step 3 for Lemmas S55-S57 (exact certificates, `notes/GENERATOR_CONES.md`,
+`notes/LEVELS_PREFIX_GRAMMAR.md`); the word grammar of Section S3 (coverage only). Step 2 in part: all 20 states
+reachable and observable (exact support graph; spans full at a rational point); no exact quotient; exterior duality and
+sign-gauged orthants fail (research/FAILED_REDUCTIONS.json, v2.8).
+
+Next (v2.9, in this order):
+1. P144_dom is covered (v2.7). P143 / Proposition S121 first, then S122-S124: reuse lib/cones.py (coefficient tests in a, s)
+   and the certificate format of certificates/generator_cones.json; for each case fix ID, expected set, split,
+   checkpoint, restart condition and maximal memory before any run (research/P143_COMMON_PRIMITIVES.json).
+2. The single-variable classes (Lemmas S61-S64, Propositions S137, S139): the support function h_t of the U ratios as
+   exact data; then Theorem S88 (the 4,752 tails) from the generator database.
+3. Proposition S59 (sub-path monotonicity) as a separate obligation (its symbolic checks for T = 4..9 are regression; the
+   paper's proof is for every T).
+4. C8: invariant cones from the support functions of Lemma S64 (the orthant fails).

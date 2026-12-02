@@ -1,0 +1,73 @@
+{
+ "id": "C4-DUAL",
+ "status": "negative (exact, all one-variable middle letters)",
+ "statement": "Lambda^2 A = A* and Lambda^2 B = B* identify level 2 with the dual of level 1; tested: is the level-2 block of a one-variable middle letter the image of its own level-1 block under a fixed signed complement map, transposed or not?",
+ "result": {
+  "transpose-complement M2[c(s2), c(s1)] = sigma M1[s1, s2]": {
+   "letters": 28,
+   "level1_entries_without_partner": 81,
+   "level2_entries_without_partner": 180,
+   "ratio_values": 16,
+   "most_common_ratios": [
+    [
+     "1",
+     38
+    ],
+    [
+     "-1",
+     20
+    ],
+    [
+     "1/(W + 1)",
+     12
+    ],
+    [
+     "-1/(-W + n - 1)",
+     8
+    ],
+    [
+     "1/(W + n + 1)",
+     8
+    ],
+    [
+     "1/n",
+     8
+    ]
+   ]
+  },
+  "complement M2[c(s1), c(s2)] = sigma M1[s1, s2]": {
+   "letters": 28,
+   "level1_entries_without_partner": 151,
+   "level2_entries_without_partner": 250,
+   "ratio_values": 11,
+   "most_common_ratios": [
+    [
+     "1",
+     12
+    ],
+    [
+     "1/(W + 1)",
+     12
+    ],
+    [
+     "-1/(-W + n - 1)",
+     8
+    ],
+    [
+     "1/(W + n + 1)",
+     8
+    ],
+    [
+     "-1/(n - 1)",
+     4
+    ],
+    [
+     "1 - n",
+     4
+    ]
+   ]
+  }
+ },
+ "conclusion": "no: the supports do not correspond and the entrywise ratios are not constant. Reason: under the Hodge star a wedge with the column vector becomes an interior product, so the level-2 block of the letter for a column corresponds to the interior-product operator of the dual column, which is not a letter of the same monomial. No reduction of proof obligations is obtained from duality in v2.8.",
+ "reduction_count": 0
+}

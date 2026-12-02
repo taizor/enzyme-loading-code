@@ -161,8 +161,32 @@ the vertex test for the 3-site -> single motif depends only on the number of rev
   example of Section 7 (`verify_mapk.py`) is a separate statement; sharpness under a common affinity is not claimed.
 * `notes/EXTERIOR_TRANSFER_THEOREM.md`: the 20-state transfer of Lemma S52 derived from the kernel determinant by
   exterior algebra (states sum_j Lambda^j A (x) Lambda^j B), with a generator of the tier operators (`lib/transfer.py`)
-  that reproduces the determinant exactly for T = 2..6. The vertex letters and generator cones of Lemma S55 have not yet
-  been rebuilt from it (Phase C2).
+  that reproduces the determinant exactly for T = 2..6. (v2.8: the vertex letters and generator cones are rebuilt from
+  it, below.)
+
+## Phase C2 (v2.8)
+
+Lemmas S55, S56 and S57 (rows `L77`, `L78`, `L79`) are now proved independently of `code/`:
+
+* `notes/POSITION_HULL_LEMMA.md` (C3A): the column templates of every tier, derived from the kernel and checked species
+  by species; hexagon = triangle - triangle, so after a translation every position lies in n Delta_1; letters are affine
+  in each position block and in kappa (rank-one update). The hull vertices serve the safe side only.
+* `notes/TRANSFER_SIGN_GAUGE.md` (C3B): our transfer = Lemma S52 letter by letter; Theorem S53's letters are D T D with
+  the t-free gauge D(s) = (-1)^((j-1)(u+pi)). The t-dependent factor printed in the proof of Theorem S53 was not the
+  letter-wise relation; the manuscript is corrected (the conclusion for words stands).
+* `lib/letters.py`, `verify_letter_algebra.py` (C3C): the 79 + 728 + 271 vertex letters generated from the templates,
+  with a completeness check of the monomials, stored in `research/TIER_LETTER_DATABASE.json` (our convention).
+* `verify_generator_cones.py` (C3D): 686 exact certificates, every letter a nonnegative combination of 33 + 282 + 77
+  generators on n >= 1, W >= 2n - 1 (`notes/GENERATOR_CONES.md`); the generator rays equal the archived ones.
+* `verify_levels.py`, `verify_prefix_end.py` (C6-1, C6-2): Lemmas S56 and S57. Lemma S56's level-3 consequence needs the
+  state (1,1,0; 1,1,0), which the text did not name; corrected in the manuscript (`notes/LEVELS_PREFIX_GRAMMAR.md`).
+* `verify_word_grammar.py` (C6-3): every word of every closed or open-start path lies in one of the proof classes of
+  Section S3 (finite automaton). This is word coverage only; the values are the cited propositions, and Proposition S59
+  is a separate obligation.
+* C4: level blocks, reachability and observability (`research/LEVEL_BLOCK_MATRICES.json`, `REACHABILITY_BY_LANGUAGE.json`);
+  exterior duality and orthant cones fail (`research/FAILED_REDUCTIONS.json`).
+Negative tests: `tests/test_letters.py` (18 damaged inputs). This does not certify Theorem S151: its words are still
+checked by the original programs (Section S3.5 onwards).
 
 ## What still needs the original programs
 

@@ -1,4 +1,1 @@
-enzyme-loading-code v2.7, 2026-12-02 (Phase C1: root polytope lemma, domain lemma for Propositions S122-S124, Corollary 26 by Theorem 12 and its unsafe side, exterior transfer of Theorem 25)
-Code and certificates for: S. Kaneko, "Half saturation, composition and phosphatase sharing: exact loading
-thresholds for the Jacobian determinant sign in enzymatic cascades", preprint v1, https://doi.org/10.5281/zenodo.24453096
-The SHA-256 checksums of every file of this archive are in MANIFEST.sha256 (check with: sha256sum -c MANIFEST.sha256).
+enzyme-loading-code v2.8, 2026-12-02 (Phase C2: independent tier letters from the kernel, sign gauge of Theorem S53, exact cone certificates of Lemma S55, Lemmas S56 and S57, word-grammar coverage of Section S3)

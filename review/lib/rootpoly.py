@@ -46,8 +46,8 @@ def roots(m):
 
 def restricted_roots(m, signs):
     """generators of P_m intersected with the sign conditions (0 = unrestricted): 0 and e_i - e_j with q_i > 0 allowed
-    and q_j < 0 allowed. Their convex hull is the restricted polytope; 0 is a vertex of it iff it is not a convex
-    combination of the allowed roots (always when every route is sign-restricted)."""
+    and q_j < 0 allowed. Their convex hull is the restricted polytope (weak sign conditions); 0 is a vertex of it iff at
+    most one route is sign-unrestricted (G0-2, v2.8)."""
     pos = [i for i in range(m) if signs[i] >= 0]
     neg = [j for j in range(m) if signs[j] <= 0]
     out = {tuple(Fraction(0) for _ in range(m))} if any(signs) else set()
@@ -66,3 +66,8 @@ def transport(q):
 
 def inside(q, signs=None):
     return sum(q) == 0 and sum(abs(z) for z in q) <= 2 and all(not signs or s_ == 0 or s_ * z >= 0 for z, s_ in zip(q, signs))
+
+
+def zero_is_vertex(signs):
+    """G0-2 (v2.8): 0 is a vertex of the weakly sign-restricted P_m iff at most one route is unrestricted"""
+    return sum(1 for z in signs if z == 0) <= 1

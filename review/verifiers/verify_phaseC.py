@@ -34,7 +34,7 @@ def run(sec):
 
 # ---------------------------------------------------------------- POLY
 if run('POLY'):
-    from rootpoly import vertices, roots, restricted_roots, inside, transport
+    from rootpoly import vertices, roots, restricted_roots, inside, transport, zero_is_vertex
     for m in range(2, 6):
         V = vertices(m)
         check(V == roots(m) and len(V) == m * (m - 1), f'P_{m}: vertices are the m(m-1) roots')
@@ -45,9 +45,15 @@ if run('POLY'):
                 continue
             V, G = vertices(m, sg), restricted_roots(m, sg)
             check(V <= G and all(inside(g, sg) for g in G), f'restricted P_{m} {sg}: hull of 0 and the allowed roots')
-            if all(sg):
-                check(V == G, f'restricted P_{m} {sg}: 0 is a vertex when every route is signed')
+            z = tuple(Fraction(0) for _ in range(m))
+            check((z in V) == zero_is_vertex(sg), f'restricted P_{m} {sg}: 0 is a vertex iff <= 1 route is unrestricted')
+            check(V == (G if zero_is_vertex(sg) else G - {z}), f'restricted P_{m} {sg}: vertices = generators (0 iff test)')
             n += 1
+    # permanent regression (G0-2, v2.8): m = 2 with one side restricted; 0 is a vertex although a route is unrestricted
+    for sg in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+        V = vertices(2, sg)
+        check(len(V) == 2 and tuple(Fraction(0) for _ in range(2)) in V, f'm = 2, signs {sg}: segment with vertex 0')
+    check(tuple(Fraction(0) for _ in range(3)) not in vertices(3, (1, 0, 0)), 'm = 3, two unrestricted routes: 0 not a vertex')
     rnd = random.Random(7)
     for _ in range(200):
         m = rnd.randint(2, 6)

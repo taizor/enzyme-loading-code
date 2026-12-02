@@ -1,0 +1,16 @@
+PASS a root missing from the claimed vertex set | exact.VerificationError: P_3: vertices are the m(m-1) roots
+PASS the origin dropped from a sign-restricted polytope | exact.VerificationError: restricted P_2 (-1, -1): hull of 0 and the allowed roots
+PASS G0-2: the v2.7 vertex statement (0 a vertex only when every route is signed) | exact.VerificationError: restricted P_2 (-1, 0): 0 is a vertex iff <= 1 route is unrestricted
+PASS Bj1x with the parity of the subtracted term exchanged | exact.VerificationError: Bj1x = beta_(j+1), T = 4, j = 1
+PASS BL1x with the parity class of T exchanged | exact.VerificationError: BL1x = beta_(L-1), T = 5, j = 1
+PASS the suffix weights of Bj1x on the wrong class | exact.VerificationError: Bj1x = beta_(j+1), T = 5, j = 1
+PASS delta of the rule forms altered | exact.VerificationError: beta - delta identity, T = 4, i = 0
+PASS empty products evaluated as 0 | exact.VerificationError: Bj1x = beta_(j+1), T = 4, j = 1
+PASS standalone and clamped pair modules exchanged in the composition | exact.VerificationError: the parts share only the input kinase KKKp: set()
+PASS the near-equilibrium route of the unsafe family moved | exact.VerificationError: leading coefficient {0: Fraction(-5, 2), 1: Fraction(1, 2)} is (W - 7)/2
+PASS contraction of the last instead of the first local element | exact.VerificationError: tier 1: state outside the 20 states
+PASS wedge sign of the law side dropped (the row side kept) | exact.VerificationError: transfer = determinant, (1, 1), substituted False
+PASS row contraction skipped (unequal degrees) | exact.VerificationError: transfer = determinant, (1, 1, 1), substituted False
+PASS a local row vector moved outside its tier (ring coordinate of the wrong tier) | exact.VerificationError: locality of T2_1: laws {'U2'}, rows {'Q', 'zP', 'P1', 'zK', 'P0'}
+PASS control: undamaged copy accepted, partial run gives no verdict
+15 of 15 Phase C tests passed

@@ -1,0 +1,16 @@
+PASS a complex of the shared phosphatase left out of the loading sum | exact.VerificationError: parallelP/none: coefficients differ from the certificate
+PASS loading summed over one family only (wrong sum for a shared enzyme) | exact.VerificationError: sibP/none: coefficients differ from the certificate
+PASS a route of the shared phosphatase missing from the motif | exact.VerificationError: parallelP/none: header
+PASS clamped and standalone certificates exchanged | exact.VerificationError: sharedPdd/E1: header
+PASS a flux-direction pattern missing from the certificate | exact.VerificationError: sharedP31/none: plan (patterns and W)
+PASS a flux-direction pattern duplicated in the certificate | exact.VerificationError: sharedP31/none: plan (patterns and W)
+PASS a fully reversed pattern classed with the 14 (W = 7) | exact.VerificationError: sharedP31/none: plan (patterns and W)
+PASS W = 7 and W = 3 + sqrt 19 exchanged in the rule (the verifier derives its own plan) | exact.VerificationError: sharedP31/none: plan (patterns and W)
+PASS sign in Q(sqrt 19) decided the wrong way for mixed signs | exact.VerificationError: sign of 5 + -1 sqrt 19
+PASS rank-one structure broken (a complex row with alpha in two places) | exact.VerificationError: kernel entries of degree <= 1 in each parameter
+PASS sign normalization altered (kappa without (-1)^r; sibP has r = 9) | exact.VerificationError: kappa = (-1)^r prod sigma prod D
+PASS a coefficient altered (certificate hash of another table) | exact.VerificationError: sibP/none: coefficients differ from the certificate
+PASS a stale certificate (an extra case of an older version) | exact.VerificationError: cases of the certificate: 1 unexpected cases, e.g. ['sharedP31/K']
+PASS a zero set altered | exact.VerificationError: sibP/none all: points or zero set differ from the certificate
+PASS control: undamaged copy accepted, partial run gives no verdict
+15 of 15 shared-motif tests passed

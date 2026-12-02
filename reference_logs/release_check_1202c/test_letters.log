@@ -1,0 +1,20 @@
+REJECTED (ok)  a hull vertex missing (corner (0, n) dropped)
+REJECTED (ok)  a non-affine position term
+REJECTED (ok)  the carrier factor W dropped
+REJECTED (ok)  doubled complexes not enumerated (squares missing)
+REJECTED (ok)  one-sided gauge flip (rows only)
+REJECTED (ok)  closed form of the gauge with j instead of j - 1
+REJECTED (ok)  initial state changed
+REJECTED (ok)  S53 rule with the outgoing u, pi sign dropped
+REJECTED (ok)  a letter duplicated in the database
+REJECTED (ok)  same-count substitution of a letter
+REJECTED (ok)  wrong generator reference
+REJECTED (ok)  coefficient sign flipped
+REJECTED (ok)  denominator vanishing at W = 2n - 1
+REJECTED (ok)  coefficient negative at the boundary n = 1
+REJECTED (ok)  a certificate missing
+REJECTED (ok)  level misclassified (a variable added to a provenance)
+REJECTED (ok)  prefix-end certificate missing
+REJECTED (ok)  uncovered grammar class (Theorem S88 removed)
+
+18 of 18 damaged inputs rejected

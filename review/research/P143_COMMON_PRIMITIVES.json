@@ -1,0 +1,25 @@
+{
+ "id": "C7-P143",
+ "status": "specification (v2.8), no long run started",
+ "targets": [
+  "P143 / Proposition S121",
+  "P144 / Proposition S122",
+  "P145 / Proposition S123",
+  "P146 series / Proposition S124"
+ ],
+ "first_items": [
+  "gen: the generator letters used by the core (C3D database IDs)",
+  "j1n1, j1n2: the rise tier j = 1 with n_1 = 1, 2"
+ ],
+ "common_primitives_to_extract": [
+  "coefficient tests in a = n - 1, s = W - (2n - 1) (lib/cones.py)",
+  "the box slack of Lemma S78",
+  "the support function h_t (Lemma S64)",
+  "exact certificates in the JSON format of certificates/generator_cones.json"
+ ],
+ "verification_spec": "each case: ID, expected set, split, checkpoint, restart condition, maximal memory, fixed before running; no long run in v2.8",
+ "dependencies": [
+  "C3D-CONE",
+  "C6-COVERAGE"
+ ]
+}

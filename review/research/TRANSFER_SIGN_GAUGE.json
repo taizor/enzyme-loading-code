@@ -1,0 +1,17 @@
+{
+ "id": "C3B-GAUGE",
+ "status": "proved; exact-finite (every local monomial, verify_letter_algebra.py GAUGE)",
+ "note": "notes/TRANSFER_SIGN_GAUGE.md",
+ "statement": "ours = Lemma S52 letter by letter; Theorem S53 = D ours D with D(s) = (-1)^((j-1)(u+pi)), t-free; full words agree; prefixes to s differ by D(s); partial paths a -> b by D(a) D(b)",
+ "minus_states": [
+  "011110",
+  "101110",
+  "110011",
+  "110101"
+ ],
+ "dependencies": [
+  "EXTERIOR_TRANSFER_THEOREM"
+ ],
+ "correction": "Theorem S53 proof (i): the printed factor (-1)^((t-1)(a'-a)-a') replaced by D(s_in) D(s_out) (manuscript v2.8)",
+ "later_use": "all v2.8 data are in our convention"
+}

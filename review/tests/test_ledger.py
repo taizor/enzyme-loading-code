@@ -184,6 +184,19 @@ def _():
     assert st != 'INDEPENDENT_VERIFIED', st
 
 
+@case('v2.8: L77 is not independent without the cone certificates, nor L78 without the letter database')
+def _():
+    d, run = fake_review()
+    led = os.path.join(d, 'out', 'ledger_x.json')
+    ids = ['XFER-THEOREM', 'XFER-REGR', 'C3A-HULL', 'C3A-CHECK', 'C3B-GAUGE', 'C3B-CHECK', 'C3C-MONOMIALS', 'C6-LEVELS']
+    json.dump([{'id': i, 'status': 'INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED', 'what': 'w'} for i in ids], open(led, 'w'))
+    run['verifiers'][0]['outputs'] = {'out/ledger_x.json': L.sha(led)}
+    json.dump(run, open(os.path.join(d, 'out', 'RUN.json'), 'w'))
+    obl, ev, _ = L.build(os.path.join(HERE, 'review', 'RUN_PARTS.tsv'), d)
+    st = {o[0]: o[5] for o in obl}
+    assert st['L77'] != 'INDEPENDENT_VERIFIED' and st['L78'] != 'INDEPENDENT_VERIFIED', st
+
+
 @case('verifier results are read when RUN.json lists them (control)')
 def _():
     d, _ = fake_review()

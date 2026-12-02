@@ -1,0 +1,16 @@
+{
+ "version": "v2.8",
+ "id": "C6-PREFIX",
+ "status": "exact certificates, verified by verify_prefix_end.py",
+ "statement": "Lemma S57: column into the final state of every middle letter = sum_i (num_i/den) * column into the final state of last letter i; num_i/den >= 0 on n >= 1, W >= 2n - 1",
+ "count": 727,
+ "without_column": [
+  "mid-528"
+ ],
+ "support_within_last_generators": 727,
+ "dependencies": [
+  "TIER_LETTER_DATABASE",
+  "C6-LEVELS"
+ ],
+ "later_use": "Proposition S58 (level-3 reduction), open start and closed start alike"
+}

@@ -45,9 +45,9 @@ S5_sens_box	numerical	numerical	Section 7 (numerical sensitivity with every cycl
 C174_unsafe	proof	needed	Cor 26 (unsafe side: exact leading coefficient (W - 7)/2 in the 21-species cascade)	-	INDEPENDENT_VERIFIED
 C174_clamped	proof	needed	Cor 26 (safe side: shared-phosphatase dual -> dual module with its input clamped at W = 7, 16 patterns; exact)	-	INDEPENDENT_VERIFIED
 FIG	numerical	numerical	Figures 3, 4 and 6 (drawn from the exact formulas and from the data file of Section 7 with equal cycle affinities)	-	RERUN_VERIFIED (not a proof obligation)
-L77	proof	needed	Lemma S55 (cone generators: 46 + 446 + 194 letters with exact nonnegative representations) [draft 70]	B_tgens	RERUN_OUTPUT_ONLY
-L78	proof	needed	Lemma S56 (levels; sign statements on all 1,078 vertex letters) [draft 71]	B_vletters	RERUN_OUTPUT_ONLY
-L79	proof	needed	Lemma S57 (the 727 final columns) [draft 72]	B_vletters	RERUN_OUTPUT_ONLY
+L77	proof	needed	Lemma S55 (cone generators: 46 + 446 + 194 letters with exact nonnegative representations) [draft 70]	B_tgens	INDEPENDENT_VERIFIED
+L78	proof	needed	Lemma S56 (levels; sign statements on all 1,078 vertex letters) [draft 71]	B_vletters	INDEPENDENT_VERIFIED
+L79	proof	needed	Lemma S57 (the 727 final columns) [draft 72]	B_vletters	INDEPENDENT_VERIFIED
 L79_open	numerical	numerical	remark after Lemma S57 (open-start thresholds: length 2 at 11 size pairs, length 3 at six sizes; numerical check) [draft 72]	B_vletters	RERUN_OUTPUT_ONLY (not a proof obligation)
 P80_mono	proof	needed	remark after Prop S58 (sub-path monotonicity symbolically for T = 4..9) [draft 73]	-	RERUN_OUTPUT_ONLY
 P81	proof	needed	Prop S59 (the identities (A)-(E) for T = 4..11) [draft 107]	-	RERUN_OUTPUT_ONLY

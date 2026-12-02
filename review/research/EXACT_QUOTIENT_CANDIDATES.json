@@ -1,0 +1,6 @@
+{
+ "id": "C4-QUOT",
+ "status": "none found (v2.8)",
+ "note": "a quotient must be invariant under all letters of the admissible language and keep the final evaluation; the spans above are full in levels 1 and 2 at a rational point, so a quotient of the level blocks needs a restriction of the language (e.g. the single-variable letters of one level, Lemma S61) - left to C8",
+ "candidates": []
+}

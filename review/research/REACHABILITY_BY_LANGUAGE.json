@@ -1,0 +1,46 @@
+{
+ "id": "C4-REACH",
+ "status": "exact support graph; spans: rank at n = 3, W = 77/10 (generic-rank evidence)",
+ "reachable_states_all_words": [
+  "000000",
+  "001001",
+  "001010",
+  "001100",
+  "010001",
+  "010010",
+  "010100",
+  "011011",
+  "011101",
+  "011110",
+  "100001",
+  "100010",
+  "100100",
+  "101011",
+  "101101",
+  "101110",
+  "110011",
+  "110101",
+  "110110",
+  "111111"
+ ],
+ "dim_reachable_all": 20,
+ "dim_reachable_by_level": {
+  "0": 1,
+  "1": 9,
+  "2": 9,
+  "3": 1
+ },
+ "dim_reachable_connected": 18,
+ "dim_reachable_connected_by_level": {
+  "1": 9,
+  "2": 9
+ },
+ "dim_observable_from_final": 20,
+ "dim_observable_by_level": {
+  "0": 1,
+  "1": 9,
+  "2": 9,
+  "3": 1
+ },
+ "conclusion": "all 20 states are reachable and observable; at the sample point the reachable and observable spans are full in each level, so no state-space quotient compatible with all letters exists at a generic point"
+}

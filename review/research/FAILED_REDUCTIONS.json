@@ -66,5 +66,28 @@
    "what": "the full Theorem 25 network with W symbolic in F (MAPK cascade, k = 6)",
    "reason": "memory; the loading substitution is applied after the determinant instead (mapkcomp.leading_coefficient)"
   }
+ ],
+ "v2.8": [
+  {
+   "id": "v2.8-DUAL",
+   "what": "exterior duality Lambda^2 = dual of level 1 as a fixed signed complement map on the letters",
+   "result": "fails (research/EXTERIOR_DUALITY.json): supports and ratios do not correspond",
+   "obstruction": "the Hodge star turns the wedge with a column into an interior product, not a letter"
+  },
+  {
+   "id": "v2.8-ORTHANT",
+   "what": "a sign-gauged orthant as an invariant cone of the single-variable level blocks",
+   "result": "fails (research/INVARIANT_CONE_CANDIDATES.json)"
+  },
+  {
+   "id": "v2.8-S53FACTOR",
+   "what": "the t-dependent factor (-1)^((t-1)(a'-a)-a') as the letter-wise relation of Theorem S53 to Lemma S52",
+   "result": "incorrect letter by letter; the relation is the t-free gauge D (notes/TRANSFER_SIGN_GAUGE.md); conclusion for words unaffected"
+  },
+  {
+   "id": "v2.8-QUOTIENT",
+   "what": "a state-space quotient compatible with all letters",
+   "result": "none: the reachable and observable spans are full in levels 1 and 2 at a rational point (research/REACHABILITY_BY_LANGUAGE.json)"
+  }
  ]
 }

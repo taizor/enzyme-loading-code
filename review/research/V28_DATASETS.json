@@ -1,0 +1,196 @@
+{
+ "version": "v2.8",
+ "note": "index of the v2.8 datasets; proved results and exploratory data are separated by the status field",
+ "datasets": [
+  {
+   "file": "research/ROOT_TO_POSITION_HULL_LEMMA.json",
+   "id": "C3A-HULL",
+   "definition": "hexagon = Delta_1 - Delta_1; translated positions and kappa in n Delta_1; translation invariance",
+   "proven_range": "proved; exact-finite checks",
+   "domain": "every tier of a Theorem 25 path, every n",
+   "dependencies": "ROOT_POLYTOPE_LEMMA, GENERAL_KERNEL_LEMMA, EXTERIOR_TRANSFER_THEOREM",
+   "verification": "INDEPENDENT (verify_letter_algebra HULL)",
+   "later_use": "vertex substitution of Lemma S55"
+  },
+  {
+   "file": "research/POSITION_BLOCK_AFFINITY.json",
+   "id": "C3A-AFF",
+   "definition": "letter entries have degree <= 1 in each position block and in kappa",
+   "proven_range": "proved; exact-finite for all local monomials",
+   "domain": "all tier types",
+   "dependencies": "C3A-HULL",
+   "verification": "INDEPENDENT (verify_letter_algebra HULL)",
+   "later_use": "Lemma S55"
+  },
+  {
+   "file": "research/TRANSFER_SIGN_GAUGE.json",
+   "id": "C3B-GAUGE",
+   "definition": "ours = Lemma S52; Theorem S53 = D ours D, D(s) = (-1)^((j-1)(u+pi))",
+   "proven_range": "proved; exact-finite (every local monomial)",
+   "domain": "all tiers, t-free",
+   "dependencies": "EXTERIOR_TRANSFER_THEOREM",
+   "verification": "INDEPENDENT (verify_letter_algebra GAUGE)",
+   "later_use": "fixed convention of all v2.8 data"
+  },
+  {
+   "file": "research/UNIVERSAL_MONOMIAL_PATTERNS.json",
+   "id": "C3C-MON",
+   "definition": "the local monomials (columns <= 4, powers, carrier exclusivity) and which have the zero letter",
+   "proven_range": "proved; exact-finite (lists up to 5 columns)",
+   "domain": "tier types first/mid/last",
+   "dependencies": "C3A",
+   "verification": "INDEPENDENT (verify_letter_algebra LETTERS)",
+   "later_use": "letter database"
+  },
+  {
+   "file": "research/TIER_LETTER_DATABASE.json",
+   "id": "C3C-DB",
+   "definition": "the 79 + 728 + 271 vertex letters, entries, provenance, degrees, old IDs",
+   "proven_range": "exact data",
+   "domain": "n >= 1, W >= 2n - 1 (polynomials in n, W)",
+   "dependencies": "C3A, C3B",
+   "verification": "INDEPENDENT (verify_letter_algebra LETTERS)",
+   "later_use": "C3D, C4, C6"
+  },
+  {
+   "file": "research/LETTER_EQUIVALENCE_CLASSES.json",
+   "id": "C3C-EQ",
+   "definition": "letters equal as matrices; sizes of the provenance classes (2,470 choices -> 1,078 letters)",
+   "proven_range": "exact data",
+   "domain": "as above",
+   "dependencies": "TIER_LETTER_DATABASE",
+   "verification": "INDEPENDENT (provenance checked by verify_letter_algebra)",
+   "later_use": "compression statistics"
+  },
+  {
+   "file": "research/GENERATOR_CONE_CERTIFICATES.json",
+   "id": "C3D-CONE",
+   "definition": "summary of certificates/generator_cones.json",
+   "proven_range": "exact certificates",
+   "domain": "n >= 1, W >= 2n - 1",
+   "dependencies": "TIER_LETTER_DATABASE",
+   "verification": "INDEPENDENT (verify_generator_cones)",
+   "later_use": "Lemma S55"
+  },
+  {
+   "file": "research/CONE_COEFFICIENT_PATTERNS.json",
+   "id": "C3D-PAT",
+   "definition": "support sizes, denominators, parameter-free certificates",
+   "proven_range": "exact data (summaries)",
+   "domain": "as above",
+   "dependencies": "C3D-CONE",
+   "verification": "summary only",
+   "later_use": "C3D-4 compression"
+  },
+  {
+   "file": "research/LEVEL_BLOCK_MATRICES.json",
+   "id": "C4-BLOCKS",
+   "definition": "letters split into level blocks (1->1, 2->2, rise, bounce, entry, exit, boundary), sparse",
+   "proven_range": "exact data",
+   "domain": "as above",
+   "dependencies": "TIER_LETTER_DATABASE",
+   "verification": "data (classification also checked by verify_levels)",
+   "later_use": "C6-3, C8"
+  },
+  {
+   "file": "research/EXTERIOR_DUALITY.json",
+   "id": "C4-DUAL",
+   "definition": "test of Lambda^2 = dual of level 1 by signed complement maps",
+   "proven_range": "negative result, exact",
+   "domain": "one-variable middle letters",
+   "dependencies": "LEVEL_BLOCK_MATRICES",
+   "verification": "exact computation (generator)",
+   "later_use": "none (failed reduction)"
+  },
+  {
+   "file": "research/PREFIX_END_CERTIFICATES.json",
+   "id": "C6-PREFIX",
+   "definition": "summary of certificates/prefix_end.json (Lemma S57)",
+   "proven_range": "exact certificates",
+   "domain": "n >= 1, W >= 2n - 1",
+   "dependencies": "TIER_LETTER_DATABASE, C6-LEVELS",
+   "verification": "INDEPENDENT (verify_prefix_end)",
+   "later_use": "Proposition S58"
+  },
+  {
+   "file": "research/WORD_GRAMMAR.json",
+   "id": "C6-GRAMMAR",
+   "definition": "finite automaton of words and proof classes; coverage of all words",
+   "proven_range": "exact (all lengths)",
+   "domain": "closed and open-start paths",
+   "dependencies": "TIER_LETTER_DATABASE, Lemmas S56-S57",
+   "verification": "INDEPENDENT (verify_word_grammar); coverage only",
+   "later_use": "connection to Section S3"
+  },
+  {
+   "file": "research/REACHABILITY_BY_LANGUAGE.json",
+   "id": "C4-REACH",
+   "definition": "reachable/observable states and spans, all words and connected words",
+   "proven_range": "support graph exact; spans at a rational point (evidence)",
+   "domain": "sample point n = 3, W = 77/10",
+   "dependencies": "TIER_LETTER_DATABASE",
+   "verification": "exact computation (generator)",
+   "later_use": "quotient search"
+  },
+  {
+   "file": "research/EXACT_QUOTIENT_CANDIDATES.json",
+   "id": "C4-QUOT",
+   "definition": "quotients compatible with the letters and the final evaluation",
+   "proven_range": "none found",
+   "domain": "-",
+   "dependencies": "REACHABILITY_BY_LANGUAGE",
+   "verification": "-",
+   "later_use": "C8"
+  },
+  {
+   "file": "research/CRITICAL_WORDS.json",
+   "id": "C7-CRITWORDS",
+   "definition": "tight words at W*",
+   "proven_range": "not started (definition fixed)",
+   "domain": "-",
+   "dependencies": "Theorem S53",
+   "verification": "-",
+   "later_use": "C7"
+  },
+  {
+   "file": "research/CRITICAL_FACES.json",
+   "id": "C7-CRITFACES",
+   "definition": "faces of the generator cones holding critical words",
+   "proven_range": "not started (definition fixed)",
+   "domain": "-",
+   "dependencies": "C3D-CONE",
+   "verification": "-",
+   "later_use": "C7"
+  },
+  {
+   "file": "research/INVARIANT_CONE_CANDIDATES.json",
+   "id": "C8-CONES",
+   "definition": "cones invariant under the single-variable level blocks",
+   "proven_range": "exploratory; orthant fails",
+   "domain": "domain",
+   "dependencies": "LEVEL_BLOCK_MATRICES",
+   "verification": "exact sign test (generator)",
+   "later_use": "C8"
+  },
+  {
+   "file": "research/P143_COMMON_PRIMITIVES.json",
+   "id": "C7-P143",
+   "definition": "common primitives and verification spec of P143-P146",
+   "proven_range": "specification",
+   "domain": "-",
+   "dependencies": "C3D-CONE, C6-COVERAGE",
+   "verification": "-",
+   "later_use": "v2.9"
+  },
+  {
+   "file": "research/FAILED_REDUCTIONS.json",
+   "id": "FAILED",
+   "definition": "v2.8 additions: duality, orthant, the printed S53 factor, quotient",
+   "proven_range": "recorded",
+   "domain": "-",
+   "dependencies": "-",
+   "verification": "-",
+   "later_use": "avoid repeating"
+  }
+ ]
+}

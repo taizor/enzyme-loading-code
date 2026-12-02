@@ -1,0 +1,42 @@
+{
+ "id": "C8-CONES",
+ "status": "exploratory (v2.8 preliminaries)",
+ "definition": "a closed convex cone K in a level block (V_1 or V_2, 9-dimensional) with M K in K for every single-variable letter M of that level and the final evaluation nonnegative on K",
+ "orthant_test": {
+  "result": "negative",
+  "detail": {
+   "level 1": {
+    "entries": 25,
+    "entries_of_both_signs_or_indefinite": 14,
+    "examples": [
+     "001001->001010",
+     "001001->001100",
+     "001001->010100",
+     "001001->100010",
+     "001010->001010",
+     "001010->010010"
+    ]
+   },
+   "level 2": {
+    "entries": 25,
+    "entries_of_both_signs_or_indefinite": 12,
+    "examples": [
+     "011011->011110",
+     "011101->011110",
+     "011101->110110",
+     "011110->011110",
+     "011110->110110",
+     "101011->101110"
+    ]
+   }
+  },
+  "conclusion": "no diagonal sign gauge makes the single-variable blocks nonnegative: some entries change sign between letters or on the domain, so the orthant (in any sign gauge) is not invariant"
+ },
+ "candidates": [
+  {
+   "name": "support-function cone of the U ratios (Lemma S64, the polygons H_t)",
+   "status": "not started",
+   "note": "the paper's decoupled criterion (C1)-(C3) is a cone condition of this kind at one cut; to be tested as an invariant family in v2.9"
+  }
+ ]
+}

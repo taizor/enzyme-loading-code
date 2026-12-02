@@ -1,5 +1,5 @@
 {
- "version": "v2.7",
+ "version": "v2.8",
  "note": "Independent verifiers: each reads only its inputs (paths relative to review/) and review/lib; none reads code/.",
  "verifiers": [
   {
@@ -97,8 +97,8 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_phaseC.py": "4717387f590d2edc7c04bc912817f417c4a71827f4e376c138c4b13525310e83",
-    "lib/rootpoly.py": "81276815b0c0731db8ab9e6d7dc5bf5d895cc94d6036d5142802d9140c19c8c6",
+    "verifiers/verify_phaseC.py": "72b00d74334bf1783d38b01e7b392bf805ec4a488325b45b6247f91d19030fea",
+    "lib/rootpoly.py": "e470fa205780765872442d6edd0573c735f2a5e29164e061efe259f0f02426ae",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
     "lib/mapkcomp.py": "b966d3767e9df12221bf663ce60470ef5acf9b998ab9b4ad1ac57a1299a206d8",
     "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
@@ -142,6 +142,103 @@
    "sha256": {
     "verifiers/regress_theorem18_small.py": "61f30932a0329d74c94efbabfc162ea23721081a95947d0b00e77f0b233b6e8a",
     "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_letter_algebra.py",
+   "kind": "proof",
+   "results": "Lemma S55 (letters): C3A position hull lemma and block affinity, C3B sign gauge (ours = Lemma S52, Theorem S53 = D ours D), C3C the 79 + 728 + 271 vertex letters regenerated from the kernel templates = TIER_LETTER_DATABASE",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "lib/letters.py",
+    "lib/rootpoly.py",
+    "lib/transfer.py",
+    "lib/compose.py",
+    "lib/modkernel.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_letter_algebra.py": "7a34ac0c5d642f9c0de368955250857017058434858eebfdda60ae647f69b143",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/rootpoly.py": "e470fa205780765872442d6edd0573c735f2a5e29164e061efe259f0f02426ae",
+    "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_generator_cones.py",
+   "kind": "proof",
+   "results": "Lemma S55 (cone): 686 exact certificates, every vertex letter a nonnegative combination of the 33 + 282 + 77 generators on n >= 1, W >= 2n - 1",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/cones.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_generator_cones.py": "66cd98c4f46a17d2b9359e59a6c2a42695844de18807f46e1b0536988fb3f697",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_levels.py",
+   "kind": "proof",
+   "results": "Lemma S56: level shift k - 1 and the positive boundary blocks {level 0, f} and {final, (1,1,0;1,1,0)} on all 1,078 vertex letters",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "lib/cones.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_levels.py": "6fbe11356e3ab8bf3109012a0bd57f1cfacafc81f21d505ab3a4d00df918e25a",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_prefix_end.py",
+   "kind": "proof",
+   "results": "Lemma S57: the 727 middle columns into the final state as nonnegative combinations of last columns, exact",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/prefix_end.json",
+    "lib/cones.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_prefix_end.py": "abbea6b5644717baae35dd4607f8acf14c9accc0cf182a91fc20cf167eddde93",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/prefix_end.json": "3a5008c13bc43a775dddfd2694aa8eef5a4f104c263c71a717d45675896dcf3e",
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_word_grammar.py",
+   "kind": "proof",
+   "results": "word coverage of the safe side (Section S3): every word of every closed or open-start path lies in a proof class (finite automaton); word coverage only",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "lib/cones.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_word_grammar.py": "7074f2f4229446f5544320a188c0914ebafa59c10975daf9e0636e55fe6ba942",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
    }
   }

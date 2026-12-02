@@ -1,4 +1,4 @@
-"""Negative tests of the Phase C verifier (review/verifiers/verify_phaseC.py), v2.7.
+"""Negative tests of the Phase C verifier (review/verifiers/verify_phaseC.py), v2.7 (one case added in v2.8).
 
     python3 review/tests/test_phaseC.py
 (Counting the merge sign on the other side for both law and row wedges changes nothing: the degrees are equal, so
@@ -14,6 +14,8 @@ CASES = [
      "for i in range(m) for j in range(m) if i != j}", "for i in range(m) for j in range(m) if i < j or (i, j) == (1, 0)}", 'roots'),
     ('the origin dropped from a sign-restricted polytope', 'POLY', 'rootpoly.py',
      "out = {tuple(Fraction(0) for _ in range(m))} if any(signs) else set()", "out = set()", 'restricted'),
+    ('G0-2: the v2.7 vertex statement (0 a vertex only when every route is signed)', 'POLY', 'rootpoly.py',
+     "return sum(1 for z in signs if z == 0) <= 1", "return all(signs)", '0 is a vertex iff'),
     ('Bj1x with the parity of the subtracted term exchanged', 'DOM', 'domains.py',
      "+ Zj + c + 1 - c * (j % 2)) + s", "+ Zj + c + 1 - c * (1 - j % 2)) + s", 'Bj1x = beta'),
     ('BL1x with the parity class of T exchanged', 'DOM', 'domains.py',

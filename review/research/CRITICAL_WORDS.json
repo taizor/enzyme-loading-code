@@ -1,0 +1,7 @@
+{
+ "id": "C7-CRITWORDS",
+ "status": "not started (v2.8: definition fixed)",
+ "definition": "a word of generator letters whose value vanishes at W = W* for some sizes (tight words); the canonical words of Theorem S53 are tight for their form",
+ "known": "Theorem S53 (canonical words), Section S3.5 (canonical tails)",
+ "plan": "enumerate with the letter database and the grammar classes; compare with the canonical words"
+}

@@ -53,6 +53,15 @@ COVER.update({
     'P144_dom': ['DOM-LEMMA', 'DOM-STEPS'],        # an analytic proof for all sizes; the 600-size checks are regression
     'C174_unsafe': ['SH-LEMMA', 'MAPK-UNSAFE'],
 })
+COVER.update({   # v2.8 (Phase C2): Lemmas S55-S57 from the kernel, independently of code/
+    'L77': ['XFER-THEOREM', 'XFER-REGR', 'C3A-HULL', 'C3A-CHECK', 'C3B-GAUGE', 'C3B-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS',
+            'C3D-CONE'],
+    'L78': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C6-LEVELS'],
+    'L79': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C6-PREFIX'],
+})
+# L77: the vertex letters (79 + 728 + 271) and the 686 certificates; the domain part of Lemma S55 (max W_i >= 2n_t - 1) is
+# DOM-LEMMA (P144_dom). L78: the four sign statements of Lemma S56 and the upper block {final, (1,1,0;1,1,0)} that its
+# level-3 consequence needs (manuscript corrected in v2.8). L79: the 727 columns of Lemma S57.
 # P9, C174_clamped, P15_W7 (v2.6): as for T5_mod and T5_conv below, the vertex test proves (I) with coefficients that are
 # functions of the rates; the original programs prove the stronger statement in flux rays.
 # T5_mod and T5_conv: the original programs test the coefficients after expanding the rates in flux rays (a stronger,

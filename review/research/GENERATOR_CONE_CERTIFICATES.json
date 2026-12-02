@@ -1,0 +1,52 @@
+{
+ "version": "v2.8",
+ "id": "C3D-CONE",
+ "status": "exact certificates, verified by verify_generator_cones.py",
+ "domain": "n >= 1, W >= 2n - 1 (n = a + 1, W = s + 2a + 1; boundaries a = 0, s = 0 included)",
+ "dependencies": [
+  "TIER_LETTER_DATABASE",
+  "C3A-HULL"
+ ],
+ "later_use": "Lemma S55 (safe side reduced to words of generators)",
+ "types": {
+  "first": {
+   "letters": 79,
+   "generators": 33,
+   "certificates": 46,
+   "rays_at_sample_points": 45,
+   "generator_rays": 33,
+   "generators_sharing_a_ray": 0,
+   "archived_generators": {
+    "count": 33,
+    "same_ids": 28,
+    "same_rays": true
+   }
+  },
+  "mid": {
+   "letters": 728,
+   "generators": 282,
+   "certificates": 446,
+   "rays_at_sample_points": 485,
+   "generator_rays": 282,
+   "generators_sharing_a_ray": 0,
+   "archived_generators": {
+    "count": 282,
+    "same_ids": 277,
+    "same_rays": true
+   }
+  },
+  "last": {
+   "letters": 271,
+   "generators": 77,
+   "certificates": 194,
+   "rays_at_sample_points": 156,
+   "generator_rays": 77,
+   "generators_sharing_a_ray": 0,
+   "archived_generators": {
+    "count": 77,
+    "same_ids": 74,
+    "same_rays": true
+   }
+  }
+ }
+}

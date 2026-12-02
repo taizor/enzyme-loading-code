@@ -80,9 +80,9 @@ Proposition S51	Proposition	Online Resource 1	S3.2	-	-	analytic proof in the pap
 Lemma S52	Lemma	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem S53	Theorem	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem S54	Theorem	Online Resource 1	S3.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Lemma S55	Lemma	Online Resource 1	S3.3	L77	B_tgens	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Lemma S56	Lemma	Online Resource 1	S3.3	L78	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Lemma S57	Lemma	Online Resource 1	S3.3	L79	L79_open	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S55	Lemma	Online Resource 1	S3.3	L77	B_tgens	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Lemma S56	Lemma	Online Resource 1	S3.3	L78	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Lemma S57	Lemma	Online Resource 1	S3.3	L79	L79_open	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S58	Proposition	Online Resource 1	S3.3	P80_mono	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S59	Proposition	Online Resource 1	S3.3	P81	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S60	Proposition	Online Resource 1	S3.3	-	-	analytic proof in the paper	no computational obligation (proved by hand)

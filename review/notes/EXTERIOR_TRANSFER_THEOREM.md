@@ -1,8 +1,8 @@
 # Exterior transfer theorem for Theorem 25 (C2, v2.7)
 
 Status: statement and proof (general T); exact regression for T = 2..6 (`verify_phaseC.py`, section XFER). This is the
-foundation for an independent derivation of the tier letters of Lemma S52; the vertex letters and generator cones of
-Lemma S55 (C3) are **not yet** rebuilt from it.
+foundation for an independent derivation of the tier letters of Lemma S52. v2.8: the vertex letters of Lemma S55 are
+rebuilt from it (`lib/letters.py`, `verify_letter_algebra.py`); the generator cones are treated in C3D.
 
 ## Setting
 
@@ -60,7 +60,12 @@ to be present already (otherwise the term is zero).
 *Signs.* The global orders put U_0..U_{t-1} and P_0..P_{t-1} first, so the contraction is the removal of the leading
 element and the wedge signs are the merge signs in the local bases; the sign of Lemma S52 ((-1) to the number of
 inversions between the columns of earlier tiers and those of tier t) is the same quantity written in global positions.
-The relation to the tier-independent local sign of Theorem S53 is not re-derived here (to do in C3/C4).
+**Relation to Theorem S53 (G0-3, closed in v2.8).** The letters of this transfer equal those of Lemma S52 letter by
+letter, and the letters of the tier-independent local sign of Theorem S53 are D T D with the t-free diagonal gauge
+D(s) = (-1)^((j-1)(u+pi)) (-1 exactly at the four states 011110, 101110, 110011, 110101; +1 at the initial and final
+states). Full words agree; prefixes, suffixes and partial paths differ by D at the open ends. Proof and checks:
+`notes/TRANSFER_SIGN_GAUGE.md`, `verify_letter_algebra.py` GAUGE. The t-dependent factor printed in the proof of
+Theorem S53 (i) is not the letter-wise relation; it was corrected in the manuscript (v2.8).
 
 ## Regression (exact)
 

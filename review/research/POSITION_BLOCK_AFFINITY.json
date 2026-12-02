@@ -1,0 +1,10 @@
+{
+ "id": "C3A-AFF",
+ "status": "proved; exact-finite (all local monomials, verify_letter_algebra.py HULL)",
+ "note": "notes/POSITION_HULL_LEMMA.md",
+ "statement": "each letter entry has total degree <= 1 in each position block and in kappa (rank-one update Pt -> Pt + w)",
+ "dependencies": [
+  "C3A-HULL"
+ ],
+ "later_use": "vertex substitution of Lemma S55"
+}
