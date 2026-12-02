@@ -1,0 +1,67 @@
+{
+ "version": "v2.9",
+ "id": "C7-P143-STRUCTURE",
+ "status": "exact (verify_core_d23.py) unless marked exploratory",
+ "statement": "structure of the 649,728 cases of Proposition S121 (row P143)",
+ "counts": {
+  "tails": 12960,
+  "K_rows": 3384,
+  "P_rows": 3384,
+  "last_columns_used": 10,
+  "last_columns_level2": 33,
+  "rise_letters": 144,
+  "generators_kind_d": 100,
+  "K_row_terms": {
+   "min": 15,
+   "max": 131,
+   "mean": 54.6
+  },
+  "gen_distinct_composed_parts": 1128,
+  "gen_part_references": 35514,
+  "split_seconds": 1,
+  "gen_composed_part_terms": {
+   "max": 4890,
+   "mean": 677
+  }
+ },
+ "mirror": {
+  "result": "exact: P rows = Lemma S72 image of the K rows (V1 <-> V2, (p,q1,q2) -> (p,q2,q1)); similarities closed under the exchange",
+  "cases_before": 649728,
+  "cases_after": 324864
+ },
+ "bilinear_lemma": "lib/bilinear.py: four coefficient conditions on 0 <= theta <= h, rho >= r",
+ "common_inequality": {
+  "statement": "every case passes with r = 0: A >= 0, A + B h >= 0, C >= 0, C + D h >= 0 coefficientwise, so (C2), (C3) hold for every rho >= 0",
+  "lower_bound_counts": {
+   "gen": {
+    "0": 108288
+   },
+   "j1n1": {
+    "0": 108288
+   },
+   "j1n2": {
+    "0": 108288
+   }
+  }
+ },
+ "margins": {
+  "status": "exploratory (negative-test runs on the first 96 K rows, region gen)",
+  "observations": [
+   "the coefficient 3 of the theta term replaced by 30: still passes",
+   "the theta box enlarged tenfold: still passes",
+   "the lower bound of W dropped (W + 1 = 2 + w): fails",
+   "the lead coefficient negated: fails"
+  ]
+ },
+ "four_letters": "the non-C0 single-variable letters with g = -n and an offset coordinate -n: X:10/01, X:10/00, C1:10/00, FC:10/01",
+ "reuse": [
+  "lib/bilinear.py (P145, P146: the same strip lemma)",
+  "lib/core_d.py (the tail construction; P144 = Proposition S122 uses the same tails)",
+  "lib/c23.py (the region tests)"
+ ],
+ "dependencies": [
+  "TIER_LETTER_DATABASE",
+  "C3D-CONE",
+  "Lemma S78, S99, S108, S109 (hand proofs)"
+ ]
+}

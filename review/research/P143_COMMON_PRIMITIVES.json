@@ -1,6 +1,6 @@
 {
  "id": "C7-P143",
- "status": "specification (v2.8), no long run started",
+ "status": "v2.9: P143 closed independently (research/P143_STRUCTURE.json, notes/P143_CORE_D23.md); P144-P146 not started",
  "targets": [
   "P143 / Proposition S121",
   "P144 / Proposition S122",
@@ -21,5 +21,11 @@
  "dependencies": [
   "C3D-CONE",
   "C6-COVERAGE"
+ ],
+ "extracted_v2.9": [
+  "lib/bilinear.py: bilinear strip lemma",
+  "lib/core_d.py: kind-(d) tails from the database",
+  "lib/c23.py: region tests with cached compositions",
+  "mirror reduction of Lemma S72 as an exact set equality"
  ]
 }

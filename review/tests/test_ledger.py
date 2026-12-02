@@ -38,8 +38,8 @@ def parts_with(lines):
     return p
 
 
-def status_of(row, parts):
-    obl, ev = L.build(parts)[:2]
+def status_of(row, parts, rdir=None):
+    obl, ev = (L.build(parts) if rdir is None else L.build(parts, rdir))[:2]
     return [o for o in obl if o[0] == row][0][5], [e for e in ev if e[0] == row]
 
 
@@ -54,7 +54,8 @@ def _():
 def _():
     r = ROWS['P143']
     p = parts_with([('P143', ['P143', 'all', 'reference_logs/release_check/P143.log', r['command'], '-', '-', r['expect'], '', ''])])
-    st, ev = status_of('P143', p)
+    empty = os.path.join(T, 'no_verifier_run'); os.makedirs(empty, exist_ok=True)   # logs only (v2.9: P143 also has a verifier)
+    st, ev = status_of('P143', p, empty)
     assert st == 'NO_ACCEPTED_LOG' and any(e[2] == 'REJECTED' for e in ev), (st, ev)
 
 

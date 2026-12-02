@@ -1,0 +1,35 @@
+{
+ "version": "v2.9",
+ "row_digest": "e8e4c3e26c1cce0ca78eaa2d018be671174ff7f37d33e607fb91a7c743c559d2",
+ "rows": 3384,
+ "cases_per_row": 32,
+ "domains": {
+  "gen": {
+   "cases": 108288,
+   "failures": [],
+   "nonzero_lower_bounds": {},
+   "lower_bound_counts": {
+    "0": 108288
+   },
+   "seconds": 1042
+  },
+  "j1n1": {
+   "cases": 108288,
+   "failures": [],
+   "nonzero_lower_bounds": {},
+   "lower_bound_counts": {
+    "0": 108288
+   },
+   "seconds": 291
+  },
+  "j1n2": {
+   "cases": 108288,
+   "failures": [],
+   "nonzero_lower_bounds": {},
+   "lower_bound_counts": {
+    "0": 108288
+   },
+   "seconds": 293
+  }
+ }
+}

@@ -191,6 +191,16 @@
    "dependencies": "-",
    "verification": "-",
    "later_use": "avoid repeating"
+  },
+  {
+   "file": "research/P143_STRUCTURE.json",
+   "id": "C7-P143-STRUCTURE",
+   "definition": "structure, compression and margins of the P143 cases",
+   "proven_range": "exact (mirror, counts, lower bounds); margins exploratory",
+   "domain": "the three regions of Proposition S121",
+   "dependencies": "C3D-CONE, letter database",
+   "verification": "INDEPENDENT (verify_core_d23)",
+   "later_use": "P144-P146"
   }
  ]
 }

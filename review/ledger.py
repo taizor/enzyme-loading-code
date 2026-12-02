@@ -59,6 +59,13 @@ COVER.update({   # v2.8 (Phase C2): Lemmas S55-S57 from the kernel, independentl
     'L78': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C6-LEVELS'],
     'L79': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C6-PREFIX'],
 })
+COVER.update({   # v2.9 (Phase C3): Proposition S121 from the letter database, independently of code/
+    'P143': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C3D-CONE', 'P143-SETUP', 'P143-gen', 'P143-j1n1',
+             'P143-j1n2'],
+})
+# P143: the 3 x 108,288 (C2) cases on the K rows and, through the exact mirror of Lemma S72, the same number of (C3) cases
+# on the P rows; premises from the paper's hand proofs: Lemma S78 and the box constants of Proposition S109, Lemma S99
+# items 1-3, Lemma S108 for every length (checked for 2-4 tiers), Lemma S126.
 # L77: the vertex letters (79 + 728 + 271) and the 686 certificates; the domain part of Lemma S55 (max W_i >= 2n_t - 1) is
 # DOM-LEMMA (P144_dom). L78: the four sign statements of Lemma S56 and the upper block {final, (1,1,0;1,1,0)} that its
 # level-3 consequence needs (manuscript corrected in v2.8). L79: the 727 columns of Lemma S57.

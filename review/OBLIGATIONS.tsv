@@ -142,7 +142,7 @@ P131	proof	needed	Prop S109 ((C2), (C3) for the core tails of kinds a-c; three d
 P135	proof	needed	Prop S113 ((C1), lacking-row core tails, two suffix tiers) [draft 128]	-	RERUN_OUTPUT_ONLY
 P136_dom	proof	needed	Prop S114 (exact domain identities, 3,000 sizes) [draft 129]	-	RERUN_OUTPUT_ONLY
 P136	proof	needed	Prop S114 ((C1), lacking-row core tails, >= 3 suffix tiers) [draft 129]	-	RERUN_OUTPUT_ONLY
-P143	proof	needed	Prop S121 ((C2), (C3) for the four-letter kind (d) on tier j+1) [draft 136]	-	ORIGINAL_LOG_ONLY
+P143	proof	needed	Prop S121 ((C2), (C3) for the four-letter kind (d) on tier j+1) [draft 136]	-	INDEPENDENT_VERIFIED
 P144_dom	proof	needed	Props S122-S124 (exact domains Bj1x, BL1x; 600 sizes) [draft 137-139]	-	INDEPENDENT_VERIFIED
 P144	proof	needed	Prop S122 ((C1) for the four-letter kind (d) on tier j+1) [draft 137]	-	ORIGINAL_LOG_ONLY
 P145_par	proof	needed	Prop S123 (parametrization, 8,000 similarities) [draft 138]	-	RERUN_OUTPUT_ONLY

@@ -188,6 +188,16 @@ Lemmas S55, S56 and S57 (rows `L77`, `L78`, `L79`) are now proved independently 
 Negative tests: `tests/test_letters.py` (18 damaged inputs). This does not certify Theorem S151: its words are still
 checked by the original programs (Section S3.5 onwards).
 
+## Phase C3 (v2.9)
+
+Proposition S121 (row `P143`, 360 min in the original programs) is proved independently of `code/`
+(`verify_core_d23.py`, `notes/P143_CORE_D23.md`): the 12,960 kind-(d) core tails are rebuilt from the letter database
+(3,384 K rows and 3,384 P rows), the P rows are shown to be exactly the mirror images of the K rows (Lemma S72), so the
+649,728 cases reduce to 324,864, and each passes the bilinear strip lemma (`lib/bilinear.py`) by an exact coefficient test,
+with no lower bound for rho needed. Premises from the paper's hand proofs: Lemmas S78, S99, S108, S126 and the box
+constants of Proposition S109. The text of Propositions S121 and S122 now names the four letters. Negative tests:
+`tests/test_core_d23.py`. Checkpoint of the phase: `review/CHECKPOINT.md`.
+
 ## What still needs the original programs
 
 The proof of the safe side of Theorem 25 and the other long checks of Online Resource 1 (Section S3) are checked only

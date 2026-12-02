@@ -23,8 +23,8 @@ def runner(tmp, *extra, opt=False):
 
 
 def light(tmp):
-    """Keep only the two fast verifiers, so each test takes seconds."""
-    slow = ('regress_theorem18_small.py', 'verify_modules.py', 'verify_composition.py')
+    """Leave out the slow verifiers, so each test takes little time."""
+    slow = ('regress_theorem18_small.py', 'verify_modules.py', 'verify_composition.py', 'verify_core_d23.py', 'verify_letter_algebra.py')
     p = os.path.join(tmp, 'review', 'VERIFIERS.json'); m = json.load(open(p))
     m['verifiers'] = [v for v in m['verifiers'] if v['script'] not in slow]
     json.dump(m, open(p, 'w'))
