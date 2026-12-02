@@ -56,5 +56,15 @@
   "steps with more than one phosphatase route (none in Theorem 7)",
   "modules with internal sharing (Theorem 12 assumes their certificates)",
   "motifs of Sections 4-6 (shared enzymes along a path): not attempted in this phase"
+ ],
+ "v2.7": [
+  {
+   "what": "symbolic direct determinant of Theorem 25 networks at T = 4",
+   "reason": "exceeds the memory of this machine; the transfer needs 0.1 s per point, so the regression at T = 4..6 is at parameter points"
+  },
+  {
+   "what": "the full Theorem 25 network with W symbolic in F (MAPK cascade, k = 6)",
+   "reason": "memory; the loading substitution is applied after the determinant instead (mapkcomp.leading_coefficient)"
+  }
  ]
 }

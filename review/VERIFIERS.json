@@ -1,5 +1,5 @@
 {
- "version": "v2.6",
+ "version": "v2.7",
  "note": "Independent verifiers: each reads only its inputs (paths relative to review/) and review/lib; none reads code/.",
  "verifiers": [
   {
@@ -75,6 +75,35 @@
     "certificates/shared.json": "8db588500df660f92c83b399fbe42035be9489903b27cd4cbe85a4d60422bc21",
     "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
     "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "lib/qsqrt.py": "7cf32a3ed2f82d702f1f434f7d6ea61799627540f89344b739d5df50efdeb12a",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_phaseC.py",
+   "kind": "proof",
+   "results": "Phase C1: root polytope lemma; domain conditions of Propositions S122-S124 for all sizes (row P144_dom); Corollary 26 composition by Theorem 12 and its unsafe side (row C174_unsafe); exterior transfer of Theorem 25 (regression)",
+   "inputs": [
+    "lib/rootpoly.py",
+    "lib/domains.py",
+    "lib/mapkcomp.py",
+    "lib/transfer.py",
+    "lib/compose.py",
+    "lib/shared.py",
+    "lib/modkernel.py",
+    "lib/qsqrt.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_phaseC.py": "4717387f590d2edc7c04bc912817f417c4a71827f4e376c138c4b13525310e83",
+    "lib/rootpoly.py": "81276815b0c0731db8ab9e6d7dc5bf5d895cc94d6036d5142802d9140c19c8c6",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/mapkcomp.py": "b966d3767e9df12221bf663ce60470ef5acf9b998ab9b4ad1ac57a1299a206d8",
+    "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
     "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
     "lib/qsqrt.py": "7cf32a3ed2f82d702f1f434f7d6ea61799627540f89344b739d5df50efdeb12a",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"

@@ -1,0 +1,12 @@
+{
+ "status": "proved",
+ "note": "notes/ROOT_POLYTOPE_LEMMA.md",
+ "statement": "closure of the realizable q of a step with m routes (q = v for kinases, -v for phosphatases) = {sum q = 0, sum |q| <= 2} = conv{e_i - e_j}",
+ "vertices": {
+  "2": 2,
+  "3": 6,
+  "4": 12,
+  "5": 20
+ },
+ "checked": "exact-finite: m = 2..5 unrestricted, m = 2..4 all 114 sign patterns"
+}

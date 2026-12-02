@@ -1,0 +1,21 @@
+{
+ "items": {
+  "ROOT_POLYTOPE_LEMMA": "proved",
+  "EXTERIOR_TRANSFER_THEOREM": "proved; regression T = 2..6",
+  "TRANSFER_STATE_DEFINITIONS": "proved",
+  "TRANSFER_BASIS_MAPS": "exact-finite (structure proved)",
+  "TRANSFER_SIGN_IDENTITIES": "proved in part (S53 local sign: not started)",
+  "STATE_REACHABILITY": "exact-finite (small sizes)",
+  "STATE_OBSERVABILITY": "not started",
+  "EXACT_QUOTIENT_CANDIDATES": "not started",
+  "TIER_LETTER_DATABASE": "not started (the operators exist in lib/transfer.py; letters of Lemma S55 not yet extracted)",
+  "GENERATOR_CONE_CERTIFICATES": "not started",
+  "WORD_GRAMMAR": "not started",
+  "PARITY_AND_DUALITY": "definition only",
+  "DOMAIN_INEQUALITIES": "proved",
+  "SHARED_PROOF_PRIMITIVES": "survey only (PHASE_C_SURVEY.json, v2.6)",
+  "CRITICAL_EQUALITIES": "extended",
+  "FAILED_REDUCTIONS": "extended",
+  "INVARIANT_CONE_CANDIDATES": "not started"
+ }
+}

@@ -172,6 +172,18 @@ def fake_review():
     return d, run
 
 
+@case('a finite regression registered alone does not make P144_dom independent (the analytic lemma is required)')
+def _():
+    d, run = fake_review()
+    led = os.path.join(d, 'out', 'ledger_x.json')
+    json.dump([{'id': 'DOM-STEPS', 'status': 'INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED', 'what': '600 sizes'}], open(led, 'w'))
+    run['verifiers'][0]['outputs'] = {'out/ledger_x.json': L.sha(led)}
+    json.dump(run, open(os.path.join(d, 'out', 'RUN.json'), 'w'))
+    obl, ev, _ = L.build(os.path.join(HERE, 'review', 'RUN_PARTS.tsv'), d)
+    st = [o for o in obl if o[0] == 'P144_dom'][0][5]
+    assert st != 'INDEPENDENT_VERIFIED', st
+
+
 @case('verifier results are read when RUN.json lists them (control)')
 def _():
     d, _ = fake_review()

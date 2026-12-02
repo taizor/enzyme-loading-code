@@ -42,7 +42,7 @@ S5_table	numerical	numerical	Section 7 (Table 4: ERKpp fraction, loading of P an
 S5_sens	numerical	numerical	Section 7 (numerical sensitivity of the switch to the rate constants, 200 samples per level; not a proof)	-	RERUN_VERIFIED (not a proof obligation)
 S5_sens_thermo	numerical	numerical	Section 7 (numerical sensitivity of the thermodynamically consistent switch with every cycle affinity kept, 200 samples per level; not a proof; also reports the factors of the corrected rate constants)	-	RERUN_VERIFIED (not a proof obligation)
 S5_sens_box	numerical	numerical	Section 7 (numerical sensitivity with every cycle affinity kept and every rate constant within d of its value, 200 samples per level; not a proof)	-	RERUN_VERIFIED (not a proof obligation)
-C174_unsafe	proof	needed	Cor 26 (unsafe side: exact leading coefficient (W - 7)/2 in the 21-species cascade)	-	RERUN_OUTPUT_ONLY
+C174_unsafe	proof	needed	Cor 26 (unsafe side: exact leading coefficient (W - 7)/2 in the 21-species cascade)	-	INDEPENDENT_VERIFIED
 C174_clamped	proof	needed	Cor 26 (safe side: shared-phosphatase dual -> dual module with its input clamped at W = 7, 16 patterns; exact)	-	INDEPENDENT_VERIFIED
 FIG	numerical	numerical	Figures 3, 4 and 6 (drawn from the exact formulas and from the data file of Section 7 with equal cycle affinities)	-	RERUN_VERIFIED (not a proof obligation)
 L77	proof	needed	Lemma S55 (cone generators: 46 + 446 + 194 letters with exact nonnegative representations) [draft 70]	B_tgens	RERUN_OUTPUT_ONLY
@@ -143,7 +143,7 @@ P135	proof	needed	Prop S113 ((C1), lacking-row core tails, two suffix tiers) [dr
 P136_dom	proof	needed	Prop S114 (exact domain identities, 3,000 sizes) [draft 129]	-	RERUN_OUTPUT_ONLY
 P136	proof	needed	Prop S114 ((C1), lacking-row core tails, >= 3 suffix tiers) [draft 129]	-	RERUN_OUTPUT_ONLY
 P143	proof	needed	Prop S121 ((C2), (C3) for the four-letter kind (d) on tier j+1) [draft 136]	-	ORIGINAL_LOG_ONLY
-P144_dom	proof	needed	Props S122-S124 (exact domains Bj1x, BL1x; 600 sizes) [draft 137-139]	-	RERUN_OUTPUT_ONLY
+P144_dom	proof	needed	Props S122-S124 (exact domains Bj1x, BL1x; 600 sizes) [draft 137-139]	-	INDEPENDENT_VERIFIED
 P144	proof	needed	Prop S122 ((C1) for the four-letter kind (d) on tier j+1) [draft 137]	-	ORIGINAL_LOG_ONLY
 P145_par	proof	needed	Prop S123 (parametrization, 8,000 similarities) [draft 138]	-	RERUN_OUTPUT_ONLY
 P145_c2	proof	needed	Prop S123 ((C2), top-tier kind (d)) [draft 138]	-	ORIGINAL_LOG_ONLY
@@ -161,3 +161,4 @@ P140	proof	needed	Prop S118 ((D) for the 24 U parts, j or T odd) [draft 133]	P13
 P141	proof	needed	Prop S119 ((D) for the 24 U parts, j and T even) [draft 134]	P138	RERUN_OUTPUT_ONLY
 L142	proof	needed	Lemma S120 (exact-integer check of every step; 160,000 prefixes) [draft 135]	-	RERUN_OUTPUT_ONLY
 Thm7_composition	analytic	proved in the paper (not counted)	Thm 7: Lemmas 8-10, the invariant (I) and the forest induction (proved in Section 3)	-	ANALYTIC_PROOF (paper) + FINITE_INSTANCE_CHECKS (not a certification of the general induction)
+Cor26_composition	analytic	proved in the paper (not counted)	Cor 26 safe side: Theorem 12 applied to the KKK cycle and the shared-phosphatase pair module	-	ANALYTIC_PROOF (paper) + HYPOTHESES AND CERTIFICATES VERIFIED INDEPENDENTLY

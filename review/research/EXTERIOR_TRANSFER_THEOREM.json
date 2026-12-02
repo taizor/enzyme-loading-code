@@ -1,0 +1,5 @@
+{
+ "status": "proved (general T); exact-finite regression T = 2..6",
+ "note": "notes/EXTERIOR_TRANSFER_THEOREM.md",
+ "statement": "det(L X R~) of a Theorem 25 network in ring coordinates = <top| T_L ... T_0 |1>, T_t(eta (x) xi) = sum over column subsets of iota_{U_(t-1)*}(eta ^ lambda...) (x) iota_{P_(t-1)*}(xi ^ rho...) times the terms; state space sum_j Lambda^j A (x) Lambda^j B, dim 20"
+}

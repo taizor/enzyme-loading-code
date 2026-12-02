@@ -63,6 +63,6 @@ law that couples them); such motifs are certified directly (Proposition 11, Sect
 ## 5. Findings
 
 * No gap found. The kernel form removes the sign bookkeeping of Lemmas 8-10 and shortens their proofs.
-* Two points the paper leaves implicit are worth one sentence each in a revision: the substitution of a driving form is
-  made once, after all its branches (Section 3 says so for Lemma 10 only), and the coefficients of (I) are functions of
-  the fluxes at the given steady state.
+* Two points the paper left implicit were added to Section 3 in v2.7 (one sentence each, no change of meaning): the
+  substitution of a driving form is made once, after all its branches are attached, and the coefficients of (I) are
+  functions of the one-way fluxes at the steady state under consideration, the same state for every factor.

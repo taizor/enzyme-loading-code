@@ -17,7 +17,8 @@ Every check used in a proof is exact: coefficient tests of polynomials with inte
 `--main`), and independent verifiers of stored certificates that use no code of `code/`
 (`python3 review/verify.py --certificates`). Since v2.5 the module certificates of Theorem 7 (rows `T5_mod`, `T5_conv`),
 and since v2.6 Proposition 11, the safe side of Corollary 26 and Proposition 16 (rows `P9`, `P9_scope`, `C174_clamped`,
-`P15_W7`), are also proved by a second, much smaller method (a general kernel reduction, determinants of size at most 6
+`P15_W7`), and since v2.7 the unsafe side of Corollary 26 and the domain conditions of Propositions S122-S123
+(`C174_unsafe`, `P144_dom`), are also proved by a second, much smaller method (a general kernel reduction, determinants of size at most 6
 and a vertex check; minutes instead of hours), and `review/STATEMENTS.tsv`, `review/OBLIGATIONS.tsv` and
 `review/EVIDENCE.tsv` give the state of every result and obligation, counting a log only if it is complete and passes
 its pattern.

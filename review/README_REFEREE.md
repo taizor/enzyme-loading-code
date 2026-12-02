@@ -38,7 +38,7 @@ once and writes the SHA-256 of the executed part into the log; the computation i
 ```text
 python3 review/verify.py --smoke          # 12 representative checks of the main text: about 2 minutes
 python3 review/verify.py --main           # every exact check of the main text that runs in minutes: about 1.5 h
-python3 review/verify.py --certificates   # the independent verifiers below: about 8 minutes
+python3 review/verify.py --certificates   # the independent verifiers below: about 10 minutes
 python3 review/verify.py --regenerate     # everything (python3 reproduce.py --tier full): about 100 CPU hours
 python3 review/verify.py --only ID,ID     # chosen rows, with only the build steps they need
 python3 review/tests/test_verifiers.py    # damaged certificates must be rejected (from review/)
@@ -46,7 +46,8 @@ python3 review/tests/test_runner.py       # a damaged setup must be rejected (fr
 python3 review/tests/test_modules.py      # damaged module certificates and kernels must be rejected (15 cases)
 python3 review/tests/test_composition.py  # damaged composition code must be rejected (4 cases)
 python3 review/tests/test_shared.py       # damaged shared-motif certificates, rules and arithmetic must be rejected (15 cases)
-python3 review/tests/test_ledger.py       # partial, failed or stale records must not count (19 cases)
+python3 review/tests/test_phaseC.py       # damaged polytope, domain, MAPK and transfer definitions must be rejected (14 cases)
+python3 review/tests/test_ledger.py       # partial, failed or stale records must not count (20 cases)
 python3 review/ledger.py                  # STATEMENTS.tsv, OBLIGATIONS.tsv and EVIDENCE.tsv
 ```
 
@@ -70,6 +71,7 @@ Every check of the verifiers raises an explicit exception (`lib/exact.py`), so n
 | `verify_modules.py` | Theorem 7, module certificates (rows `T5_mod`, `T5_conv`) | kernel determinants of size k <= 4 in effective coordinates (see Phase B below); every coefficient multi-affine and >= 0 at every vertex | 220 s |
 | `verify_composition.py` | Theorem 7, Lemmas 8-10 and the induction step | exact identities of kernel determinants of composed networks; direct certificates of five composed networks; a second implementation (python-flint) of all module kernels | 95 s |
 | `verify_shared.py` | Proposition 11 (rows `P9`, `P9_scope`), Corollary 26 safe side (`C174_clamped`), Proposition 16 (`P15_W7`) | the General Kernel Reduction Lemma (`notes/GENERAL_KERNEL_LEMMA.md`) for shared enzymes: k x k determinants (k <= 6) with W symbolic; Proposition 16 per flux-direction box (14 at W = 7, 2 at W = 3 + sqrt 19, exact signs in Q(sqrt 19)); controls below every bound; the scope counterexample of Proposition 11 recomputed | 160 s |
+| `verify_phaseC.py` | the domain conditions of Propositions S122-S124 (`P144_dom`), Corollary 26 by Theorem 12 and its unsafe side (`C174_unsafe`); the root polytope lemma; the exterior transfer of Theorem 25 (regression) | `notes/DOMAIN_LEMMA.md`: the domain bounds equal beta of the rule forms, below the largest root, for all sizes (each step checked symbolically); the Lemma 8 identity of the cascade and the hypotheses of Theorem 12; the leading coefficient (W - 7)/2 along the archive's family, exact in Q[s, W]; `notes/ROOT_POLYTOPE_LEMMA.md`, `notes/EXTERIOR_TRANSFER_THEOREM.md` | 75 s |
 | `verify_mapk.py` | Section 7, Table 4 | Krawczyk inclusion, disjoint positive boxes, Lyapunov diagonal dominance, inertia by exact LDLᵀ, saddle loadings, equal affinities; `fractions` only | 2 s |
 | `regress_theorem18_small.py` | regression, not a proof | the formulas against the full determinant of the networks (1,1), (2,1), (1,2), (2,2), built from the reactions, with positions from the flux ratios by the formulas of Section 2 (3,200 coefficients) | 85 s |
 
@@ -94,10 +96,10 @@ run with the current verifier versions; `verify.py --certificates` empties `out/
 such as `reference_logs/release_check/P143.log`, supports nothing (permanent test in `tests/test_ledger.py`).
 
 Today, of the 116 needed computational obligations (119 exact rows; `T18_cfg`, `T18_route` and `T18_scan` are
-independent cross-checks of `T18_hull` and not counted): 12 are verified independently (Theorem 18: 4 rows; Section 7:
-2; Theorem 7 modules: 2; Proposition 11: 2; Corollary 26 safe side: 1; Proposition 16: 1), 10 rest on reruns with
-command, output and exit status recorded, 85 on reruns whose logs record the output but not the exit status (or not
-the command), and 9 on the logs of the original runs alone. The archive as a whole is therefore **not**
+independent cross-checks of `T18_hull` and not counted): 14 are verified independently (Theorem 18: 4 rows; Section 7:
+2; Theorem 7 modules: 2; Proposition 11: 2; Corollary 26: 2; Proposition 16: 1; the domain conditions `P144_dom`: 1,
+by a proof for all sizes), 10 rest on reruns with command, output and exit status recorded, 83 on reruns whose logs
+record the output but not the exit status (or not the command), and 9 on the logs of the original runs alone. The archive as a whole is therefore **not**
 independently verified. The composition argument of Theorem 7 (Lemmas 8-10, the forest induction) is an analytic proof;
 `verify_composition.py` checks it on five networks, which is not a certification of the general induction
 (`notes/COMPOSITION_AUDIT.md`). (v2.4 reported 129/108/11 by counting the existence of a log file; superseded.)
@@ -147,6 +149,20 @@ that are functions of the rates, which is what the proofs use. Research data (no
 the vertex test for the 3-site -> single motif depends only on the number of reversed upstream steps (0: 4, 1: 3,
 2: (3 + sqrt 33)/2, 3: 3 + sqrt 19; `research/FLUX_DIRECTION_DOMAINS.json`), and the critical coefficient at
 3 + sqrt 19 carries the factor W^2 - 6W - 10.
+
+## Phase C1 (v2.7)
+
+* `notes/ROOT_POLYTOPE_LEMMA.md`: the effective-flux region of a step is the root polytope conv{e_i - e_j} (type A).
+* `notes/DOMAIN_LEMMA.md`: the domain conditions Bj1x and BL1x of Propositions S122 and S123 are the coefficients beta of
+  the rule forms of Theorem 25, strictly below the largest roots, for all sizes, T, j and parities. This settles the row
+  `P144_dom`; it does not settle the coefficient tests of P144 and Propositions S122-S124 themselves.
+* Corollary 26: the hypotheses of Theorem 12 are checked for the cascade (the pair module is the certified sharedPdd,
+  attached only through KKKp), and the unsafe side's leading coefficient (W - 7)/2 is recomputed exactly. The exact MAPK
+  example of Section 7 (`verify_mapk.py`) is a separate statement; sharpness under a common affinity is not claimed.
+* `notes/EXTERIOR_TRANSFER_THEOREM.md`: the 20-state transfer of Lemma S52 derived from the kernel determinant by
+  exterior algebra (states sum_j Lambda^j A (x) Lambda^j B), with a generator of the tier operators (`lib/transfer.py`)
+  that reproduces the determinant exactly for T = 2..6. The vertex letters and generator cones of Lemma S55 have not yet
+  been rebuilt from it (Phase C2).
 
 ## What still needs the original programs
 

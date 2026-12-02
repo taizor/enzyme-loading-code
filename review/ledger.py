@@ -49,6 +49,10 @@ COVER.update({
     'C174_clamped': ['SH-LEMMA', 'SH-sharedPdd/E1'],
     'P15_W7': ['SH-LEMMA', 'SH-sharedP31/none', 'SH-P31-PATTERNS', 'SH-QSQRT'],
 })
+COVER.update({
+    'P144_dom': ['DOM-LEMMA', 'DOM-STEPS'],        # an analytic proof for all sizes; the 600-size checks are regression
+    'C174_unsafe': ['SH-LEMMA', 'MAPK-UNSAFE'],
+})
 # P9, C174_clamped, P15_W7 (v2.6): as for T5_mod and T5_conv below, the vertex test proves (I) with coefficients that are
 # functions of the rates; the original programs prove the stronger statement in flux rays.
 # T5_mod and T5_conv: the original programs test the coefficients after expanding the rates in flux rays (a stronger,
@@ -57,7 +61,9 @@ COVER.update({
 OK = ('INDEPENDENT_CERTIFICATE_VERIFIED', 'INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED', 'ANALYTIC_PROOF')
 # Analytic steps of the paper with an independent structural check (not rows of checks.tsv; listed, not counted).
 ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the forest induction (proved in Section 3)',
-             ['COMP-L8', 'COMP-L9', 'COMP-L10', 'COMP-FOREST', 'COMP-DIRECT', 'COMP-MOD2'])]
+             ['COMP-L8', 'COMP-L9', 'COMP-L10', 'COMP-FOREST', 'COMP-DIRECT', 'COMP-MOD2']),
+            ('Cor26_composition', 'Cor 26 safe side: Theorem 12 applied to the KKK cycle and the shared-phosphatase pair module',
+             ['MAPK-T12', 'SH-sharedPdd/none', 'SH-sharedPdd/E1', 'MOD-1site/none', 'MOD-1site/K', 'MOD-W'])]
 RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
 END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
 
@@ -224,9 +230,9 @@ def build(parts_file=os.path.join(R_, 'RUN_PARTS.tsv'), rdir=R_):
             st, w, src = indep.get(o, ('NOT_RUN', '', indep_note))
             ev.append([i, f'independent verifier obligation {o}', st, src, w])
         ok = all(o in indep and indep[o][0] in OK for o in cover)
-        obl.append([i, 'analytic', 'proved in the paper (not counted)', what, '-',
-                    'ANALYTIC_PROOF (paper) + FINITE_INSTANCE_CHECKS (not a certification of the general induction)'
-                    if ok else 'ANALYTIC_PROOF (paper)'])
+        tag = ('ANALYTIC_PROOF (paper) + FINITE_INSTANCE_CHECKS (not a certification of the general induction)'
+               if i == 'Thm7_composition' else 'ANALYTIC_PROOF (paper) + HYPOTHESES AND CERTIFICATES VERIFIED INDEPENDENTLY')
+        obl.append([i, 'analytic', 'proved in the paper (not counted)', what, '-', tag if ok else 'ANALYTIC_PROOF (paper)'])
     return obl, ev, indep_note
 
 

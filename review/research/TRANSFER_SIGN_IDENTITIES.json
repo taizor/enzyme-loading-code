@@ -1,0 +1,8 @@
+{
+ "status": "proved (merge signs); relation to Theorem S53 local sign: not started",
+ "rules": [
+  "wedging e_i into a sorted key costs (-1)^(number of elements of the key larger than i)",
+  "contraction of U_(t-1) (P_(t-1)) removes the leading element of the key: no sign, because the global order puts it first",
+  "gauge: counting the elements smaller than i instead, on both the law and the row side, multiplies each term by (-1)^(2 deg) = 1 (equal degrees); a change on one side only is detected (tests/test_phaseC.py)"
+ ]
+}

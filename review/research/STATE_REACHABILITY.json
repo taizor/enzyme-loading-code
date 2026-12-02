@@ -1,0 +1,1668 @@
+{
+ "status": "exact-finite (symbolic in all variables, sizes listed); general statement not proved",
+ "note": "support of the state after each tier with all parameters symbolic: a state absent here is unreachable for these sizes",
+ "cases": [
+  {
+   "sizes": [
+    1,
+    1,
+    1
+   ],
+   "supports_after_tier": [
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ],
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ],
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ]
+   ],
+   "counts": [
+    20,
+    20,
+    20
+   ]
+  },
+  {
+   "sizes": [
+    2,
+    1,
+    1
+   ],
+   "supports_after_tier": [
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ],
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ],
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ]
+   ],
+   "counts": [
+    20,
+    20,
+    20
+   ]
+  },
+  {
+   "sizes": [
+    1,
+    2,
+    1
+   ],
+   "supports_after_tier": [
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ],
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ],
+    [
+     {
+      "laws": [],
+      "rows": []
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "K",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "P"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "Pt"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U"
+      ],
+      "rows": [
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "K",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zK"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "Pt",
+       "zP"
+      ]
+     },
+     {
+      "laws": [
+       "U",
+       "P"
+      ],
+      "rows": [
+       "zK",
+       "zP"
+      ]
+     }
+    ]
+   ],
+   "counts": [
+    20,
+    20,
+    20
+   ]
+  }
+ ]
+}

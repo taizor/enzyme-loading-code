@@ -1,4 +1,4 @@
-enzyme-loading-code v2.6, 2026-12-02 (Phase B extension: general kernel reduction lemma; shared-enzyme motifs of Proposition 11, Corollary 26, Proposition 16; statement layer)
+enzyme-loading-code v2.7, 2026-12-02 (Phase C1: root polytope lemma, domain lemma for Propositions S122-S124, Corollary 26 by Theorem 12 and its unsafe side, exterior transfer of Theorem 25)
 Code and certificates for: S. Kaneko, "Half saturation, composition and phosphatase sharing: exact loading
 thresholds for the Jacobian determinant sign in enzymatic cascades", preprint v1, https://doi.org/10.5281/zenodo.24453096
 The SHA-256 checksums of every file of this archive are in MANIFEST.sha256 (check with: sha256sum -c MANIFEST.sha256).

@@ -1,0 +1,14 @@
+{
+ "status": "proved",
+ "note": "notes/DOMAIN_LEMMA.md",
+ "identities": [
+  "Bj1x bound = beta_(j+1)",
+  "BL1x bound = beta_(L-1)",
+  "B0x bound = beta_0 (archive check only)",
+  "beta_i - delta_i = n_i M_i n_L (Pi_i + d_i) + S_i - M_i + 1 >= n_i n_L > 0",
+  "|d_i| <= Pi_i - 1",
+  "S_i >= M_i - 1",
+  "Q_i(beta_i) = delta_i - beta_i < 0, hence W_i + 1 > beta_i"
+ ],
+ "equality": "none: all domain conditions hold strictly for W >= W*"
+}

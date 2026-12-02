@@ -1,0 +1,14 @@
+{
+ "status": "research data, frozen (v2.6); not claims of the paper",
+ "values": {
+  "0 reversed upstream steps": "4",
+  "1": "3",
+  "2": "(3 + sqrt 33)/2",
+  "3": "3 + sqrt 19"
+ },
+ "meaning": [
+  "(1) exact thresholds of the vertex coefficient test: established (exact brackets and factors, FLUX_DIRECTION_DOMAINS)",
+  "(2) a sufficient condition for the stable sign at steady states with those flux directions: yes, at and above these values",
+  "(3) sharp safety thresholds of the network per direction: NOT established; a negative coefficient is not a wrong-sign steady state; sharpness would need a realization (as for Corollary 26) or a dominance argument"
+ ]
+}

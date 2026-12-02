@@ -24,7 +24,7 @@ Theorem 22	Theorem	main text	5.2	-	-	analytic proof in the paper	no computationa
 Theorem 23	Theorem	main text	6.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem 24	Theorem	main text	6.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem 25	Theorem	main text	6.2	T173	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Corollary 26	Corollary	main text	7	C174_unsafe,C174_clamped	-	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Corollary 26	Corollary	main text	7	C174_unsafe,C174_clamped	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Corollary 27	Corollary	main text	7	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem S1	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem S2	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)

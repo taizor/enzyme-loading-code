@@ -1,0 +1,147 @@
+{
+ "status": "exact-finite for the listed sizes; the triangular structure is proved for all T",
+ "change": "P_t = kernel row of the top form of tier t = first form of tier t + combination of earlier coordinates (unit triangular)",
+ "cases": [
+  {
+   "sizes": [
+    1,
+    1
+   ],
+   "law_order": [
+    "U0",
+    "U1",
+    "K",
+    "P"
+   ],
+   "row_order": [
+    "P0",
+    "Q",
+    "zK",
+    "zP"
+   ],
+   "eps": 1,
+   "local": "every species local to its tier (checked)"
+  },
+  {
+   "sizes": [
+    2,
+    1
+   ],
+   "law_order": [
+    "U0",
+    "U1",
+    "K",
+    "P"
+   ],
+   "row_order": [
+    "P0",
+    "Q",
+    "zK",
+    "zP"
+   ],
+   "eps": 1,
+   "local": "every species local to its tier (checked)"
+  },
+  {
+   "sizes": [
+    1,
+    1,
+    1
+   ],
+   "law_order": [
+    "U0",
+    "U1",
+    "U2",
+    "K",
+    "P"
+   ],
+   "row_order": [
+    "P0",
+    "P1",
+    "Q",
+    "zK",
+    "zP"
+   ],
+   "eps": 1,
+   "local": "every species local to its tier (checked)"
+  },
+  {
+   "sizes": [
+    2,
+    1,
+    1
+   ],
+   "law_order": [
+    "U0",
+    "U1",
+    "U2",
+    "K",
+    "P"
+   ],
+   "row_order": [
+    "P0",
+    "P1",
+    "Q",
+    "zK",
+    "zP"
+   ],
+   "eps": 1,
+   "local": "every species local to its tier (checked)"
+  },
+  {
+   "sizes": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "law_order": [
+    "U0",
+    "U1",
+    "U2",
+    "U3",
+    "K",
+    "P"
+   ],
+   "row_order": [
+    "P0",
+    "P1",
+    "P2",
+    "Q",
+    "zK",
+    "zP"
+   ],
+   "eps": 1,
+   "local": "every species local to its tier (checked)"
+  },
+  {
+   "sizes": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "law_order": [
+    "U0",
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "K",
+    "P"
+   ],
+   "row_order": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "Q",
+    "zK",
+    "zP"
+   ],
+   "eps": 1,
+   "local": "every species local to its tier (checked)"
+  }
+ ]
+}

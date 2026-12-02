@@ -1,0 +1,386 @@
+{
+ "status": "proved",
+ "order": "by degree j, then lexicographic in (U, K, P) and (Pt, zK, zP)",
+ "states": [
+  {
+   "id": 0,
+   "degree": 0,
+   "laws": [],
+   "rows": [],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 0,
+    "u": 0,
+    "z_k": 0,
+    "z_p": 0,
+    "pi": 0
+   }
+  },
+  {
+   "id": 1,
+   "degree": 1,
+   "laws": [
+    "U"
+   ],
+   "rows": [
+    "Pt"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 0,
+    "u": 1,
+    "z_k": 0,
+    "z_p": 0,
+    "pi": 1
+   }
+  },
+  {
+   "id": 2,
+   "degree": 1,
+   "laws": [
+    "U"
+   ],
+   "rows": [
+    "zK"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 0,
+    "u": 1,
+    "z_k": 1,
+    "z_p": 0,
+    "pi": 0
+   }
+  },
+  {
+   "id": 3,
+   "degree": 1,
+   "laws": [
+    "U"
+   ],
+   "rows": [
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 0,
+    "u": 1,
+    "z_k": 0,
+    "z_p": 1,
+    "pi": 0
+   }
+  },
+  {
+   "id": 4,
+   "degree": 1,
+   "laws": [
+    "K"
+   ],
+   "rows": [
+    "Pt"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 0,
+    "u": 0,
+    "z_k": 0,
+    "z_p": 0,
+    "pi": 1
+   }
+  },
+  {
+   "id": 5,
+   "degree": 1,
+   "laws": [
+    "K"
+   ],
+   "rows": [
+    "zK"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 0,
+    "u": 0,
+    "z_k": 1,
+    "z_p": 0,
+    "pi": 0
+   }
+  },
+  {
+   "id": 6,
+   "degree": 1,
+   "laws": [
+    "K"
+   ],
+   "rows": [
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 0,
+    "u": 0,
+    "z_k": 0,
+    "z_p": 1,
+    "pi": 0
+   }
+  },
+  {
+   "id": 7,
+   "degree": 1,
+   "laws": [
+    "P"
+   ],
+   "rows": [
+    "Pt"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 1,
+    "u": 0,
+    "z_k": 0,
+    "z_p": 0,
+    "pi": 1
+   }
+  },
+  {
+   "id": 8,
+   "degree": 1,
+   "laws": [
+    "P"
+   ],
+   "rows": [
+    "zK"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 1,
+    "u": 0,
+    "z_k": 1,
+    "z_p": 0,
+    "pi": 0
+   }
+  },
+  {
+   "id": 9,
+   "degree": 1,
+   "laws": [
+    "P"
+   ],
+   "rows": [
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 1,
+    "u": 0,
+    "z_k": 0,
+    "z_p": 1,
+    "pi": 0
+   }
+  },
+  {
+   "id": 10,
+   "degree": 2,
+   "laws": [
+    "U",
+    "K"
+   ],
+   "rows": [
+    "Pt",
+    "zK"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 0,
+    "u": 1,
+    "z_k": 1,
+    "z_p": 0,
+    "pi": 1
+   }
+  },
+  {
+   "id": 11,
+   "degree": 2,
+   "laws": [
+    "U",
+    "K"
+   ],
+   "rows": [
+    "Pt",
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 0,
+    "u": 1,
+    "z_k": 0,
+    "z_p": 1,
+    "pi": 1
+   }
+  },
+  {
+   "id": 12,
+   "degree": 2,
+   "laws": [
+    "U",
+    "K"
+   ],
+   "rows": [
+    "zK",
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 0,
+    "u": 1,
+    "z_k": 1,
+    "z_p": 1,
+    "pi": 0
+   }
+  },
+  {
+   "id": 13,
+   "degree": 2,
+   "laws": [
+    "U",
+    "P"
+   ],
+   "rows": [
+    "Pt",
+    "zK"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 1,
+    "u": 1,
+    "z_k": 1,
+    "z_p": 0,
+    "pi": 1
+   }
+  },
+  {
+   "id": 14,
+   "degree": 2,
+   "laws": [
+    "U",
+    "P"
+   ],
+   "rows": [
+    "Pt",
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 1,
+    "u": 1,
+    "z_k": 0,
+    "z_p": 1,
+    "pi": 1
+   }
+  },
+  {
+   "id": 15,
+   "degree": 2,
+   "laws": [
+    "U",
+    "P"
+   ],
+   "rows": [
+    "zK",
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 0,
+    "p": 1,
+    "u": 1,
+    "z_k": 1,
+    "z_p": 1,
+    "pi": 0
+   }
+  },
+  {
+   "id": 16,
+   "degree": 2,
+   "laws": [
+    "K",
+    "P"
+   ],
+   "rows": [
+    "Pt",
+    "zK"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 1,
+    "u": 0,
+    "z_k": 1,
+    "z_p": 0,
+    "pi": 1
+   }
+  },
+  {
+   "id": 17,
+   "degree": 2,
+   "laws": [
+    "K",
+    "P"
+   ],
+   "rows": [
+    "Pt",
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 1,
+    "u": 0,
+    "z_k": 0,
+    "z_p": 1,
+    "pi": 1
+   }
+  },
+  {
+   "id": 18,
+   "degree": 2,
+   "laws": [
+    "K",
+    "P"
+   ],
+   "rows": [
+    "zK",
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 1,
+    "u": 0,
+    "z_k": 1,
+    "z_p": 1,
+    "pi": 0
+   }
+  },
+  {
+   "id": 19,
+   "degree": 3,
+   "laws": [
+    "U",
+    "K",
+    "P"
+   ],
+   "rows": [
+    "Pt",
+    "zK",
+    "zP"
+   ],
+   "lemma_S52_bits": {
+    "k": 1,
+    "p": 1,
+    "u": 1,
+    "z_k": 1,
+    "z_p": 1,
+    "pi": 1
+   }
+  }
+ ],
+ "initial": "degree 0 (ours); Lemma S52: (0,0,1; 0,0,1) = a virtual U_(-1), P_(-1) contracted at tier 0",
+ "final": "(U, K, P) x (Q, zK, zP)"
+}

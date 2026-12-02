@@ -3355,6 +3355,16 @@
    }
   }
  },
+ "corollary26_cascade": {
+  "kind": "leading coefficient along an explicit family",
+  "value": "(W - 7)/2",
+  "zero": "W = 7 (exactly the threshold)"
+ },
+ "domain_lemma": {
+  "kind": "strict inequality",
+  "value": "W_i + 1 > beta_i",
+  "zero": "never (Q_i(beta_i) = delta_i - beta_i < 0)"
+ },
  "prime/Ka": {
   "W": 1,
   "negative_at_W_times_9_10": 6,

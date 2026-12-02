@@ -1,0 +1,8 @@
+{
+ "status": "definition only; whether the tier operators commute with it: not started",
+ "complement": "Lambda^j A (x) Lambda^j B -> Lambda^(3-j) A (x) Lambda^(3-j) B, (S, R) -> (complement of S, complement of R) with sign (-1)^(sum of positions of S) * (-1)^(sum of positions of R) (Hodge star in the ordered local bases), exchanging the 9 states of degree 1 and the 9 of degree 2",
+ "questions": [
+  "relation to level 1 / level 2 and to the three blocks of Theorem S53",
+  "parity dependence of the signs along a word"
+ ]
+}

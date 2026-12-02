@@ -88,7 +88,7 @@
     "ksp_d1b_domcheck.py",
     "ksp_rule.py"
    ],
-   "evidence": "RERUN_OUTPUT_ONLY",
+   "evidence": "INDEPENDENT_VERIFIED",
    "techniques": {
     "parity / even-odd classes": 29,
     "Bellman chain / dynamic programming": 0,
