@@ -201,6 +201,16 @@
    "dependencies": "C3D-CONE, letter database",
    "verification": "INDEPENDENT (verify_core_d23)",
    "later_use": "P144-P146"
+  },
+  {
+   "file": "research/P144_STRUCTURE.json",
+   "id": "C7-P144-STRUCTURE",
+   "definition": "mirror, regions and counts of the P144 cases",
+   "proven_range": "exact",
+   "domain": "the four parity classes of Proposition S122",
+   "dependencies": "P143 tails, DOM-LEMMA, PREM-S108",
+   "verification": "INDEPENDENT (verify_core_d1)",
+   "later_use": "P145, P146"
   }
  ]
 }

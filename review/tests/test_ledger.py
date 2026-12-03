@@ -111,8 +111,9 @@ def _():
     src = [l.split('\t') for l in open(os.path.join(HERE, 'review', 'RUN_PARTS.tsv')) if l.startswith('P144\t')]
     keep = [c for c in src if c[1] != 'even/even chunk 5/8']
     p = parts_with([('P144', [x.rstrip('\n') for x in c]) for c in keep])
-    st, ev = status_of('P144', p)
-    assert st == 'NO_ACCEPTED_LOG' and 'add up' in ev[-1][4], (st, ev[-1])
+    empty = os.path.join(T, 'no_verifier_run'); os.makedirs(empty, exist_ok=True)   # logs only (v2.10: P144 also has a verifier)
+    st, ev = status_of('P144', p, empty)
+    assert st == 'NO_ACCEPTED_LOG' and any('add up' in e[4] for e in ev), (st, ev[-3:])
 
 
 @case('a chunk listed twice (duplicate evidence) is rejected')
@@ -130,7 +131,8 @@ def _():
     bad = ['P144', 'even/even', 'reference_logs/original_runs/core/d1bfin_eveneven_0_1.log', '-', '-', '-',
            r'^== even even chunk 0/1$ && ^5580 U parts, 11160 cases; failing U parts 0, failing cases 0\s*\Z', '', '']
     p = parts_with([('P144', c) for c in src if not c[1].startswith('even/even')] + [('P144', bad)])
-    st, _ = status_of('P144', p)
+    empty = os.path.join(T, 'no_verifier_run'); os.makedirs(empty, exist_ok=True)   # logs only (v2.10: P144 also has a verifier)
+    st, _ = status_of('P144', p, empty)
     assert st == 'NO_ACCEPTED_LOG', st
 
 

@@ -1,0 +1,9 @@
+verify_theorem18.py              PASS    9.8 s  (smoke) VERIFIED: Theorem 18: formulas recomputed (846/120), tables S1 and S2 matched one to one, 179 sign certificates checked, unsafe-side targets and weights checked
+verify_mapk.py                   PASS    1.7 s  (smoke) VERIFIED: MAPK switch (Table 4): three steady states certified independently of code/
+verify_generator_cones.py        PASS    0.1 s  (smoke) VERIFIED (0s)
+verify_levels.py                 PASS    0.1 s  (smoke) VERIFIED (0s)
+verify_prefix_end.py             PASS    0.2 s  (smoke) VERIFIED (0s)
+verify_word_grammar.py           PASS    0.1 s  (smoke) VERIFIED (0s)
+verify_premises.py               PASS    0.4 s  (smoke) VERIFIED (0s)
+
+smoke: 7 of 7 fast verifiers passed (not a certificate run; review/out untouched)

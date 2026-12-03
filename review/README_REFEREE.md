@@ -198,6 +198,17 @@ with no lower bound for rho needed. Premises from the paper's hand proofs: Lemma
 constants of Proposition S109. The text of Propositions S121 and S122 now names the four letters. Negative tests:
 `tests/test_core_d23.py`. Checkpoint of the phase: `review/CHECKPOINT.md`.
 
+## v2.10
+
+Proposition S122 (row `P144`, 480 min in the original programs) is proved independently of `code/`
+(`verify_core_d1.py`, `notes/P144_CORE_D1.md`): the 5,580 U parts of the kind-(d) tails, closed under the mirror of
+Lemma S72 (2,790 pairs), are tested for (C1) with the sided bounds in the four parity classes; Bj settles 21,700 of the
+22,320 representative cases, Bj1x 617, K3 3. Lemma S108 is now proved for every length (`notes/SIMILARITY_LEMMA.md`),
+and the regions of P144 are identified with the coefficients beta_j, beta_{j+1}, beta_L (or bounded by beta - 1). The
+analytic premises that remain hand proofs of the paper are listed in `review/PREMISES.tsv`. `verify.py --certificates`
+now has the modes `full`, `incremental` (reuses a verifier's passing run when the verifier, every file it read, the
+interpreter and python-flint are unchanged) and `smoke` (fast verifiers in an isolated copy).
+
 ## What still needs the original programs
 
 The proof of the safe side of Theorem 25 and the other long checks of Online Resource 1 (Section S3) are checked only

@@ -147,7 +147,7 @@ Proposition S118	Proposition	Online Resource 1	S3.8	P140	-	analytic proof in the
 Proposition S119	Proposition	Online Resource 1	S3.8	P141	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Lemma S120	Lemma	Online Resource 1	S3.8	L142	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S121	Proposition	Online Resource 1	S3.8	P143	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
-Proposition S122	Proposition	Online Resource 1	S3.8	P144_dom,P144	-	analytic proof in the paper	2 obligations; weakest evidence ORIGINAL_LOG_ONLY
+Proposition S122	Proposition	Online Resource 1	S3.8	P144_dom,P144	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S123	Proposition	Online Resource 1	S3.8	P144_dom,P145_par,P145_c2,P145	-	analytic proof in the paper	4 obligations; weakest evidence ORIGINAL_LOG_ONLY
 Proposition S124	Proposition	Online Resource 1	S3.8	P144_dom,P146a_par,P146a,P146b_c2,P146b_top,P146b_j1	-	analytic proof in the paper	6 obligations; weakest evidence ORIGINAL_LOG_ONLY
 Lemma S125	Lemma	Online Resource 1	S3.8	L147	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY

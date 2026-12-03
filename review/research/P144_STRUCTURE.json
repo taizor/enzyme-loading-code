@@ -1,0 +1,52 @@
+{
+ "version": "v2.10",
+ "id": "C7-P144-STRUCTURE",
+ "status": "exact (verify_core_d1.py)",
+ "counts": {
+  "U_parts": 5580,
+  "mirror_pairs": 2790,
+  "representative_cases": 22320,
+  "cases_with_mirror": 44640
+ },
+ "regions": {
+  "oddodd": {
+   "Bj": 5444,
+   "Bj1x": 136,
+   "K3": 0,
+   "Mix:3:4": 0,
+   "null": 0
+  },
+  "oddeven": {
+   "Bj": 5460,
+   "Bj1x": 117,
+   "K3": 3,
+   "Mix:3:4": 0,
+   "null": 0
+  },
+  "evenodd": {
+   "Bj": 5424,
+   "Bj1x": 156,
+   "K3": 0,
+   "Mix:3:4": 0,
+   "null": 0
+  },
+  "eveneven": {
+   "Bj": 5372,
+   "Bj1x": 208,
+   "K3": 0,
+   "Mix:3:4": 0,
+   "null": 0
+  }
+ },
+ "findings": [
+  "every case settles on one region; Mix:3:4 is never needed (the archive used it)",
+  "rho >= hd = W - P'' + 2 is tried before hd^2 and is about 16 times cheaper (which bound settled each case is not recorded)",
+  "the U parts are mirror-closed without fixed points"
+ ],
+ "premises": "review/PREMISES.tsv",
+ "dependencies": [
+  "C7-P143-STRUCTURE",
+  "DOM-LEMMA",
+  "PREM-S108"
+ ]
+}

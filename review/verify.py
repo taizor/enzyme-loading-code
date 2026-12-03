@@ -40,9 +40,53 @@ def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
 
-def certificates(update=False):
-    """Run every verifier of VERIFIERS.json under an audit hook; check versions, inputs and the files actually read."""
-    import json, tempfile
+def run_identity():
+    try:
+        import flint
+        fv = flint.__version__
+    except Exception:
+        fv = '-'
+    return [sys.version.split()[0], fv]
+
+
+def cache_valid(R_, rec):
+    """a stored passing run is reusable when the verifier, every file it read under review/ (declared inputs and
+    review/lib modules, recorded by the audit hook), the interpreter and python-flint are unchanged (v2.10)"""
+    if rec.get('identity') != run_identity():
+        return False
+    for rel, h in rec.get('reads', {}).items():
+        f = os.path.join(R_, rel)
+        if not os.path.exists(f) or sha(f) != h:
+            return False
+    return bool(rec.get('reads'))
+
+
+def certificates(update=False, mode='full'):
+    """Run every verifier of VERIFIERS.json under an audit hook; check versions, inputs and the files actually read.
+    mode 'full' runs every verifier; 'incremental' reuses the stored result of a verifier when the verifier, every file
+    under review/ that it read in its passing run (recorded by the audit hook), the interpreter and python-flint are
+    unchanged, restoring its outputs exactly (the record marks it 'reused'); 'smoke' runs only the verifiers marked cost = fast, in a temporary copy of review/, and
+    leaves review/out untouched (no RUN.json, so the ledger is not affected)."""
+    import json, tempfile, shutil
+    if mode == 'smoke':
+        tmp = tempfile.mkdtemp()
+        shutil.copytree(os.path.join(HERE, 'review'), os.path.join(tmp, 'review'),
+                        ignore=shutil.ignore_patterns('out', '.vcache', '__pycache__'))
+        shutil.copytree(os.path.join(HERE, 'data'), os.path.join(tmp, 'data'))     # read by some verifiers
+        man = json.load(open(os.path.join(tmp, 'review', 'VERIFIERS.json')))
+        fast = [v for v in man['verifiers'] if v.get('cost', 'fast') == 'fast']
+        bad = 0
+        for v in fast:
+            t0 = time.time()
+            p = subprocess.run([sys.executable, '-I', '-B', os.path.join(tmp, 'review', 'verifiers', v['script'])],
+                               cwd=os.path.join(tmp, 'review'), capture_output=True, text=True)
+            last = (p.stdout.strip().splitlines() or ['(no output)'])[-1]
+            ok = p.returncode == 0 and last.startswith(v['success'])
+            bad += not ok
+            print(f'{v["script"]:32s} {"PASS" if ok else "FAIL"} {time.time() - t0:6.1f} s  (smoke) {last}', flush=True)
+        shutil.rmtree(tmp)
+        print(f'\nsmoke: {len(fast) - bad} of {len(fast)} fast verifiers passed (not a certificate run; review/out untouched)')
+        return bad == 0
     if sys.flags.optimize:
         sys.exit('refusing to run under python -O')
     R_ = os.path.join(HERE, 'review')
@@ -60,7 +104,7 @@ def certificates(update=False):
     for name in sorted(os.listdir(outd)):   # no result of an earlier run may survive into this one
         if os.path.isfile(os.path.join(outd, name)):
             os.remove(os.path.join(outd, name))
-    record = {'started': time.strftime('%Y-%m-%dT%H:%M:%S'), 'python': sys.version.split()[0], 'verifiers': []}
+    record = {'started': time.strftime('%Y-%m-%dT%H:%M:%S'), 'python': sys.version.split()[0], 'mode': mode, 'verifiers': []}
     for v in man['verifiers']:
         files = ['verifiers/' + v['script']] + v['inputs']
         for f in files:
@@ -69,6 +113,20 @@ def certificates(update=False):
                 v.setdefault('sha256', {})[f] = h
             elif v['sha256'].get(f) != h:
                 print(f'{v["script"]}: {f} differs from the version recorded in VERIFIERS.json'); bad += 1
+        cdir = os.path.join(R_, '.vcache', v['script'][:-3])
+        crec = os.path.join(cdir, 'record.json')
+        if mode == 'incremental' and not update and os.path.exists(crec) and cache_valid(R_, json.load(open(crec))) \
+                and all(json.load(open(crec))['reads'].get(f) == sha(os.path.join(R_, f)) for f in files):
+            rec = json.load(open(crec))
+            for rel, h in rec['outputs'].items():
+                src = os.path.join(cdir, os.path.basename(rel))
+                if sha(src) != h:
+                    sys.exit(f'cache of {v["script"]} damaged: {rel}')
+                shutil.copy(src, os.path.join(R_, rel))
+            rec['reused'] = True
+            record['verifiers'].append(rec); ran += 1
+            print(f'{v["script"]:32s} PASS (reused: verifier, inputs, lib, interpreter unchanged) {rec["last_line"]}', flush=True)
+            continue
         log = tempfile.mktemp(suffix='.json')
         t0 = time.time()
         p = subprocess.run([sys.executable, '-I', '-B', os.path.join(R_, 'lib', 'audit_run.py'), log, os.path.join(vdir, v['script'])],
@@ -90,6 +148,20 @@ def certificates(update=False):
         outs = {os.path.relpath(f, R_): sha(f) for f in sorted(set(written)) if f.startswith(outdir) and os.path.exists(f)}
         record['verifiers'].append({'script': v['script'], 'sha256': sha(os.path.join(vdir, v['script'])), 'kind': v['kind'],
                                     'verdict': 'PASS' if ok else 'FAIL', 'last_line': last, 'outputs': outs})
+        rd = os.path.realpath(R_) + os.sep
+        record['verifiers'][-1]['reads'] = {os.path.relpath(f, R_): sha(f) for f in sorted(set(opened))
+                                            if f.startswith(rd) and os.path.isfile(f) and '__pycache__' not in f
+                                            and not f.startswith(outdir)}
+        for f in files:
+            record['verifiers'][-1]['reads'][f] = sha(os.path.join(R_, f))
+        record['verifiers'][-1]['identity'] = run_identity()
+        if ok:                                           # store for later incremental runs
+            if os.path.isdir(cdir):
+                shutil.rmtree(cdir)
+            os.makedirs(cdir, exist_ok=True)
+            for rel in outs:
+                shutil.copy(os.path.join(R_, rel), os.path.join(cdir, os.path.basename(rel)))
+            json.dump(record['verifiers'][-1], open(os.path.join(cdir, 'record.json'), 'w'), indent=1)
         print(f'{v["script"]:32s} {"PASS" if ok else "FAIL"} {time.time() - t0:6.1f} s  [{v["kind"]}] {last}', flush=True)
         if read_code: print('   reads code/:', read_code[:5])
         if undeclared: print('   reads undeclared files:', undeclared[:5])
@@ -109,6 +181,8 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     for m in ('smoke', 'main', 'certificates', 'regenerate'):
         g.add_argument('--' + m, action='store_true')
+    ap.add_argument('--mode', choices=('full', 'incremental', 'smoke'), default='full',
+                    help='with --certificates: full (every verifier), incremental (reuse unchanged results), smoke (fast ones, isolated)')
     g.add_argument('--only', help='comma-separated row ids, run with only the build rows they need')
     ap.add_argument('--work', default='work_review')
     ap.add_argument('--reuse', action='store_true')
@@ -116,7 +190,7 @@ def main():
     ap.add_argument('--record-hashes', action='store_true', help='with --certificates: write the current hashes into VERIFIERS.json')
     a = ap.parse_args()
     if a.certificates:
-        sys.exit(0 if certificates(a.record_hashes) else 1)
+        sys.exit(0 if certificates(a.record_hashes, a.mode) else 1)
     if a.regenerate:
         sys.exit(subprocess.call([sys.executable, os.path.join(HERE, 'reproduce.py'), '--tier', 'full', '--work', a.work]
                                  + (['--reuse'] if a.reuse else [])))

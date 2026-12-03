@@ -1,0 +1,115 @@
+"""Independent verifier for P144 / Proposition S122: (C1) for the U parts of the kind-(d) core tails with the four letters
+on tier j + 1 and an alternating word of at least two tiers above it, in the four parity classes of j and T (v2.10).
+
+    python3 review/verifiers/verify_core_d1.py [--workers 2] [--only SETUP,oddodd,oddeven,evenodd,eveneven] [--reps a:b]
+
+Reads research/TIER_LETTER_DATABASE.json (verify_letter_algebra.py), certificates/generator_cones.json
+(verify_generator_cones.py), certificates/core_d1.json, lib/core_d.py, lib/c1.py, lib/letters.py, lib/exact.py; nothing
+under code/, no pickles, no floating point (the sample-point shortcut of lib/c1.py only ever refuses to certify).
+
+SETUP: the tails are rebuilt (the generator formula and Lemmas S61, S62, S93 are checked by verify_core_d23.py on the same
+construction); 5,580 distinct U parts with a nonzero u1 or u2; the U parts are closed under the mirror of Lemma S72
+((f, u1, u2) -> (f, u2, u1) with V1 <-> V2) without fixed points, the certificate lists one representative of each pair,
+and the two similarities of every class are exchanged by V1 <-> V2, so a representative at similarity s stands for its
+partner at similarity 1 - s (the test of lib/c1.py is symmetric in the two components of d); region facts: hd - 1 >= 0
+(so 1 <= hd <= hd^2) and the Mix region is a convex combination of Bj and K3 (coefficients 3/4, 1/4).
+Classes: for every representative and similarity, the certified region (Bj unless listed) passes the test of lib/c1.py;
+no failure is listed; every case is present exactly once.
+Premises (notes/P144_CORE_D1.md): the regions Bj = beta_j, Bj1x = beta_{j+1} (notes/DOMAIN_LEMMA.md), K3 = beta_L for odd T
+and K3 <= beta - 1 for even T, each below W* + 1; the sided bounds of h_{j-1} (Lemma S68, Proposition S92 step 2); the
+prefix chain (notes/DOMAIN_LEMMA.md step 2); the similarity family (Lemma S108, notes/SIMILARITY_LEMMA.md); theta and rho
+bounds of Proposition S114. Writes review/out/ledger_core_d1.json when all sections run.
+"""
+import hashlib, json, os, sys, time
+from multiprocessing import Pool
+R_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(R_, 'lib'))
+from exact import check
+import core_d as K
+import c1
+
+ARGS = sys.argv[1:]
+WORKERS = int(ARGS[ARGS.index('--workers') + 1]) if '--workers' in ARGS else 2
+ONLY = ARGS[ARGS.index('--only') + 1].split(',') if '--only' in ARGS else None
+REPS = tuple(map(int, ARGS[ARGS.index('--reps') + 1].split(':'))) if '--reps' in ARGS else None
+if REPS and ONLY is None:
+    sys.exit('--reps needs --only')
+run = lambda s: ONLY is None or s in ONLY
+t00 = time.time()
+db = K.load_db()
+gc = json.load(open(os.path.join(R_, 'certificates', 'generator_cones.json')))
+cert = json.load(open(os.path.join(R_, 'certificates', 'core_d1.json')))
+S, R, Cl, Gs, tl = K.tails(db, gc['types']['mid']['generators'], gc['types']['last']['generators'])
+Ul = c1.u_parts(tl)
+digest = hashlib.sha256('\n'.join('|'.join(str(x) for x in u) for u in Ul).encode()).hexdigest()
+reps, partner = c1.representatives(Ul)
+led = []
+
+if run('SETUP'):
+    check(len(Ul) == 5580, '5,580 distinct U parts')
+    check(all(partner[partner[i]] == i and partner[i] != i for i in range(len(Ul))), 'mirror pairs without fixed points')
+    check(cert['u_digest'] == digest and cert['u_parts'] == len(Ul) and cert['representatives'] == reps,
+          'certificate: U parts and representatives = those built here')
+    for jp, tp in c1.CLASSES:
+        Rg = c1.Region('Bj', jp == 'odd', tp == 'odd')
+        s0, s1 = [tuple(str(x) for x in s) for s in Rg.sims]
+        check(s1 == (s0[0], s0[2], s0[1]), f'{jp}{tp}: the two similarities are exchanged by V1 <-> V2')
+        for nm in c1.CASCADE:
+            Rn = c1.Region(nm, jp == 'odd', tp == 'odd', rational=nm.startswith('Mix'))
+            check(Rn.pos(Rn.hd - 1), f'{jp}{tp} {nm}: hd >= 1')
+        Rm = c1.Region('Mix:3:4', jp == 'odd', tp == 'odd', rational=True)
+        Rb = c1.Region('Bj', jp == 'odd', tp == 'odd', rational=True)
+        Rk = c1.Region('K3', jp == 'odd', tp == 'odd', rational=True)
+        check((4 * Rm.B - 3 * Rb.B - Rk.B).is_zero(), f'{jp}{tp}: Mix = (3 Bj + K3)/4')
+    led.append(dict(id='P144-SETUP', status='INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED',
+                    what='5,580 U parts rebuilt; mirror pairs (2,790 representatives); similarities exchanged; region facts'))
+    print(f'SETUP passed ({time.time() - t00:.0f}s)', flush=True)
+
+_U = None; _R = {}
+
+
+def _init(ser):
+    global _U
+    C = K.ctx9()
+    _U = [tuple(C.from_dict({tuple(k): v for k, v in x}) for x in u) for u in ser]
+
+
+def _work(job):
+    cls, items = job
+    bad = []
+    for i, s, nm in items:
+        key = (cls, nm)
+        if key not in _R:
+            _R[key] = c1.Region(nm, cls[0] == 'odd', cls[1] == 'odd', rational=nm.startswith('Mix'))
+        if not _R[key].case(_U[i], s):
+            bad.append((i, s, nm))
+    return bad
+
+
+todo = [c for c in c1.CLASSES if run(c[0] + c[1])]
+if todo:
+    ser = [tuple(tuple((tuple(k), v) for k, v in x.to_dict().items()) for x in u) for u in Ul]
+    lo, hi = REPS or (0, len(reps))
+    with Pool(WORKERS, initializer=_init, initargs=(ser,)) as pool:
+        for cls in todo:
+            c = cls[0] + cls[1]
+            C_ = cert['classes'][c]
+            check(C_['failures'] == [], f'{c}: no failure listed')
+            check(set(C_['region']) <= {f'{i}:{s}' for i in reps for s in (0, 1)} and
+                  all(v in c1.CASCADE for v in C_['region'].values()), f'{c}: listed cases and regions valid')
+            items = [(i, s, C_['region'].get(f'{i}:{s}', 'Bj')) for i in reps[lo:hi] for s in (0, 1)]
+            check(sum(C_['counts'].get(nm, 0) for nm in c1.CASCADE) == 2 * len(reps) and C_['counts'].get('null', 0) == 0, f'{c}: case count')
+            B = 30; t1 = time.time(); bad = []
+            for b in pool.imap_unordered(_work, [(cls, items[k:k + B]) for k in range(0, len(items), B)]):
+                bad += b
+            check(not bad, f'{c}: failing cases {bad[:5]}')
+            led.append(dict(id=f'P144-{c}', status='INDEPENDENT_CERTIFICATE_VERIFIED',
+                            what=f'(C1) for {len(items)} representative cases (= {2 * len(items)} cases with the mirror), class {c}'))
+            print(f'{c}: {len(items)} representative cases verified ({time.time() - t1:.0f}s)', flush=True)
+
+if ONLY is None:
+    os.makedirs(os.path.join(R_, 'out'), exist_ok=True)
+    json.dump(led, open(os.path.join(R_, 'out', 'ledger_core_d1.json'), 'w'), indent=1)
+    print(f'VERIFIED ({time.time() - t00:.0f}s)')
+else:
+    print(f'PARTIAL CHECK PASSED for {ONLY} (not a verification: no ledger written)')

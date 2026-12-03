@@ -66,6 +66,26 @@ COVER.update({   # v2.9 (Phase C3): Proposition S121 from the letter database, i
 # P143: the 3 x 108,288 (C2) cases on the K rows and, through the exact mirror of Lemma S72, the same number of (C3) cases
 # on the P rows; premises from the paper's hand proofs: Lemma S78 and the box constants of Proposition S109, Lemma S99
 # items 1-3, Lemma S108 for every length (checked for 2-4 tiers), Lemma S126.
+COVER.update({   # v2.10: Proposition S122 from the kind-(d) tails of v2.9
+    'P144': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C3D-CONE', 'P143-SETUP', 'P144-SETUP', 'P144-oddodd',
+             'P144-oddeven', 'P144-evenodd', 'P144-eveneven', 'PREM-S108', 'DOM-LEMMA'],
+})
+# Analytic premises of the independently verified computational rows (written to PREMISES.tsv): the computational
+# content is independent; these hand proofs of the paper are not (yet) independently checked.
+PREMISES = {
+    'P143': [('Lemma S108, every length', 'PROVED (notes/SIMILARITY_LEMMA.md, verify_premises.py)'),
+             ('Lemma S78 and the box constants of Proposition S109', 'HAND PROOF (paper)'),
+             ('Lemma S99 items 1-3 (KP box, rho bound)', 'HAND PROOF (paper)'),
+             ('Lemma S126 (alternating words are the core)', 'HAND PROOF (paper)')],
+    'P144': [('Lemma S108, every length; the (E, F) family', 'PROVED (notes/SIMILARITY_LEMMA.md, verify_premises.py)'),
+             ('Bj = beta_j, Bj1x = beta_{j+1}, W_i + 1 > beta_i', 'PROVED (notes/DOMAIN_LEMMA.md, notes/P144_CORE_D1.md)'),
+             ('K3 = beta_L (odd T), K3 <= beta - 1 (even T)', 'PROVED from the last forms of Lemma S112 (notes/P144_CORE_D1.md)'),
+             ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)', 'HAND PROOF (paper); regression'),
+             ('sided bounds of h_{j-1} (Lemmas S64, S68, Proposition S92 step 2)', 'HAND PROOF (paper)'),
+             ('prefix chain X\' = X^_j, Z\' = Z^_j', 'PROVED (notes/DOMAIN_LEMMA.md step 2)'),
+             ('theta and rho bounds (Lemma S99, Proposition S114)', 'HAND PROOF (paper)'),
+             ('(C1) as the U-part condition (Lemma S78)', 'HAND PROOF (paper)')],
+}
 # L77: the vertex letters (79 + 728 + 271) and the 686 certificates; the domain part of Lemma S55 (max W_i >= 2n_t - 1) is
 # DOM-LEMMA (P144_dom). L78: the four sign statements of Lemma S56 and the upper block {final, (1,1,0;1,1,0)} that its
 # level-3 consequence needs (manuscript corrected in v2.8). L79: the 727 columns of Lemma S57.
@@ -324,6 +344,12 @@ def main():
         f.write('obligation\tmethod\tstatus\tsource\tdetail\n')
         for e in ev:
             f.write('\t'.join(x.replace('\t', ' ') for x in e) + '\n')
+    with open(os.path.join(R_, 'PREMISES.tsv'), 'w') as f:
+        f.write('obligation\tstatus\tpremise\tpremise_status\n')
+        stat = {o[0]: o[5] for o in obl}
+        for k, lst in PREMISES.items():
+            for pre, ps in lst:
+                f.write(f'{k}\t{stat.get(k, "-")}\t{pre}\t{ps}\n')
     needed = [o for o in obl if o[2] == 'needed']
     cnt = {}
     for o in needed:
