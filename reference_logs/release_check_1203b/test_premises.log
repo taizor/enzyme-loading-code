@@ -1,0 +1,12 @@
+REJECTED (ok)  lower word of two tiers admitted (e1 = E, so e1 = 0 allowed)
+REJECTED (ok)  j = L - 4 (S1 of two tiers) is outside the family
+REJECTED (ok)  BL1x without the even-T correction
+REJECTED (ok)  whole word p with the parity of L - 1 - j reversed
+REJECTED (ok)  prefix region narrowed (Z' >= 2)
+REJECTED (ok)  K3 (even T) above beta - 1
+REJECTED (ok)  S1 sign rule reversed (sg)
+REJECTED (ok)  S112: delta with (2 n_L + 3) G
+REJECTED (ok)  S126: a letter database with a larger offset (X:00/10 offset 2n)
+REJECTED (ok)  S126: a non-carrier counted as a carrier
+
+10 of 10 damaged inputs rejected

@@ -121,7 +121,8 @@ def _():
     src = [l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, 'review', 'RUN_PARTS.tsv')) if l.startswith('P145\t')]
     dup = [c for c in src if c[1] == 'odd/odd chunk 2/8']
     p = parts_with([('P145', c) for c in src + dup])
-    st, ev = status_of('P145', p)
+    empty = os.path.join(T, 'no_verifier_run'); os.makedirs(empty, exist_ok=True)   # logs only (v2.11: P145 also has a verifier)
+    st, ev = status_of('P145', p, empty)
     assert st == 'NO_ACCEPTED_LOG', st
 
 

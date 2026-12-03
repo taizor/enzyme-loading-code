@@ -1,0 +1,14 @@
+REJECTED (ok)  mirror without the exchange V1 <-> V2 (improper symmetric reduction)
+REJECTED (ok)  a g = 0 letter included (thirteen letters)
+REJECTED (ok)  exit vector of C1 without the W term
+REJECTED (ok)  letter block with n instead of m (the letter sits on tier L - 1)
+REJECTED (ok)  box corners incomplete (zeta_1 = +theta only)
+REJECTED (ok)  one similarity order dropped (not closed under V1 <-> V2)
+REJECTED (ok)  region: the similarity segment reversed (phi < plo)
+REJECTED (ok)  denominator of theta_{L-1} with the wrong sign
+REJECTED (ok)  region changed: the lower bound of W dropped (W + 1 = 2 + w)
+REJECTED (ok)  lead coefficient without the factor W (Wd QQ -> QQ)
+REJECTED (ok)  lead coefficient negated
+REJECTED (ok)  exact test with the theta-free part negated (hn B - hd A)
+
+12 of 12 damaged inputs rejected

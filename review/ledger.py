@@ -70,6 +70,15 @@ COVER.update({   # v2.10: Proposition S122 from the kind-(d) tails of v2.9
     'P144': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C3D-CONE', 'P143-SETUP', 'P144-SETUP', 'P144-oddodd',
              'P144-oddeven', 'P144-evenodd', 'P144-eveneven', 'PREM-S108', 'DOM-LEMMA'],
 })
+COVER.update({   # v2.11: Proposition S123 (the top-tier family), with the parametrization proved for every length
+    'P145_par': ['PREM-S108', 'PREM-TOP'],
+    'P145_c2': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C3D-CONE', 'P145c2-SETUP', 'P145c2-gen',
+                'P145c2-j1n1', 'P145c2-j1n2', 'PREM-S108', 'PREM-TOP'],
+    'P145': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C3D-CONE', 'P145c2-SETUP', 'P145-SETUP', 'P145-oddodd',
+             'P145-oddeven', 'P145-evenodd', 'P145-eveneven', 'PREM-S108', 'PREM-TOP', 'DOM-LEMMA'],
+})
+# P145_c2: 3 x 387,072 (C2) cases on the K rows (theta_{L-1} exact) and, through the mirror of Lemma S72 (used once), the
+# same number of (C3) cases on the P rows. P145: 4 x 19,920 representative (C1) cases standing for 4 x 39,840 cases.
 # Analytic premises of the independently verified computational rows (written to PREMISES.tsv): the computational
 # content is independent; these hand proofs of the paper are not (yet) independently checked.
 PREMISES = {
@@ -85,7 +94,27 @@ PREMISES = {
              ('prefix chain X\' = X^_j, Z\' = Z^_j', 'PROVED (notes/DOMAIN_LEMMA.md step 2)'),
              ('theta and rho bounds (Lemma S99, Proposition S114)', 'HAND PROOF (paper)'),
              ('(C1) as the U-part condition (Lemma S78)', 'HAND PROOF (paper)')],
+    'P145_par': [('Lemma S108, every length', 'PROVED (notes/SIMILARITY_LEMMA.md, verify_premises.py)'),
+                 ('S1 family (E, F) for >= 3 tiers; whole word P = (m + 1) P1, p = (m + 1) p1 + [L - 1 - j odd] m',
+                  'PROVED (notes/TOP_PARAMETRIZATION.md, verify_premises.py TOP)')],
+    'P145_c2': [('Lemma S108, every length; the S1 family', 'PROVED (notes/SIMILARITY_LEMMA.md, notes/TOP_PARAMETRIZATION.md)'),
+                ('Lemma S126 (similarity polytope)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)'),
+                ('theta_{L-1} = (n_L + 1)/(W - n_L + 1) exactly (Proposition S123)', 'HAND PROOF (paper)'),
+                ('Lemma S78 and the box constants of Proposition S109', 'HAND PROOF (paper)'),
+                ('Lemma S99 (d): the generator formula', 'HAND PROOF (paper); formula = letter blocks checked (P145c2-SETUP)')],
+    'P145': [('Lemma S108, every length; the S1 family; whole word (P, p)', 'PROVED (notes/TOP_PARAMETRIZATION.md)'),
+             ('Bj = beta_j, BL1x = beta_{L-1}, W_i + 1 > beta_i', 'PROVED (notes/DOMAIN_LEMMA.md, notes/P145_CORE_T1.md)'),
+             ('K3 = beta_L (odd T), K3 <= beta - 1 (even T)', 'PROVED from the last forms of Lemma S112 (notes/P145_CORE_T1.md)'),
+             ('delta - beta <= n_L X_{L-1} (even T)', 'PROVED (notes/S112_INEQUALITY.md, verify_premises.py S112)'),
+             ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)', 'HAND PROOF (paper); regression'),
+             ('prefix relaxation (Zt, D): containment of the region', 'PROVED (notes/TOP_PARAMETRIZATION.md section 4)'),
+             ('sided bounds of h_{j-1} (Lemmas S64, S68, Proposition S92 step 2)', 'HAND PROOF (paper)'),
+             ('theta_{L-1} exact (Proposition S123)', 'HAND PROOF (paper)'),
+             ('(C1) as the U-part condition (Lemma S78)', 'HAND PROOF (paper)')],
 }
+PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
+PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
+                       'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')
 # L77: the vertex letters (79 + 728 + 271) and the 686 certificates; the domain part of Lemma S55 (max W_i >= 2n_t - 1) is
 # DOM-LEMMA (P144_dom). L78: the four sign statements of Lemma S56 and the upper block {final, (1,1,0;1,1,0)} that its
 # level-3 consequence needs (manuscript corrected in v2.8). L79: the 727 columns of Lemma S57.

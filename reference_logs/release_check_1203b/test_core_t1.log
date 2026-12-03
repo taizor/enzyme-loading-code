@@ -1,0 +1,19 @@
+REJECTED (ok)  mirror without the exchange V1 <-> V2
+REJECTED (ok)  mirror applied twice (one representative per pair of pairs)
+REJECTED (ok)  certificate digest of other U parts
+REJECTED (ok)  a parity class missing from the certificate
+REJECTED (ok)  another cascade recorded
+REJECTED (ok)  similarities not exchanged by the mirror
+REJECTED (ok)  Mix not a convex combination
+REJECTED (ok)  denominator of theta_{L-1} with the wrong sign
+REJECTED (ok)  theta_{L-1} numerator changed (n_L + 2)
+REJECTED (ok)  mirror counted twice in the case count
+REJECTED (ok)  a failing case listed
+REJECTED (ok)  an invalid certificate case id
+REJECTED (ok)  an unknown region listed
+REJECTED (ok)  sided bounds with X' multiplied by 100
+REJECTED (ok)  region lower bound dropped (W + 1 = 2 + w)
+REJECTED (ok)  wrong cache reuse (compositions keyed by the G piece only)
+REJECTED (ok)  the U part negated (f -> -f)
+
+17 of 17 damaged inputs rejected

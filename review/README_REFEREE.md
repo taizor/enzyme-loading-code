@@ -209,6 +209,22 @@ analytic premises that remain hand proofs of the paper are listed in `review/PRE
 now has the modes `full`, `incremental` (reuses a verifier's passing run when the verifier, every file it read, the
 interpreter and python-flint are unchanged) and `smoke` (fast verifiers in an isolated copy).
 
+## v2.11
+
+Proposition S123 (rows `P145_par`, `P145_c2`, `P145`; in the original programs 8,000 random similarities, 180 min and
+600 min) is proved independently of `code/`. The parametrization of the top family is proved for every length
+(`notes/TOP_PARAMETRIZATION.md`, `verify_premises.py` section TOP). The top-tier tails are rebuilt from the letter
+database (`lib/core_t.py`; 47,040 tails, 12,096 K rows, 12,096 P rows = their mirror images, 19,920 U parts in 9,960
+mirror pairs). theta_{L-1} = (n_L + 1)/(W - n_L + 1) is exact, so every case is one polynomial test with no rho bound:
+(C2)/(C3) on 3 x 12,096 x 32 cases are recomputed without a certificate (`verify_core_t23.py`), and (C1) is verified on
+4 x 19,920 representative cases (`verify_core_t1.py`, `certificates/core_t1.json`; Bj 77,991, BL1x 1,689). The prefix
+enters only through X', Z'; testing on the larger region {Z' >= 1, X' >= Z' + 1} is valid by containment and halves the
+size of the region polynomials. Two more premises are proved for every size: delta - beta <= n_L X_{L-1} of Lemma S112
+(`notes/S112_INEQUALITY.md`) and the per-letter step of Lemma S126 (`notes/S126_POLYTOPE.md`). The modules of v2.10
+(`lib/core_d.py`, `lib/c1.py`, `lib/c23.py`) are unchanged, so their verified runs are reused by `--mode incremental`;
+the new code is in `lib/core_t.py`, `lib/c1t.py`, `lib/c23t.py`. Negative tests: `tests/test_core_t23.py`,
+`tests/test_core_t1.py`, `tests/test_premises.py`.
+
 ## What still needs the original programs
 
 The proof of the safe side of Theorem 25 and the other long checks of Online Resource 1 (Section S3) are checked only

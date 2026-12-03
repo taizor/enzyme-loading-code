@@ -1,5 +1,5 @@
 {
- "version": "v2.10",
+ "version": "v2.11",
  "note": "Independent verifiers: each reads only its inputs (paths relative to review/) and review/lib; none reads code/.",
  "verifiers": [
   {
@@ -309,21 +309,85 @@
    "cost": "long"
   },
   {
-   "script": "verify_premises.py",
+   "script": "verify_core_t23.py",
    "kind": "proof",
-   "results": "Lemma S108 for every length (induction step symbolic); the regions of P144 equal beta_j, beta_{j+1}, beta_L or lie below beta - 1 at actual sizes (regression)",
+   "results": "Proposition S123 (row P145_c2): (C2) and (C3) for the top-tier kind-(d) tails (twelve letters with g = +-n on tier L - 1), three regions, 12,096 K rows x 32 cases each, theta_{L-1} exact, (C3) by the mirror of Lemma S72; built from the letter database",
    "inputs": [
-    "lib/c1.py",
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
     "lib/core_d.py",
-    "lib/domains.py",
+    "lib/core_t.py",
+    "lib/c23.py",
+    "lib/c23t.py",
+    "lib/letters.py",
     "lib/exact.py"
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_premises.py": "e1f1e6323d57aac518f841908a6d60d021282f4179bee2ccff902d08c321533f",
+    "verifiers/verify_core_t23.py": "1f0e835e771d1ebe1d99d908ae6b15994f4dd3c39f3cbdbb84693e64945e69cc",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/c23.py": "19286cd7dfd10cb61abec094fe4d9804947747ddbff25392bc231027a30e0b78",
+    "lib/c23t.py": "5d501e7083cadcbe8bd15af0e009c63c5420dc8b32172bf10a0db34ec9f7abb6",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   },
+   "cost": "long"
+  },
+  {
+   "script": "verify_core_t1.py",
+   "kind": "proof",
+   "results": "Proposition S123 (row P145): (C1) for the U parts of the top-tier kind-(d) tails, four parity classes, regions Bj, BL1x, K3, Mix; theta_{L-1} exact; mirror reduction (once)",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "certificates/core_t1.json",
+    "lib/core_d.py",
+    "lib/core_t.py",
+    "lib/c1.py",
+    "lib/c1t.py",
+    "lib/letters.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_core_t1.py": "e757f1eec9dc913625015d884653a9bff0f56d0238265a762e7cbfb15db94b73",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/core_t1.json": "154afcb83b8d7186824190dee2cf49e81c001439b701136fc533be178f423802",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
     "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   },
+   "cost": "long"
+  },
+  {
+   "script": "verify_premises.py",
+   "kind": "proof",
+   "results": "Lemma S108 for every length (induction step symbolic); P145_par: the S1 family and the whole word (P, p) for every length (TOP); Lemma S112: delta - beta <= n_L X_{L-1} for even T (S112); Lemma S126 per-letter steps for every n, P (S126); regions of P144 and P145 at actual sizes (regression)",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "lib/c1.py",
+    "lib/c1t.py",
+    "lib/core_d.py",
+    "lib/domains.py",
+    "lib/letters.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_premises.py": "38368417a78c1d7da16e22fdf437d76f080a51ad620de28caa1df90c4d729453",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
    },
    "cost": "fast"
