@@ -181,7 +181,9 @@ OK = ('INDEPENDENT_CERTIFICATE_VERIFIED', 'INDEPENDENT_EXACT_RECOMPUTATION_VERIF
 ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the forest induction (proved in Section 3)',
              ['COMP-L8', 'COMP-L9', 'COMP-L10', 'COMP-FOREST', 'COMP-DIRECT', 'COMP-MOD2']),
             ('Cor26_composition', 'Cor 26 safe side: Theorem 12 applied to the KKK cycle and the shared-phosphatase pair module',
-             ['MAPK-T12', 'SH-sharedPdd/none', 'SH-sharedPdd/E1', 'MOD-1site/none', 'MOD-1site/K', 'MOD-W'])]
+             ['MAPK-T12', 'SH-sharedPdd/none', 'SH-sharedPdd/E1', 'MOD-1site/none', 'MOD-1site/K', 'MOD-W']),
+            ('S134_domains', 'Prop S134 text (v2.14): beta_s alone does not suffice for the non-exit test; the archived runs use every rule form',
+             ['EXIT-DOMAIN'])]
 RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
 END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
 

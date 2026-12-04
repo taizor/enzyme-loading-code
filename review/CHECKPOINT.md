@@ -16,3 +16,16 @@ Baseline v2.13 = 1b976d9, zip 5df6f874..., manifest 3,214 entries: verified (Gat
 Restart: `python3 review/verify.py --certificates --mode incremental`, `python3 review/ledger.py`, `python3 review/s151_map.py`,
 tests test_transport, test_exit, test_ledger, test_runner. Next: C157_d1 charts (largest prefix tier h, all-ones prefixes),
 then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.py, S135.
+
+## v2.15 in progress (2026-12-05)
+
+- DOMAIN-CORRECTION: verify_exit.py DOMAIN (exact enumeration, sizes (1, 3, 1, 1, 1, 1), j = 2, s = 3: negative at
+  W + 1 = beta_s = 112, positive at beta_1 = 180); ledger ANALYTIC entry S134_domains; test_exit DOMAIN damage rejected.
+- verify_charts.py: segment cone lemma (tiers <= m), ones families, prefix invariants (notes/CHARTS.md).
+- Threshold lemma (notes/C157_D2.md section 7): at n_L = 1 the form at h (first largest tier of 0..j) when n_h >= n_s, else
+  beta_s, dominates R (no failure in 241,955 cases); for n_L >= 2 the last form is needed in some cases and no single form
+  works on the region n_L >= n_x: the proof needs two-form certificates. Every quantity is affine in each segment and in
+  n_j, n_s, n_L, so charts with exact vertices (notes/CHARTS.md) apply.
+- Next: (1) charts for the threshold lemma (h exposed; R1, R2 bounded by n_h; middle and S2 free) with the rule above and
+  two-form certificates for n_L >= 2; (2) the d1 value V on the same charts (not affine: homogenized simplex charts);
+  (3) coverage. Commit messages: /tmp/cmsg25.txt next.

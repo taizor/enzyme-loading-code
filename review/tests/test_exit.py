@@ -21,6 +21,8 @@ CASES = [
      ver('verify_exit.py', "dm = (2 * nL + 1) * Gs + 2 * nL * f1 * (mm + 1)", "dm = (2 * nL + 3) * Gs + 2 * nL * f1 * (mm + 1)"), 'LASTEVEN'),
     ('D doubled (transport intervals twice as wide)', NONE,
      lib('exitd.py', "    DW = W1 + 2 * (q['a'] + 1) * q['Xjm1']\n    rW", "    DW = 2 * W1 + 2 * (q['a'] + 1) * q['Xjm1']\n    rW"), 'C157'),
+    ('DOMAIN: beta_s taken as enough (180 replaced by 112)', NONE,
+     ver('verify_exit.py', "    hi_v, hi_w = kind_d_min(ns_ce, 2, 3, Fq(180), ci_, blk_)", "    hi_v, hi_w = kind_d_min(ns_ce, 2, 3, Fq(112), ci_, blk_)"), 'DOMAIN'),
 ]
 
 if __name__ == '__main__':

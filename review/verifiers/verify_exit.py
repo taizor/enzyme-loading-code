@@ -4,7 +4,7 @@ independently of code/ (notes/C157_D2.md).
     python3 review/verifiers/verify_exit.py [--workers 2]
 
 Reads research/TIER_LETTER_DATABASE.json, certificates/generator_cones.json, lib/exitd.py, lib/core_d.py, lib/letters.py,
-lib/domains.py, lib/exact.py; nothing under code/, no pickles, no floating point. Uses the transport lemma
+lib/domains.py, lib/transport.py, lib/exact.py; nothing under code/, no pickles, no floating point. Uses the transport lemma
 (verify_transport.py: TR-S127, TR-BASE, TR-KAPPA) and the premises S113-WSTAR (W + 1 >= beta_s), S112-S113-LAST,
 S99-BOX (the theta box) and S99-GENERATORS (the list (d), (e) of Lemma S99).
 
@@ -194,6 +194,55 @@ for _ in range(2000):
     check(e1_ == (ns[L - 1] + 1) * ((ns[L - 2] + 1) * (f1_ - 1) + ns[L - 2]), 'LASTEVEN regression: e1')
 led.append(dict(id='EXIT-LASTEVEN', status='ANALYTIC_PROOF',
                 what='even T: beta_main - delta_main = n_L (G (N - 1) + 2 N (m + 1) f1 - N) > 0, so W* + 1 >= beta_main = c X_{L-1} + G + c (every length)'))
+
+# ---------------------------------------------------------------- DOMAIN: beta_s alone does not suffice for the non-exit test
+# Sizes (1, 3, 1, 1, 1, 1), j = 2, s = 3 (T = 6): exact minimum over the kind (d) words (tiers 3, 4; the last non-C0 letter
+# not an exit letter, the last non-carrier on tier 3) of the value of the part last-247 (U) and its mirror last-181 (K), with the
+# composed similarity of each word, r1 = +-rho and the start box of Lemma S125: negative at W + 1 = beta_s = 112, nonnegative at
+# W + 1 = beta_1 = 180 <= W* + 1. (A statement about the domain of the archived test, not a counterexample to Proposition S134.)
+from fractions import Fraction as Fq
+import itertools as itt
+import transport as TRN
+def kind_d_min(ns, j, s, W1, ci, blk):
+    L = len(ns) - 1; c = ns[L]
+    Xc = [ns[0] + 1]
+    for t in range(1, L):
+        Xc.append((ns[t] + 1) * Xc[-1] + (ns[t] if t % 2 else 0))
+    Dv = 1 + Fq(2 * (ns[j] + 1) * Xc[j - 1]) / W1; rho = Dv * Xc[j] / W1
+    cv = dict(cols)[ci]
+    col = [Fq(int(sp.expand(e).subs({n: c, W: W1 - 1}))) for e in cv]
+    sj = Xc[j] - (1 if j % 2 else 0)
+    lo0, hi0 = ((-Xc[j] * Dv, sj * Dv) if blk == 'U' else (-sj * Dv, Xc[j] * Dv)) if j % 2 else (-Xc[j] * Dv, Xc[j] * Dv)
+    Lt = TRN.letters(); best = None
+    for w_ in itt.product(sorted(Lt), repeat=L - 1 - j):
+        nc = [j + 1 + i for i, nm in enumerate(w_) if nm not in TRN.CARRIERS]
+        n0c = [nm for nm in w_ if nm[:2] != 'C0']
+        if not nc or nc[-1] != s or not n0c or n0c[-1][:2] == TRN.EXIT[blk]:
+            continue
+        G_, V1_, V2_ = Fq(1), Fq(0), Fq(0)
+        for t, nm in zip(range(j + 1, L), w_):
+            g_, v1_, v2_ = (Fq(int(e.subs(n, ns[t]))) for e in Lt[nm])
+            G_, V1_, V2_ = g_ * G_, g_ * V1_ + v1_, g_ * V2_ + v2_
+        for r in (lo0, hi0):
+            for r1 in (-rho, rho):
+                if blk == 'U':
+                    v_ = col[0] + col[1] * r1 + col[2] * (G_ * r + V2_ - V1_ * r1)
+                else:
+                    v_ = col[4] + col[3] * r1 + col[5] * (G_ * r - V1_ + V2_ * r1)
+                if best is None or v_ < best[0]:
+                    best = (v_, w_)
+    return best
+ns_ce = [1, 3, 1, 1, 1, 1]
+rl_ce = domains.rule(ns_ce)
+check([b_ for b_, d_ in rl_ce] == [132, 180, 112, 112, 109], f'DOMAIN: the internal forms {rl_ce}')
+for ci_, blk_ in (('last-247', 'U'), ('last-181', 'K')):
+    lo_v, lo_w = kind_d_min(ns_ce, 2, 3, Fq(112), ci_, blk_)
+    hi_v, hi_w = kind_d_min(ns_ce, 2, 3, Fq(180), ci_, blk_)
+    check(lo_v < 0 and hi_v > 0, f'DOMAIN: {ci_} {blk_}: value {lo_v} at W + 1 = 112, {hi_v} at 180')
+    check(lo_w == (('C1:00/10', 'C0:10/00') if blk_ == 'U' else ('FC:01/10', 'C0:10/01')), f'DOMAIN: the worst word {lo_w}')
+led.append(dict(id='EXIT-DOMAIN', status='INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED',
+                what='Proposition S134 text: for (1, 3, 1, 1, 1, 1), j = 2, s = 3 the kind (d) words C1:00/10, C0:10/00 (U) and FC:01/10, C0:10/01 (K) have negative value at W + 1 = beta_s = 112 and positive value at W + 1 = beta_1 = 180 <= W* + 1; the test needs all rule forms'))
+print(f'DOMAIN ({time.time() - t00:.0f}s)', flush=True)
 
 # ---------------------------------------------------------------- KINDE and D2 (one configuration per task)
 def run(cf):
