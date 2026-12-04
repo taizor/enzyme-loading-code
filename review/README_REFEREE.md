@@ -249,6 +249,19 @@ proved for every t (base t = 1 added), and with it the sided bounds of h_t that 
 (`notes/SIDED_BOUNDS.md`). The premises of the verified rows are normalized to premise ids (`PREMISE_IDS.tsv`), and the
 remaining proof map of Theorem S151 is `S151_MAP.tsv` (`s151_map.py`).
 
+## v2.14
+
+The transport through dead letters of Section S3.8 is proved once, as one lemma on a table of margins
+(`verify_transport.py`, `lib/transport.py`, `notes/TRANSPORT.md`): the affine rule (shrinks multiplied by |g|, sides
+exchanged for g < 0) and 192 exact margins give Lemmas S127, S128, S130 and S133, the start for j even, the extra 1 on the
+side that carries D X (row `P156x`; the archived command of that row did not exercise it), the kappa bound and the shrinks of
+Corollary S129 and Proposition S134 for every length; Lemma S125 (row `L147`) is checked from the 219 rise letters, with its
+domain W + 1 >= 8 n_j X_{j-1} proved. The exit generators (rows `C157_e` and `C157_d2`, the latter supported until now only
+by the original log) are proved by `verify_exit.py` with `lib/exitd.py` in 24 configurations (`notes/C157_D2.md`; three of
+the archived configurations have an impossible parity, eight are duplicates). For even T, W* + 1 >= beta_main is proved
+(beta_main > delta_main). Row `C157_d1` (non-exit letters) and the coverage rows remain: 6 of the 10 (column, block) parts close
+in the simple charts; the 4 parts with |x2| = n_L + 1 need finer charts.
+
 ## What still needs the original programs
 
 The proof of the safe side of Theorem 25 and the other long checks of Online Resource 1 (Section S3) are checked only

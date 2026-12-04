@@ -92,6 +92,15 @@ COVER.update({   # v2.13: (H1) for every length and the short paths
     'T173': ['H1-SETUP', 'H1-SHORT'],
     # S112W and PREM-SIDED close premises (PREMISE_IDS.tsv), not rows
 })
+COVER.update({   # v2.14: the unified transport lemma and the exit generators (notes/TRANSPORT.md, notes/C157_D2.md)
+    'L147': ['TR-S125'],
+    'L149': ['TR-AFFINE', 'TR-S127', 'TR-BASE', 'TR-KAPPA'],
+    'L150': ['TR-AFFINE', 'TR-S128', 'TR-BASE'],
+    'L152': ['TR-AFFINE', 'TR-S130', 'TR-BASE'],
+    'P156x': ['TR-AFFINE', 'TR-DXPLUS', 'TR-BASE', 'TR-PROPAGATE'],
+    'C157_e': ['TR-S127', 'TR-BASE', 'TR-KAPPA', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-KINDE'],
+    'C157_d2': ['TR-S127', 'TR-BASE', 'TR-KAPPA', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-KINDE', 'EXIT-D2'],
+})
 # P146a: (C2)/(C3) are cases of P145_c2 (the two-tier similarity is a vertex of its family at M = 0, PREM-TOP2).
 # P145_c2: 3 x 387,072 (C2) cases on the K rows (theta_{L-1} exact) and, through the mirror of Lemma S72 (used once), the
 # same number of (C3) cases on the P rows. P145: 4 x 19,920 representative (C1) cases standing for 4 x 39,840 cases.
@@ -149,6 +158,13 @@ PREMISES.update({
 for _r in ('P145', 'P145_c2'):
     PREMISES[_r] = [(k, 'PROVED (notes/S99_BOX.md: theta_{L-1} is the box value of Lemma S99 item 1)') if k.startswith('theta_{L-1}') else (k, v)
                     for k, v in PREMISES[_r]]
+_TR = [('sided bounds of h_{j-1} (the level-1 U ratios of Lemma S125)', 'PROVED'),
+       ('Lemma S78 and the box constants of Proposition S109 (Lemma S101: gamma, theta)', 'HAND PROOF (paper)')]
+_EX = [('Lemma S99 item 1 (theta box; theta_s <= 1 checked on the domain)', 'PROVED'),
+       ('Lemma S99: the generator list (a)-(e)', 'HAND PROOF (paper)'),
+       ('W* + 1 >= beta_i for the forms used (beta_s)', 'PROVED')]
+PREMISES.update({'L147': _TR, 'L149': _TR, 'L150': _TR, 'L152': _TR, 'P156x': _TR,
+                 'C157_e': _TR + _EX, 'C157_d2': _TR + _EX})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')
@@ -182,7 +198,7 @@ CANON = [   # (substring, id, status or None to keep the row's own status)
     ('Lemma S78 and the box constants', 'S78-S109', 'HAND PROOF (paper)'),
     ('(C1) as the U-part condition', 'S78-S109', 'HAND PROOF (paper)'),
     ('W* + 1 >= beta_i', 'S113-WSTAR', 'PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)'),
-    ('last-form coefficients', 'S112-S113-LAST', 'W* + 1 >= beta_L (odd T), >= beta - 1 and >= n_L X_{L-1} (even T) PROVED for every length (verify_h1.py S112W); the forms are those of Theorem 25 (attainment: Theorem S53, paper)'),
+    ('last-form coefficients', 'S112-S113-LAST', 'W* + 1 >= beta_L (odd T), >= n_L X_{L-1} (even T) PROVED for every length (verify_h1.py S112W), and >= beta_main for even T since beta_main > delta_main (v2.14, verify_exit.py LASTEVEN); the forms are those of Theorem 25 (attainment: Theorem S53, paper)'),
     ('delta - beta', 'S112-INEQ', None),
     ('Lemma S126', 'S126', 'PROVED (notes/S126_POLYTOPE.md)'),
     ('Lemma S108', 'S108', None),

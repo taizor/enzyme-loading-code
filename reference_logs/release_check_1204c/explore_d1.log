@@ -1,0 +1,5 @@
+PARAM=II jodd=1 sodd=1 lodd=1 J1=False eps=1 fail ['last-175:K', 'last-181:K', 'last-247:U', 'last-255:U'] 43s
+PARAM=II jodd=1 sodd=1 lodd=0 J1=False s2=ne0 eps=1 fail ['last-175:K', 'last-181:K', 'last-247:U', 'last-255:U'] 93s
+PARAM=II jodd=1 sodd=1 lodd=0 J1=False s2=ne1 eps=1 fail ['last-175:K', 'last-181:K', 'last-247:U', 'last-255:U'] 143s
+PARAM=II jodd=1 sodd=0 lodd=1 J1=False bmin=2 eps=1 fail ['last-175:K', 'last-181:K', 'last-247:U', 'last-255:U'] 186s
+PARAM=II jodd=1 sodd=0 lodd=1 J1=False eps=0 fail ['last-175:K', 'last-181:K', 'last-247:U', 'last-255:U'] 230s

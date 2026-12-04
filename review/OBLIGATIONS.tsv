@@ -124,8 +124,8 @@ C157_btop	proof	needed	Prop S131: kind (b), j = L-3 (6 configurations) [draft 14
 C157_cb3	proof	needed	Prop S131: kind (c), largest suffix size >= 3 (18 configurations) [draft 146]	-	RERUN_OUTPUT_ONLY
 C157_cb12	proof	needed	Prop S131: kind (c), largest suffix size 1 or 2 (266 runs) [draft 146]	-	RERUN_OUTPUT_ONLY
 C157_cpre	proof	needed	Prop S131: kind (c), b = 1, j >= 2, the five configurations split by the largest prefix size (70 runs) [draft 146]	-	RERUN_VERIFIED
-C157_e	proof	needed	Prop S132: kind (e) (18 configurations) [draft 147]	-	RERUN_OUTPUT_ONLY
-C157_d2	proof	needed	Prop S134: kind (d), exit letters (24 configurations) [draft 149]	-	ORIGINAL_LOG_ONLY
+C157_e	proof	needed	Prop S132: kind (e) (18 configurations) [draft 147]	-	INDEPENDENT_VERIFIED
+C157_d2	proof	needed	Prop S134: kind (d), exit letters (24 configurations) [draft 149]	-	INDEPENDENT_VERIFIED
 C157_d1	proof	needed	Prop S134: kind (d), non-exit letters (604 runs; the 85 that do not pass are base configurations covered by split lines, see the coverage row) [draft 149]	-	RERUN_OUTPUT_ONLY
 C157_d1bnb	proof	needed	Prop S134: kind (d), branch-and-bound splits (bnb/psu_3, psu_4) [draft 149]	-	RERUN_VERIFIED
 C157_cover	proof	needed	Prop S134: coverage of the kind (d) splits (73 bases, 142,536 words) and base enumeration [draft 149]	C157_d1,C157_d1bnb	RERUN_OUTPUT_ONLY
@@ -133,11 +133,11 @@ C157_charts	proof	needed	Lemma S130, Prop S131: chart identities of ksp_transG.p
 C157_audit	numerical	numerical	Cor S135: independent numerical audit with exact transport intervals (150 random sizes) [draft 150]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 L123	proof	needed	Lemma S101 (51 scalar conditions) [draft 115]	-	RERUN_OUTPUT_ONLY
 L125	proof	needed	Lemma S103 (closed-form boxes) [draft 117]	-	RERUN_OUTPUT_ONLY
-L147	proof	needed	Lemma S125 (sided boxes) [draft 140]	-	RERUN_OUTPUT_ONLY
-L149	proof	needed	Lemma S127 (transport invariant, 96 cases; start for j even, 48 + 44 cases) [draft 142]	-	RERUN_OUTPUT_ONLY
-L150	proof	needed	Lemma S128 (defect shrink, 88 cases) [draft 143]	-	RERUN_OUTPUT_ONLY
-L152	proof	needed	Lemma S130 (C0 non-carriers with n = 1) [draft 145]	-	RERUN_OUTPUT_ONLY
-P156x	proof	needed	Prop S134 (the extra 1 on the side that carries DX) [draft 149]	-	RERUN_OUTPUT_ONLY
+L147	proof	needed	Lemma S125 (sided boxes) [draft 140]	-	INDEPENDENT_VERIFIED
+L149	proof	needed	Lemma S127 (transport invariant, 96 cases; start for j even, 48 + 44 cases) [draft 142]	-	INDEPENDENT_VERIFIED
+L150	proof	needed	Lemma S128 (defect shrink, 88 cases) [draft 143]	-	INDEPENDENT_VERIFIED
+L152	proof	needed	Lemma S130 (C0 non-carriers with n = 1) [draft 145]	-	INDEPENDENT_VERIFIED
+P156x	proof	needed	Prop S134 (the extra 1 on the side that carries DX) [draft 149]	-	INDEPENDENT_VERIFIED
 P131	proof	needed	Prop S109 ((C2), (C3) for the core tails of kinds a-c; three domains) [draft 124]	-	RERUN_VERIFIED
 P135	proof	needed	Prop S113 ((C1), lacking-row core tails, two suffix tiers) [draft 128]	-	RERUN_OUTPUT_ONLY
 P136_dom	proof	needed	Prop S114 (exact domain identities, 3,000 sizes) [draft 129]	-	RERUN_OUTPUT_ONLY

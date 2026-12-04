@@ -1,19 +1,18 @@
-# CHECKPOINT (v2.13: H1 = Proposition S59 and T173 for every length; premises S64, SIDED, S112W; S151 map)
+# CHECKPOINT (v2.14: unified transport lemma; exit generators C157_e, C157_d2; W* + 1 >= beta_main for even T)
 
-Baseline v2.12 = bbc956f, zip 1902a685..., manifest 3,193 entries: verified (Gate 0). Ledger baseline 27/10/78/1.
+Baseline v2.13 = 1b976d9, zip 5df6f874..., manifest 3,214 entries: verified (Gate 0). Ledger baseline 30/10/75/1; now 37/10/69/0.
 
 | item | state | where |
 |---|---|---|
-| H1: S59 (row P81) | proved for every T >= 4: forms on symbolic layouts (blocks with Fact 2), 25 layouts, 408 comparisons, roots positive, coverage of every (T, i) | lib/h1.py, verifiers/verify_h1.py, notes/H1_S59.md |
-| H1: short paths (row T173) | 3 -> 2 -> 1 tiers for every size; 17 closed one-tier letters positive | verify_h1.py SHORT |
-| S112/S113 lower bounds of W* | W* + 1 >= beta_L >= n_L X (odd T), >= n_L X and >= beta - 1 (even T), every length | verify_h1.py S112W |
-| S64 | proved for every t and n (base t = 1 from the nine points of H_0, step from v2.12) | notes/S64_STEP.md, verify_premises.py S64 |
-| sided bounds (P144-P146 (C1)) | proved for every t from S64 (104 ray inequalities) | notes/SIDED_BOUNDS.md, verify_premises.py SIDED |
-| S99 / C157_d2 | c_kp >= x_8 = W - n_L + 1 on every last column (the exit weight r_0 >= x_8 with rho_bar >= 1) | verify_premises.py S99 |
-| premises | normalized to premise ids (review/PREMISE_IDS.tsv); open: S78-S109, S99-GENERATORS, Lemma S99 (d) formula, the forms' attainment (Theorem S53) | review/ledger.py CANON |
-| Bj exceptions | same case ids for P145, P146a, P146b_top in every class; (odd, odd) within (even, even) | notes/BJ_EXCEPTIONS.md |
-| S151 map | review/S151_MAP.tsv (review/s151_map.py) | notes/S151_MAP.md |
-| C157_d2, C157_d1, S134, S135 | not started as computations (scope in notes/S151_MAP.md) | next version |
+| transport (L147, L149, L150, L152, P156x) | proved: affine rule + 192 margins; S125 from 219 rise letters (4,286 cases), domain 8 n_j X_{j-1} proved; propagation for every length | lib/transport.py, verifiers/verify_transport.py, notes/TRANSPORT.md |
+| C157_e (Proposition S132) | proved: E >= 0 on beta_s in 24 configurations | lib/exitd.py, verifiers/verify_exit.py, notes/C157_D2.md |
+| C157_d2 (Proposition S134 exit letters) | proved: column value + x8 E >= 0, 24 configurations x 10 parts (3 infeasible, 8 J1 duplicates) | same |
+| W* + 1 >= beta_main (even T) | proved (beta_main > delta_main) | verify_exit.py LASTEVEN |
+| C157_d1 (non-exit) | open: 6 of 10 parts close with the shrink S >= (D(X_{s-1} - 1) + [T odd] eps) Q3 + [T even] 2 e3 on beta_s, beta_j, beta_{j+1}, beta_0, last forms, beta_main; parts last-175 K, last-181 K, last-247 U, last-255 U (|x2| = n_L + 1) need finer charts (probe: margins about 0.2 % at paths of ones) | /tmp exploration scripts recorded in notes/C157_D2.md section 6 |
+| C157_d1bnb, C157_cover, C157_charts, kinds (b), (c) | not started | next version |
+| premises | open: S78-S109, S99-GENERATORS, ROW-SPECIFIC (P145_c2, P146b_c2) | PREMISE_IDS.tsv |
+| S151 map | 32 dependency lines, 31 unique open obligation ids | S151_MAP.tsv |
 
 Restart: `python3 review/verify.py --certificates --mode incremental`, `python3 review/ledger.py`, `python3 review/s151_map.py`,
-tests test_h1, test_premises, test_ledger, test_runner.
+tests test_transport, test_exit, test_ledger, test_runner. Next: C157_d1 charts (largest prefix tier h, all-ones prefixes),
+then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.py, S135.

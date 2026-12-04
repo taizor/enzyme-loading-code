@@ -1,0 +1,9 @@
+unchanged archive                        passes (PASS)
+a verifier missing                       rejected (PASS)
+an unlisted verifier                     rejected (PASS)
+a certificate changed                    rejected (PASS)
+a verifier reads code/                   rejected (PASS)
+no verifier listed                       rejected (PASS)
+python -O                                rejected (PASS)
+
+0 failures

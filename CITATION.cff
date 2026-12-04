@@ -6,8 +6,8 @@ authors:
     given-names: Shigeo
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
-version: "2.13.0"
-date-released: "2026-12-03"
+version: "2.14.0"
+date-released: "2026-12-04"
 doi: 10.5281/zenodo.24453096
 license: MIT
 keywords:

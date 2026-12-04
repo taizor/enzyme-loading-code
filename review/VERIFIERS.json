@@ -1,5 +1,5 @@
 {
- "version": "v2.13",
+ "version": "v2.14",
  "note": "Independent verifiers: each reads only its inputs (paths relative to review/) and review/lib; none reads code/.",
  "verifiers": [
   {
@@ -545,6 +545,58 @@
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
    },
    "cost": "long"
+  },
+  {
+   "script": "verify_transport.py",
+   "kind": "proof",
+   "results": "unified transport lemma: Lemmas S125 (row L147), S127 (L149), S128 (L150), S130 (L152), S133, the start for j even, the extra 1 of Proposition S134 (P156x), kappa bound, propagation for every length",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/transport.py",
+    "lib/core_d.py",
+    "lib/domains.py",
+    "lib/letters.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "fast",
+   "sha256": {
+    "verifiers/verify_transport.py": "b9001d0bca9296ee3cdbace8506a3c9c951bd7e3321cc6d27a9a9ece9d3855e9",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/transport.py": "e6ec05363b7c14895d9174484a09005a5fc752442417da87628765bf00151011",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_exit.py",
+   "kind": "proof",
+   "results": "Proposition S132 (row C157_e) and the exit letters of Proposition S134 (row C157_d2): 24 configurations (3 with an impossible parity, 8 J1 duplicates), 10 (column, block) parts",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/exitd.py",
+    "lib/core_d.py",
+    "lib/domains.py",
+    "lib/letters.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "fast",
+   "sha256": {
+    "verifiers/verify_exit.py": "dcfae988b2fecbab45d5ceee3029d90a302d64d99c48aa530ea726886ce20b68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
   }
  ]
 }

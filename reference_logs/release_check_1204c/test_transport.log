@@ -1,0 +1,10 @@
+REJECTED (ok)  K block with the U offsets (transport sign)
+REJECTED (ok)  a carrier missing from the carrier list
+REJECTED (ok)  X recursion with the parity reversed
+REJECTED (ok)  start box for j even enlarged on the wrong side
+REJECTED (ok)  extra 2 claimed on the D X side
+REJECTED (ok)  S125 domain: M_j >= 3 only
+REJECTED (ok)  S125 with W + 1 >= 4 n X only
+REJECTED (ok)  kind (d) shrink with the room on the odd tier counted twice
+
+8 of 8 damaged inputs rejected (every source damage exercised)

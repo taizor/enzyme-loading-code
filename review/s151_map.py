@@ -21,6 +21,7 @@ COMP = [   # (component of Theorem S151, statements)
 ]
 rows = []
 openc = 0
+openu = set()
 for comp, sts in COMP:
     for s in sts:
         r = st.get(s)
@@ -33,11 +34,13 @@ for comp, sts in COMP:
             stt = ob[o]['status'].split()[0] if o in ob else 'not in OBLIGATIONS'
             if stt != 'INDEPENDENT_VERIFIED' and o in ob and ob[o]['role'] == 'needed':
                 openc += 1
+                openu.add(o)
             rows.append((comp, s, o, stt, r['proof']))
+
 with open(os.path.join(R_, 'S151_MAP.tsv'), 'w') as f:
     f.write('component\tstatement\tobligation\tstatus\tproof\n')
     for r in rows:
         f.write('\t'.join(r) + '\n')
 pre = list(csv.DictReader(open(os.path.join(R_, 'PREMISE_IDS.tsv')), delimiter='\t'))
 openp = sorted({p['premise_id'] for p in pre if 'HAND PROOF' in p['status'] and 'PROVED' not in p['status'].split(';')[0]})
-print(f'S151 map: {len(rows)} lines; computational obligations not independently verified: {openc}; premise ids still hand proofs: {openp}')
+print(f'S151 map: {len(rows)} lines; open computational obligations: {openc} dependency lines, {len(openu)} unique obligation ids; premise ids still hand proofs: {openp}')

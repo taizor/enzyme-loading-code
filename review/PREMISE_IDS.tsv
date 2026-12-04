@@ -18,13 +18,13 @@ S108	PROVED (notes/SIMILARITY_LEMMA.md, notes/TOP_PARAMETRIZATION.md)	P145_c2
 S108	PROVED (notes/SIMILARITY_LEMMA.md, verify_premises.py)	P143,P144,P145_par
 S108	PROVED (notes/TOP_PARAMETRIZATION.md)	P145
 S112-INEQ	PROVED (notes/S112_INEQUALITY.md, verify_premises.py S112)	P145
-S112-S113-LAST	W* + 1 >= beta_L (odd T), >= beta - 1 and >= n_L X_{L-1} (even T) PROVED for every length (verify_h1.py S112W); the forms are those of Theorem 25 (attainment: Theorem S53, paper)	P144,P145
-S113-WSTAR	PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)	P146a,P146b_c2,P146b_j1,P146b_top
+S112-S113-LAST	W* + 1 >= beta_L (odd T), >= n_L X_{L-1} (even T) PROVED for every length (verify_h1.py S112W), and >= beta_main for even T since beta_main > delta_main (v2.14, verify_exit.py LASTEVEN); the forms are those of Theorem 25 (attainment: Theorem S53, paper)	P144,P145
+S113-WSTAR	PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)	C157_d2,C157_e,P146a,P146b_c2,P146b_j1,P146b_top
 S126	PROVED (notes/S126_POLYTOPE.md)	P143,P145_c2
-S78-S109	HAND PROOF (paper)	P143,P144,P145,P145_c2,P146a,P146b_c2,P146b_j1,P146b_top
+S78-S109	HAND PROOF (paper)	C157_d2,C157_e,L147,L149,L150,L152,P143,P144,P145,P145_c2,P146a,P146b_c2,P146b_j1,P146b_top,P156x
 S99-BOX	PROVED (notes/S99_BOX.md)	P144
-S99-BOX	PROVED (notes/S99_BOX.md, verify_premises.py S99)	P146a,P146b_c2,P146b_j1,P146b_top
+S99-BOX	PROVED (notes/S99_BOX.md, verify_premises.py S99)	C157_d2,C157_e,P146a,P146b_c2,P146b_j1,P146b_top
 S99-BOX	PROVED (notes/S99_BOX.md: the box value at the cut L - 1)	P145,P145_c2
 S99-BOX	PROVED (notes/S99_BOX.md; items 2-3 = Lemma S62 blocks, checked)	P143
-S99-GENERATORS	HAND PROOF (paper): the list (a)-(d) of Lemma S99	P146a,P146b_c2,P146b_j1,P146b_top
-SIDED	PROVED for every t from Lemma S64 (notes/SIDED_BOUNDS.md, notes/S64_STEP.md, verify_premises.py SIDED)	P144,P145,P146a,P146b_c2,P146b_j1,P146b_top
+S99-GENERATORS	HAND PROOF (paper): the list (a)-(d) of Lemma S99	C157_d2,C157_e,P146a,P146b_c2,P146b_j1,P146b_top
+SIDED	PROVED for every t from Lemma S64 (notes/SIDED_BOUNDS.md, notes/S64_STEP.md, verify_premises.py SIDED)	C157_d2,C157_e,L147,L149,L150,L152,P144,P145,P146a,P146b_c2,P146b_j1,P146b_top,P156x
