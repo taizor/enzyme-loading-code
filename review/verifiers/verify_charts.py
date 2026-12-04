@@ -112,6 +112,52 @@ check(fam[(True, 1)][0].subs(v, 0) == 1 and fam[(True, 1)][1].subs(v, 0) == 0, '
 check(fam[(False, 1)][0].subs(v, 0) == 0 and fam[(False, 1)][1].subs(v, 0) == 1, 'ONES: one even tier')
 led.append(dict(id='CH-ONES', status='ANALYTIC_PROOF', what='segments of ones: the exact families Ev (2v, v), Eo (v, 2v + 1), Ov (v, 2v), Oo (2v + 1, v), by the two-tier step'))
 
+# ---------------------------------------------------------------- START (the parity of the first tier) and the regions
+# For a segment of >= 1 tiers, with "first" the offset of the parity of its first tier and "other" the other offset:
+# first - other >= 1; >= 3 if it has >= 3 tiers and starts and ends on the same parity; if it starts and ends on different
+# parities (even length): other >= 1 and first >= 2. Step: a tier of the first parity: diff -> (n + 1) diff + n; of the other
+# parity: diff -> (n + 1) diff - n >= 1 when diff >= 1.
+dd, nn2 = sp.symbols('dd nn2', nonnegative=True)
+check(nonneg((2 + nn2) * (1 + dd) + (1 + nn2) - 3, (nn2, dd)), 'START: a tier of the first parity after a difference >= 1 gives >= 3')
+check(nonneg((2 + nn2) * (1 + dd) - (1 + nn2) - 1, (nn2, dd)), 'START: a tier of the other parity keeps the difference >= 1')
+check(nonneg((2 + nn2) * (3 + dd) - (1 + nn2) - 1, (nn2, dd)), 'START: after >= 3, a tier of the other parity keeps >= 1')
+led.append(dict(id='CH-START', status='ANALYTIC_PROOF', what='segments: first - other >= 1 (>= 3 for >= 3 tiers with equal start and end parity); even length: other >= 1, first >= 2'))
+# the region of a bounded segment (>= 2 tiers, sizes <= m) in (first, other): the cone inequalities of SEG and START.
+# Vertices and rays (2D, pointed): same parity: (5, 2), (4m + 1, 2); rays (1, 1), (2m + 1, 1); different: (2, 1), (2m, 1);
+# rays (1, 1), (2m, 1). Checked: every inequality at the vertices and rays; each vertex is the intersection of two active
+# inequalities; every other pairwise intersection violates an inequality for every m >= 2 (m = 1: the two vertices coincide).
+fs, os_ = sp.symbols('fs os_')
+mm = sp.Symbol('mm', positive=True)
+for same in (True, False):
+    for start_odd in (True, False):
+        end_odd = start_odd if same else not start_odd
+        e_, g_ = (fs, os_) if start_odd else (os_, fs)
+        a_, b_ = (e_, g_) if end_odd else (g_, e_)
+        ineq = [a_ - 1, b_ - 2, (2 * mm + 1) * b_ - a_ - 1, 2 * mm * a_ - b_, fs - os_ - (3 if same else 1)]
+        V = [(5, 2), (4 * mm + 1, 2)] if same else [(2, 1), (2 * mm, 1)]
+        D = [(1, 1), (2 * mm + 1, 1)] if same else [(1, 1), (2 * mm, 1)]
+        MM = sp.Symbol('MM', nonnegative=True)
+        for v_ in V:
+            vals = [sp.expand(q.subs({fs: v_[0], os_: v_[1]}).subs(mm, 1 + MM)) for q in ineq]
+            check(all(nonneg(x, (MM,)) for x in vals), f'REGION: vertex {v_} feasible')
+            check(sum(1 for x in vals if x == 0) >= 2, f'REGION: vertex {v_} has two active inequalities')
+        for d_ in D:
+            hom = [sp.expand((q - q.subs({fs: 0, os_: 0})).subs({fs: d_[0], os_: d_[1]}).subs(mm, 1 + MM)) for q in ineq]
+            check(all(nonneg(x, (MM,)) for x in hom), f'REGION: ray {d_}')
+            check(sum(1 for x in hom if x == 0) >= 1, f'REGION: ray {d_} is extreme')
+        for p_, q_ in itertools.combinations(ineq, 2):
+            sol = sp.solve([p_, q_], [fs, os_], dict=True)
+            if not sol or len(sol[0]) < 2:
+                continue
+            pt = (sp.simplify(sol[0][fs]), sp.simplify(sol[0][os_]))
+            if any(sp.simplify(pt[0] - v_[0]) == 0 and sp.simplify(pt[1] - v_[1]) == 0 for v_ in V):
+                continue
+            viol = [sp.expand(sp.together(x.subs({fs: pt[0], os_: pt[1]})).subs(mm, 2 + MM)) for x in ineq]
+            nums = [sp.fraction(sp.together(x)) for x in viol]
+            check(any(nonneg(-n_ * d_, (MM,)) and sp.expand(-n_ * d_).subs(MM, 0) > 0 for n_, d_ in nums),
+                  f'REGION: the intersection {pt} is infeasible for m >= 2')
+led.append(dict(id='CH-REGION', status='ANALYTIC_PROOF', what='bounded segments: the region of SEG and START is conv(two vertices) + cone(two rays) in (first, other), for each pair of start and end parities'))
+
 # ---------------------------------------------------------------- PREFIX
 # c_{i+1} = (n_i + 1) c_i + [i odd] - [i + 1 odd]; D = 2c - Pi: D_{i+1} = (n_i + 1) D_i + 2([i odd] - [i + 1 odd])
 nn, Dd = sp.symbols('nn Dd', nonnegative=True)

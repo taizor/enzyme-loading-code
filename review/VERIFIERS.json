@@ -610,7 +610,25 @@
    "success": "VERIFIED",
    "cost": "fast",
    "sha256": {
-    "verifiers/verify_charts.py": "3d36a33a6691d30dfe920597820069727c25fbbc38b77bafab5c74858a0f3bf3",
+    "verifiers/verify_charts.py": "ea4720e77a7e59fcb96e553dba2b33984dd52e31320191f42a3f5834407a4e9c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
+   "script": "verify_wlemma.py",
+   "kind": "proof",
+   "results": "threshold lemma W* + 1 >= (n_L + 1) Z' + 2 (n_j + 1) X_{j-1}: 12,192 vertex charts (regions A, B, C), affine checks, regression",
+   "inputs": [
+    "lib/wlemma.py",
+    "lib/domains.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "fast",
+   "sha256": {
+    "verifiers/verify_wlemma.py": "cc98eecd7df86a0b1943c2aad36e8f2dfa388932737a587e8362027ce4469fc6",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
    }
   }

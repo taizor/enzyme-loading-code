@@ -183,7 +183,9 @@ ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the 
             ('Cor26_composition', 'Cor 26 safe side: Theorem 12 applied to the KKK cycle and the shared-phosphatase pair module',
              ['MAPK-T12', 'SH-sharedPdd/none', 'SH-sharedPdd/E1', 'MOD-1site/none', 'MOD-1site/K', 'MOD-W']),
             ('S134_domains', 'Prop S134 text (v2.14): beta_s alone does not suffice for the non-exit test; the archived runs use every rule form',
-             ['EXIT-DOMAIN'])]
+             ['EXIT-DOMAIN']),
+            ('S134_threshold', 'threshold lemma (v2.15): W* + 1 >= (n_L + 1) Z\' + 2 (n_j + 1) X_{j-1} for every length (notes/WLEMMA.md)',
+             ['CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES', 'CH-PREFIX', 'WL-AFFINE', 'WL-REGIONS', 'EXIT-LASTEVEN'])]
 RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
 END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
 

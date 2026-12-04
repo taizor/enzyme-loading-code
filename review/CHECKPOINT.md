@@ -29,3 +29,8 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
 - Next: (1) charts for the threshold lemma (h exposed; R1, R2 bounded by n_h; middle and S2 free) with the rule above and
   two-form certificates for n_L >= 2; (2) the d1 value V on the same charts (not affine: homogenized simplex charts);
   (3) coverage. Commit messages: /tmp/cmsg25.txt next.
+- 2026-12-05 later: THRESHOLD-BOUND proved (notes/WLEMMA.md, verify_wlemma.py: 12,192 vertex charts, regions A, B, C with
+  4,534 branch-and-bound leaves; chart lemmas CH-START, CH-REGION added to verify_charts.py); 26 verifiers pass; ledger
+  37/10/69/0 (the lemma is listed as an analytic entry, S134_threshold). Next: STRENGTHENED-BOUND, G(max form - R) >= 0
+  on the same charts with homogenized parameters for the bounded regions (notes/WLEMMA.md section 4), then the d1 value of
+  the four tight parts, then coverage (C157_cover, C157_d1bnb). Commit messages: /tmp/cmsg26.txt next.
