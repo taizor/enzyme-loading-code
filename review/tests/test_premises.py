@@ -56,6 +56,15 @@ CASES = [
     # v2.12 note: moving plo alone is not a damage (class A): at M = 0, phi = plo, so the two-tier similarity stays a vertex
     ('TOP2: the (C2) family of P145_c2 without the sign sigma = +1', NONE,
      lib('core_d.py', '    for sg in (1, -1):\n        for p_ in (plo, phi):', '    for sg in (-1,):\n        for p_ in (plo, phi):'), 'TOP2'),
+    ('S64 base: H_0 without (n0 + 1, -n0) and its mirror', NONE,
+     ver('verify_premises.py', "H0 = [(0, 0), (n0_, -n0_), (-n0_, n0_), (1, 0), (0, 1), (n0_ + 1, -n0_), (-n0_, n0_ + 1), (1 - n0_, n0_), (n0_, 1 - n0_)]",
+         "H0 = [(0, 0), (n0_, -n0_), (-n0_, n0_), (1, 0), (0, 1), (1 - n0_, n0_), (n0_, 1 - n0_)]"), 'S64 base'),
+    ('SIDED: Z_0 = n_0 - 1 (base below the points of H_0)', NONE,
+     ver('verify_premises.py', "    F0 = Fsided(False, n0_ + 1, n0_, r)", "    F0 = Fsided(False, n0_ + 1, n0_ - 1, r)"), 'SIDED base'),
+    ('SIDED: the larger side on the wrong parity', NONE,
+     ver('verify_premises.py', "        larger = poslarger != todd\n        return X * Mx", "        larger = poslarger == todd\n        return X * Mx"), 'SIDED'),
+    ('S99: x_8 = W - n_L + 2 (c_kp >= x_8 claim)', NONE,
+     ver('verify_premises.py', "check(nn_poly(k0 - (K.W - nn + 1)), f'S99 base: c_kp >= W - n_L + 1", "check(nn_poly(k0 - (K.W - nn + 2)), f'S99 base: c_kp >= W - n_L + 1"), 'x_8'),
 ]
 
 

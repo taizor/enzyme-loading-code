@@ -1,0 +1,63 @@
+component	statement	obligation	status	proof
+H1: sub-path monotonicity	Proposition S58	P80_mono	INDEPENDENT_VERIFIED	analytic proof in the paper
+H1: sub-path monotonicity	Proposition S59	P81	INDEPENDENT_VERIFIED	analytic proof in the paper
+H1: sub-path monotonicity	Proposition S60	-	no computational obligation	analytic proof in the paper
+H1: sub-path monotonicity	Theorem S151	T173	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S88	Theorem S88	P103_verify	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S88	Theorem S88	P105	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S90	P112_sym	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S91	P113_kp	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S91	P113_vert	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S91	P113_cert	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S91	P113_open	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S91	P113_bad	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S92	P114_cone	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S92	P114_sym	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S98	Theorem S98	-	no computational obligation	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S125	L147	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S126	-	no computational obligation	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S127	L149	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S128	L150	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S130	C157_charts	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S130	L152	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_b4	RERUN_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_btop	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cb3	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cb12	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cpre	RERUN_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_charts	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S132	C157_e	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S133	-	no computational obligation	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S134	C157_d2	ORIGINAL_LOG_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S134	C157_d1	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S134	C157_d1bnb	RERUN_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S134	C157_cover	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S134	P156x	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S121	P143	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S122	P144_dom	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S122	P144	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S123	P144_dom	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S123	P145_par	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S123	P145_c2	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S123	P145	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P144_dom	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P146a_par	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P146a	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P146b_c2	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P146b_top	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P146b_j1	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Corollary S135	-	no computational obligation	analytic proof in the paper
+H2: S137, S139	Lemma S136	-	no computational obligation	analytic proof in the paper
+H2: S137, S139	Proposition S137	P159	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S137, S139	Proposition S139	L160	RERUN_VERIFIED	analytic proof in the paper
+H2: S137, S139	Proposition S139	P161	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S137, S139	Proposition S139	P161_13	RERUN_VERIFIED	analytic proof in the paper
+H2: S137, S139	Proposition S139	P161_2	RERUN_VERIFIED	analytic proof in the paper
+H2: S137, S139	Proposition S139	P161_2x	RERUN_VERIFIED	analytic proof in the paper
+H2: S140, S149	Proposition S140	P162	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S140, S149	Theorem S149	-	no computational obligation	analytic proof in the paper
+H2: S150	Proposition S150	P172_1	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S150	Proposition S150	P172_c2	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S150	Proposition S150	P172_o2	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S150	Proposition S150	P172_c3	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S150	Proposition S150	P172_o3	RERUN_OUTPUT_ONLY	analytic proof in the paper

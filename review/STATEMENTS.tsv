@@ -23,7 +23,7 @@ Theorem 21	Theorem	main text	5.2	-	-	analytic proof in the paper	no computationa
 Theorem 22	Theorem	main text	5.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem 23	Theorem	main text	6.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem 24	Theorem	main text	6.2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Theorem 25	Theorem	main text	6.2	T173	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem 25	Theorem	main text	6.2	T173	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Corollary 26	Corollary	main text	7	C174_unsafe,C174_clamped	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Corollary 27	Corollary	main text	7	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem S1	Theorem	Online Resource 1	S1.1	-	-	analytic proof in the paper	no computational obligation (proved by hand)
@@ -83,8 +83,8 @@ Theorem S54	Theorem	Online Resource 1	S3.2	-	-	analytic proof in the paper	no co
 Lemma S55	Lemma	Online Resource 1	S3.3	L77	B_tgens	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S56	Lemma	Online Resource 1	S3.3	L78	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S57	Lemma	Online Resource 1	S3.3	L79	L79_open	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
-Proposition S58	Proposition	Online Resource 1	S3.3	P80_mono	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Proposition S59	Proposition	Online Resource 1	S3.3	P81	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S58	Proposition	Online Resource 1	S3.3	P80_mono	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Proposition S59	Proposition	Online Resource 1	S3.3	P81	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S60	Proposition	Online Resource 1	S3.3	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Lemma S61	Lemma	Online Resource 1	S3.4	L83	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Lemma S62	Lemma	Online Resource 1	S3.4	L84	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
@@ -176,5 +176,5 @@ Proposition S147	Proposition	Online Resource 1	S3.10	P169a_0,P169a_1,P169b_0,P16
 Proposition S148	Proposition	Online Resource 1	S3.10	P170,P170b,P170a	-	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Theorem S149	Theorem	Online Resource 1	S3.10	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Proposition S150	Proposition	Online Resource 1	S3.11	P172_1,P172_c2,P172_o2,P172_c3,P172_o3	-	analytic proof in the paper	5 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Theorem S151	Theorem	Online Resource 1	S3.11	T173	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S151	Theorem	Online Resource 1	S3.11	T173	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Section 7	example	main text	7	S5_switch,S5_cert,S5_thermo	S5_table,S5_sens,S5_sens_thermo,S5_sens_box,FIG	analytic proof in the paper	3 obligations; weakest evidence RERUN_VERIFIED

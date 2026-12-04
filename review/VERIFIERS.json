@@ -1,5 +1,5 @@
 {
- "version": "v2.12",
+ "version": "v2.13",
  "note": "Independent verifiers: each reads only its inputs (paths relative to review/) and review/lib; none reads code/.",
  "verifiers": [
   {
@@ -497,7 +497,7 @@
   {
    "script": "verify_premises.py",
    "kind": "proof",
-   "results": "Lemma S108 for every length (induction step symbolic); P145_par: the S1 family and the whole word (P, p) for every length (TOP); Lemma S112: delta - beta <= n_L X_{L-1} for even T (S112); Lemma S126 per-letter steps for every n, P (S126); regions of P144 and P145 at actual sizes (regression); P146a_par and the (C2) inclusion of P146a (TOP2); P146b regions and one-tier similarities (SHORT); Lemma S99 item 1 for every length (S99); Lemma S64 induction step for every n (S64)",
+   "results": "Lemma S108 for every length (induction step symbolic); P145_par: the S1 family and the whole word (P, p) for every length (TOP); Lemma S112: delta - beta <= n_L X_{L-1} for even T (S112); Lemma S126 per-letter steps for every n, P (S126); regions of P144 and P145 at actual sizes (regression); P146a_par and the (C2) inclusion of P146a (TOP2); P146b regions and one-tier similarities (SHORT); Lemma S99 item 1 for every length (S99); Lemma S64 for every t and n: step and base t = 1 (S64); sided bounds of h_t for every t (SIDED); S64 base; c_kp >= x_8",
    "inputs": [
     "research/TIER_LETTER_DATABASE.json",
     "certificates/generator_cones.json",
@@ -512,7 +512,7 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_premises.py": "54b3cbc8609895e0d6ffb0c3d319810275c473393d73abe4026beb338b997d53",
+    "verifiers/verify_premises.py": "4f634921d13b7031ce7d093e91f01fda4070f924ae3aa9478549dfde9e78da18",
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
@@ -525,6 +525,26 @@
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
    },
    "cost": "fast"
+  },
+  {
+   "script": "verify_h1.py",
+   "kind": "proof",
+   "results": "Proposition S59 (row P81) for every T >= 4 by symbolic layouts (blocks with Fact 2), 408 comparisons; T173: 3 -> 2 -> 1 tiers and the 17 closed one-tier letters; Lemma S112 / Proposition S113 lower bounds of W* for every length (S112W)",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "lib/h1.py",
+    "lib/domains.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "sha256": {
+    "verifiers/verify_h1.py": "304c932240c1e81ea98f0d7013512ae4ec251801f03cf17cc3e4ddba209c9a52",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   },
+   "cost": "long"
   }
  ]
 }

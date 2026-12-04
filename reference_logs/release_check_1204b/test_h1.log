@@ -1,0 +1,26 @@
+REJECTED (ok)  internal form with n_L + 1 in place of n_L + 2
+REJECTED (ok)  even last form: f' over one tier too many
+REJECTED (ok)  block with c - d >= 0 only (pr = 2 + 2D + H)
+REJECTED (ok)  block offsets of the wrong parity
+REJECTED (ok)  Fact 2 claimed with c - d >= 3 for blocks
+REJECTED (ok)  comparison direction reversed (sub - full)
+REJECTED (ok)  first tier dropped compared with form k (not k + 1)
+REJECTED (ok)  layouts without the one-tier middle option
+REJECTED (ok)  T173: closed one-tier letters read from the wrong entry
+NOT REJECTED  T173: two-tier constant c with + 1
+o far 230 (393s)
+  H4 X1 i X2 T4: 11 forms, comparisons so far 248 (459s)
+  H4 X1 i X3 T4: 10 forms, comparisons so far 268 (510s)
+  H4 X2 i X0 T4: 9 forms, comparisons so far 286 (545s)
+  H4 X2 i X1 T4: 11 forms, comparisons so far 304 (613s)
+  H4 X2 i X2 T4: 9 forms, comparisons so far 322 (710s)
+  H4 X2 i X3 T4: 10 forms, comparisons so far 338 (779s)
+  H4 X3 i X0 T4: 10 forms, comparisons so far 354 (801s)
+  H4 X3 i X1 T4: 10 forms, comparisons so far 374 (855s)
+  H4 X3 i X2 T4: 10 forms, comparisons so far 390 (924s)
+  H4 X3 i X3 T4: 9 forms, comparisons so far 408 (988s)
+VERIFIED (988s)
+
+REJECTED (ok)  S112W: X_{L-1} with E_0 in place of E_1
+
+10 of 11 damaged inputs rejected (every source damage exercised)

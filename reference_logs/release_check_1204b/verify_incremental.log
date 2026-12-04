@@ -1,0 +1,24 @@
+verify_theorem18.py              PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED: Theorem 18: formulas recomputed (846/120), tables S1 and S2 matched one to one, 179 sign certificates checked, unsafe-side targets and weights checked
+verify_modules.py                PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED: 18 module modes, 936 coefficients, 10832 vertex evaluations per coefficient set (212s)
+verify_composition.py            PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED: Lemmas 8, 9, 10 and the induction step as exact identities; 5 composed networks certified (84s)
+verify_shared.py                 PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED: 5 shared-enzyme cases, the pattern rule, the scope counterexample (137s)
+verify_phaseC.py                 PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED: root polytope, domain lemma, Corollary 26 composition and unsafe side, tier transfer (99s)
+verify_mapk.py                   PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED: MAPK switch (Table 4): three steady states certified independently of code/
+regress_theorem18_small.py       PASS (reused: verifier, inputs, lib, interpreter unchanged) REGRESSION PASSED: 3200 monomial coefficients of full determinants equal the universal formulas at the positions of Section 2
+verify_letter_algebra.py         PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (59s)
+verify_generator_cones.py        PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (0s)
+verify_levels.py                 PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (0s)
+verify_prefix_end.py             PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (0s)
+verify_word_grammar.py           PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (0s)
+verify_core_d23.py               PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (1666s)
+verify_core_d1.py                PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (1828s)
+verify_core_t23.py               PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (9204s)
+verify_core_t1.py                PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (3671s)
+verify_core_b23.py               PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (606s)
+verify_core_a1.py                PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (676s)
+verify_core_bt1.py               PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (232s)
+verify_core_bj1.py               PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (1049s)
+verify_premises.py               PASS (reused: verifier, inputs, lib, interpreter unchanged) VERIFIED (0s)
+verify_h1.py                     PASS  949.1 s  [proof] VERIFIED (943s)
+
+22 of 22 verifiers passed (22 expected)

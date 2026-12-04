@@ -49,8 +49,8 @@ L77	proof	needed	Lemma S55 (cone generators: 46 + 446 + 194 letters with exact n
 L78	proof	needed	Lemma S56 (levels; sign statements on all 1,078 vertex letters) [draft 71]	B_vletters	INDEPENDENT_VERIFIED
 L79	proof	needed	Lemma S57 (the 727 final columns) [draft 72]	B_vletters	INDEPENDENT_VERIFIED
 L79_open	numerical	numerical	remark after Lemma S57 (open-start thresholds: length 2 at 11 size pairs, length 3 at six sizes; numerical check) [draft 72]	B_vletters	RERUN_OUTPUT_ONLY (not a proof obligation)
-P80_mono	proof	needed	remark after Prop S58 (sub-path monotonicity symbolically for T = 4..9) [draft 73]	-	RERUN_OUTPUT_ONLY
-P81	proof	needed	Prop S59 (the identities (A)-(E) for T = 4..11) [draft 107]	-	RERUN_OUTPUT_ONLY
+P80_mono	proof	needed	remark after Prop S58 (sub-path monotonicity symbolically for T = 4..9) [draft 73]	-	INDEPENDENT_VERIFIED
+P81	proof	needed	Prop S59 (the identities (A)-(E) for T = 4..11) [draft 107]	-	INDEPENDENT_VERIFIED
 L83	proof	needed	Lemma S61 (the 28 single-variable middle letters at level 1) [draft 74]	B_vletters	RERUN_OUTPUT_ONLY
 L84	proof	needed	Lemma S62 (the 28 single-variable middle letters at level 2) [draft 75]	B_vletters	RERUN_OUTPUT_ONLY
 L86	numerical	numerical	Lemma S64 check (the support recursion against all 28 maps, 360,634 steps; numerical) [draft 77]	B_vletters	RERUN_OUTPUT_ONLY (not a proof obligation)
@@ -116,7 +116,7 @@ P172_c2	proof	needed	Prop S150 (closed T = 2) [draft 171]	B_tgens	RERUN_OUTPUT_O
 P172_o2	proof	needed	Prop S150 (open T = 2) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
 P172_c3	proof	needed	Prop S150 (closed T = 3) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
 P172_o3	proof	needed	Prop S150 (open T = 3) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
-T173	proof	needed	Thm S151 [main text: Theorem 25] (3 -> 2 tier monotonicity; closed one-tier problems) [draft 172]	-	RERUN_OUTPUT_ONLY
+T173	proof	needed	Thm S151 [main text: Theorem 25] (3 -> 2 tier monotonicity; closed one-tier problems) [draft 172]	-	INDEPENDENT_VERIFIED
 T96	proof	needed	Thm S74(a) (steps of the every-odd-T proof, T = 5..13) [draft 89]	-	RERUN_OUTPUT_ONLY
 T98	proof	needed	Thm S76, tau = 1 (P_1 = Q_{L+1}, T = 4..12) [draft 91]	-	RERUN_OUTPUT_ONLY
 C157_b4	proof	needed	Cor S129, Prop S131: kind (b), j <= L-4 (four parities) [draft 144; 146]	-	RERUN_VERIFIED

@@ -1,0 +1,43 @@
+"""v2.13: the remaining proof map of Theorem S151 (Priority E), generated from STATEMENTS.tsv, OBLIGATIONS.tsv and
+PREMISE_IDS.tsv (run review/ledger.py first). Writes review/S151_MAP.tsv and prints the count of open items.
+
+    python3 review/s151_map.py
+"""
+import csv, os
+R_ = os.path.dirname(os.path.abspath(__file__))
+st = {r['statement']: r for r in csv.DictReader(open(os.path.join(R_, 'STATEMENTS.tsv')), delimiter='\t')}
+ob = {r['obligation']: r for r in csv.DictReader(open(os.path.join(R_, 'OBLIGATIONS.tsv')), delimiter='\t')}
+COMP = [   # (component of Theorem S151, statements)
+    ('H1: sub-path monotonicity', ['Proposition S58', 'Proposition S59', 'Proposition S60', 'Theorem S151']),
+    ('H2: S88', ['Theorem S88']),
+    ('H2: S90-S92', ['Proposition S90', 'Proposition S91', 'Proposition S92']),
+    ('H2: S98', ['Theorem S98']),
+    ('H2: S135 (words rising once at 1 <= j <= L - 3)', ['Lemma S125', 'Lemma S126', 'Lemma S127', 'Lemma S128', 'Lemma S130',
+                                                         'Proposition S131', 'Proposition S132', 'Lemma S133', 'Proposition S134',
+                                                         'Proposition S121', 'Proposition S122', 'Proposition S123', 'Proposition S124', 'Corollary S135']),
+    ('H2: S137, S139', ['Lemma S136', 'Proposition S137', 'Proposition S139']),
+    ('H2: S140, S149', ['Proposition S140', 'Theorem S149']),
+    ('H2: S150', ['Proposition S150']),
+]
+rows = []
+openc = 0
+for comp, sts in COMP:
+    for s in sts:
+        r = st.get(s)
+        if r is None:
+            rows.append((comp, s, '-', 'statement not found', '-')); continue
+        obs = [o.strip() for o in r['proof_obligations'].split(',') if o.strip() and o.strip() != '-']
+        if not obs:
+            rows.append((comp, s, '-', 'no computational obligation', r['proof'])); continue
+        for o in obs:
+            stt = ob[o]['status'].split()[0] if o in ob else 'not in OBLIGATIONS'
+            if stt != 'INDEPENDENT_VERIFIED' and o in ob and ob[o]['role'] == 'needed':
+                openc += 1
+            rows.append((comp, s, o, stt, r['proof']))
+with open(os.path.join(R_, 'S151_MAP.tsv'), 'w') as f:
+    f.write('component\tstatement\tobligation\tstatus\tproof\n')
+    for r in rows:
+        f.write('\t'.join(r) + '\n')
+pre = list(csv.DictReader(open(os.path.join(R_, 'PREMISE_IDS.tsv')), delimiter='\t'))
+openp = sorted({p['premise_id'] for p in pre if 'HAND PROOF' in p['status'] and 'PROVED' not in p['status'].split(';')[0]})
+print(f'S151 map: {len(rows)} lines; computational obligations not independently verified: {openc}; premise ids still hand proofs: {openp}')

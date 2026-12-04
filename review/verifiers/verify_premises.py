@@ -302,6 +302,7 @@ for ci, cv in Cl99:
     if k0 == 0 and k1 == 0 and k2 == 0:
         continue
     check(nn_poly(k0) and toNW(k0) != 0, f'S99 base: c_kp > 0 for {ci}')
+    check(nn_poly(k0 - (K.W - nn + 1)), f'S99 base: c_kp >= W - n_L + 1 = x_8 for {ci} (with rho_bar >= 1: the exit weight r_0 >= x_8 of Proposition S134)')
     for ki in (k1, k2):
         pk = sp.Poly(toNW(ki), un, uW) if toNW(ki) != 0 else None
         sgn = 0 if pk is None else (1 if all(c_ >= 0 for c_ in pk.coeffs()) else (-1 if all(c_ <= 0 for c_ in pk.coeffs()) else None))
@@ -354,8 +355,82 @@ for nm_ in ('C1:01/10', 'FC:00/10', 'X:01/10', 'X:00/10'):
     check(sp.expand(sp.sympify(SL[nm_][0]) - nn) == 0, f'S64: {nm_} has ratio +n (attains c1)')
 check({tuple(sp.expand(sp.sympify(x)) for x in SL[k][1:3]) for k in ('C1:01/10', 'FC:00/10', 'X:01/10', 'X:00/10')} ==
       {(nn + 1, 0), (0, nn + 1), (nn, 0), (0, nn)}, 'S64: the offsets (n + 1) e_j and n e_j attain max_j (n + [u_j > 0]) u_j')
-led.append(dict(id='PREM-S64', status='ANALYTIC_PROOF', what=f'Lemma S64, induction step t >= 2 for every n: {len(SL)} letters x 8 rays ({ns64} symbolic inequalities); the base t = 1 remains a hand proof'))
+# base t = 1 (v2.13): H_0 = the nine points of the lemma (n_0 = 1 + a0). Every inequality below is linear in u on each of the 8
+# cones between consecutive rays (axes and diagonals), so it is checked on the two bounding rays of the cone.
+a0_ = sp.Symbol('a0', nonnegative=True); n0_ = 1 + a0_
+H0 = [(0, 0), (n0_, -n0_), (-n0_, n0_), (1, 0), (0, 1), (n0_ + 1, -n0_), (-n0_, n0_ + 1), (1 - n0_, n0_), (n0_, 1 - n0_)]
+RAYS_CCW = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+nn0 = lambda e: (lambda pe: pe == 0 or all(c_ >= 0 for c_ in sp.Poly(pe, a0_).coeffs()))(sp.expand(e))
+dot = lambda p, r: p[0] * r[0] + p[1] * r[1]
+Mr = lambda r: max(abs(r[0]), abs(r[1]))
+mr = lambda r: min(r[0], r[1])
+nbase = 0
+for k in range(8):
+    r1, r2 = RAYS_CCW[k], RAYS_CCW[(k + 1) % 8]
+    if r1[0] >= 0 and r1[1] >= 0 and r2[0] >= 0 and r2[1] >= 0:
+        # u >= 0: a >= b + M, with a >= p*.u for p* = (n0 + 1, -n0) (u1 >= u2) or its mirror, and b = max_p (-p.u)
+        ps = (n0_ + 1, -n0_) if (r1[0] >= r1[1] and r2[0] >= r2[1]) else (-n0_, n0_ + 1)
+        check(ps in H0, f'S64 base: the point {ps} that gives a >= p*.u is in H_0')
+        for p_ in H0:
+            check(all(nn0(dot(ps, r) + dot(p_, r) - Mr(r)) for r in (r1, r2)), f'S64 base: u >= 0, cone {r1}-{r2}: p*.u - (-p.u) >= M for {p_}')
+            nbase += 1
+    else:
+        # some coordinate of -u is positive: b = h_0(-u) >= M, by one point of H_0 on the whole cone
+        good = [p_ for p_ in H0 if all(nn0(-dot(p_, r) - Mr(r)) for r in (r1, r2))]
+        check(bool(good), f'S64 base: cone {r1}-{r2}: some point of H_0 gives h_0(-u) >= M')
+        nbase += 1
+check(any(p_ == (0, 0) for p_ in H0), 'S64 base: (0, 0) in H_0, so h_0 >= 0')
+led.append(dict(id='PREM-S64', status='ANALYTIC_PROOF', what=f'Lemma S64 for every t and n: induction step ({ns64} letter-ray inequalities) and base t = 1 from the nine points of H_0 ({nbase} cone inequalities: h_0 >= 0 everywhere, h_0(-u) >= M off u >= 0, h_0(u) >= h_0(-u) + M on u >= 0)'))
 print(f'S64: step proved ({ns64} letter-ray inequalities) ({time.time() - t00:.0f}s)', flush=True)
+# ---------------------------------------------------------------- SIDED (v2.13, notes/SIDED_BOUNDS.md): the sided bounds of lib/c1.Region.bounds
+# F_t(u) (the bound used for h_t at the cut t = j - 1) is linear on each of the 8 cones between axes and diagonals; the
+# recursion of Lemma S64 (proved) is too. Claim: h_t <= F_t for every t, with X_0 = n_0 + 1, Z_0 = n_0,
+# X_t = (n_t + 1) X_{t-1} + [t odd] n_t, Z_t = (n_t + 1) Z_{t-1} + [t even] n_t (invariants Z >= 1, X - Z >= 1).
+def Fsided(todd, X, Z, u):
+    d1, d2 = u
+    if d1 == 0 and d2 == 0:
+        return 0
+    g1, g2 = (d1 > 0) - (d1 < 0), (d2 > 0) - (d2 < 0)
+    if g1 * g2 <= 0:
+        pc, nc = (d1, -d2) if (g1 >= 0 and g2 <= 0) else (d2, -d1)
+        poslarger = pc >= nc
+        Mx, mn = (pc, nc) if poslarger else (nc, pc)
+        larger = poslarger != todd
+        return X * Mx + Z * mn if larger else (X - 1) * Mx + (Z + 1) * mn
+    plus = g1 > 0
+    larger = plus != todd
+    a1, a2 = (d1, d2) if plus else (-d1, -d2)
+    return (X if larger else X - 1) * max(a1, a2)
+aS, Zs, Dx = sp.symbols('aS Zs Dx', nonnegative=True)
+nS = 1 + aS; Zv = 1 + Zs; Xv = Zv + 1 + Dx
+VS = (aS, Zs, Dx)
+nsid = 0
+for todd in (False, True):                       # parity of the new tier t
+    Xn = (nS + 1) * Xv + (nS if todd else 0); Zn = (nS + 1) * Zv + (0 if todd else nS)
+    check(all(c_ >= 0 for c_ in sp.Poly(sp.expand(Zn - 1), *VS).coeffs()) and
+          all(c_ >= 0 for c_ in sp.Poly(sp.expand(Xn - Zn - 1), *VS).coeffs()), f'SIDED: invariants Z >= 1, X - Z >= 1 kept (t odd: {todd})')
+    for r in RAYS:
+        Ft = Fsided(todd, Xn, Zn, r)
+        terms = [(nS + (1 if r[j] > 0 else 0)) * r[j] for j in (0, 1)]
+        c1max = terms[0] if all(c_ >= 0 for c_ in sp.Poly(sp.expand(terms[0] - terms[1] + 0 * aS), aS).coeffs()) else terms[1]
+        e1 = sp.expand(Ft - (nS * Fsided(not todd, Xv, Zv, r) + c1max))
+        e2 = sp.expand(Ft - ((nS + 1) * Fsided(not todd, Xv, Zv, (-r[0], -r[1])) - nS * min(r[0], r[1])))
+        for e_ in (e1, e2):
+            check(e_ == 0 or all(c_ >= 0 for c_ in sp.Poly(e_ + 0 * aS, *VS).coeffs()), f'SIDED step (t odd: {todd}) on the ray {r}')
+            nsid += 1
+# the max of the two c1 terms on a ray: its order is fixed for n >= 1 (checked as in S64 above)
+for r in RAYS:
+    terms = [(nS + (1 if r[j] > 0 else 0)) * r[j] for j in (0, 1)]
+    dlt = sp.Poly(sp.expand(terms[0] - terms[1] + 0 * aS), aS).coeffs()
+    check(all(c_ >= 0 for c_ in dlt) or all(c_ <= 0 for c_ in dlt), f'SIDED: the order of the c1 terms on {r} is fixed')
+# base t = 0: every point of H_0 is below F_0 on every ray (X_0 = n_0 + 1, Z_0 = n_0, t = 0 even)
+for r in RAYS:
+    F0 = Fsided(False, n0_ + 1, n0_, r)
+    for p_ in H0:
+        check(nn0(F0 - dot(p_, r)), f'SIDED base: {p_} on the ray {r}')
+        nsid += 1
+led.append(dict(id='PREM-SIDED', status='ANALYTIC_PROOF', what=f'the sided bounds of h_t used by the (C1) tests (lib/c1.Region.bounds) for every t, from Lemma S64: {nsid} ray inequalities (step, both parities, and base)'))
+print(f'SIDED: proved ({nsid} ray inequalities) ({time.time() - t00:.0f}s)', flush=True)
 os.makedirs(os.path.join(R_, 'out'), exist_ok=True)
 json.dump(led, open(os.path.join(R_, 'out', 'ledger_premises.json'), 'w'), indent=1)
 print(f'REGION: {ncheck} size vectors and tiers ({time.time() - t00:.0f}s)')

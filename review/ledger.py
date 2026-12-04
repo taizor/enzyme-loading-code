@@ -86,6 +86,12 @@ COVER.update({   # v2.12: Proposition S124 (j = L - 4 and j = L - 3)
     'P146b_top': LET5 + ['P145c2-SETUP', 'P146b_top-SETUP', 'P146b_top-oddodd', 'P146b_top-eveneven', 'PREM-S99', 'PREM-SHORT', 'DOM-LEMMA'],
     'P146b_j1': LET5 + ['P146b_c2-SETUP', 'P146b_j1-SETUP', 'P146b_j1-oddodd', 'P146b_j1-eveneven', 'PREM-S99', 'PREM-SHORT', 'DOM-LEMMA'],
 })
+COVER.update({   # v2.13: (H1) for every length and the short paths
+    'P81': ['H1-SETUP', 'H1-COMPARE'],
+    'P80_mono': ['H1-SETUP', 'H1-COMPARE'],      # the remark's finite range (T = 4..9) is inside the every-T comparisons
+    'T173': ['H1-SETUP', 'H1-SHORT'],
+    # S112W and PREM-SIDED close premises (PREMISE_IDS.tsv), not rows
+})
 # P146a: (C2)/(C3) are cases of P145_c2 (the two-tier similarity is a vertex of its family at M = 0, PREM-TOP2).
 # P145_c2: 3 x 387,072 (C2) cases on the K rows (theta_{L-1} exact) and, through the mirror of Lemma S72 (used once), the
 # same number of (C3) cases on the P rows. P145: 4 x 19,920 representative (C1) cases standing for 4 x 39,840 cases.
@@ -163,6 +169,36 @@ ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the 
 RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
 END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
 
+
+
+# v2.13: premises normalized to proof obligations (premise_id), so that a premise proved once updates every row using it
+CANON = [   # (substring, id, status or None to keep the row's own status)
+    ('generator list', 'S99-GENERATORS', 'HAND PROOF (paper): the list (a)-(d) of Lemma S99'),
+    ('Lemma S99 item 1', 'S99-BOX', 'PROVED (notes/S99_BOX.md, verify_premises.py S99)'),
+    ('Lemma S99 items 1-3', 'S99-BOX', 'PROVED (notes/S99_BOX.md; items 2-3 = Lemma S62 blocks, checked)'),
+    ('theta and rho bounds', 'S99-BOX', 'PROVED (notes/S99_BOX.md)'),
+    ('theta_{L-1}', 'S99-BOX', 'PROVED (notes/S99_BOX.md: the box value at the cut L - 1)'),
+    ('sided bounds of h_{j-1}', 'SIDED', 'PROVED for every t from Lemma S64 (notes/SIDED_BOUNDS.md, notes/S64_STEP.md, verify_premises.py SIDED)'),
+    ('Lemma S78 and the box constants', 'S78-S109', 'HAND PROOF (paper)'),
+    ('(C1) as the U-part condition', 'S78-S109', 'HAND PROOF (paper)'),
+    ('W* + 1 >= beta_i', 'S113-WSTAR', 'PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)'),
+    ('last-form coefficients', 'S112-S113-LAST', 'W* + 1 >= beta_L (odd T), >= beta - 1 and >= n_L X_{L-1} (even T) PROVED for every length (verify_h1.py S112W); the forms are those of Theorem 25 (attainment: Theorem S53, paper)'),
+    ('delta - beta', 'S112-INEQ', None),
+    ('Lemma S126', 'S126', 'PROVED (notes/S126_POLYTOPE.md)'),
+    ('Lemma S108', 'S108', None),
+    ('Bj = beta_j', 'DOMAIN', None),
+    ('regions Bj, Bj1x, BL1x', 'DOMAIN', None),
+    ('K3 = beta_L', 'K3', None),
+    ('prefix relaxation', 'PREFIX-RELAX', 'PROVED (containment, notes/TOP_PARAMETRIZATION.md section 4)'),
+    ('prefix chain', 'DOMAIN', None),
+]
+
+
+def canon_premise(pre, ps):
+    for key, pid, st in CANON:
+        if key in pre:
+            return pid, (st or ps)
+    return 'ROW-SPECIFIC', ps
 
 def sha(p):
     return hashlib.sha256(open(p, 'rb').read()).hexdigest()
@@ -405,11 +441,21 @@ def main():
         for e in ev:
             f.write('\t'.join(x.replace('\t', ' ') for x in e) + '\n')
     with open(os.path.join(R_, 'PREMISES.tsv'), 'w') as f:
-        f.write('obligation\tstatus\tpremise\tpremise_status\n')
+        f.write('obligation\tstatus\tpremise_id\tpremise\tpremise_status\n')
         stat = {o[0]: o[5] for o in obl}
         for k, lst in PREMISES.items():
             for pre, ps in lst:
-                f.write(f'{k}\t{stat.get(k, "-")}\t{pre}\t{ps}\n')
+                pid, ps2 = canon_premise(pre, ps)
+                f.write(f'{k}\t{stat.get(k, "-")}\t{pid}\t{pre}\t{ps2}\n')
+    with open(os.path.join(R_, 'PREMISE_IDS.tsv'), 'w') as f:       # one line per proof obligation of the premises
+        f.write('premise_id\tstatus\tused_by\n')
+        use = {}
+        for k, lst in PREMISES.items():
+            for pre, ps in lst:
+                pid, ps2 = canon_premise(pre, ps)
+                use.setdefault((pid, ps2), set()).add(k)
+        for (pid, ps2), ks in sorted(use.items()):
+            f.write(f'{pid}\t{ps2}\t{",".join(sorted(ks))}\n')
     needed = [o for o in obl if o[2] == 'needed']
     cnt = {}
     for o in needed:

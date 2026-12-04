@@ -239,6 +239,16 @@ every n (`notes/S64_STEP.md`). Negative tests run through `tests/dmg.py`: a dama
 damaged lines are executed (a probe with sys.monitoring, also in forked workers); in v2.11 one damage sat in code that the
 verifier under test does not run. See `benchmarks/BENCHMARKS_v2.12.md`.
 
+## v2.13
+
+(H1) of Proposition S58 is proved for every length: Proposition S59 (row `P81`) by `verify_h1.py` with `lib/h1.py`, which
+evaluates the forms of Theorem 25 on finitely many symbolic layouts (explicit end tiers and generic blocks; a block of
+m >= 2 tiers is parametrized by its alternating sum d >= 1 and c - d >= 2, Fact 2, proved by induction), and the short paths
+(row `T173`). The same layouts give the lower bounds of W* of Lemma S112 and Proposition S113 for every length. Lemma S64 is
+proved for every t (base t = 1 added), and with it the sided bounds of h_t that every (C1) test uses
+(`notes/SIDED_BOUNDS.md`). The premises of the verified rows are normalized to premise ids (`PREMISE_IDS.tsv`), and the
+remaining proof map of Theorem S151 is `S151_MAP.tsv` (`s151_map.py`).
+
 ## What still needs the original programs
 
 The proof of the safe side of Theorem 25 and the other long checks of Online Resource 1 (Section S3) are checked only
