@@ -1,0 +1,33 @@
+REJECTED (ok)  P146a: a parity class missing from the certificate
+REJECTED (ok)  P146a: lower word of three tiers in place of two
+REJECTED (ok)  P146a: mirror applied twice (representatives halved)
+REJECTED (ok)  P146a: certificate of another row
+REJECTED (ok)  P146a: classes of the wrong parity rule
+REJECTED (ok)  P146a: region lower bound dropped
+REJECTED (ok)  P146b_top: word of two tiers in place of one (similarities)
+REJECTED (ok)  P146b_top: theta_{L-1} numerator changed
+NOT REJECTED  P146b_top: denominator with the wrong sign
+
+  File "/tmp/tmpid0sv66m/lib/c1run.py", line 104, in bind_region
+    check(Rg.rho is None and (Rg.hn - (cv + 1)).is_zero() and (Rg.hd - (Wd - cv + 1)).is_zero(),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          f'{c}: theta_{{L-1}} = (n_L + 1)/(W - n_L + 1), no rho (Lemma S99)')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpid0sv66m/lib/exact.py", line 18, in check
+    raise VerificationError(msg)
+exact.VerificationError: oddodd: theta_{L-1} = (n_L + 1)/(W - n_L + 1), no rho (Lemma S99)
+
+REJECTED (ok)  P146b_top: an invalid certificate case id
+REJECTED (ok)  P146b_top: a listed case dropped (a chunk missing)
+REJECTED (ok)  P146b_top: a parity class missing
+REJECTED (ok)  P146b_j1: theta_{j+1} changed
+REJECTED (ok)  P146b_j1: rho_bar changed
+NOT REJECTED  P146b_j1: Bj region of j + 1 in place of j (wrong region formula)
+oddodd: 60 representative cases verified (3s)
+PARTIAL CHECK PASSED for ['oddodd'] (not a verification: no ledger written)
+
+REJECTED (ok)  P146b_j1: wrong cache reuse (compositions keyed by the number of terms)
+REJECTED (ok)  P146b_j1: the U part negated
+REJECTED (ok)  P146b_j1: mirror without the exchange V1 <-> V2
+
+16 of 18 damaged inputs rejected (every source damage exercised)

@@ -225,6 +225,20 @@ size of the region polynomials. Two more premises are proved for every size: del
 the new code is in `lib/core_t.py`, `lib/c1t.py`, `lib/c23t.py`. Negative tests: `tests/test_core_t23.py`,
 `tests/test_core_t1.py`, `tests/test_premises.py`.
 
+## v2.12
+
+Proposition S124 (rows `P146a_par`, `P146a`, `P146b_c2`, `P146b_top`, `P146b_j1`; in the original programs 8,000 random
+similarities and up to 25 h of computation) is proved independently of `code/`. (a) j = L - 4: the parametrization holds
+for every size (e1 = 0, P1'' = n_{j+2} + 1; `verify_premises.py` TOP2), (C2)/(C3) are cases of P145_c2 (the two-tier
+similarity is a vertex of its family), and (C1) is verified on 39,840 cases (`verify_core_a1.py`). (b) j = L - 3: the
+suffix has two explicit tiers (`lib/short.py`): the one-tier similarities are exact, theta and rho are the exact box values
+of Lemma S99 (item 1 now proved for every length, `notes/S99_BOX.md`), and a test linear in rho is required for every
+rho >= rho_bar. (C2)/(C3): 580,608 cases (`verify_core_b23.py`); (C1): 39,840 and 39,504 cases (`verify_core_bt1.py`,
+`verify_core_bj1.py`). The (C1) search and verification share `lib/c1run.py`. The induction step of Lemma S64 is proved for
+every n (`notes/S64_STEP.md`). Negative tests run through `tests/dmg.py`: a damage of a source file counts only if the
+damaged lines are executed (a probe with sys.monitoring, also in forked workers); in v2.11 one damage sat in code that the
+verifier under test does not run. See `benchmarks/BENCHMARKS_v2.12.md`.
+
 ## What still needs the original programs
 
 The proof of the safe side of Theorem 25 and the other long checks of Online Resource 1 (Section S3) are checked only

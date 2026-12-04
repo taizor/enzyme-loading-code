@@ -19,7 +19,7 @@ Every check used in a proof is exact: coefficient tests of polynomials with inte
 and since v2.6 Proposition 11, the safe side of Corollary 26 and Proposition 16 (rows `P9`, `P9_scope`, `C174_clamped`,
 `P15_W7`), and since v2.7 the unsafe side of Corollary 26 and the domain conditions of Propositions S122-S123
 (`C174_unsafe`, `P144_dom`), and since v2.8 Lemmas S55-S57 (`L77`, `L78`, `L79`: vertex letters, generator cones,
-levels, open end), since v2.9 Proposition S121 (`P143`), since v2.10 Proposition S122 (`P144`) and since v2.11 Proposition S123 (`P145_par`, `P145_c2`, `P145`), are also proved by a second, much smaller method (a general kernel reduction, determinants of size at most 6
+levels, open end), since v2.9 Proposition S121 (`P143`), since v2.10 Proposition S122 (`P144`) since v2.11 Proposition S123 (`P145_par`, `P145_c2`, `P145`) and since v2.12 Proposition S124 (`P146a_par`, `P146a`, `P146b_c2`, `P146b_top`, `P146b_j1`), are also proved by a second, much smaller method (a general kernel reduction, determinants of size at most 6
 and a vertex check; minutes instead of hours), and `review/STATEMENTS.tsv`, `review/OBLIGATIONS.tsv` and
 `review/EVIDENCE.tsv` give the state of every result and obligation, counting a log only if it is complete and passes
 its pattern.

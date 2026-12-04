@@ -4,24 +4,15 @@
 
 Each case copies the verifier, review/lib and its data to a temporary folder, damages one definition or one datum, and
 requires a deliberate rejection (VerificationError with the expected message). 
+Since v2.12 the cases run through tests/dmg.py: a source damage must be exercised (probe on the damaged lines).
 """
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dmg import lib, data, ver, main
 R_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = ['research/TIER_LETTER_DATABASE.json']
+DATA = ['research/TIER_LETTER_DATABASE.json', 'certificates/generator_cones.json']
 
 
-def lib(fname, a, b):
-    def f(T):
-        p = os.path.join(T, 'lib', fname); s = open(p).read()
-        assert a in s, f'test setup: {a[:70]}'
-        open(p, 'w').write(s.replace(a, b, 1))
-    return f
-
-
-def data(fname, fn):
-    def f(T):
-        p = os.path.join(T, fname); d = json.load(open(p)); fn(d); json.dump(d, open(p, 'w'))
-    return f
 
 
 def setdom(key, val):
@@ -30,19 +21,12 @@ def setdom(key, val):
     return fn
 
 
-def ver(a, b):
-    def f(T):
-        p = os.path.join(T, 'verifiers', 'verify_premises.py'); s = open(p).read()
-        assert a in s, f'test setup: {a[:70]}'
-        open(p, 'w').write(s.replace(a, b, 1))
-    return f
-
 
 NONE = []
 CASES = [
     ('lower word of two tiers admitted (e1 = E, so e1 = 0 allowed)', NONE,
      lib('c1t.py', 'PP1 = 4 + 2 * E_ + F_; e1 = 1 + E_', 'PP1 = 4 + 2 * E_ + F_; e1 = E_'), 'TOP'),
-    ('j = L - 4 (S1 of two tiers) is outside the family', NONE, ver('low = 3 if j <= L - 5 else 2', 'low = 3'), 'TOP region variables'),
+    ('j = L - 4 (S1 of two tiers) is outside the family', NONE, ver('verify_premises.py', 'low = 3 if j <= L - 5 else 2', 'low = 3'), 'TOP region variables'),
     ('BL1x without the even-T correction', NONE,
      lib('c1t.py', 'return mt * (XL2 * (cv + 1) + ZL2 + cv + 1 - (0 if todd else 1) * cv)', 'return mt * (XL2 * (cv + 1) + ZL2 + cv + 1)'), 'TOP BL1x'),
     ('whole word p with the parity of L - 1 - j reversed', NONE,
@@ -54,43 +38,26 @@ CASES = [
      'TOP K3 <= beta - 1'),
     ('S1 sign rule reversed (sg)', NONE, lib('c1t.py', "        sg = 1 if jodd == todd else -1\n        self.sims = [(-sg * P1,", "        sg = 1 if jodd != todd else -1\n        self.sims = [(-sg * P1,"),
      'TOP: S1 similarity'),
-    ('S112: delta with (2 n_L + 3) G', NONE, ver('delta_e = (2 * cL + 1) * Gs_', 'delta_e = (2 * cL + 3) * Gs_'), 'S112'),
+    ('S112: delta with (2 n_L + 3) G', NONE, ver('verify_premises.py', 'delta_e = (2 * cL + 1) * Gs_', 'delta_e = (2 * cL + 3) * Gs_'), 'S112'),
     ('S126: a letter database with a larger offset (X:00/10 offset 2n)', NONE,
-     ver("letters36 = sorted(x for x in SL if x != 'uT:')", "SL['X:00/10'] = (SL['X:00/10'][0], 2 * nn, nn) + tuple(SL['X:00/10'][3:])\nletters36 = sorted(x for x in SL if x != 'uT:')"),
+     ver("verify_premises.py", "letters36 = sorted(x for x in SL if x != 'uT:')", "SL['X:00/10'] = (SL['X:00/10'][0], 2 * nn, nn) + tuple(SL['X:00/10'][3:])\nletters36 = sorted(x for x in SL if x != 'uT:')"),
      'S126'),
     ('S126: a non-carrier counted as a carrier', NONE,
-     ver("CARR = ('C0:10/00', 'C0:10/01')", "CARR = ('C0:10/00', 'C0:10/01', 'X:10/00')"), 'carrier'),
+     ver("verify_premises.py", "CARR = ('C0:10/00', 'C0:10/01')", "CARR = ('C0:10/00', 'C0:10/01', 'X:10/00')"), 'carrier'),
+    ('S99: a C0 letter with g = n (step bound g <= n - 1 violated)', NONE,
+     ver('verify_premises.py', "    blk = M2_[6:9, 6:9]", "    g_ = nn if nm_ == 'C0:00/10' else g_\n    blk = M2_[6:9, 6:9]"), 'S99'),
+    ('S99: a last column with a larger KP ratio (2 n_L + 2)', NONE,
+     ver('verify_premises.py', "    k1, k2, k0 = (sp.sympify(e) for e in cv[6:9])", "    k1, k2, k0 = (sp.sympify(e) for e in cv[6:9])\n    k1 = 2 * (nn + 1) if ci == 'last-250' else k1"), 'S99 base'),
+    ('S64: a ratio +n letter with offset (n + 2, 0)', NONE,
+     ver('verify_premises.py', "    g_, a_, b_ = (sp.sympify(x) for x in SL[nm_][:3])\n    gs = sabs(g_)",
+         "    g_, a_, b_ = (sp.sympify(x) for x in SL[nm_][:3])\n    a_ = nn + 2 if nm_ == 'C1:01/10' else a_\n    gs = sabs(g_)"), 'S64 step'),
+    ('SHORT: Bj1x without the suffix sum S_{j+1}', NONE,
+     lib('short.py', "    for u in range(i + 1, 3):\n        S = S + sz[u]", "    for u in range(i + 2, 3):\n        S = S + sz[u]"), 'SHORT'),
+    # v2.12 note: moving plo alone is not a damage (class A): at M = 0, phi = plo, so the two-tier similarity stays a vertex
+    ('TOP2: the (C2) family of P145_c2 without the sign sigma = +1', NONE,
+     lib('core_d.py', '    for sg in (1, -1):\n        for p_ in (plo, phi):', '    for sg in (-1,):\n        for p_ in (plo, phi):'), 'TOP2'),
 ]
 
 
-def run(case):
-    desc, args, damage, msg = case
-    T = tempfile.mkdtemp()
-    try:
-        for d in ('verifiers', 'lib', 'research', 'certificates', 'out'):
-            os.makedirs(os.path.join(T, d))
-        shutil.copy(os.path.join(R_, 'verifiers', 'verify_premises.py'), os.path.join(T, 'verifiers'))
-        for f in os.listdir(os.path.join(R_, 'lib')):
-            if f.endswith('.py'):
-                shutil.copy(os.path.join(R_, 'lib', f), os.path.join(T, 'lib'))
-        for f in DATA:
-            shutil.copy(os.path.join(R_, f), os.path.join(T, f))
-        damage(T)
-        r = subprocess.run([sys.executable, '-I', '-B', os.path.join(T, 'verifiers', 'verify_premises.py')] + args,
-                           capture_output=True, text=True, timeout=3600)
-        out = r.stdout + r.stderr
-        return r.returncode != 0 and 'VerificationError' in out and msg in out, out
-    finally:
-        shutil.rmtree(T)
-
-
 if __name__ == '__main__':
-    bad = 0
-    for c in CASES:
-        ok, out = run(c)
-        bad += not ok
-        print(f'{"REJECTED (ok)" if ok else "NOT REJECTED"}  {c[0]}', flush=True)
-        if not ok:
-            print(out[-600:])
-    print(f'\n{len(CASES) - bad} of {len(CASES)} damaged inputs rejected')
-    sys.exit(1 if bad else 0)
+    sys.exit(main('verify_premises.py', CASES, DATA, sys.argv[1:]))

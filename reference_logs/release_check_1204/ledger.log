@@ -1,0 +1,8 @@
+STATEMENTS.tsv: 179 results; 78 rest partly on computational obligations, 101 on hand proofs (or numerical rows) only
+OBLIGATIONS.tsv: 163 rows, 116 needed proof obligations (3 cross-checks not counted); independent evidence: verifier run of 2026-12-04T07:45:07
+  INDEPENDENT_VERIFIED   27
+  RERUN_VERIFIED         10
+  RERUN_OUTPUT_ONLY      78
+  ORIGINAL_LOG_ONLY      1
+  NO_ACCEPTED_LOG        0
+EVIDENCE.tsv: 438 lines, 17 rejected logs. Overall: NOT ALL INDEPENDENTLY VERIFIED

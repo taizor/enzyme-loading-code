@@ -1,21 +1,22 @@
-# CHECKPOINT (v2.11: Proposition S123 = rows P145_par, P145_c2, P145; premises S112, S126)
+# CHECKPOINT (v2.12: Proposition S124 = rows P146a_par, P146a, P146b_c2, P146b_top, P146b_j1; premises S99, S64)
 
-Baseline v2.10 = 3c598e9, zip 70944421636911c4c9f63f0f78aab4ba40c7bd362d8342b0bf8dc25a0f1e21b1, manifest 3,132 entries:
-verified (Gate 0). Ledger baseline 19/10/80/7.
+Baseline v2.11 = 2744992, zip 7d0c7e47410dbfeda1c4153b5ec1630e866105bf1eb612b90587858b55c83162, manifest 3,158 entries:
+verified (Gate 0). Ledger baseline 22/10/79/5.
 
 | step | state | where |
 |---|---|---|
-| P145_par | done: S1 family for >= 3 tiers and the whole word (P, p) proved for every length; symbolic steps + regression at 525 (sizes, j) | notes/TOP_PARAMETRIZATION.md, verify_premises.py TOP |
-| top-tier tails | done: 47,040 tails, 12,096 K = mirror of 12,096 P rows, 19,920 U parts (9,960 mirror pairs) | lib/core_t.py |
-| P145_c2 | verifier: recomputes 3 x 12,096 x 32 exact cases (no certificate: theta exact, no choice) | verifiers/verify_core_t23.py, lib/c23t.py |
-| P145 (C1) | search done: 79,680 representative cases, 0 failures; Bj 77,991, BL1x 1,689, K3 0, Mix 0 (3,843 s) | generators/gen_v211_core_t1.py -> certificates/core_t1.json; lib/c1t.py |
-| compression | exact theta (one test per case); prefix relaxation (Zt, D) proved by containment, 288 -> 144 region terms, ~5x | notes/TOP_PARAMETRIZATION.md section 4 |
-| premises | S112: delta - beta <= n_L X_{L-1} proved (every length); S126 per-letter steps proved for every n, P | notes/S112_INEQUALITY.md, notes/S126_POLYTOPE.md |
-| code layout | v2.10 modules (core_d, c1, c23) unchanged, so the P143/P144 results are reused; new: core_t, c1t, c23t | review/lib |
-| P146 readiness | RegionTop(lower=2) for P146a; regression PREM-TOP2 (two-tier S1, e1 = 0); P145_c2 family covers P146a (C2) | lib/c1t.py, verify_premises.py |
+| P146a_par | proved for every size: e1 = 0, P1'' = n_{j+2} + 1 (Lemma S108, k = 1), symbolic | verify_premises.py TOP2, notes/P146_SHORT.md |
+| P146a (C2)/(C3) | inside P145_c2: the two-tier similarity is the vertex p = plo = phi of its family at M = 0 (symbolic) | TOP2 |
+| P146a (C1) | 39,840 cases, Bj 39,129, BL1x 711, 0 failures; search 668 s, verification 676 s | gen_v212_core_s1.py --row P146a, verify_core_a1.py, certificates/core_a1.json |
+| P146b tails | top family = P145 tails; tier-(j+1) family: twelve letters, 47,040 tails, 12,096 K = mirror(12,096 P), 19,752 U parts | lib/short.py |
+| P146b_c2 | 580,608 cases (2 families x 3 regions x 12,096 x 8), exact one-tier similarities, theta exact, rho >= rho_bar; 606 s | verify_core_b23.py |
+| P146b_top | 39,840 cases: Bj 38,862, Bj1x 132, BL1x 846; 314 s + 232 s | verify_core_bt1.py, certificates/core_bt1.json |
+| P146b_j1 | 39,504 cases: Bj 38,526, Bj1x 978; 1,361 s + 1,049 s (archive estimate 25 h) | verify_core_bj1.py, certificates/core_bj1.json |
+| premises | S99 item 1 (theta, rho box) for every length; S64 induction step for every n (296 letter-ray inequalities) | notes/S99_BOX.md, notes/S64_STEP.md |
+| negative tests | harness tests/dmg.py: a source damage must be exercised (sys.monitoring probe); v2.11 misses classified | tests/, BENCHMARKS_v2.12.md |
+| code layout | v2.11 modules unchanged (P143-P145 results reused); new: short, c1run | review/lib |
 
-Restart: if certificates/core_t1.json is missing, rerun the generator (resumes from out/core_t1_partial.json). Then
-`python3 review/verify.py --certificates --mode incremental` (VERIFIERS.json hashes recorded), `python3 review/ledger.py`,
-tests test_core_t23, test_core_t1, test_premises, test_ledger, test_runner.
-Next: P146a (C1) with RegionTop(lower=2) in the classes (odd, even), (even, odd); P146b (one-tier word: exact similarities);
-hand-proof premises S64/S68/S92, S78, S99 (items 1-3), theta_{L-1} exactness, last forms of Lemma S112.
+Restart: `python3 review/verify.py --certificates --mode incremental` (VERIFIERS.json hashes recorded), `python3 review/ledger.py`,
+tests test_core_b23, test_core_s1, test_premises, test_core_t23, test_core_t1, test_ledger, test_runner.
+Next: S134, S59, the remaining H2 classes, Theorem S151; hand-proof premises S64 base, S68 bookkeeping, S78, S109 box
+constants, S112 last forms / S113, the generator list of S99.

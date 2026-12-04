@@ -19,6 +19,10 @@ TOP    P145_par (notes/TOP_PARAMETRIZATION.md): the telescoping step, the top-ti
        (odd T) and at most beta - 1 (even T). Also j = L - 4 with lower = 2 (e1 = 0; P146a_par, regression only).
 S112   notes/S112_INEQUALITY.md: n_L X_{L-1} - (delta - beta) = n_L B with B a polynomial with positive coefficients (even T).
 S126   notes/S126_POLYTOPE.md: the per-letter steps of Lemma S126 for every n, P >= 1 from the letter database.
+TOP2   (v2.12) P146a_par for every size and the inclusion of the (C2) cases of P146a in P145_c2.
+SHORT  (v2.12) P146b: regions = rule forms (regression), one-tier similarities.
+S99    (v2.12) notes/S99_BOX.md: Lemma S99 item 1 (theta, rho box) for every length.
+S64    (v2.12) notes/S64_STEP.md: the induction step of Lemma S64 for every n (letters x 8 rays).
 Writes review/out/ledger_premises.json.
 """
 import json, os, random, sys, time
@@ -29,6 +33,8 @@ from exact import check
 import c1
 import c1t
 import core_d as K
+import core_t
+import short
 from domains import pr, rule, Xhat, Zhat
 
 t00 = time.time()
@@ -158,7 +164,29 @@ for T in range(7, 13):
                     Vw = [vt[0] * Gw + Vw[0], vt[1] * Gw + Vw[1]]; Gw *= gt
                 check((Gw, Vw[0], Vw[1]) in sims, f'TOP: S1 similarity in the class at {ns}, j = {j}')
             ntop += low == 3; ntop2 += low == 2
-led.append(dict(id='PREM-TOP2', status='REGRESSION', what=f'P146a_par (ready, not a v2.11 row): two-tier S1, e1 = 0, regions and similarities at {ntop2} (sizes, j = L - 4)'))
+# P146a_par for every size (notes/P146_SHORT.md section 1): S1 of two tiers = a carrier on tier j + 1 below the one-tier
+# word w on tier j + 2; Lemma S108 for k = 1 gives p_w = n_{j+2}, q_w = 0, so e1 = q_w = 0 and P1'' = P_w = n_{j+2} + 1.
+u2, u3 = sp.symbols('u2 u3', nonnegative=True)
+nb, nt = 1 + u2, 1 + u3                                  # n_{j+1}, n_{j+2}
+for phase in (0, 1):
+    Gw, Vw = sp.Integer(1), [sp.Integer(0), sp.Integer(0)]
+    for t, nn_ in reversed(list(enumerate((nb, nt)))):
+        gt = -(nn_ + 1); vt = [0, -nn_] if (t + phase) % 2 == 0 else [-nn_, 0]
+        Vw = [sp.expand(vt[0] * Gw + Vw[0]), sp.expand(vt[1] * Gw + Vw[1])]; Gw = sp.expand(Gw * gt)
+    first = 1 if phase == 0 else 0
+    p2, q2 = sp.expand(Vw[first]), sp.expand(-Vw[1 - first])            # sigma = +1 for k = 2
+    check(sp.expand(Gw - (nb + 1) * (nt + 1)) == 0 and sp.expand(p2 - nb * (nt + 1)) == 0 and sp.expand(q2 - nt) == 0,
+          'TOP2: a two-tier S1 has G = P1, p1 = n_{j+1} P1\'\' + 0, q1 = n_{j+2} (e1 = 0, P1\'\' = n_{j+2} + 1)')
+    # (C2) of P146a is inside P145_c2: the family of lib/core_t.domain_top at M = 0 contains this similarity (p = plo)
+    for mode in ('gen', 'j1n1', 'j1n2'):
+        Dm = core_t.domain_top(mode)
+        vals = (0, 0, u2, u3, 0, 0, 0)                        # (A, N1, N2, N3, C, M, w) with n2 = n_{j+1}, n3 = n_{j+2}, M = 0
+        A_s, N1_s, N2_s, N3_s, C_s, M_s, w_s = sp.symbols('A N1 N2 N3 C M w')
+        tosym = lambda q: sp.sympify(str(q).replace('^', '**')).subs({N2_s: u2, N3_s: u3, M_s: 0}) if hasattr(q, 'is_zero') else sp.sympify(q)
+        S_ = {tuple(sp.expand(tosym(x)) for x in sim) for sim in Dm['sims']}
+        want = {(Gw, Vw[0], Vw[1])}
+        check(want <= S_, f'TOP2: the two-tier similarity (phase {phase}) is a vertex of the (C2) family of P145_c2 ({mode}, M = 0)')
+led.append(dict(id='PREM-TOP2', status='ANALYTIC_PROOF', what=f'P146a_par: two-tier S1, e1 = 0, P1\'\' = n_{{j+2}} + 1 (symbolic, every size); its similarity is a vertex of the P145_c2 family at M = 0; regression of regions and similarities at {ntop2} (sizes, j = L - 4)'))
 led.append(dict(id='PREM-TOP', status='ANALYTIC_PROOF', what=f'P145_par: S1 family and whole word (P, p) by Lemma S108 and the top-tier split (symbolic); regression at {ntop} (sizes, j)'))
 print(f'TOP: {ntop} size vectors and tiers (+ {ntop2} with a two-tier S1) ({time.time() - t00:.0f}s)', flush=True)
 # ---------------------------------------------------------------- S112 (even T): delta - beta <= n_L X_{L-1} (notes/S112_INEQUALITY.md)
@@ -231,6 +259,103 @@ for v_ in ((0, -nn), (-nn, 0)):
     check(sp.expand((-(nn + 1) * V1s + v_[0]) + (-(nn + 1) * V2s + v_[1]) - (-(nn + 1) * (V1s + V2s) - nn)) == 0, 'S126: V1 + V2 is the same after either carrier')
 led.append(dict(id='PREM-S126', status='ANALYTIC_PROOF', what='Lemma S126: the per-letter inequality for every n, P >= 1 (36 letters, symbolic), |g| bounds of the non-carriers, the carrier segment'))
 print(f'S126: proved for every n, P ({time.time() - t00:.0f}s)', flush=True)
+# ---------------------------------------------------------------- SHORT (P146b: notes/P146_SHORT.md)
+# regions of lib/short.RegionShort = rule forms beta_j, beta_{j+1}, beta_{L-1} for j = L - 3 (notes/DOMAIN_LEMMA.md for every
+# size; regression here), and the one-tier similarities composed from the letters
+nshort = 0
+SR = {(jp, nm, f): short.RegionShort(nm, jp == 'odd', jp == 'odd', f) for jp in ('odd', 'even') for nm in short.CASCADE_B for f in short.FAMILIES}
+for T in range(5, 14):
+    L = T - 1; j = L - 3
+    jp = 'odd' if j % 2 else 'even'
+    for _ in range(30):
+        ns = [rnd.randint(1, 7) for _ in range(T)]
+        betas = [b for b, d in rule(ns)]
+        Xp, Zp = Xhat(ns, j), Zhat(ns, j)
+        vals = (ns[j] - 1, ns[j + 1] - 1, ns[L - 1] - 1, ns[L] - 1, Zp - 1, Xp - Zp - 1, 0)
+        check(min(vals) >= 0, f'SHORT region variables at {ns}')
+        for f in short.FAMILIES:
+            for nm, k in (('Bj', j), ('Bj1x', j + 1), ('BL1x', L - 1)):
+                check(int(SR[(jp, nm, f)].B(*vals)) == betas[k], f'SHORT {nm} = beta_{k} ({f}) at {ns}')
+        for f, tier in (('top', j + 1), ('j1', L - 1)):
+            sims = {tuple(int(x_(*vals)) if hasattr(x_, 'is_zero') else int(x_) for x_ in s_) for s_ in SR[(jp, 'Bj', f)].sims}
+            for phase in (0, 1):
+                gt = -(ns[tier] + 1); vt = (0, -ns[tier]) if phase == 0 else (-ns[tier], 0)
+                check((gt, vt[0], vt[1]) in sims, f'SHORT: one-tier similarity ({f}) at {ns}')
+        nshort += 1
+led.append(dict(id='PREM-SHORT', status='ANALYTIC_PROOF', what=f'P146b: regions Bj, Bj1x, BL1x = rule forms (DOMAIN_LEMMA for every size; regression at {nshort} sizes, both families); one-tier similarities exact (Lemma S108, k = 1)'))
+print(f'SHORT: {nshort} size vectors ({time.time() - t00:.0f}s)', flush=True)
+# ---------------------------------------------------------------- S99 item 1 (notes/S99_BOX.md): theta and rho bounds for every length
+# base: every last column's KP part (k1, k2, k0) has k0 > 0 and |k_i| <= theta_{L-1} k0, theta_{L-1} = (n_L + 1)/(W - n_L + 1),
+# for every n_L >= 1 and W >= n_L (polynomials in n_L - 1 and W - n_L with nonnegative coefficients); step: every C0 letter
+# maps rho (zeta, 1) to rho' (zeta', 1) with rho' = (W - g) rho, zeta' = (-zeta_1 - b, -zeta_2 + a)/(W - g), and has
+# |a|, |b| <= n and g <= n - 1, so |zeta'| <= (theta + n)/(W - n + 1) = theta_{t-1} and rho' >= (W - n + 1) rho.
+import json as _json
+gcp = _json.load(open(os.path.join(R_, 'certificates', 'generator_cones.json')))
+Cl99 = K.last_cols(db, set(gcp['types']['last']['generators']))
+uW, un = sp.symbols('uW un', nonnegative=True)
+toNW = lambda e: sp.expand(sp.sympify(e).subs({K.W: 1 + un + uW}).subs({nn: 1 + un}))    # n = 1 + un, W = n + uW
+def nn_poly(e):
+    return all(c_ >= 0 for c_ in sp.Poly(toNW(e), un, uW).coeffs()) if toNW(e) != 0 else True
+nkp = 0
+for ci, cv in Cl99:
+    k1, k2, k0 = (sp.sympify(e) for e in cv[6:9])
+    if k0 == 0 and k1 == 0 and k2 == 0:
+        continue
+    check(nn_poly(k0) and toNW(k0) != 0, f'S99 base: c_kp > 0 for {ci}')
+    for ki in (k1, k2):
+        pk = sp.Poly(toNW(ki), un, uW) if toNW(ki) != 0 else None
+        sgn = 0 if pk is None else (1 if all(c_ >= 0 for c_ in pk.coeffs()) else (-1 if all(c_ <= 0 for c_ in pk.coeffs()) else None))
+        check(sgn is not None, f'S99 base: sign of a KP entry of {ci} fixed')
+        check(nn_poly((nn + 1) * k0 - (sgn or 1) * ki * (K.W - nn + 1)), f'S99 base: |zeta| <= theta_{{L-1}} for {ci}')
+    nkp += 1
+nc0 = 0
+for nm_, (g_, a_, b_, M1_, M2_, rid_) in SL.items():
+    if nm_[:2] != 'C0':
+        continue
+    blk = M2_[6:9, 6:9]
+    check(blk == sp.Matrix([[-1, 0, -b_], [0, -1, a_], [0, 0, K.W - g_]]), f'S99 step: KP block of {nm_} (Lemma S62)')
+    check(nonneg_nP(nn - sabs(a_)) and nonneg_nP(nn - sabs(b_)) and nonneg_nP(nn - 1 - g_), f'S99 step: |a|, |b| <= n and g <= n - 1 for {nm_}')
+    nc0 += 1
+for nm_, v in SL.items():
+    if nm_[:2] in ('X:', 'C1', 'FC', 'uT'):
+        check(v[4][6:9, 6:9] == sp.zeros(3, 3), f'S99: no KP part after the non-C0 letter {nm_}')
+led.append(dict(id='PREM-S99', status='ANALYTIC_PROOF', what=f'Lemma S99 item 1: |zeta| <= theta_t and rho >= rho_bar_t c_kp for every length (base: {nkp} last columns; step: {nc0} C0 letters; KP part zero after non-C0 letters), symbolic in n, W'))
+print(f'S99: item 1 proved ({nkp} last columns, {nc0} C0 letters) ({time.time() - t00:.0f}s)', flush=True)
+# ---------------------------------------------------------------- S64 (notes/S64_STEP.md): the induction step for every n
+# For every single-variable letter y -> g y + v (36 letters and uT from the database) and every direction u:
+#   g >  0:  g <= n and v.u <= max_j (n + [u_j > 0]) u_j            (so g a + v.u <= c1 when a = h_{t-1}(u) >= 0)
+#   g <= 0:  |g| <= n + 1 and v.u <= (n + 1 - |g|) M(u) - n m(u)     (so |g| b + v.u <= c2 when b = h_{t-1}(-u) >= M(u))
+# Both sides are positively homogeneous and piecewise linear in u with breaks only on the axes and the diagonals (the
+# term (n + [u_j > 0]) u_j is continuous across u_j = 0), so each inequality holds for all u iff it holds on the 8 rays
+# (+-1, 0), (0, +-1), (+-1, +-1); there it is a polynomial in n - 1 with nonnegative coefficients (every n >= 1).
+RAYS = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+uu_ = sp.Symbol('uu', nonnegative=True)
+def nn1(e):                                              # e >= 0 for every integer n >= 1
+    pe = sp.expand(sp.sympify(e).subs(nn, 1 + uu_))
+    return pe == 0 or all(c_ >= 0 for c_ in sp.Poly(pe, uu_).coeffs())
+ns64 = 0
+for nm_ in sorted(SL):
+    g_, a_, b_ = (sp.sympify(x) for x in SL[nm_][:3])
+    gs = sabs(g_)                                        # |g|; the sign of g is fixed for n >= 1
+    neg = sp.expand(g_ + gs) == 0                        # g <= 0: compared with c2 (as in the paper, g = 0 included)
+    for r in RAYS:
+        vu = a_ * r[0] + b_ * r[1]
+        if not neg:
+            c1t_ = max(((nn + (1 if r[j] > 0 else 0)) * r[j] for j in (0, 1)), key=lambda e: sp.expand(e.subs(nn, 1000)))
+            # the max of two polynomials in n with a fixed order for n >= 1: check the order, then the inequality
+            other = [(nn + (1 if r[j] > 0 else 0)) * r[j] for j in (0, 1)]
+            check(all(nn1(c1t_ - o) for o in other), f'S64: order of the c1 terms on {r}')
+            check(nn1(nn - g_) and nn1(c1t_ - vu), f'S64 step: {nm_} (g > 0) below c1 on the ray {r}')
+        else:
+            M_, m_ = max(abs(r[0]), abs(r[1])), min(r[0], r[1])
+            check(nn1(nn + 1 - gs) and nn1((nn + 1 - gs) * M_ - nn * m_ - vu), f'S64 step: {nm_} (g <= 0) below c2 on the ray {r}')
+        ns64 += 1
+for nm_ in ('C1:01/10', 'FC:00/10', 'X:01/10', 'X:00/10'):
+    check(sp.expand(sp.sympify(SL[nm_][0]) - nn) == 0, f'S64: {nm_} has ratio +n (attains c1)')
+check({tuple(sp.expand(sp.sympify(x)) for x in SL[k][1:3]) for k in ('C1:01/10', 'FC:00/10', 'X:01/10', 'X:00/10')} ==
+      {(nn + 1, 0), (0, nn + 1), (nn, 0), (0, nn)}, 'S64: the offsets (n + 1) e_j and n e_j attain max_j (n + [u_j > 0]) u_j')
+led.append(dict(id='PREM-S64', status='ANALYTIC_PROOF', what=f'Lemma S64, induction step t >= 2 for every n: {len(SL)} letters x 8 rays ({ns64} symbolic inequalities); the base t = 1 remains a hand proof'))
+print(f'S64: step proved ({ns64} letter-ray inequalities) ({time.time() - t00:.0f}s)', flush=True)
 os.makedirs(os.path.join(R_, 'out'), exist_ok=True)
 json.dump(led, open(os.path.join(R_, 'out', 'ledger_premises.json'), 'w'), indent=1)
 print(f'REGION: {ncheck} size vectors and tiers ({time.time() - t00:.0f}s)')

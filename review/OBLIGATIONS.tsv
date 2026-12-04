@@ -148,11 +148,11 @@ P144	proof	needed	Prop S122 ((C1) for the four-letter kind (d) on tier j+1) [dra
 P145_par	proof	needed	Prop S123 (parametrization, 8,000 similarities) [draft 138]	-	INDEPENDENT_VERIFIED
 P145_c2	proof	needed	Prop S123 ((C2), top-tier kind (d)) [draft 138]	-	INDEPENDENT_VERIFIED
 P145	proof	needed	Prop S123 ((C1), top-tier kind (d), lower word >= 3 tiers) [draft 138]	-	INDEPENDENT_VERIFIED
-P146a_par	proof	needed	Prop S124(a) (parametrization, 8,000 similarities) [draft 139]	-	RERUN_OUTPUT_ONLY
-P146a	proof	needed	Prop S124(a) ((C1), top family with a two-tier lower word) [draft 139]	-	ORIGINAL_LOG_ONLY
-P146b_c2	proof	needed	Prop S124(b) ((C2) with a one-tier word, both families) [draft 139]	-	ORIGINAL_LOG_ONLY
-P146b_top	proof	needed	Prop S124(b) ((C1), top family, j = L-3) [draft 139]	-	ORIGINAL_LOG_ONLY
-P146b_j1	proof	needed	Prop S124(b) ((C1), tier-(j+1) family, j = L-3; 2 x 8 chunks) [draft 139]	-	ORIGINAL_LOG_ONLY
+P146a_par	proof	needed	Prop S124(a) (parametrization, 8,000 similarities) [draft 139]	-	INDEPENDENT_VERIFIED
+P146a	proof	needed	Prop S124(a) ((C1), top family with a two-tier lower word) [draft 139]	-	INDEPENDENT_VERIFIED
+P146b_c2	proof	needed	Prop S124(b) ((C2) with a one-tier word, both families) [draft 139]	-	INDEPENDENT_VERIFIED
+P146b_top	proof	needed	Prop S124(b) ((C1), top family, j = L-3) [draft 139]	-	INDEPENDENT_VERIFIED
+P146b_j1	proof	needed	Prop S124(b) ((C1), tier-(j+1) family, j = L-3; 2 x 8 chunks) [draft 139]	-	INDEPENDENT_VERIFIED
 P132	proof	needed	Prop S110 (hypotheses of Lemma S107 for the core tails) [draft 125; 122]	-	RERUN_VERIFIED
 P133	proof	needed	Prop S111 (alive words of the core tails with a K or P row) [draft 126]	-	RERUN_OUTPUT_ONLY
 L137	proof	needed	Lemma S115 (axis supports against the full recursions at 300 random sizes; exact integers) [draft 130]	-	RERUN_OUTPUT_ONLY

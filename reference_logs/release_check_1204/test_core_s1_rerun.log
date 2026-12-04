@@ -1,0 +1,4 @@
+REJECTED (ok)  P146b_top: denominator with the wrong sign
+REJECTED (ok)  P146b_j1: the region Bj1x replaced by Bj (wrong region formula; representatives 1260-1289 contain a Bj1x case)
+
+2 of 2 damaged inputs rejected (every source damage exercised)

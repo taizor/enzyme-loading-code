@@ -1,0 +1,21 @@
+REJECTED (ok)  mirror without the exchange V1 <-> V2 (symmetry applied improperly)
+REJECTED (ok)  word of the wrong length (a two-tier similarity in place of the one-tier one)
+REJECTED (ok)  theta_{j+1} changed (numerator with 2 n_{L-1})
+REJECTED (ok)  rho_bar changed (W - n_{L-1} + 2)
+REJECTED (ok)  denominator of theta_{L-1} with the wrong sign (top family)
+REJECTED (ok)  a g = 0 letter in the tier-(j + 1) family
+REJECTED (ok)  exit of C1 without the W term (tier-(j + 1) family)
+REJECTED (ok)  box corners incomplete (zeta_1 = +theta only, tier-(j + 1) family)
+REJECTED (ok)  region lower bound dropped (W + 1 = 2 + w), top family
+REJECTED (ok)  lead coefficient without the factor W, tier-(j + 1) family
+NOT REJECTED  rho term dropped from E0 (R1 tested at 0 only), tier-(j + 1) family
+top: 47040 tails, 12096 K rows, 12096 P rows (317s)
+j1: 47040 tails, 12096 K rows, 12096 P rows (317s)
+j1 gen: 768 cases verified (2s)
+j1 j1n1: 768 cases verified (0s)
+j1 j1n2: 768 cases verified (0s)
+PARTIAL CHECK PASSED for ['j1'] (not a verification: no ledger written)
+
+REJECTED (ok)  wrong cache reuse (compositions keyed by the number of terms)
+
+11 of 12 damaged inputs rejected (every source damage exercised)

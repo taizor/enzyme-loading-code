@@ -77,6 +77,16 @@ COVER.update({   # v2.11: Proposition S123 (the top-tier family), with the param
     'P145': ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C3D-CONE', 'P145c2-SETUP', 'P145-SETUP', 'P145-oddodd',
              'P145-oddeven', 'P145-evenodd', 'P145-eveneven', 'PREM-S108', 'PREM-TOP', 'DOM-LEMMA'],
 })
+LET5 = ['C3A-HULL', 'C3A-CHECK', 'C3C-MONOMIALS', 'C3C-LETTERS', 'C3D-CONE']
+COVER.update({   # v2.12: Proposition S124 (j = L - 4 and j = L - 3)
+    'P146a_par': ['PREM-S108', 'PREM-TOP2'],
+    'P146a': LET5 + ['P145c2-SETUP', 'P145c2-gen', 'P145c2-j1n1', 'P145c2-j1n2', 'P146a-SETUP', 'P146a-oddeven', 'P146a-evenodd',
+                     'PREM-S108', 'PREM-TOP', 'PREM-TOP2', 'DOM-LEMMA'],
+    'P146b_c2': LET5 + ['P146b_c2-SETUP'] + [f'P146b_c2-{f}-{m}' for f in ('top', 'j1') for m in ('gen', 'j1n1', 'j1n2')] + ['PREM-S99', 'PREM-SHORT'],
+    'P146b_top': LET5 + ['P145c2-SETUP', 'P146b_top-SETUP', 'P146b_top-oddodd', 'P146b_top-eveneven', 'PREM-S99', 'PREM-SHORT', 'DOM-LEMMA'],
+    'P146b_j1': LET5 + ['P146b_c2-SETUP', 'P146b_j1-SETUP', 'P146b_j1-oddodd', 'P146b_j1-eveneven', 'PREM-S99', 'PREM-SHORT', 'DOM-LEMMA'],
+})
+# P146a: (C2)/(C3) are cases of P145_c2 (the two-tier similarity is a vertex of its family at M = 0, PREM-TOP2).
 # P145_c2: 3 x 387,072 (C2) cases on the K rows (theta_{L-1} exact) and, through the mirror of Lemma S72 (used once), the
 # same number of (C3) cases on the P rows. P145: 4 x 19,920 representative (C1) cases standing for 4 x 39,840 cases.
 # Analytic premises of the independently verified computational rows (written to PREMISES.tsv): the computational
@@ -112,6 +122,27 @@ PREMISES = {
              ('theta_{L-1} exact (Proposition S123)', 'HAND PROOF (paper)'),
              ('(C1) as the U-part condition (Lemma S78)', 'HAND PROOF (paper)')],
 }
+_P146_COMMON = [('Lemma S99 item 1 (theta, rho box) for every length', 'PROVED (notes/S99_BOX.md, verify_premises.py S99)'),
+                ('Lemma S99: the generator list (a)-(d)', 'HAND PROOF (paper)'),
+                ('W* + 1 >= beta_i for the forms used (Theorem 25, Proposition S113)', 'HAND PROOF (paper)'),
+                ('sided bounds of h_{j-1} (Lemmas S64, S68, Proposition S92 step 2)', 'HAND PROOF (paper); S64 step PROVED (notes/S64_STEP.md)'),
+                ('Lemma S78 and the box constants of Proposition S109', 'HAND PROOF (paper)')]
+PREMISES.update({
+    'P146a_par': [('S1 of two tiers: e1 = 0, P1\'\' = n_{j+2} + 1 (Lemma S108, k = 1)', 'PROVED (notes/P146_SHORT.md, verify_premises.py TOP2)')],
+    'P146a': [('(C2)/(C3) inside P145_c2 (vertex p = plo at M = 0)', 'PROVED (notes/P146_SHORT.md, TOP2)'),
+              ('Bj = beta_j, BL1x = beta_{L-1}', 'PROVED (notes/DOMAIN_LEMMA.md)'),
+              ('prefix relaxation (Zt, D)', 'PROVED (containment)')] + _P146_COMMON,
+    'P146b_c2': [('one-tier similarities exact (Lemma S108, k = 1)', 'PROVED (notes/P146_SHORT.md)'),
+                 ('tier-(j + 1) generators = letter blocks (Lemma S99 (d))', 'CHECKED (P146b_c2-SETUP)')] + _P146_COMMON,
+    'P146b_top': [('regions Bj, Bj1x, BL1x = rule forms', 'PROVED (notes/DOMAIN_LEMMA.md; SHORT regression)'),
+                  ('prefix relaxation (Zt, D)', 'PROVED (containment)')] + _P146_COMMON,
+    'P146b_j1': [('regions Bj, Bj1x, BL1x = rule forms', 'PROVED (notes/DOMAIN_LEMMA.md; SHORT regression)'),
+                 ('prefix relaxation (Zt, D)', 'PROVED (containment)'),
+                 ('the exact test for rho >= rho_bar: E1 >= 0 and E0 >= 0', 'PROVED (notes/P146_SHORT.md)')] + _P146_COMMON,
+})
+for _r in ('P145', 'P145_c2'):
+    PREMISES[_r] = [(k, 'PROVED (notes/S99_BOX.md: theta_{L-1} is the box value of Lemma S99 item 1)') if k.startswith('theta_{L-1}') else (k, v)
+                    for k, v in PREMISES[_r]]
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')

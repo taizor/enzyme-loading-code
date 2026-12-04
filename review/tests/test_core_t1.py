@@ -4,24 +4,15 @@
 
 Each case copies the verifier, review/lib and its data to a temporary folder, damages one definition or one datum, and
 requires a deliberate rejection (VerificationError with the expected message). Class tests run on the first 40 representatives.
+Since v2.12 the cases run through tests/dmg.py: a source damage must be exercised (probe on the damaged lines).
 """
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dmg import lib, data, ver, main
 R_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = ['research/TIER_LETTER_DATABASE.json', 'certificates/generator_cones.json', 'certificates/core_t1.json']
 
 
-def lib(fname, a, b):
-    def f(T):
-        p = os.path.join(T, 'lib', fname); s = open(p).read()
-        assert a in s, f'test setup: {a[:70]}'
-        open(p, 'w').write(s.replace(a, b, 1))
-    return f
-
-
-def data(fname, fn):
-    def f(T):
-        p = os.path.join(T, fname); d = json.load(open(p)); fn(d); json.dump(d, open(p, 'w'))
-    return f
 
 
 def setcls(key, val, cls='oddodd'):
@@ -71,34 +62,5 @@ CASES = [
 ]
 
 
-def run(case):
-    desc, args, damage, msg = case
-    T = tempfile.mkdtemp()
-    try:
-        for d in ('verifiers', 'lib', 'research', 'certificates', 'out'):
-            os.makedirs(os.path.join(T, d))
-        shutil.copy(os.path.join(R_, 'verifiers', 'verify_core_t1.py'), os.path.join(T, 'verifiers'))
-        for f in os.listdir(os.path.join(R_, 'lib')):
-            if f.endswith('.py'):
-                shutil.copy(os.path.join(R_, 'lib', f), os.path.join(T, 'lib'))
-        for f in DATA:
-            shutil.copy(os.path.join(R_, f), os.path.join(T, f))
-        damage(T)
-        r = subprocess.run([sys.executable, '-I', '-B', os.path.join(T, 'verifiers', 'verify_core_t1.py')] + args,
-                           capture_output=True, text=True, timeout=3600)
-        out = r.stdout + r.stderr
-        return r.returncode != 0 and 'VerificationError' in out and msg in out, out
-    finally:
-        shutil.rmtree(T)
-
-
 if __name__ == '__main__':
-    bad = 0
-    for c in CASES:
-        ok, out = run(c)
-        bad += not ok
-        print(f'{"REJECTED (ok)" if ok else "NOT REJECTED"}  {c[0]}', flush=True)
-        if not ok:
-            print(out[-600:])
-    print(f'\n{len(CASES) - bad} of {len(CASES)} damaged inputs rejected')
-    sys.exit(1 if bad else 0)
+    sys.exit(main('verify_core_t1.py', CASES, DATA, sys.argv[1:]))
