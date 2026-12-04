@@ -8,7 +8,7 @@ Baseline v2.13 = 1b976d9, zip 5df6f874..., manifest 3,214 entries: verified (Gat
 | C157_e (Proposition S132) | proved: E >= 0 on beta_s in 24 configurations | lib/exitd.py, verifiers/verify_exit.py, notes/C157_D2.md |
 | C157_d2 (Proposition S134 exit letters) | proved: column value + x8 E >= 0, 24 configurations x 10 parts (3 infeasible, 8 J1 duplicates) | same |
 | W* + 1 >= beta_main (even T) | proved (beta_main > delta_main) | verify_exit.py LASTEVEN |
-| C157_d1 (non-exit) | open: 6 of 10 parts close with the shrink S >= (D(X_{s-1} - 1) + [T odd] eps) Q3 + [T even] 2 e3 on beta_s, beta_j, beta_{j+1}, beta_0, last forms, beta_main; parts last-175 K, last-181 K, last-247 U, last-255 U (|x2| = n_L + 1) need finer charts (probe: margins about 0.2 % at paths of ones) | /tmp exploration scripts recorded in notes/C157_D2.md section 6 |
+| C157_d1 (non-exit) | open (see notes/C157_D2.md section 6, 2026-12-05: beta_s alone is not enough, supplement corrected; candidate W* lemma W* + 1 >= (n_L + 1) Z' + 2 (n_j + 1) X_{j-1} numerically, equality cases; tools lib/d1chart.py, lib/d1test.py): 6 of 10 parts close with the shrink S >= (D(X_{s-1} - 1) + [T odd] eps) Q3 + [T even] 2 e3 on beta_s, beta_j, beta_{j+1}, beta_0, last forms, beta_main; parts last-175 K, last-181 K, last-247 U, last-255 U (|x2| = n_L + 1) need finer charts (probe: margins about 0.2 % at paths of ones) | /tmp exploration scripts recorded in notes/C157_D2.md section 6 |
 | C157_d1bnb, C157_cover, C157_charts, kinds (b), (c) | not started | next version |
 | premises | open: S78-S109, S99-GENERATORS, ROW-SPECIFIC (P145_c2, P146b_c2) | PREMISE_IDS.tsv |
 | S151 map | 32 dependency lines, 31 unique open obligation ids | S151_MAP.tsv |
