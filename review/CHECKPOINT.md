@@ -46,4 +46,24 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
 - Ledger: C157_d1, C157_d1bnb, C157_cover mapped to verify_nonexit.py (replacement of the archived runs, ledger.py comment).
 - Tools: lib/d1g.py, verifiers/verify_nonexit.py (--resume, checkpoints out/nonexit_ckpt_<mode>.jsonl), tests/test_nonexit.py.
 - Next: kinds (b), (c) (C157_b4, C157_btop, C157_cb3, C157_cb12, C157_cpre, C157_charts) with lib/transport.py; premises
-  S78-S109, S99-GENERATORS; S135. Commit messages: /tmp/cmsg28.txt next.
+  S78-S109, S99-GENERATORS; S135. Commit messages: /tmp/cmsg28.txt next. (Done in v2.17, see below.)
+
+## v2.17 (2026-12-05): runner, negative tests, kinds (b) and (c) (notes/KIND_BC.md)
+
+- Artifacts of v2.16 (commit 3790ed5) generated and checked (code zip with review/out of the run, handoff, PDFs, SHA256SUMS).
+- RUNNER: test_runner kept every verifier not on a list of slow ones, so the new 33-minute verify_nonexit.py ran seven times
+  (no fault, test design). Now a fixed allowlist of fast verifiers plus a mock verifier: 12 checks (exit code, last line,
+  writes outside out/, incremental reuse and rerun after an input change, timeouts) in about 25 s. PASS.
+- NEGATIVE-TESTS: STRUCTURE check (branch variables are integer parameters) before any search; the u_b case restored;
+  test_nonexit 13/13, test_kindbc 8/8 (exchanging the interval ends favours kind (b); it is caught by VALUE-C).
+- A3 audit: notes/D1_G.md section 8; new checks: lower-bound forms per layout, chart atoms against the definitions on
+  explicit paths, M > 0 for H leaves.
+- KIND-B: f = last non-carrier tier in the role of s; shrink (D(X_{f-1} - 1) - 1) Q3 (Lemma S128); 22 parts close on rule-form
+  domains in all 20 configurations, j = L - 3 included (C157_b4, C157_btop).
+- KIND-C: all-C_0 words; shrink k D(X_{f-1} - 1) Q3 (Lemma S130: k = 2 for n_f >= 2 is essential); six parts on domains; the
+  four tight parts by the value lemma with Delta = 0 and R_c on 2,592 layouts (C157_cb3, C157_cb12, C157_cpre, C157_charts).
+- Ledger 46/7/63/0; S151 open ids 22; analytic premises still hand proofs: S78-S109, S99-GENERATORS, ROW-SPECIFIC.
+- Corollary S135: every computational obligation independent; premises S78-S109 and S99-GENERATORS remain (S135 not complete).
+- Next: premises S78-S109 (decoupled criteria), S99-GENERATORS (generator list (a)-(e)); H2 classes S88, S90-S92, S137/S139,
+  S140, S149, S150 (S151_MAP.tsv); manuscript: Methods version, new lemmas (notes/GENERAL_LEMMAS.md). Commit messages:
+  /tmp/cmsg29.txt next.

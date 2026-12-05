@@ -154,9 +154,9 @@ Lemma S125	Lemma	Online Resource 1	S3.8	L147	-	analytic proof in the paper	1 obl
 Lemma S126	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Lemma S127	Lemma	Online Resource 1	S3.8	L149	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S128	Lemma	Online Resource 1	S3.8	L150	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
-Corollary S129	Corollary	Online Resource 1	S3.8	C157_b4	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_VERIFIED
-Lemma S130	Lemma	Online Resource 1	S3.8	C157_charts,L152	-	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Proposition S131	Proposition	Online Resource 1	S3.8	C157_b4,C157_btop,C157_cb3,C157_cb12,C157_cpre,C157_charts	-	analytic proof in the paper	6 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Corollary S129	Corollary	Online Resource 1	S3.8	C157_b4	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Lemma S130	Lemma	Online Resource 1	S3.8	C157_charts,L152	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Proposition S131	Proposition	Online Resource 1	S3.8	C157_b4,C157_btop,C157_cb3,C157_cb12,C157_cpre,C157_charts	-	analytic proof in the paper	6 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S132	Proposition	Online Resource 1	S3.8	C157_e	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S133	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Proposition S134	Proposition	Online Resource 1	S3.8	C157_d2,C157_d1,C157_d1bnb,C157_cover,P156x	-	analytic proof in the paper	5 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)

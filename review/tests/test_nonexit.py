@@ -1,9 +1,9 @@
 """Negative tests of verify_nonexit.py (v2.16), through tests/dmg.py.
 
 Class A (not used: the damage is not detectable because the condition never binds): dropping MONO (2 M - R + Y + Delta >= 0)
-or M >= Y from the search of lib/d1g.tests changes no leaf; the verifier re-checks both at every leaf anyway. Not run (cost):
-branching on the barycentric parameter u_b first is rejected by the leaf re-check (first at an m2 layout of region C), but
-the damaged search splits u_b up to depth 10 in every layout before it gets there.
+or M >= Y from the search of lib/d1g.tests changes no leaf; the verifier re-checks both at every leaf anyway.
+v2.17: branching on a barycentric parameter is rejected by the structural check (STRUCTURE) before any search (v2.16 left
+this case out: the leaf re-check also rejects it, but only after the damaged search has split u_b to depth 10 everywhere).
 
     python3 review/tests/test_nonexit.py
 """
@@ -22,6 +22,13 @@ CASES = [
      lib('d1g.py', "        return orient(1 + u * bound, 0 * one, start_odd)", "        return orient(1 + u * (bound + 1), 0 * one, start_odd)"), 'CHARTS: one'),
     ('homogenization without q(0) u', [],
      lib('d1g.py', "        q = q.compose(*gens) + q.compose(*zero) * u", "        q = q.compose(*gens)"), 'CHARTS: homogenization'),
+    ('branching on the barycentric parameter of n_s', [],
+     lib('d1g.py', "INTEGER_VARS = ('B', 'C',", "INTEGER_VARS = ('ub', 'B', 'C',"), 'STRUCTURE'),
+    # normalization of the atoms and validity of the lower bound M
+    ('Y with n_j instead of n_j + 1', [],
+     lib('d1g.py', "    return {'Y': 2 * (tj['n'] + 1) * tj['Xm1'],", "    return {'Y': 2 * tj['n'] * tj['Xm1'],"), 'REGRESS: chart atoms'),
+    ('last form for even T raised by 2 (not a lower bound)', [],
+     lib('d1g.py', "        forms['L'] = P.c * P.XL + P.c - 1 + (", "        forms['L'] = P.c * P.XL + P.c + 1 + ("), 'THRESHOLD: lower-bound forms'),
     # denominators (powers of tau)
     ('Delta with c + 1 instead of c + tau', [],
      ver('verify_nonexit.py', "    Dt = (ct + tt) * eps * Qt if lodd else 2 * (ct + tt) * et", "    Dt = (ct + 1) * eps * Qt if lodd else 2 * (ct + 1) * et"), 'CHARTS: scaled test'),

@@ -107,6 +107,17 @@ COVER.update({   # v2.14: the unified transport lemma and the exit generators (n
 # enumeration: replaced by the shape classes of every (path, j, s), NX-COVER, and the chart coverage, NX-COVERAGE).
 _NX = ['TR-S127', 'TR-BASE', 'TR-KAPPA', 'TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-LASTEVEN', 'CH-SEG', 'CH-START',
        'CH-REGION', 'CH-ONES', 'NX-VALUE', 'NX-SIX', 'NX-COVER', 'NX-COVERAGE', 'NX-CHARTS', 'NX-REGIONS']
+# v2.17 (notes/KIND_BC.md): kinds (b) and (c) for every (path, j, f) of every length, f the tier of the last non-carrier,
+# in the exit configurations; the tight kind (c) parts by the value lemma with Delta = 0 on the homogenized charts. This
+# replaces the archived runs of C157_b4, C157_btop, C157_cb3, C157_cb12, C157_cpre and the chart identities of
+# ksp_transG.py (C157_charts: the forms are the exact Path and exitd quantities, EXIT-SETUP, EXIT-CHARTS, BC-CHARTS).
+_BC = ['TR-S127', 'TR-S128', 'TR-S130', 'TR-BASE', 'TR-KAPPA', 'TR-PROPAGATE', 'EXIT-CHARTS', 'EXIT-LASTEVEN', 'BC-COLUMNS',
+       'BC-COVER']
+_BCC = _BC + ['CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES', 'NX-VALUE', 'NX-CHARTS', 'BC-SIXC', 'BC-VALUEC', 'BC-CHARTS',
+              'BC-REGIONS']
+COVER.update({'C157_b4': _BC + ['BC-KINDB'], 'C157_btop': _BC + ['BC-KINDB'], 'C157_cb3': _BCC, 'C157_cb12': _BCC,
+              'C157_cpre': _BCC, 'C157_charts': ['EXIT-SETUP', 'EXIT-CHARTS', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
+                                                 'NX-COVERAGE', 'BC-CHARTS']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -177,6 +188,7 @@ PREMISES.update({'L147': _TR, 'L149': _TR, 'L150': _TR, 'L152': _TR, 'P156x': _T
 _EXD1 = [_EX[0], _EX[1], ('W* + 1 >= beta_i for the forms used (beta_s, beta_h, beta_j, beta_{j+1}, beta_0, beta_last, beta_main)',
                           'PROVED (S134_domains, EXIT-LASTEVEN)')]
 PREMISES.update({'C157_d1': _TR + _EXD1, 'C157_d1bnb': _TR + _EXD1, 'C157_cover': _TR + _EXD1})
+PREMISES.update({r: _TR + _EXD1 for r in ('C157_b4', 'C157_btop', 'C157_cb3', 'C157_cb12', 'C157_cpre', 'C157_charts')})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')

@@ -12,10 +12,11 @@ COVER     every (path, j, s) of every length lies in one of the 24 exit configur
 CHARTS    bounded groups = the two vertex charts of lib/wlemma.seg_regions (u^0, u^1 coefficients); unbounded groups identical;
           at random rational barycentric points: homogenized atoms = tau q, scaled tests = tau^k (MONO, M - Y, G2, H).
 REGIONS   m1, m2 (then m3): every layout closed by MONO and G2 (M >= Y) or H at a form or a mixture, after a branch-and-bound
-          on integer parameters only; every leaf re-checked with the formulas of this file; the leaves form a complete tree.
+          on integer parameters only (STRUCTURE: checked first); every leaf re-checked with the formulas of this file (H leaves: M > 0);
+          the leaves form a complete tree.
 VALUE-MODEL, SIX  per configuration: the model value of the four tight parts = W1^2 V (+ W1^2 c + c rho W1^2 for 255, 175);
           the six other parts have nonnegative coefficients on a rule-form domain.
-REGRESS   explicit paths: G >= 0 and MONO at max(beta_h, beta_s, beta_last).
+REGRESS   (before REGIONS) explicit paths: G >= 0 and MONO at max(beta_h, beta_s, beta_last); chart atoms and forms = definitions.
 Checkpoints review/out/nonexit_ckpt_<mode>.jsonl (--resume). Writes review/out/ledger_nonexit.json.
 """
 import itertools, json, os, random, sys, time
@@ -158,6 +159,8 @@ def vpolys(A, tau, lodd, eps, lam=None, want=('MONO', 'MY', 'G2', 'H')):
     Kt = 2 * (ct + tt) * (Pt - tt) + ct * tt
     wt = Mt - Rt
     out = {}
+    if 'M' in want:
+        out['M'] = Mt
     if 'MONO' in want:
         out['MONO'] = tt * (2 * Mt - Rt + Yt) + Dt
     if 'MY' in want:
@@ -173,10 +176,14 @@ def vtests(A, tau, lodd, eps, kind, lam=None):
     from d1g import nonneg
     if kind not in ('G2', 'H'):
         return False
-    q = vpolys(A, tau, lodd, eps, lam, want=('MONO', 'MY', 'G2') if kind == 'G2' else ('MONO', 'H'))
+    q = vpolys(A, tau, lodd, eps, lam, want=('MONO', 'MY', 'G2') if kind == 'G2' else ('MONO', 'H', 'M'))
     if not nonneg(q['MONO']):
         return False
-    return (nonneg(q['MY']) and nonneg(q['G2'])) if kind == 'G2' else nonneg(q['H'])
+    if kind == 'G2':
+        return nonneg(q['MY']) and nonneg(q['G2'])
+    # H = M G(M - R): G >= 0 needs M > 0 (nonnegative coefficients and a positive constant term)
+    z = q['M'].compose(*([0 * q['M']] * q['M'].context().nvars()))
+    return nonneg(q['M']) and not z.is_zero() and int(z.coeffs()[0]) > 0 and nonneg(q['H'])
 
 
 def recheck(L, leaves):
@@ -326,6 +333,9 @@ if __name__ == '__main__':
     from d1g import g, one, seg_num, free_or_ones, layouts, label, build, raw_atoms
     from wlemma import seg_regions
 
+    # ------------------------------------------------------------ STRUCTURE: the search splits integer parameters only
+    # (n_s offset B, n_L offset C, free-segment offsets SS, TS, SM, TM); barycentric u and cone S, T of bounded groups are real
+    check(set(d1g.INTEGER_VARS) <= {'B', 'C', 'SS', 'TS', 'SM', 'TM'}, 'STRUCTURE: branch variables are integer parameters')
     # ------------------------------------------------------------ COVERAGE and the threshold comparisons
     ncov = 0
     for mode in ('m1', 'm2', 'm3'):
@@ -351,6 +361,10 @@ if __name__ == '__main__':
                     check(P.c == g['c'] and gr['uc'][1] == (2 + g['uc'] * (nx - 1),), f'THRESHOLD: region B {label(L)}')
                 else:
                     check(P.c == nx + g['C'] and 'uc' not in gr, f'THRESHOLD: region C {label(L)}')
+                ts_ = P.t['s']             # the lower bounds M: rule forms at h and s, the last form (beta_main bound for even T)
+                lf = P.last() if L['lpar'] else P.c * P.XL + P.c - 1 + ((2 * ts_['Pi'] - ts_['Xm1']) if L['Sk'] == 'empty'
+                                                                       else (2 * ts_['Pi'] * (ts_['n'] + 1) - ts_['X']))
+                check(forms == {'h': P.beta('h'), 's': P.beta('s'), 'L': lf}, f'THRESHOLD: lower-bound forms {label(L)}')
                 if L['hpos'] == 'hlt':
                     check(gr['ua'][1] == (1 + g['ua'] * m,), f'THRESHOLD: n_j in [1, n_h] {label(L)}')
                     if L['R2k'] in ('one', 'cone'):
@@ -466,6 +480,67 @@ if __name__ == '__main__':
                     f'the atom and the scaled tests = tau^k times MONO, M - Y, G2, H at the barycentric point ({nh} exact checks)'))
     print(f'CHARTS: {nch} group charts, {nh} exact point checks ({time.time() - t00:.0f}s)', flush=True)
 
+    # ------------------------------------------------------------ REGRESS: explicit paths
+    import domains
+    import flint
+    from wlemma import Path
+    ctx1 = flint.fmpz_mpoly_ctx.get(('z',), 'lex'); z1 = ctx1.gens()[0]
+    rnd = random.Random(1616)
+    nreg = 0
+    natoms = 0
+    minrel = None
+    for trial in range(1500):
+        T_ = rnd.randint(5, 10)
+        ns = [rnd.choice([1, 1, 1, 2, 2, 3, 5]) for _ in range(T_)]
+        L_ = T_ - 1
+        c = ns[L_]
+        rl = domains.rule(ns)
+        Xc = [ns[0] + 1]
+        for t in range(1, L_):
+            Xc.append((ns[t] + 1) * Xc[-1] + (ns[t] if t % 2 else 0))
+        PiL = domains.pr(ns, 0, L_ - 1)
+        E0 = sum(ns[k] * domains.pr(ns, k + 1, L_ - 2) for k in range(0, L_ - 1) if k % 2 == 0)
+        bl = 2 * PiL + (c - 1) * Xc[L_ - 1] - 1 if (L_ - 1) % 2 else c * Xc[L_ - 1] + E0 + c
+        for j in range(1, L_ - 2):
+            h = max(range(j + 1), key=lambda i: (ns[i], -i))
+            for s in range(j + 1, L_):
+                Q3 = domains.pr(ns, s + 1, L_ - 1)
+                e3 = Xc[L_ - 1] - Q3 * Xc[s]
+                Zp = Xc[L_ - 1] - Q3 * (Xc[s - 1] - 1) - (0 if (L_ - 1) % 2 else 1)
+                Y = 2 * (ns[j] + 1) * Xc[j - 1]
+                R = (c + 1) * Zp + Y
+                Pj = domains.pr(ns, j + 1, L_ - 1)
+                K = 2 * (c + 1) * (Pj - 1) + c
+                if (j + s) % 5 == trial % 5:     # the chart atoms (lib/wlemma.Path, lib/d1g.raw_atoms) against the definitions
+                    def segp(a, b):
+                        e_, g_ = 0, 0
+                        for t in range(a, b + 1):
+                            e_, g_ = ((ns[t] + 1) * e_ + ns[t], (ns[t] + 1) * g_) if t % 2 else ((ns[t] + 1) * e_, (ns[t] + 1) * g_ + ns[t])
+                        return e_ + 0 * z1, g_ + 0 * z1
+                    items = [('g', 'P', *segp(0, j - 1)), ('t', 'j', j % 2, ns[j] + 0 * z1), ('g', 'Mid', *segp(j + 1, s - 1)),
+                             ('t', 's', s % 2, ns[s] + 0 * z1), ('g', 'S2', *segp(s + 1, L_ - 1))]
+                    Pth = Path(ctx1, items, (L_ - 1) % 2, c + 0 * z1)
+                    ts_ = Pth.t['s']
+                    Lf = Pth.last() if (L_ - 1) % 2 else Pth.c * Pth.XL + Pth.c - 1 + ((2 * ts_['Pi'] - ts_['Xm1']) if s == L_ - 1 else (2 * ts_['Pi'] * (ts_['n'] + 1) - ts_['X']))
+                    ra = raw_atoms(Pth, Lf, 'j')
+                    iv = lambda p_: int(p_.coeffs()[0]) if not p_.is_zero() else 0
+                    want = dict(Y=Y, R=R, Xj=Xc[j], Pj=Pj, Q3=Q3, e3=e3, c=c)
+                    check(all(iv(ra[k]) == v_ for k, v_ in want.items()), f'REGRESS: chart atoms {ns} {j} {s}')
+                    check(iv(Pth.beta('s')) == rl[s][0] and iv(Pth.beta('j')) == rl[j][0], f'REGRESS: chart forms {ns} {j} {s}')
+                    check(iv(Lf) <= bl and ((L_ - 1) % 2 == 0 or iv(Lf) == bl), f'REGRESS: last form <= beta_last {ns} {j} {s}')
+                    natoms += 1
+                for eps in ((0,) if (L_ - 1) % 2 and s % 2 == 0 and ns[s] == 1 else (1,)):   # eps = 0 only for n_s = 1
+                    Dl = (c + 1) * eps * Q3 if (L_ - 1) % 2 else 2 * (c + 1) * e3
+                    W1 = Fraction(max(rl[h][0], rl[s][0], bl))
+                    Gv = Y * Y + Y * (W1 - R) + W1 * (W1 - R + Dl) - K * Xc[j] * (1 + Y / W1)
+                    check(Gv >= 0 and 2 * W1 - R + Y + Dl >= 0, f'REGRESS: G >= 0 {ns} {j} {s}')
+                    rel = Gv / (W1 * W1)
+                    minrel = rel if minrel is None else min(minrel, rel)
+                    nreg += 1
+    led.append(dict(id='NX-REGRESS', status='REGRESSION', what=f'{nreg} explicit (path, j, s, eps) cases: G >= 0 at max(beta_h, beta_s, '
+                    f'beta_last) (smallest G / W1^2 = {float(minrel):.4f}); chart atoms Y, R, X_j, P_j, Q3, e3, c and the forms beta_s, '
+                    f'beta_j, last form of lib/wlemma.Path = the definitions in {natoms} cases'))
+    print(f'REGRESS: {nreg} cases, {natoms} chart-atom checks ({time.time() - t00:.0f}s)', flush=True)
     # ------------------------------------------------------------ REGIONS m1, m2
     tot, nleaves, stat = 0, 0, {}
     for mode in ('m1', 'm2'):
@@ -497,43 +572,5 @@ if __name__ == '__main__':
                     f'{nleaves} leaves ({", ".join(f"{k} {v}" for k, v in sorted(stat.items()))}), re-checked with the verifier formulas; '
                     'branching on integer parameters only'))
 
-    # ------------------------------------------------------------ REGRESS: explicit paths
-    import domains
-    rnd = random.Random(1616)
-    nreg = 0
-    minrel = None
-    for trial in range(1500):
-        T_ = rnd.randint(5, 10)
-        ns = [rnd.choice([1, 1, 1, 2, 2, 3, 5]) for _ in range(T_)]
-        L_ = T_ - 1
-        c = ns[L_]
-        rl = domains.rule(ns)
-        Xc = [ns[0] + 1]
-        for t in range(1, L_):
-            Xc.append((ns[t] + 1) * Xc[-1] + (ns[t] if t % 2 else 0))
-        PiL = domains.pr(ns, 0, L_ - 1)
-        E0 = sum(ns[k] * domains.pr(ns, k + 1, L_ - 2) for k in range(0, L_ - 1) if k % 2 == 0)
-        bl = 2 * PiL + (c - 1) * Xc[L_ - 1] - 1 if (L_ - 1) % 2 else c * Xc[L_ - 1] + E0 + c
-        for j in range(1, L_ - 2):
-            h = max(range(j + 1), key=lambda i: (ns[i], -i))
-            for s in range(j + 1, L_):
-                Q3 = domains.pr(ns, s + 1, L_ - 1)
-                e3 = Xc[L_ - 1] - Q3 * Xc[s]
-                Zp = Xc[L_ - 1] - Q3 * (Xc[s - 1] - 1) - (0 if (L_ - 1) % 2 else 1)
-                Y = 2 * (ns[j] + 1) * Xc[j - 1]
-                R = (c + 1) * Zp + Y
-                Pj = domains.pr(ns, j + 1, L_ - 1)
-                K = 2 * (c + 1) * (Pj - 1) + c
-                for eps in ((0,) if (L_ - 1) % 2 and s % 2 == 0 and ns[s] == 1 else (1,)):   # eps = 0 only for n_s = 1
-                    Dl = (c + 1) * eps * Q3 if (L_ - 1) % 2 else 2 * (c + 1) * e3
-                    W1 = Fraction(max(rl[h][0], rl[s][0], bl))
-                    Gv = Y * Y + Y * (W1 - R) + W1 * (W1 - R + Dl) - K * Xc[j] * (1 + Y / W1)
-                    check(Gv >= 0 and 2 * W1 - R + Y + Dl >= 0, f'REGRESS: G >= 0 {ns} {j} {s}')
-                    rel = Gv / (W1 * W1)
-                    minrel = rel if minrel is None else min(minrel, rel)
-                    nreg += 1
-    led.append(dict(id='NX-REGRESS', status='REGRESSION', what=f'{nreg} explicit (path, j, s, eps) cases: G >= 0 at max(beta_h, beta_s, '
-                    f'beta_last) (smallest G / W1^2 = {float(minrel):.4f})'))
     json.dump(led, open(os.path.join(OUT, 'ledger_nonexit.json'), 'w'), indent=1)
-    print(f'REGRESS: {nreg} ({time.time() - t00:.0f}s)')
     print(f'VERIFIED ({time.time() - t00:.0f}s)')

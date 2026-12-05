@@ -119,17 +119,17 @@ P172_o3	proof	needed	Prop S150 (open T = 3) [draft 171]	B_tgens	RERUN_OUTPUT_ONL
 T173	proof	needed	Thm S151 [main text: Theorem 25] (3 -> 2 tier monotonicity; closed one-tier problems) [draft 172]	-	INDEPENDENT_VERIFIED
 T96	proof	needed	Thm S74(a) (steps of the every-odd-T proof, T = 5..13) [draft 89]	-	RERUN_OUTPUT_ONLY
 T98	proof	needed	Thm S76, tau = 1 (P_1 = Q_{L+1}, T = 4..12) [draft 91]	-	RERUN_OUTPUT_ONLY
-C157_b4	proof	needed	Cor S129, Prop S131: kind (b), j <= L-4 (four parities) [draft 144; 146]	-	RERUN_VERIFIED
-C157_btop	proof	needed	Prop S131: kind (b), j = L-3 (6 configurations) [draft 146]	-	RERUN_OUTPUT_ONLY
-C157_cb3	proof	needed	Prop S131: kind (c), largest suffix size >= 3 (18 configurations) [draft 146]	-	RERUN_OUTPUT_ONLY
-C157_cb12	proof	needed	Prop S131: kind (c), largest suffix size 1 or 2 (266 runs) [draft 146]	-	RERUN_OUTPUT_ONLY
-C157_cpre	proof	needed	Prop S131: kind (c), b = 1, j >= 2, the five configurations split by the largest prefix size (70 runs) [draft 146]	-	RERUN_VERIFIED
+C157_b4	proof	needed	Cor S129, Prop S131: kind (b), j <= L-4 (four parities) [draft 144; 146]	-	INDEPENDENT_VERIFIED
+C157_btop	proof	needed	Prop S131: kind (b), j = L-3 (6 configurations) [draft 146]	-	INDEPENDENT_VERIFIED
+C157_cb3	proof	needed	Prop S131: kind (c), largest suffix size >= 3 (18 configurations) [draft 146]	-	INDEPENDENT_VERIFIED
+C157_cb12	proof	needed	Prop S131: kind (c), largest suffix size 1 or 2 (266 runs) [draft 146]	-	INDEPENDENT_VERIFIED
+C157_cpre	proof	needed	Prop S131: kind (c), b = 1, j >= 2, the five configurations split by the largest prefix size (70 runs) [draft 146]	-	INDEPENDENT_VERIFIED
 C157_e	proof	needed	Prop S132: kind (e) (18 configurations) [draft 147]	-	INDEPENDENT_VERIFIED
 C157_d2	proof	needed	Prop S134: kind (d), exit letters (24 configurations) [draft 149]	-	INDEPENDENT_VERIFIED
 C157_d1	proof	needed	Prop S134: kind (d), non-exit letters (604 runs; the 85 that do not pass are base configurations covered by split lines, see the coverage row) [draft 149]	-	INDEPENDENT_VERIFIED
 C157_d1bnb	proof	needed	Prop S134: kind (d), branch-and-bound splits (bnb/psu_3, psu_4) [draft 149]	-	INDEPENDENT_VERIFIED
 C157_cover	proof	needed	Prop S134: coverage of the kind (d) splits (73 bases, 142,536 words) and base enumeration [draft 149]	C157_d1,C157_d1bnb	INDEPENDENT_VERIFIED
-C157_charts	proof	needed	Lemma S130, Prop S131: chart identities of ksp_transG.py [draft 145; 146]	-	RERUN_OUTPUT_ONLY
+C157_charts	proof	needed	Lemma S130, Prop S131: chart identities of ksp_transG.py [draft 145; 146]	-	INDEPENDENT_VERIFIED
 C157_audit	numerical	numerical	Cor S135: independent numerical audit with exact transport intervals (150 random sizes) [draft 150]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 L123	proof	needed	Lemma S101 (51 scalar conditions) [draft 115]	-	RERUN_OUTPUT_ONLY
 L125	proof	needed	Lemma S103 (closed-form boxes) [draft 117]	-	RERUN_OUTPUT_ONLY

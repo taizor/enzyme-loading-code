@@ -359,6 +359,36 @@
    "cost": "long"
   },
   {
+   "script": "verify_kindbc.py",
+   "kind": "proof",
+   "results": "kinds (b) and (c) of Proposition S131 for every length: 22 kind (b) parts and 6 kind (c) parts on rule-form domains in 20 configurations, the 4 tight kind (c) parts by the value lemma with Delta = 0 on 2,592 homogenized layouts, 31 shape classes",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/kindbc.py",
+    "lib/d1g.py",
+    "lib/wlemma.py",
+    "lib/exitd.py",
+    "lib/core_d.py",
+    "lib/domains.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "long",
+   "sha256": {
+    "verifiers/verify_kindbc.py": "d8669b5d336fd5cc09815b4bfc416ccb699913bfdf536a91966be39f16bdc754",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/kindbc.py": "8dba0016cc0bfd0b7e4aef2c02db8fc7f50a1638304122f284c5f04c1d8699b3",
+    "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+   }
+  },
+  {
    "script": "verify_letter_algebra.py",
    "kind": "proof",
    "results": "Lemma S55 (letters): C3A position hull lemma and block affinity, C3B sign gauge (ours = Lemma S52, Theorem S53 = D ours D), C3C the 79 + 728 + 271 vertex letters regenerated from the kernel templates = TIER_LETTER_DATABASE",
@@ -459,7 +489,7 @@
    "success": "VERIFIED",
    "cost": "long",
    "sha256": {
-    "verifiers/verify_nonexit.py": "dbfd0869bf7523303006180c6c4ff77a2433a65aed469312cca9ab248d9094a3",
+    "verifiers/verify_nonexit.py": "fbfd61848bde4aa836540e7ce06fb63493937b11e28c055bd34751fd6bd12805",
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",

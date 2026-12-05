@@ -81,3 +81,19 @@ the verifier (NX-REGRESS).
 Closed: C157_d1 for the non-exit letters in the 24 base configurations of the model (all 10 parts). Not closed by this
 note: the coverage of the archived kind (d) split runs by these configurations (C157_cover, 73 bases) and the
 branch-and-bound split rows (C157_d1bnb); kinds (b), (c); S134/S135 completion.
+
+## 8. Connection audit (v2.17)
+
+Per leaf the following is guaranteed by `verify_nonexit.py` (and by `verify_kindbc.py` for kind (c), with Delta = 0):
+
+| step | where it is checked |
+|---|---|
+| definitions of W1, M, R, Y, Delta, K, X_j, P_j, Q3, e3 | model identity per configuration (VALUE-MODEL); chart atoms of lib/wlemma.Path = definitions on explicit paths (REGRESS, 3,805 cases) |
+| M <= W* + 1 | forms of each layout = beta_h, beta_s and the last form written in the verifier (THRESHOLD: lower-bound forms); beta_i <= W* + 1 (S113-WSTAR), last form <= beta_last or beta_main (LASTEVEN; REGRESS); mixtures with la, lb >= 0, la + lb > 0 |
+| monotonicity from M to W* + 1 | MONO tau^2 (2 M - R + Y + Delta) >= 0 re-checked at every leaf; dG/dW1 >= 2 W1 - R + Y + Delta (VALUE identity) |
+| G2 / H | G2 only with M - Y >= 0 (re-checked); H only with M > 0 (nonnegative coefficients and positive constant term, v2.17) |
+| removed denominators | tau = prod (1 + u_k) > 0; la + lb > 0 (constants or positive constant term); W1 > 0; M > 0 for H |
+| integer splits | only B, C, SS, TS, SM, TM (STRUCTURE checked before any search; re-check rejects others); complete branch trees |
+
+Negative tests (tests/test_nonexit.py, 13 cases) include the branch on u_b (now rejected by STRUCTURE in seconds), a wrong
+normalization of Y, and a last form that is not a lower bound.

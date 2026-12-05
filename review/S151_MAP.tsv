@@ -18,14 +18,14 @@ H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S125	L147	INDEPENDENT_VERI
 H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S126	-	no computational obligation	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S127	L149	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S128	L150	INDEPENDENT_VERIFIED	analytic proof in the paper
-H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S130	C157_charts	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S130	C157_charts	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S130	L152	INDEPENDENT_VERIFIED	analytic proof in the paper
-H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_b4	RERUN_VERIFIED	analytic proof in the paper
-H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_btop	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cb3	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cb12	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cpre	RERUN_VERIFIED	analytic proof in the paper
-H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_charts	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_b4	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_btop	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cb3	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cb12	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_cpre	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S131	C157_charts	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S132	C157_e	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S133	-	no computational obligation	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S134	C157_d2	INDEPENDENT_VERIFIED	analytic proof in the paper
