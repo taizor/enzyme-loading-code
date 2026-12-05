@@ -34,3 +34,16 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   37/10/69/0 (the lemma is listed as an analytic entry, S134_threshold). Next: STRENGTHENED-BOUND, G(max form - R) >= 0
   on the same charts with homogenized parameters for the bounded regions (notes/WLEMMA.md section 4), then the d1 value of
   the four tight parts, then coverage (C157_cover, C157_d1bnb). Commit messages: /tmp/cmsg26.txt next.
+
+## v2.16 (2026-12-05): C157_d1 closed for every length (notes/D1_G.md)
+
+- VALUE: model value of the four tight parts = V; V W1 = G(W1 - R); MONO (2 M - R + Y + Delta >= 0) makes G increasing on
+  [M, W* + 1], so G(M - R) >= 0 at a rule-form lower bound M (or a mixture) suffices; G2 (M >= Y) or exact H = M G.
+- HOMOGENIZATION: bounded groups conv{V0, V1} + cone as (V0 + u V1)/(1 + u) + cone; atoms affine per group, tau factors;
+  equals the vertex charts of lib/wlemma.seg_regions; exact rational point checks.
+- REGIONS: 1,989 layouts (m1 172, m2 818, m3 999), branch-and-bound on integer parameters only, leaves re-checked.
+- SIX other parts on rule-form domains; COVER: 37 shape classes of (path, j, s) for every length in the 24 configurations.
+- Ledger: C157_d1, C157_d1bnb, C157_cover mapped to verify_nonexit.py (replacement of the archived runs, ledger.py comment).
+- Tools: lib/d1g.py, verifiers/verify_nonexit.py (--resume, checkpoints out/nonexit_ckpt_<mode>.jsonl), tests/test_nonexit.py.
+- Next: kinds (b), (c) (C157_b4, C157_btop, C157_cb3, C157_cb12, C157_cpre, C157_charts) with lib/transport.py; premises
+  S78-S109, S99-GENERATORS; S135. Commit messages: /tmp/cmsg28.txt next.

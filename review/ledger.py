@@ -101,6 +101,15 @@ COVER.update({   # v2.14: the unified transport lemma and the exit generators (n
     'C157_e': ['TR-S127', 'TR-BASE', 'TR-KAPPA', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-KINDE'],
     'C157_d2': ['TR-S127', 'TR-BASE', 'TR-KAPPA', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-KINDE', 'EXIT-D2'],
 })
+# v2.16 (notes/D1_G.md): the non-exit letters for every (path, j, s) of every length, by the generic configurations and the
+# homogenized threshold-lemma charts. This replaces the archived runs: C157_d1 (604 base runs), C157_d1bnb (their split
+# leaves: instances of the same configurations, now proved generically) and C157_cover (coverage of the splits and the base
+# enumeration: replaced by the shape classes of every (path, j, s), NX-COVER, and the chart coverage, NX-COVERAGE).
+_NX = ['TR-S127', 'TR-BASE', 'TR-KAPPA', 'TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-LASTEVEN', 'CH-SEG', 'CH-START',
+       'CH-REGION', 'CH-ONES', 'NX-VALUE', 'NX-SIX', 'NX-COVER', 'NX-COVERAGE', 'NX-CHARTS', 'NX-REGIONS']
+COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
+              'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
+                             'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
 # P146a: (C2)/(C3) are cases of P145_c2 (the two-tier similarity is a vertex of its family at M = 0, PREM-TOP2).
 # P145_c2: 3 x 387,072 (C2) cases on the K rows (theta_{L-1} exact) and, through the mirror of Lemma S72 (used once), the
 # same number of (C3) cases on the P rows. P145: 4 x 19,920 representative (C1) cases standing for 4 x 39,840 cases.
@@ -165,6 +174,9 @@ _EX = [('Lemma S99 item 1 (theta box; theta_s <= 1 checked on the domain)', 'PRO
        ('W* + 1 >= beta_i for the forms used (beta_s)', 'PROVED')]
 PREMISES.update({'L147': _TR, 'L149': _TR, 'L150': _TR, 'L152': _TR, 'P156x': _TR,
                  'C157_e': _TR + _EX, 'C157_d2': _TR + _EX})
+_EXD1 = [_EX[0], _EX[1], ('W* + 1 >= beta_i for the forms used (beta_s, beta_h, beta_j, beta_{j+1}, beta_0, beta_last, beta_main)',
+                          'PROVED (S134_domains, EXIT-LASTEVEN)')]
+PREMISES.update({'C157_d1': _TR + _EXD1, 'C157_d1bnb': _TR + _EXD1, 'C157_cover': _TR + _EXD1})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')

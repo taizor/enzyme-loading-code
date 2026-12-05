@@ -78,3 +78,18 @@ C157_d2	INDEPENDENT_VERIFIED	S78-S109	Lemma S78 and the box constants of Proposi
 C157_d2	INDEPENDENT_VERIFIED	S99-BOX	Lemma S99 item 1 (theta box; theta_s <= 1 checked on the domain)	PROVED (notes/S99_BOX.md, verify_premises.py S99)
 C157_d2	INDEPENDENT_VERIFIED	S99-GENERATORS	Lemma S99: the generator list (a)-(e)	HAND PROOF (paper): the list (a)-(d) of Lemma S99
 C157_d2	INDEPENDENT_VERIFIED	S113-WSTAR	W* + 1 >= beta_i for the forms used (beta_s)	PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)
+C157_d1	INDEPENDENT_VERIFIED	SIDED	sided bounds of h_{j-1} (the level-1 U ratios of Lemma S125)	PROVED for every t from Lemma S64 (notes/SIDED_BOUNDS.md, notes/S64_STEP.md, verify_premises.py SIDED)
+C157_d1	INDEPENDENT_VERIFIED	S78-S109	Lemma S78 and the box constants of Proposition S109 (Lemma S101: gamma, theta)	HAND PROOF (paper)
+C157_d1	INDEPENDENT_VERIFIED	S99-BOX	Lemma S99 item 1 (theta box; theta_s <= 1 checked on the domain)	PROVED (notes/S99_BOX.md, verify_premises.py S99)
+C157_d1	INDEPENDENT_VERIFIED	S99-GENERATORS	Lemma S99: the generator list (a)-(e)	HAND PROOF (paper): the list (a)-(d) of Lemma S99
+C157_d1	INDEPENDENT_VERIFIED	S113-WSTAR	W* + 1 >= beta_i for the forms used (beta_s, beta_h, beta_j, beta_{j+1}, beta_0, beta_last, beta_main)	PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)
+C157_d1bnb	INDEPENDENT_VERIFIED	SIDED	sided bounds of h_{j-1} (the level-1 U ratios of Lemma S125)	PROVED for every t from Lemma S64 (notes/SIDED_BOUNDS.md, notes/S64_STEP.md, verify_premises.py SIDED)
+C157_d1bnb	INDEPENDENT_VERIFIED	S78-S109	Lemma S78 and the box constants of Proposition S109 (Lemma S101: gamma, theta)	HAND PROOF (paper)
+C157_d1bnb	INDEPENDENT_VERIFIED	S99-BOX	Lemma S99 item 1 (theta box; theta_s <= 1 checked on the domain)	PROVED (notes/S99_BOX.md, verify_premises.py S99)
+C157_d1bnb	INDEPENDENT_VERIFIED	S99-GENERATORS	Lemma S99: the generator list (a)-(e)	HAND PROOF (paper): the list (a)-(d) of Lemma S99
+C157_d1bnb	INDEPENDENT_VERIFIED	S113-WSTAR	W* + 1 >= beta_i for the forms used (beta_s, beta_h, beta_j, beta_{j+1}, beta_0, beta_last, beta_main)	PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)
+C157_cover	INDEPENDENT_VERIFIED	SIDED	sided bounds of h_{j-1} (the level-1 U ratios of Lemma S125)	PROVED for every t from Lemma S64 (notes/SIDED_BOUNDS.md, notes/S64_STEP.md, verify_premises.py SIDED)
+C157_cover	INDEPENDENT_VERIFIED	S78-S109	Lemma S78 and the box constants of Proposition S109 (Lemma S101: gamma, theta)	HAND PROOF (paper)
+C157_cover	INDEPENDENT_VERIFIED	S99-BOX	Lemma S99 item 1 (theta box; theta_s <= 1 checked on the domain)	PROVED (notes/S99_BOX.md, verify_premises.py S99)
+C157_cover	INDEPENDENT_VERIFIED	S99-GENERATORS	Lemma S99: the generator list (a)-(e)	HAND PROOF (paper): the list (a)-(d) of Lemma S99
+C157_cover	INDEPENDENT_VERIFIED	S113-WSTAR	W* + 1 >= beta_i for the forms used (beta_s, beta_h, beta_j, beta_{j+1}, beta_0, beta_last, beta_main)	PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)
