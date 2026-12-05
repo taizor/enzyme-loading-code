@@ -35,6 +35,9 @@ import reproduce as RP
 
 # Rows that Section 8 calls an independent route or a direct scan for a statement proved by another row.
 CROSS_CHECKS = {'T18_cfg': 'T18_hull', 'T18_route': 'T18_hull', 'T18_scan': 'T18_hull'}
+# v2.20: rows that the paper itself marks as diagnostic (not used in the proof); listed, not counted as needed.
+DIAGNOSTIC = {'P113_vert': 'checks.tsv: "diagnostic, not used in the proof"; Proposition S91 uses the 44 vertices of P113_cert, '
+                            'and the four extra vertices come from the 48 coupled parts treated in P113_bad'}
 # Verifier obligations that together cover a row completely (all must be verified).
 COVER = {'T18_univ': ['T18-F1', 'T18-F3'], 'T18_tables': ['T18-F2', 'T18-H1'],
          'T18_hull': ['T18-HULL', 'T18-H1', 'T18-H2', 'T18-X'], 'T18_unsafe': ['T18-U1', 'T18-U2'],
@@ -118,6 +121,10 @@ _BCC = _BC + ['CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES', 'NX-VALUE', 'NX-CHAR
 COVER.update({'C157_b4': _BC + ['BC-KINDB'], 'C157_btop': _BC + ['BC-KINDB'], 'C157_cb3': _BCC, 'C157_cb12': _BCC,
               'C157_cpre': _BCC, 'C157_charts': ['EXIT-SETUP', 'EXIT-CHARTS', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                                                  'NX-COVERAGE', 'BC-CHARTS']})
+# v2.20 (notes/RISE2.md): words rising at L - 2. P112_sym: Proposition S90 for every even T (replaces T = 4, ..., 10);
+# P113_kp: (C2), (C3) for every K and P row of the class (a superset of the 24 rows of the row and of the 21,454 rows).
+COVER.update({'P112_sym': ['R2-S89', 'R2-SUPPORT', 'R2-S90', 'PREM-S64'],
+              'P113_kp': ['R2-S89', 'R2-KBOX6', 'R2-KP', 'BOX-STRUCT', 'BOX-UBOUND', 'BOX-K', 'BOX-GEN']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -189,6 +196,8 @@ _EXD1 = [_EX[0], _EX[1], ('W* + 1 >= beta_i for the forms used (beta_s, beta_h, 
                           'PROVED (S134_domains, EXIT-LASTEVEN)')]
 PREMISES.update({'C157_d1': _TR + _EXD1, 'C157_d1bnb': _TR + _EXD1, 'C157_cover': _TR + _EXD1})
 PREMISES.update({r: _TR + _EXD1 for r in ('C157_b4', 'C157_btop', 'C157_cb3', 'C157_cb12', 'C157_cpre', 'C157_charts')})
+_R2 = [('W* + 1 >= beta_i for the forms used (beta_{L-1}; Q_L(W) >= 0 for W >= W*)', 'PROVED (S113-WSTAR)')]
+PREMISES.update({'P112_sym': _R2, 'P113_kp': _R2 + [_TR[1], _EX[1]]})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')
@@ -404,8 +413,9 @@ def build(parts_file=os.path.join(R_, 'RUN_PARTS.tsv'), rdir=R_):
         if cover and all(o in indep and indep[o][0] in OK for o in cover):
             cands.append('INDEPENDENT_VERIFIED')
         best = max(cands, key=RANK.index) if cands else 'NO_ACCEPTED_LOG'
-        role = ('cross-check of ' + CROSS_CHECKS[i]) if i in CROSS_CHECKS else ('needed' if kind == 'proof' else kind)
-        obl.append([i, kind, role, r['results'], ','.join(r['needs']) or '-', best if kind == 'proof' else best + ' (not a proof obligation)'])
+        role = ('cross-check of ' + CROSS_CHECKS[i]) if i in CROSS_CHECKS else (
+            'diagnostic (not used in the proof)' if i in DIAGNOSTIC else ('needed' if kind == 'proof' else kind))
+        obl.append([i, kind, role, r['results'], ','.join(r['needs']) or '-', best if role == 'needed' else best + ' (not a proof obligation)'])
     for i, what, cover in ANALYTIC:
         for o in cover:
             st, w, src = indep.get(o, ('NOT_RUN', '', indep_note))
@@ -510,7 +520,7 @@ def main():
     for o in needed:
         cnt[o[5]] = cnt.get(o[5], 0) + 1
     print(f'OBLIGATIONS.tsv: {len(obl)} rows, {len(needed)} needed proof obligations '
-          f'({sum(o[2].startswith("cross") for o in obl)} cross-checks not counted); independent evidence: {note}')
+          f'({sum(o[2].startswith("cross") for o in obl)} cross-checks and {sum(o[2].startswith("diagnostic") for o in obl)} diagnostic row not counted); independent evidence: {note}')
     for k in reversed(RANK):
         print(f'  {k:22s} {cnt.get(k, 0)}')
     print(f'EVIDENCE.tsv: {len(ev)} lines, {sum(e[2] == "REJECTED" for e in ev)} rejected logs. '

@@ -97,3 +97,17 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   the bounds of Lemma S89 (z >= 2 kappa (a + 1), Pi' <= z/(kappa (a + 1)), kappa = b (c + 2)); Proposition S90 is the
   identity s_f - (a + 1) beta_{L-3}(z~, x~) = rho - alpha X' - gamma Z' = Q_L(W) (Lemma S89 closed forms); the boxes of
   verify_boxes.py apply at any cut. Commit messages: /tmp/cmsg31.txt next.
+
+## v2.20 (2026-12-05, partial): S90 identity, S91 (C2)/(C3), diagnostic row (notes/RISE2.md)
+
+- verify_rise2.py (new, 121 s; 30 verifiers): Lemma S89 bounds from the rule form beta_{L-1} (z >= kappa (a + 1) Pi' + b c);
+  the support-function claim of Lemma S68 by induction from Lemma S64 and the exchange symmetry; Proposition S90 for every
+  even T (tail V = mid-037 x C0:10/01 x last-254 from the database; closed forms of the main last form; Q_L = rho - alpha X'
+  - gamma Z'); Lemma S78 for W + 1 >= 6 Pi; (C2), (C3) for all 46,420 K/P rows of the class (no splits). test_rise2 8/8.
+- Ledger: P112_sym, P113_kp independent (48 of 115 needed); P113_vert classified as diagnostic (ledger.py DIAGNOSTIC,
+  reason kept; not counted); S151 open ids 19.
+- Open in S90-S92: (C1) for the U parts (P113_cert 44 vertices + 3,789 in cones, P113_open 125, P113_bad 48 coupled
+  tails), P114_cone, P114_sym. Plan: (C1) is concave in (s_f, s_U) (h convex, positively homogeneous), so it suffices to
+  prove it at generators of a cone containing all U parts: 35,506 distinct U parts of the class (verify_rise2 enumeration);
+  support function of H_{L-3} in a general direction from the two-ended recursion of Lemma S64 (p = h(u), q = h(-u)).
+  Commit messages: /tmp/cmsg32.txt next.

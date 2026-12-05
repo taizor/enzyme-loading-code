@@ -7,3 +7,6 @@ Proposition S131: kinds (b), (c) by the last non-carrier tier f in the exit conf
 Corollary S135: the linear chain of the proof	Online Resource 1, Corollary S135	notes/S135_CHAIN.md	to do
 H1 for every length, transport lemmas, kernel reduction, exterior transfer	Online Resource 1 and Methods	notes/H1_S59.md, notes/TRANSPORT.md, notes/GENERAL_KERNEL_LEMMA.md, notes/EXTERIOR_TRANSFER_THEOREM.md	partly done (v2.11-v2.14 one-line additions)
 Methods: working version, verifiers, times, reproduction	Main text, Methods and Section 8	review/CHECKPOINT.md, review/benchmarks	to do (at S151 completion)
+Lemma S89 bound from the rule form beta_{L-1} (z >= kappa (a + 1) Pi' + b c, both parities)	Online Resource 1, Lemma S89	notes/RISE2.md	to do
+Proposition S90: identity for every even T (closed forms of the main last form, support-function claim)	Online Resource 1, Proposition S90	notes/RISE2.md	to do
+Proposition S91 (C2)/(C3): all K/P rows with the rational box at Pi' <= (z - b c)/(kappa (a + 1))	Online Resource 1, Proposition S91	notes/RISE2.md	to do

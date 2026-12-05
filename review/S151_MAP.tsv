@@ -5,9 +5,8 @@ H1: sub-path monotonicity	Proposition S60	-	no computational obligation	analytic
 H1: sub-path monotonicity	Theorem S151	T173	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S88	Theorem S88	P103_verify	RERUN_OUTPUT_ONLY	analytic proof in the paper
 H2: S88	Theorem S88	P105	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S90-S92	Proposition S90	P112_sym	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S90-S92	Proposition S91	P113_kp	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S90-S92	Proposition S91	P113_vert	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S90	P112_sym	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S90-S92	Proposition S91	P113_kp	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S90-S92	Proposition S91	P113_cert	RERUN_OUTPUT_ONLY	analytic proof in the paper
 H2: S90-S92	Proposition S91	P113_open	RERUN_OUTPUT_ONLY	analytic proof in the paper
 H2: S90-S92	Proposition S91	P113_bad	RERUN_OUTPUT_ONLY	analytic proof in the paper
