@@ -67,3 +67,17 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
 - Next: premises S78-S109 (decoupled criteria), S99-GENERATORS (generator list (a)-(e)); H2 classes S88, S90-S92, S137/S139,
   S140, S149, S150 (S151_MAP.tsv); manuscript: Methods version, new lemmas (notes/GENERAL_LEMMAS.md). Commit messages:
   /tmp/cmsg29.txt next.
+
+## v2.18 (2026-12-05): premises S78-S109 and S99-GENERATORS closed (notes/S78_BOX.md)
+
+- verify_boxes.py (new, 29 verifiers, under 1 s): level-1 letter dynamics and the decoupled criterion (C1)-(C3); U ratio
+  bound |y| <= 2 Pi - 2; Lemma S78 with a rational theta = (1 + rho_0) W^2/(W^2 - 6 (Pi - 1)) - 1; gamma <= 2/W,
+  theta <= 3 Pi_j/W and the transport box for W + 1 >= 8 Pi_j; the regions of Proposition S109 from W* + 1 > beta_j;
+  the generator list (a)-(e) of Lemma S99 from the level-2 blocks of the 37 middle letters. test_boxes 9/9.
+- Ledger: premise ids still hand proofs: none (S78-S109, S99-GENERATORS, ROW-SPECIFIC of P145_c2 now proved); analytic entry
+  S78_S99_premises. Independent 46/116 (unchanged: premises are not rows). S151 open ids 22 (H2 classes S88, S90-S92,
+  S137/S139, S140, S150).
+- S134 and Corollary S135: every computational obligation and every premise independent; the combining steps (Lemma S126,
+  Lemma S133, Corollary S135) are proved in the text (S126 also in verify_premises.py, S133 in verify_transport.py).
+- Next: H2 classes in S151_MAP.tsv (S90-S92: P112_sym, P113_*, P114_*; S88: P103_verify, P105; S137/S139; S140; S150),
+  manuscript (Methods version, the new lemmas), full run before publication. Commit messages: /tmp/cmsg30.txt next.

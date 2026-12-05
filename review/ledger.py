@@ -146,7 +146,7 @@ PREMISES = {
                 ('Lemma S126 (similarity polytope)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)'),
                 ('theta_{L-1} = (n_L + 1)/(W - n_L + 1) exactly (Proposition S123)', 'HAND PROOF (paper)'),
                 ('Lemma S78 and the box constants of Proposition S109', 'HAND PROOF (paper)'),
-                ('Lemma S99 (d): the generator formula', 'HAND PROOF (paper); formula = letter blocks checked (P145c2-SETUP)')],
+                ('Lemma S99 (d): the generator formula', 'PROVED (verify_boxes.py GEN); formula = letter blocks checked (P145c2-SETUP)')],
     'P145': [('Lemma S108, every length; the S1 family; whole word (P, p)', 'PROVED (notes/TOP_PARAMETRIZATION.md)'),
              ('Bj = beta_j, BL1x = beta_{L-1}, W_i + 1 > beta_i', 'PROVED (notes/DOMAIN_LEMMA.md, notes/P145_CORE_T1.md)'),
              ('K3 = beta_L (odd T), K3 <= beta - 1 (even T)', 'PROVED from the last forms of Lemma S112 (notes/P145_CORE_T1.md)'),
@@ -209,7 +209,9 @@ ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the 
             ('S134_domains', 'Prop S134 text (v2.14): beta_s alone does not suffice for the non-exit test; the archived runs use every rule form',
              ['EXIT-DOMAIN']),
             ('S134_threshold', 'threshold lemma (v2.15): W* + 1 >= (n_L + 1) Z\' + 2 (n_j + 1) X_{j-1} for every length (notes/WLEMMA.md)',
-             ['CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES', 'CH-PREFIX', 'WL-AFFINE', 'WL-REGIONS', 'EXIT-LASTEVEN'])]
+             ['CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES', 'CH-PREFIX', 'WL-AFFINE', 'WL-REGIONS', 'EXIT-LASTEVEN']),
+            ('S78_S99_premises', 'premises S78-S109 and S99-GENERATORS (v2.18): Lemma S78, box constants, regions of Proposition S109, decoupled criterion, generator list of Lemma S99 (notes/S78_BOX.md)',
+             ['BOX-STRUCT', 'BOX-UBOUND', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'BOX-GEN'])]
 RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
 END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
 
@@ -217,14 +219,14 @@ END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$',
 
 # v2.13: premises normalized to proof obligations (premise_id), so that a premise proved once updates every row using it
 CANON = [   # (substring, id, status or None to keep the row's own status)
-    ('generator list', 'S99-GENERATORS', 'HAND PROOF (paper): the list (a)-(d) of Lemma S99'),
+    ('generator list', 'S99-GENERATORS', 'PROVED for every length: the list (a)-(e) of Lemma S99 from the level-2 letter blocks (notes/S78_BOX.md, verify_boxes.py GEN)'),
     ('Lemma S99 item 1', 'S99-BOX', 'PROVED (notes/S99_BOX.md, verify_premises.py S99)'),
     ('Lemma S99 items 1-3', 'S99-BOX', 'PROVED (notes/S99_BOX.md; items 2-3 = Lemma S62 blocks, checked)'),
     ('theta and rho bounds', 'S99-BOX', 'PROVED (notes/S99_BOX.md)'),
     ('theta_{L-1}', 'S99-BOX', 'PROVED (notes/S99_BOX.md: the box value at the cut L - 1)'),
     ('sided bounds of h_{j-1}', 'SIDED', 'PROVED for every t from Lemma S64 (notes/SIDED_BOUNDS.md, notes/S64_STEP.md, verify_premises.py SIDED)'),
-    ('Lemma S78 and the box constants', 'S78-S109', 'HAND PROOF (paper)'),
-    ('(C1) as the U-part condition', 'S78-S109', 'HAND PROOF (paper)'),
+    ('Lemma S78 and the box constants', 'S78-S109', 'PROVED for every length: Lemma S78 (rational theta), gamma <= 2/W, theta <= 3 Pi_j/W, the transport box, the regions of Proposition S109 (notes/S78_BOX.md, verify_boxes.py)'),
+    ('(C1) as the U-part condition', 'S78-S109', 'PROVED: the decoupled criterion from the level-1 letter blocks (verify_boxes.py STRUCT)'),
     ('W* + 1 >= beta_i', 'S113-WSTAR', 'PROVED for every length: internal forms W_i + 1 > beta_i (notes/DOMAIN_LEMMA.md), last forms (notes/H1_S59.md section 5, verify_h1.py S112W)'),
     ('last-form coefficients', 'S112-S113-LAST', 'W* + 1 >= beta_L (odd T), >= n_L X_{L-1} (even T) PROVED for every length (verify_h1.py S112W), and >= beta_main for even T since beta_main > delta_main (v2.14, verify_exit.py LASTEVEN); the forms are those of Theorem 25 (attainment: Theorem S53, paper)'),
     ('delta - beta', 'S112-INEQ', None),
