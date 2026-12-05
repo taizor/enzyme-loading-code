@@ -18,3 +18,13 @@ counts are exploration results and are not counted as certification.
 ## Comparison with the paper
 Paper: 28,860 + 44 + 3,789 + 125 + 48 = 32,866 U parts; here 35,506 (generators of the letter cones; the difference of 2,640
 is not yet classified).
+
+## v2.21 continued
+- Constant-coefficient cones over the passed parts do not reach the 424 (explore 6).
+- With the exact support function and W = W* on explicit even-T paths, 47 of the 424 have F < 0: (C1) is false for them,
+  so they need the coupled argument with their K/P parts (P113_bad, Theorem S85 at the cut L - 3), not a sharper bound.
+- S-procedure with Q_{L-1} and Q_L closes 10 more: 414 remain. The remaining non-coupled parts satisfy F >= 0 at W*
+  numerically; a certificate needs the quadratic threshold (W* is a root, not a linear bound) in a form the coefficient
+  test can use, e.g. z = beta + t with the root bound z (z - beta) >= beta - delta, or polynomial multipliers.
+- Odd-T last form in the region (for the S-procedure): beta_L = (c + 1)(b + 1)((a + 1) Z' + a) + c (2 e + 1),
+  e = (b + 1)(a + 1)(X' - Pi') + b, delta_L = (b + 1)((a + 1) Z' + a).

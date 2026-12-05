@@ -120,3 +120,5 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
 - Not started: U-COVERAGE comparison (2,640 difference), P113_bad (coupled), DEAD-BELLMAN, P114_sym, P114_cone.
 - Next: cone certificates for the 424 (constants or nonnegative polynomials, exact), or a sharper support-function bound from the
   two-ended recursion of Lemma S64; then a verifier for P113_cert/P113_open. Commit messages: /tmp/cmsg33.txt next.
+- v2.21 continued: constant-coefficient cones fail for the 424; 47 of them have F < 0 at W* on explicit even-T paths
+  (coupled, P113_bad); the S-procedure with Q_{L-1}, Q_L closes 10; 414 remain (notes/U_PARTS.md, explore 6-8).
