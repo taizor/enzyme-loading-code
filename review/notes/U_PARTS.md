@@ -28,3 +28,11 @@ is not yet classified).
   test can use, e.g. z = beta + t with the root bound z (z - beta) >= beta - delta, or polynomial multipliers.
 - Odd-T last form in the region (for the S-procedure): beta_L = (c + 1)(b + 1)((a + 1) Z' + a) + c (2 e + 1),
   e = (b + 1)(a + 1)(X' - Pi') + b, delta_L = (b + 1)((a + 1) Z' + a).
+
+## Diagnosis (v2.21, explore 9-11)
+The open non-coupled parts fail the coefficient test because the sided bounds of h are loose in same-sign directions (up to
+3.6 times the exact value), on axis directions (2 times) and on the smaller side (1.5 times). A sharper lemma is needed:
+sublinearity gives h(d) <= (M - m) h(+-e_big) + m h(+-(1, 1)) for same-sign d, and on samples h_t(e_i) = X, h_t(1, 1) = X - Z at
+even t (mirror at odd t); the other diagonal value h_t(-1, -1) (even t) follows the recursion
+q' = max(n q - n, (n + 1) p + n) and needs its own bound. With such a lemma 243 of the 369 parts would be candidates on the
+base domain; 65 need the last form and 58 an earlier tier form.

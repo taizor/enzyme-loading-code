@@ -122,3 +122,6 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   two-ended recursion of Lemma S64; then a verifier for P113_cert/P113_open. Commit messages: /tmp/cmsg33.txt next.
 - v2.21 continued: constant-coefficient cones fail for the 424; 47 of them have F < 0 at W* on explicit even-T paths
   (coupled, P113_bad); the S-procedure with Q_{L-1}, Q_L closes 10; 414 remain (notes/U_PARTS.md, explore 6-8).
+- v2.21 continued (2): diagnosis of the 369 non-coupled open parts (explore 9-11): the support-function bounds are loose in
+  same-sign and axis directions; next step is a diagonal support lemma (h_t(1, 1) = X - Z at even t on samples; a bound for
+  h_t(-1, -1)) and then the coefficient tests; 3 more parts fail (C1) on odd-T samples (coupled).

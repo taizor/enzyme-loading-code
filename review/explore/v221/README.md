@@ -20,3 +20,10 @@ v2.21 continued (2026-12-06):
    the coupled parts (the paper: 48 coupled tails, P113_bad), to be treated with their K/P parts.
 8. u_sproc2.py: S-procedure F - mu_1 Q_{L-1} - mu_2 Q_L >= 0 (Q >= 0 for W >= W*; last forms of both parities): 10 more;
    414 remain (about 47 coupled, the rest with F >= 0 at W* but not certified by the coefficient tests).
+9. u_diag.py: for the 369 non-coupled open parts, the exact F (support function by the recursion of Lemma S64) on explicit
+   paths is >= 0 already at W = beta_{L-1} - 1 for 243, needs W >= W_L for 65, needs W* (an earlier tier) for 58; 3 fail even
+   at W* on odd-T samples (more coupled parts).
+10. u_diag2.py: the sided bounds are exact for mixed directions on the larger side at even t, up to 1.5 times the exact value on
+   the smaller side or at odd t, up to 2 times on axis directions, and up to 3.6 times for same-sign directions.
+11. h_axis.py: on samples, h_t(e_i) = X at even t, h_t(-e_i) = X at odd t, and h_t(1, 1) = X - Z (even t), h_t(-1, -1) = X - Z
+   (odd t); the other diagonal value has no such form and grows with the next tier size.
