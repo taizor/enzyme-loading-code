@@ -31,7 +31,7 @@
    "success": "VERIFIED",
    "cost": "fast",
    "sha256": {
-    "verifiers/verify_boxes.py": "e05eb264cb803f0e7f343224ca2c8fa1254f4bf49abe4439932c2cb08c211bf2",
+    "verifiers/verify_boxes.py": "9e8982797e4be4c8f722e61b67ecf5846605103c6da144e9b4ec85cbbe9c5bb5",
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",

@@ -13,7 +13,8 @@ STRUCT  level-1 row (f, y | c, D | p, Q) of a single-variable prefix: every firs
 UBOUND  |y|_inf <= 2 Pi_{t+1} - 2 after tier t (Lemma S69 (i)): first letters and the step |g| B + |a_i| <= 2 (n + 1) Pi - 2.
 KBOX    Lemma S78 at a cut with Pi = Pi_j: K = 0, or (0, lambda, 0) with lambda > 0, or |c| = 1, D_1 >= W - 2 Pi + 2 and
         |D_2| <= theta D_1 with theta = (1 + rho_0) W^2/(W^2 - 6 (Pi - 1)) - 1, rho_0 = (2 Pi - 2)/(W - 2 Pi + 2), for
-        W + 1 >= 8 Pi (a rational form of the exponential of the paper); mirror for P.
+        W + 1 >= 8 Pi (derived directly: per carrier 1 + rho' <= (1 + rho)(1 + x_i), x_i = 6 n_i/W^2, sum n_i <= Pi - 1,
+        prod (1 + x_i) <= 1/(1 - sum x_i) for x_i >= 0, sum x_i < 1); mirror for P.
 CONST   for W + 1 >= 8 Pi: gamma = 1/(W - 2 Pi + 2) <= 2/W, theta <= 3 Pi/W (Proposition S109); with X >= Pi and
         W + 1 >= 2X + 1: gamma <= 1/(W + 1 - 2X), theta <= 2X/(W + 1 - 2X) (the box of verify_transport.py S125).
 REGIONS the three regions of Proposition S109 from W* + 1 > beta_j (S113-WSTAR) and Pi_j <= X_{j-1} <= 2 Pi_j - 1:
@@ -130,7 +131,10 @@ D1, D2, A_ = sp.symbols('D1 D2 A_', positive=True)
 check(sp.simplify((A_ + (D2 / D1) * A_) / (A_ - ncar) - (1 + D2 / D1) * A_ / (A_ - ncar)) == 0, 'KBOX: 1 + rho bound')
 check(nonneg((Wv - ncar) * (Wv - 2 * Pi + 2) - ncar, {}, V3), 'KBOX: (W - n) D_1 >= n (D_1 does not decrease)')
 # prod (1 + 6 n_i/W^2) <= 1/(1 - 6 sum n_i/W^2), sum n_i <= Pi - 1, and 6 (Pi - 1) < W^2
-check(nonneg(Wv ** 2 - 6 * (Pi - 1) - 1, {}, V3), 'KBOX: 6 (Pi - 1) < W^2')
+check(nonneg(Wv ** 2 - 6 * (Pi - 1) - 1, {}, V3), 'KBOX: 6 (Pi - 1) < W^2 (sum x_i < 1, each x_i < 1)')
+# prod (1 + x_i) <= 1/(1 - sum x_i): (1 + x) <= 1/(1 - x) and (1 - x)(1 - s) >= 1 - (x + s) for x, s >= 0 (induction step)
+x_, s_ = sp.symbols('x_ s_', nonnegative=True)
+check(sp.expand((1 - x_) * (1 + x_) - 1 + x_ ** 2) == 0 and sp.expand((1 - x_) * (1 - s_) - (1 - x_ - s_) - x_ * s_) == 0, 'KBOX: product inequality')
 rho0 = (2 * Pi - 2) / (Wv - 2 * Pi + 2)
 theta = (1 + rho0) * Wv ** 2 / (Wv ** 2 - 6 * (Pi - 1)) - 1
 gamma = 1 / (Wv - 2 * Pi + 2)

@@ -1,0 +1,9 @@
+item	where in the manuscript	source	state
+Lemma S78: rational theta with its direct derivation (product inequality, sum n_i <= Pi - 1); no comparison with the exponential form	Online Resource 1, Lemma S78 and Proposition S109 proof	notes/S78_BOX.md	to do
+Lemma S99: completeness of the generator list (a)-(e) from the letter blocks	Online Resource 1, Lemma S99	notes/S78_BOX.md section 4	to do
+Decoupled criterion: K and P never both nonzero, f kept (letter blocks)	Online Resource 1, before Proposition S77	notes/S78_BOX.md section 1	to do
+Proposition S134: beta_s alone does not suffice (done in v2.14); threshold lemma, value lemma (V W1 = G, MONO, G2/H), homogenized charts, coverage of every length	Online Resource 1, Proposition S134	notes/WLEMMA.md, notes/D1_G.md, notes/GENERAL_LEMMAS.md	to do
+Proposition S131: kinds (b), (c) by the last non-carrier tier f in the exit configurations; Lemma S130 essential for kind (c)	Online Resource 1, Proposition S131	notes/KIND_BC.md	to do
+Corollary S135: the linear chain of the proof	Online Resource 1, Corollary S135	notes/S135_CHAIN.md	to do
+H1 for every length, transport lemmas, kernel reduction, exterior transfer	Online Resource 1 and Methods	notes/H1_S59.md, notes/TRANSPORT.md, notes/GENERAL_KERNEL_LEMMA.md, notes/EXTERIOR_TRANSFER_THEOREM.md	partly done (v2.11-v2.14 one-line additions)
+Methods: working version, verifiers, times, reproduction	Main text, Methods and Section 8	review/CHECKPOINT.md, review/benchmarks	to do (at S151 completion)

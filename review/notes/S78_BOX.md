@@ -21,10 +21,15 @@ for every letter). At the cut j - 1 with Pi = Pi_j and W + 1 >= 8 Pi, the K part
 
     theta = (1 + rho_0) W^2/(W^2 - 6 (Pi - 1)) - 1,   rho_0 = (2 Pi - 2)/(W - 2 Pi + 2).
 
-Entry: D = (W, 0) + y with the U bound. Step (C0 letters: |a|, |b| <= n, g <= n - 1): D_1 does not decrease and
-1 + rho' <= (1 + rho) A/(A - n) <= (1 + rho)(1 + 6 n/W^2) with A = (W - g) D_1 (6 A >= W^2 + 6 n); the carrier tiers have
-sum n_i <= Pi - 1, and prod (1 + x_i) <= 1/(1 - sum x_i). This replaces the factor exp(6 Pi/W^2) of the paper by the larger
-W^2/(W^2 - 6 (Pi - 1)); the constants below hold with it. The P part is the mirror.
+Entry: D = (W, 0) + y with the U bound, so D_1 >= W - 2 Pi + 2 and rho = |D_2|/D_1 <= rho_0. Step (C0 letters:
+|a|, |b| <= n, g <= n - 1): D_1' >= (W - n + 1) D_1 - n >= D_1, and with A = (W - g) D_1 >= (W - n + 1) W/3,
+1 + rho' <= (1 + rho) A/(A - n) <= (1 + rho)(1 + x), x = 6 n/W^2 (because 6 A >= W^2 + 6 n). Over the carrier tiers
+i (tiers s + 1, ..., j - 1 after the entry tier s): x_i = 6 n_i/W^2 >= 0 and sum x_i <= 6 (Pi - 1)/W^2 < 1, since
+Pi = prod_{i < j}(n_i + 1) >= 1 + sum n_i and W^2 > 6 (Pi - 1) for W + 1 >= 8 Pi. For 0 <= x_i and sum x_i < 1,
+prod (1 + x_i) <= prod 1/(1 - x_i) <= 1/(1 - sum x_i) (the second by prod (1 - x_i) >= 1 - sum x_i, induction). Hence
+1 + theta <= (1 + rho_0) W^2/(W^2 - 6 (Pi - 1)), the rational theta above, derived directly. It is not compared with the
+exponential form exp(6 Pi/W^2) of the paper (it is not always larger: at Pi = 2, W = 15 it is smaller); the manuscript
+will state the rational bound with this derivation (REVISION_MAP.tsv). The P part is the mirror.
 
 ## 3. Box constants and regions (CONST, REGIONS)
 

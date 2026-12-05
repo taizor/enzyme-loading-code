@@ -211,7 +211,10 @@ ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the 
             ('S134_threshold', 'threshold lemma (v2.15): W* + 1 >= (n_L + 1) Z\' + 2 (n_j + 1) X_{j-1} for every length (notes/WLEMMA.md)',
              ['CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES', 'CH-PREFIX', 'WL-AFFINE', 'WL-REGIONS', 'EXIT-LASTEVEN']),
             ('S78_S99_premises', 'premises S78-S109 and S99-GENERATORS (v2.18): Lemma S78, box constants, regions of Proposition S109, decoupled criterion, generator list of Lemma S99 (notes/S78_BOX.md)',
-             ['BOX-STRUCT', 'BOX-UBOUND', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'BOX-GEN'])]
+             ['BOX-STRUCT', 'BOX-UBOUND', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'BOX-GEN']),
+            ('S135_chain', 'Corollary S135 and Proposition S134 (v2.19): the linear chain generators -> core + box slack -> decoupled criterion (notes/S135_CHAIN.md); rows C157_*, P143-P146, L147-L152, P156x',
+             ['BOX-GEN', 'PREM-S99', 'PREM-S126', 'TR-S127', 'TR-S128', 'TR-S130', 'TR-S133', 'TR-BASE', 'TR-KAPPA', 'TR-PROPAGATE', 'TR-S125',
+              'BOX-STRUCT', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'PREM-S64', 'PREM-SIDED', 'NX-REGIONS', 'BC-REGIONS', 'EXIT-D2', 'EXIT-KINDE'])]
 RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
 END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
 
