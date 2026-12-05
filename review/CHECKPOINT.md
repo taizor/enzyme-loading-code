@@ -111,3 +111,12 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   prove it at generators of a cone containing all U parts: 35,506 distinct U parts of the class (verify_rise2 enumeration);
   support function of H_{L-3} in a general direction from the two-ended recursion of Lemma S64 (p = h(u), q = h(-u)).
   Commit messages: /tmp/cmsg32.txt next.
+
+## v2.21 (2026-12-06, partial): U parts of the words rising at L - 2 (notes/U_PARTS.md, review/explore/v221)
+
+- U-CONE-LEMMA: F(v) = s_f - h(-s_U) positively homogeneous and superadditive (h sublinear); h_D <= h (written, notes).
+- Exploration (not certification): of 35,506 distinct U parts, 35,082 pass the sided bounds on the domains
+  lam beta_{L-1} + (1 - lam) beta_L (with splits of a, b, c); 424 remain; splits on n_0, S0, S1 do not help.
+- Not started: U-COVERAGE comparison (2,640 difference), P113_bad (coupled), DEAD-BELLMAN, P114_sym, P114_cone.
+- Next: cone certificates for the 424 (constants or nonnegative polynomials, exact), or a sharper support-function bound from the
+  two-ended recursion of Lemma S64; then a verifier for P113_cert/P113_open. Commit messages: /tmp/cmsg33.txt next.
