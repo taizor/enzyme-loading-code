@@ -81,3 +81,19 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   Lemma S133, Corollary S135) are proved in the text (S126 also in verify_premises.py, S133 in verify_transport.py).
 - Next: H2 classes in S151_MAP.tsv (S90-S92: P112_sym, P113_*, P114_*; S88: P103_verify, P105; S137/S139; S140; S150),
   manuscript (Methods version, the new lemmas), full run before publication. Commit messages: /tmp/cmsg30.txt next.
+
+## v2.19 (2026-12-05, partial): BOX-AUDIT, S134/S135 chain
+
+- BOX-AUDIT: the rational theta of Lemma S78 is derived directly (carrier factors 1 + 6 n_i/W^2, sum n_i <= Pi - 1,
+  prod (1 + x_i) <= 1/(1 - sum x_i) for x_i >= 0 and sum x_i < 1, checked in verify_boxes.py); the claim that it exceeds
+  the exponential form was wrong (Pi = 2, W = 15) and is removed. The paper's own Proposition S91 already uses
+  e^t <= 1/(1 - t). gamma, theta <= 3 Pi/W and the transport box follow from the rational form (CONST).
+- S134-COMPLETE, S135-COMPLETE: notes/S135_CHAIN.md (generators -> core + box slack -> decoupled criterion, each step
+  with its verified obligations); ledger analytic entry S135_chain (hypotheses and certificates verified independently).
+- REVISION_MAP.tsv: manuscript changes collected for the S151 completion.
+- Not started in v2.19: S90-S92 (P112_sym, P113_kp, P113_vert (diagnostic), P113_cert, P113_open, P113_bad, P114_cone,
+  P114_sym), S88 (P103_verify, P105), S137/S139 (P159, L160, P161, P161_13, P161_2, P161_2x), S140 (P162), S150 (P172_*).
+  Notes for S90-S92: rise at L - 2, cut L - 3; Proposition S91 tests 21,454 K/P rows with the box of Lemma S78 at Pi' and
+  the bounds of Lemma S89 (z >= 2 kappa (a + 1), Pi' <= z/(kappa (a + 1)), kappa = b (c + 2)); Proposition S90 is the
+  identity s_f - (a + 1) beta_{L-3}(z~, x~) = rho - alpha X' - gamma Z' = Q_L(W) (Lemma S89 closed forms); the boxes of
+  verify_boxes.py apply at any cut. Commit messages: /tmp/cmsg31.txt next.
