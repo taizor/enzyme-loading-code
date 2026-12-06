@@ -9,9 +9,9 @@ H2: S90-S92	Proposition S90	P112_sym	INDEPENDENT_VERIFIED	analytic proof in the 
 H2: S90-S92	Proposition S91	P113_kp	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S90-S92	Proposition S91	P113_cert	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S90-S92	Proposition S91	P113_open	INDEPENDENT_VERIFIED	analytic proof in the paper
-H2: S90-S92	Proposition S91	P113_bad	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S90-S92	Proposition S92	P114_cone	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S90-S92	Proposition S92	P114_sym	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S90-S92	Proposition S91	P113_bad	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S90-S92	Proposition S92	P114_cone	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S90-S92	Proposition S92	P114_sym	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S98	Theorem S98	-	no computational obligation	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S125	L147	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Lemma S126	-	no computational obligation	analytic proof in the paper

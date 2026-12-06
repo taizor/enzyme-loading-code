@@ -130,6 +130,12 @@ COVER.update({'P112_sym': ['R2-S89', 'R2-SUPPORT', 'R2-S90', 'PREM-S64'],
 # is replaced by a direct exact certificate for each of the 35,457 parts (a superset of the paper's 32,818; U-COVERAGE).
 _UP = ['U-DIAG', 'U-REGION', 'U-PIECES', 'U-CERT', 'U-COVERAGE', 'U-COUPLED', 'PREM-SIDED', 'PREM-S64']
 COVER.update({'P113_cert': _UP, 'P113_open': _UP})
+# v2.22 (notes/COUPLED.md): the 48 coupled tails. Alive words (P113_bad) by the K/P term bound and a direct certificate;
+# dead words (Proposition S92) by the chain bound DEAD-BELLMAN and direct certificates for the 48 U parts, which replace the
+# 6 symmetric identities (P114_sym) and the 42 cone certificates (P114_cone) of the paper.
+_CPL = ['CPL-CLASS', 'CPL-KTERM', 'CPL-REGION', 'CPL-ALIVE', 'CPL-DEAD', 'CPL-COVERAGE', 'DEAD-BELLMAN', 'U-DIAG', 'U-REGION', 'U-PIECES',
+        'U-COUPLED', 'BOX-STRUCT', 'BOX-UBOUND', 'PREM-SIDED', 'PREM-S64']
+COVER.update({'P113_bad': _CPL, 'P114_sym': _CPL, 'P114_cone': _CPL})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -207,6 +213,9 @@ _UPR = [('W* + 1 >= beta_i for beta_{L-1}, beta_{L-2}, beta_0 (rule forms) and t
         ('Q_k(W) >= 0 for W >= W* (W* the largest root of the Theorem 25 forms)', 'PROVED (definition of W*, Theorem 25 forms = lib/h1, domains.rule; U-REGION)'),
         ('sided bounds of h_{L-3} and h(+-(1, 1)) <= Pi - 1', 'PROVED (PREM-SIDED, U-DIAG)')]
 PREMISES.update({'P113_cert': _UPR, 'P113_open': _UPR})
+_CPR = _UPR + [('|y_t| <= 2 Pi_{t+1} - 2 for the U ratios (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
+               ('level-1 dynamics of the letters (K, P parts, carriers)', 'PROVED (BOX-STRUCT, CPL-CLASS)')]
+PREMISES.update({'P113_bad': _CPR, 'P114_sym': _CPR, 'P114_cone': _CPR})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')
@@ -232,7 +241,13 @@ ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the 
              ['BOX-STRUCT', 'BOX-UBOUND', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'BOX-GEN']),
             ('S135_chain', 'Corollary S135 and Proposition S134 (v2.19): the linear chain generators -> core + box slack -> decoupled criterion (notes/S135_CHAIN.md); rows C157_*, P143-P146, L147-L152, P156x',
              ['BOX-GEN', 'PREM-S99', 'PREM-S126', 'TR-S127', 'TR-S128', 'TR-S130', 'TR-S133', 'TR-BASE', 'TR-KAPPA', 'TR-PROPAGATE', 'TR-S125',
-              'BOX-STRUCT', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'PREM-S64', 'PREM-SIDED', 'NX-REGIONS', 'BC-REGIONS', 'EXIT-D2', 'EXIT-KINDE'])]
+              'BOX-STRUCT', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'PREM-S64', 'PREM-SIDED', 'NX-REGIONS', 'BC-REGIONS', 'EXIT-D2', 'EXIT-KINDE']),
+            ('S90_S92_chain', 'Propositions S89-S92 (v2.22): every tail of the class rising at L - 2 is nonnegative against every single-variable prefix; '
+             'non-coupled U parts by (C1) with the K/P rows by (C2)/(C3) (decoupled criterion), the 48 coupled tails by alive compensation and '
+             'the dead chain bound; prefixes classified by the top non-carrier letter (notes/COUPLED.md, notes/U_PARTS.md, notes/RISE2.md)',
+             ['R2-S89', 'R2-SUPPORT', 'R2-S90', 'R2-KBOX6', 'R2-KP', 'U-DIAG', 'U-REGION', 'U-PIECES', 'U-CERT', 'U-COVERAGE', 'U-COUPLED',
+              'CPL-CLASS', 'CPL-KTERM', 'CPL-REGION', 'CPL-ALIVE', 'CPL-DEAD', 'CPL-COVERAGE', 'DEAD-BELLMAN', 'BOX-STRUCT', 'BOX-UBOUND',
+              'PREM-SIDED', 'PREM-S64'])]
 RANK = ['NO_ACCEPTED_LOG', 'ORIGINAL_LOG_ONLY', 'RERUN_OUTPUT_ONLY', 'RERUN_VERIFIED', 'INDEPENDENT_VERIFIED']
 END = re.compile(r'^#@ end exit=(\S+) verdict=(\S+) seconds=(\S+) stamp=(\S+)$', re.M)
 

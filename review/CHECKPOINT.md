@@ -140,3 +140,25 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   definition of W*); S151 open ids 17; 31 of 31 verifiers (incremental 2026-12-06T10:26:32); test_uparts 16/16, test_ledger 21/21, test_runner 0 failures.
 - Open in S90-S92: P113_bad (48 coupled parts with their K/P rows, Theorem S85 at the cut L - 3), DEAD-BELLMAN,
   P114_sym (6), P114_cone (42). Commit messages: /tmp/cmsg35.txt next.
+
+## v2.22 (2026-12-06): S90-S92 closed (notes/COUPLED.md, verifiers/verify_coupled.py)
+
+- COUPLED-COVERAGE: all 85,440 products enumerated without deduplication; the 48 coupled U parts come from exactly 48 tails, one
+  generation path each (the deduplication of verify_uparts.py loses nothing), mirror closed (24 pairs), single letter C0:10/00 or
+  C0:10/01, K and P rows both nonzero, u_1, u_2 >= 0.
+- P113_bad (alive words): value >= s_f - h_T(-s_U) + E - |s_c|, E = k_1 (W - m - 1) - |k_2| (m + 1), m = 2 Pi' - 2 (carrier action
+  on the tail from the C0 block, g <= n - 1, |v| <= n, W >= 2 Pi' - 3, BOX-UBOUND); P rows mirrored; all 48 tails, both parities,
+  plain coefficient tests (E dominates).
+- DEAD-BELLMAN (upper bound): G_T(-w) <= max_tau C_tau, C_tau = Lambda S_tau + E_same M - E_other m, S_0 = n_0 (M - m), X stops,
+  chain of ratio -(n + 1), carriers of ratio n - 1 and -1 dominated (t = 1 by the stop); checked symbolically on the database
+  tables, cross-checked against the exact recursion. The simpler bound (X' - 1 - [T odd]) M is too weak (fails by up to 24 % of s_f).
+- P114_sym, P114_cone (dead words, Proposition S92): certificates for every stop tier (tau = 0 and tau >= 1 with Q_tau and
+  z >= beta_tau in the tau variables), both parities of T and tau, both stop branches, both orders, all 48 U parts on the base
+  domain. This replaces the paper's 6 identities and 42 cone certificates; the cone lemma is not needed.
+- S90-S92-COMPLETE: ledger analytic entry S90_S92_chain (notes/COUPLED.md section 5). Ledger: 53 of 115 needed obligations
+  independent (P113_bad, P114_sym, P114_cone added); S151 open ids 14; 32 of 32 verifiers (incremental 2026-12-06T16:39:12);
+  test_ledger 21/21, test_runner 0 failures.
+- verify_coupled.py (189 s, 32 verifiers), test_coupled.py 17/17. verify_uparts.py reordered (certificates before the product
+  enumeration, 360 s), test_uparts.py 17/17 (new: witness with W rounded below W*).
+- Next: S88 (P103_verify, P105), S137/S139, S140/S149, S150, S151 integration (REVISION_MAP.tsv), then the manuscript revision
+  and the no-cache full verification. Commit messages: /tmp/cmsg37.txt next.

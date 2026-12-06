@@ -229,37 +229,10 @@ led.append(dict(id='U-PIECES', status='ANALYTIC_PROOF', what=f'the 8 piece bound
 print(f'PIECES ({time.time() - t00:.0f}s)', flush=True)
 
 # ---------------------------------------------------------------- CERT
-SL = K.singles(db)
-Rs = dict(K.rises(db, set(gc['types']['mid']['generators'])))
-Cl = dict(K.last_cols(db, set(gc['types']['last']['generators'])))
-MG = set(gc['types']['mid']['generators'])
-GEN1 = {nm for nm, v in SL.items() if v[5] in MG}                   # single letters that are generators of the letter cone
-check(len(Rs) == 144 and len(Cl) == 33 and len(SL) == 37 and len(GEN1) == 24, 'letter sets: 144 rises, 33 last, 37 single (24 generators)')
-V2 = {}
-for ci, cvv in Cl.items():
-    colv = sp.Matrix([sp.expand(e.subs(n, c)) for e in cvv])
-    for nm, (g, a_, b_, M1, M2, rid) in SL.items():
-        v2 = tuple((M2.subs(n, b) * colv).applyfunc(sp.expand))
-        if any(e != 0 for e in v2):
-            V2.setdefault(v2, []).append((ci, nm))
-Up = {}
-Ugen = set()
-for v2, srcs in V2.items():
-    vv = sp.Matrix(v2)
-    fromgen = any(nm in GEN1 for ci, nm in srcs)
-    for rid, M in Rs.items():
-        t = (M.subs(n, a) * vv).applyfunc(sp.expand)
-        if any(e != 0 for e in t[0:3]):
-            k_ = tuple(str(e) for e in t[0:3])
-            Up.setdefault(k_, (tuple(t[0:3]), (rid,) + srcs[0]))
-            if fromgen:
-                Ugen.add(k_)
-print(f'CERT: {len(Up)} distinct U parts, {len(Ugen)} from the 24 generator single letters ({time.time() - t00:.0f}s)', flush=True)
-check(len(Ugen) == 32866 and len(Up) - len(Ugen) == 2639, 'COVERAGE: 32,866 U parts from generator letters (the paper count), 2,639 only from the 13 other single letters')
-led.append(dict(id='U-COVERAGE', status='ANALYTIC_PROOF', what=f'the {len(Up)} distinct U parts = {len(Ugen)} from rise generators x the 24 single generator letters x last '
-                'generators (the construction and count of the paper, 32,866) + 2,639 that arise only from the 13 non-generator single letters; all are treated here'))
+# the certificates are checked first (structure before the enumeration of the products, which comes last, COVERAGE)
 cert = json.load(gzip.open(CERT, 'rt'))
-check(set(cert) == {'|'.join(k) for k in Up}, 'CERT: the certificate file covers exactly the U parts of the class')
+syms_ = {'a': a, 'b': b, 'c': c, 'W': W}
+Uc = {tuple(k.split('|')): (tuple(sp.sympify(x, locals=syms_) for x in k.split('|')), k[:50]) for k in cert}
 
 
 def check_part(u, cv_):
@@ -300,7 +273,7 @@ def check_part(u, cv_):
 
 stat = {}
 openl = []
-for i, (k, (u, src)) in enumerate(sorted(Up.items())):
+for i, (k, (u, src)) in enumerate(sorted(Uc.items())):
     cv_ = cert['|'.join(k)]
     if cv_ == 'open':
         openl.append((u, src))
@@ -311,8 +284,8 @@ for i, (k, (u, src)) in enumerate(sorted(Up.items())):
     stat[kind] = stat.get(kind, 0) + 1
     if i % 5000 == 0:
         print(f'  {i} {stat} ({time.time() - t00:.0f}s)', flush=True)
-ncert = len(Up) - len(openl)
-led.append(dict(id='U-CERT', status='ANALYTIC_PROOF', what=f'(C1) for {ncert} of the {len(Up)} distinct U parts ({stat}); premises SIDED, U-DIAG, '
+ncert = len(Uc) - len(openl)
+led.append(dict(id='U-CERT', status='ANALYTIC_PROOF', what=f'(C1) for {ncert} of the {len(Uc)} distinct U parts ({stat}); premises SIDED, U-DIAG, '
                 'U-REGION, S113-WSTAR and the definition of W* (Q_k >= 0 above the largest root of each Theorem 25 form)'))
 print(f'CERT {stat} ({time.time() - t00:.0f}s)', flush=True)
 
@@ -362,6 +335,37 @@ for u, src in openl:
 led.append(dict(id='U-COUPLED', status='ANALYTIC_PROOF', what=f'{wit} U parts have exact F < 0 at a W above every Theorem 25 root (explicit '
                 'paths, Lemma S64 recursion): (C1) is false for them; they are the coupled parts of P113_bad and are not certified here'))
 print(f'COUPLED {wit} witnesses ({time.time() - t00:.0f}s)', flush=True)
+# ---------------------------------------------------------------- COVERAGE (enumeration of all products)
+SL = K.singles(db)
+Rs = dict(K.rises(db, set(gc['types']['mid']['generators'])))
+Cl = dict(K.last_cols(db, set(gc['types']['last']['generators'])))
+MG = set(gc['types']['mid']['generators'])
+GEN1 = {nm for nm, v in SL.items() if v[5] in MG}                   # single letters that are generators of the letter cone
+check(len(Rs) == 144 and len(Cl) == 33 and len(SL) == 37 and len(GEN1) == 24, 'letter sets: 144 rises, 33 last, 37 single (24 generators)')
+V2 = {}
+for ci, cvv in Cl.items():
+    colv = sp.Matrix([sp.expand(e.subs(n, c)) for e in cvv])
+    for nm, (g, a_, b_, M1, M2, rid) in SL.items():
+        v2 = tuple((M2.subs(n, b) * colv).applyfunc(sp.expand))
+        if any(e != 0 for e in v2):
+            V2.setdefault(v2, []).append((ci, nm))
+Up = {}
+Ugen = set()
+for v2, srcs in V2.items():
+    vv = sp.Matrix(v2)
+    fromgen = any(nm in GEN1 for ci, nm in srcs)
+    for rid, M in Rs.items():
+        t = (M.subs(n, a) * vv).applyfunc(sp.expand)
+        if any(e != 0 for e in t[0:3]):
+            k_ = tuple(str(e) for e in t[0:3])
+            Up.setdefault(k_, (tuple(t[0:3]), (rid,) + srcs[0]))
+            if fromgen:
+                Ugen.add(k_)
+print(f'CERT: {len(Up)} distinct U parts, {len(Ugen)} from the 24 generator single letters ({time.time() - t00:.0f}s)', flush=True)
+check(len(Ugen) == 32866 and len(Up) - len(Ugen) == 2639, 'COVERAGE: 32,866 U parts from generator letters (the paper count), 2,639 only from the 13 other single letters')
+led.append(dict(id='U-COVERAGE', status='ANALYTIC_PROOF', what=f'the {len(Up)} distinct U parts = {len(Ugen)} from rise generators x the 24 single generator letters x last '
+                'generators (the construction and count of the paper, 32,866) + 2,639 that arise only from the 13 non-generator single letters; all are treated here'))
+check(set(cert) == {'|'.join(k) for k in Up}, 'CERT: the certificate file covers exactly the U parts of the class')
 check(len(Up) == 35505 and ncert == 35457 and wit == 48, f'counts {len(Up)} {ncert} {wit}')
 os.makedirs(os.path.join(R_, 'out'), exist_ok=True)
 json.dump(led, open(os.path.join(R_, 'out', 'ledger_uparts.json'), 'w'), indent=1)

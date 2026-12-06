@@ -55,6 +55,7 @@ CASES = [
     ('d_(L-2) without the parity term', [], lib('uparts.py', "d2 = S0 + (0 if todd else 1)", "d2 = S0"), 'REGION: beta_(L-2)'),
     ('odd last form with 2 e in place of 2 e + 1', [], lib('uparts.py', "bL = (fc + 1) * (fb + 1) * ((fa + 1) * Zp + fa) + fc * (2 * e + 1)", "bL = (fc + 1) * (fb + 1) * ((fa + 1) * Zp + fa) + fc * (2 * e)"), 'REGION: last form'),
     ('a single generator letter dropped', [], ver('verify_uparts.py', "GEN1 = {nm for nm, v in SL.items() if v[5] in MG}", "GEN1 = set(sorted(nm for nm, v in SL.items() if v[5] in MG)[1:])"), 'letter sets'),
+    ('coupled witness with W rounded below W*', [], ver('verify_uparts.py', "z = Fr(math.ceil(r * 10 ** 6), 10 ** 6)", "z = Fr(math.floor(r * 10 ** 6), 10 ** 6)"), 'COUPLED: z above the largest roots'),
     ('Q_(L-1) without delta', [], lib('uparts.py', "G = [z * z - bL1 * (z + 1) + dL1,", "G = [z * z - bL1 * z + dL1,"), 'REGION: constraints'),
 ]
 

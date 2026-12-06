@@ -91,9 +91,9 @@ P113_kp	proof	needed	Prop S91 (24 K/P rows) [draft 106]	B_rise2sym	INDEPENDENT_V
 P113_vert	proof	diagnostic (not used in the proof)	Prop S91 (diagnostic, not used in the proof: the vertex test applied to the hull taken with the 48 coupled parts included; its four vertices 13284, 14163, 19098 and 19944 come from coupled parts and are left open here, as expected; the 44 vertices of the proof are row P113_cert) [draft 106]	B_rise2sym	RERUN_OUTPUT_ONLY (not a proof obligation)
 P113_cert	proof	needed	Prop S91 (the 44 hull vertices without the coupled parts, each proved for both parities; 3,789 U parts in cones of proved ones) [draft 106]	B_rise2num	INDEPENDENT_VERIFIED
 P113_open	proof	needed	Prop S91 (the last 125 U parts) [draft 106]	P113_cert	INDEPENDENT_VERIFIED
-P113_bad	proof	needed	Prop S91 (48 coupled tails, entering words) [draft 106]	B_rise2num	RERUN_OUTPUT_ONLY
-P114_cone	proof	needed	Prop S92 (42 cone certificates) [draft 109]	P113_cert	RERUN_OUTPUT_ONLY
-P114_sym	proof	needed	Prop S92 Step 3 (identities and signs) [draft 109]	B_uhull2	RERUN_OUTPUT_ONLY
+P113_bad	proof	needed	Prop S91 (48 coupled tails, entering words) [draft 106]	B_rise2num	INDEPENDENT_VERIFIED
+P114_cone	proof	needed	Prop S92 (42 cone certificates) [draft 109]	P113_cert	INDEPENDENT_VERIFIED
+P114_sym	proof	needed	Prop S92 Step 3 (identities and signs) [draft 109]	B_uhull2	INDEPENDENT_VERIFIED
 P159	proof	needed	Prop S137 (closed words that do not rise) [draft 159]	B_tgens	RERUN_OUTPUT_ONLY
 P161_13	proof	needed	Prop S139 Steps 1 and 3 (rise at tier 0) [draft 161]	B_tgens	RERUN_VERIFIED
 P161_2	proof	needed	Prop S139 Step 2 (dead words, X stops) [draft 161]	B_tgens	RERUN_VERIFIED
@@ -166,3 +166,4 @@ S134_domains	analytic	proved in the paper (not counted)	Prop S134 text (v2.14): 
 S134_threshold	analytic	proved in the paper (not counted)	threshold lemma (v2.15): W* + 1 >= (n_L + 1) Z' + 2 (n_j + 1) X_{j-1} for every length (notes/WLEMMA.md)	-	ANALYTIC_PROOF (paper) + HYPOTHESES AND CERTIFICATES VERIFIED INDEPENDENTLY
 S78_S99_premises	analytic	proved in the paper (not counted)	premises S78-S109 and S99-GENERATORS (v2.18): Lemma S78, box constants, regions of Proposition S109, decoupled criterion, generator list of Lemma S99 (notes/S78_BOX.md)	-	ANALYTIC_PROOF (paper) + HYPOTHESES AND CERTIFICATES VERIFIED INDEPENDENTLY
 S135_chain	analytic	proved in the paper (not counted)	Corollary S135 and Proposition S134 (v2.19): the linear chain generators -> core + box slack -> decoupled criterion (notes/S135_CHAIN.md); rows C157_*, P143-P146, L147-L152, P156x	-	ANALYTIC_PROOF (paper) + HYPOTHESES AND CERTIFICATES VERIFIED INDEPENDENTLY
+S90_S92_chain	analytic	proved in the paper (not counted)	Propositions S89-S92 (v2.22): every tail of the class rising at L - 2 is nonnegative against every single-variable prefix; non-coupled U parts by (C1) with the K/P rows by (C2)/(C3) (decoupled criterion), the 48 coupled tails by alive compensation and the dead chain bound; prefixes classified by the top non-carrier letter (notes/COUPLED.md, notes/U_PARTS.md, notes/RISE2.md)	-	ANALYTIC_PROOF (paper) + HYPOTHESES AND CERTIFICATES VERIFIED INDEPENDENTLY
