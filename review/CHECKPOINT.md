@@ -125,3 +125,18 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
 - v2.21 continued (2): diagnosis of the 369 non-coupled open parts (explore 9-11): the support-function bounds are loose in
   same-sign and axis directions; next step is a diagonal support lemma (h_t(1, 1) = X - Z at even t on samples; a bound for
   h_t(-1, -1)) and then the coefficient tests; 3 more parts fail (C1) on odd-T samples (coupled).
+
+## v2.21.3 (2026-12-06): P113_cert and P113_open closed (notes/U_PARTS.md, verifiers/verify_uparts.py)
+
+- verify_uparts.py (new, 210 s; 31 verifiers): U-DIAG (h_t(+-(1, 1)) <= Pi_t - 1, base H_0, step Lemma S64), U-REGION (region
+  variables and the forms beta_{L-1}, delta_{L-1}, beta_{L-2}, beta_0, last forms of both parities for every length; the
+  constraints G are the Theorem 25 forms), U-CERT (35,457 of 35,505 U parts: 31,163 crude, 4,294 by the 8 sided pieces with
+  LP-found rational multipliers checked exactly, base domain, no splits), U-COVERAGE (35,505 = 32,866 from the 24 generator
+  single letters, the paper's count, + 2,639 only from the 13 others), U-COUPLED (48 parts with exact F < 0 at a W above
+  every Theorem 25 root on explicit paths: (C1) false, P113_bad), U-PIECES (the piece bounds = the premise statements). test_uparts: 16 damages.
+- Corrections: the U part count is 35,505 (35,506 was an off-by-one), the difference to the paper is 2,639; the coupled
+  set has 48 U parts (47 + 3 before, two were rounding artifacts).
+- Ledger: 50 of 115 needed obligations independent (P113_cert, P113_open by U-* entries + PREM-SIDED, PREM-S64; premises S113-WSTAR, S112-S113-LAST,
+  definition of W*); S151 open ids 17; 31 of 31 verifiers (incremental 2026-12-06T10:26:32); test_uparts 16/16, test_ledger 21/21, test_runner 0 failures.
+- Open in S90-S92: P113_bad (48 coupled parts with their K/P rows, Theorem S85 at the cut L - 3), DEAD-BELLMAN,
+  P114_sym (6), P114_cone (42). Commit messages: /tmp/cmsg35.txt next.

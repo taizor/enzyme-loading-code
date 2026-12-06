@@ -10,3 +10,4 @@ Methods: working version, verifiers, times, reproduction	Main text, Methods and 
 Lemma S89 bound from the rule form beta_{L-1} (z >= kappa (a + 1) Pi' + b c, both parities)	Online Resource 1, Lemma S89	notes/RISE2.md	to do
 Proposition S90: identity for every even T (closed forms of the main last form, support-function claim)	Online Resource 1, Proposition S90	notes/RISE2.md	to do
 Proposition S91 (C2)/(C3): all K/P rows with the rational box at Pi' <= (z - b c)/(kappa (a + 1))	Online Resource 1, Proposition S91	notes/RISE2.md	to do
+Proposition S91 (C1): direct certificate for every non-coupled U part (crude test or 8 sided pieces with Theorem 25 constraints; diagonal lemma h_t(+-(1, 1)) <= Pi_t - 1); 35,505 U parts (32,866 from generator letters + 2,639), 48 coupled with explicit witnesses; replaces the hull-vertex and cone-placement route	Online Resource 1, Proposition S91 and its (C1) part	notes/U_PARTS.md	to do

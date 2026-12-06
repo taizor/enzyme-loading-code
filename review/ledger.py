@@ -125,6 +125,11 @@ COVER.update({'C157_b4': _BC + ['BC-KINDB'], 'C157_btop': _BC + ['BC-KINDB'], 'C
 # P113_kp: (C2), (C3) for every K and P row of the class (a superset of the 24 rows of the row and of the 21,454 rows).
 COVER.update({'P112_sym': ['R2-S89', 'R2-SUPPORT', 'R2-S90', 'PREM-S64'],
               'P113_kp': ['R2-S89', 'R2-KBOX6', 'R2-KP', 'BOX-STRUCT', 'BOX-UBOUND', 'BOX-K', 'BOX-GEN']})
+# v2.21 (notes/U_PARTS.md): (C1) for every U part of the class except the 48 coupled ones, which have explicit witnesses
+# of F < 0 (U-COUPLED) and stay with P113_bad. The paper's route (44 hull vertices, 3,789 cone placements, the last 125 parts)
+# is replaced by a direct exact certificate for each of the 35,457 parts (a superset of the paper's 32,818; U-COVERAGE).
+_UP = ['U-DIAG', 'U-REGION', 'U-PIECES', 'U-CERT', 'U-COVERAGE', 'U-COUPLED', 'PREM-SIDED', 'PREM-S64']
+COVER.update({'P113_cert': _UP, 'P113_open': _UP})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -198,6 +203,10 @@ PREMISES.update({'C157_d1': _TR + _EXD1, 'C157_d1bnb': _TR + _EXD1, 'C157_cover'
 PREMISES.update({r: _TR + _EXD1 for r in ('C157_b4', 'C157_btop', 'C157_cb3', 'C157_cb12', 'C157_cpre', 'C157_charts')})
 _R2 = [('W* + 1 >= beta_i for the forms used (beta_{L-1}; Q_L(W) >= 0 for W >= W*)', 'PROVED (S113-WSTAR)')]
 PREMISES.update({'P112_sym': _R2, 'P113_kp': _R2 + [_TR[1], _EX[1]]})
+_UPR = [('W* + 1 >= beta_i for beta_{L-1}, beta_{L-2}, beta_0 (rule forms) and the last form of each parity', 'PROVED (S113-WSTAR, S112-S113-LAST)'),
+        ('Q_k(W) >= 0 for W >= W* (W* the largest root of the Theorem 25 forms)', 'PROVED (definition of W*, Theorem 25 forms = lib/h1, domains.rule; U-REGION)'),
+        ('sided bounds of h_{L-3} and h(+-(1, 1)) <= Pi - 1', 'PROVED (PREM-SIDED, U-DIAG)')]
+PREMISES.update({'P113_cert': _UPR, 'P113_open': _UPR})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')

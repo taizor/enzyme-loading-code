@@ -27,3 +27,11 @@ v2.21 continued (2026-12-06):
    the smaller side or at odd t, up to 2 times on axis directions, and up to 3.6 times for same-sign directions.
 11. h_axis.py: on samples, h_t(e_i) = X at even t, h_t(-e_i) = X at odd t, and h_t(1, 1) = X - Z (even t), h_t(-1, -1) = X - Z
    (odd t); the other diagonal value has no such form and grows with the next tier size.
+12. u_sproc3/4/5.py: the same-sign bound with Pi - 1 and mixture domains of beta_{L-1}, beta_{L-2}, beta_0, beta_L: 414 -> 274.
+13. u_psatz.py (pieces with undetermined signs fail), u_psatz2.py (8 sign/order pieces with piece constraints as multipliers,
+    LP over constraint x monomial): 274 -> 48; u_psatz3.py (without beta_{L-2}, beta_0): 148 left, so those forms are needed.
+14. u_exact4/5.py: W rounded up (not down) and odd-T paths: exactly 48 coupled parts (45 even-T, all 48 odd-T); parts 30 and 354
+    of step 7 were rounding artifacts. chk_forms.py: region forms = domains.rule and h1.Path.forms on 300 paths.
+15. u_cert.py: certificates for all 35,505 parts (31,163 crude, 4,294 pieces on the base domain, 48 open = coupled), 225 s;
+    checked by verifiers/verify_uparts.py. cov.py, cov2.py: no part is a positive integer multiple of another; 32,866 come from
+    the 24 generator single letters, 2,639 only from the 13 others.
