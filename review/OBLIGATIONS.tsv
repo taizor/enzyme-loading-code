@@ -79,7 +79,7 @@ P103_sym	proof	needed	Prop S81 (U hull certificates, pass 1) [draft 96]	B_alltai
 P103_sym2	proof	needed	Prop S81 (U hull certificates, pass 2) [draft 96]	P103_sym	RERUN_OUTPUT_ONLY
 P103_verify	proof	needed	Prop S81, Thm S88 (independent re-check of the 1,310 certificates) [draft 96; 103]	P103_sym2	RERUN_OUTPUT_ONLY
 P103_uvert2	numerical	numerical	Prop S81 (identities and bounds, 3,000 sizes; numerical check) [draft 96]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
-P105	proof	needed	Prop S83, Thm S88 (1,178 K/P parts) [draft 98; 103]	B_alltails	RERUN_OUTPUT_ONLY
+P105	proof	needed	Prop S83, Thm S88 (1,178 K/P parts) [draft 98; 103]	B_alltails	INDEPENDENT_VERIFIED
 T106	proof	needed	Thm S84 (first-family tails: 204 direct, 16 by a generator, 20 open) [draft 99]	B_alltails,B_tails,B_tailIIp	RERUN_OUTPUT_ONLY
 T107	proof	needed	Thm S85 (18 of the 20 open tails) [draft 100]	T106	RERUN_OUTPUT_ONLY
 P108	proof	needed	Prop S86 (second essential tail, 23 conditions) [draft 101]	B_tailIIp	RERUN_OUTPUT_ONLY

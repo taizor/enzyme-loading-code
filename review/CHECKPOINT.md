@@ -162,3 +162,20 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   enumeration, 360 s), test_uparts.py 17/17 (new: witness with W rounded below W*).
 - Next: S88 (P103_verify, P105), S137/S139, S140/S149, S150, S151 integration (REVISION_MAP.tsv), then the manuscript revision
   and the no-cache full verification. Commit messages: /tmp/cmsg37.txt next.
+
+## v2.23 (2026-12-06): S88 - P105 closed, P103_verify partial (notes/S88.md, verifiers/verify_s88.py)
+
+- Class rising at L - 1 (cut L - 2): 3,792 products, 2,907 tails, 1,716 U parts, 1,178 K/P rows (= the paper).
+- P105: every K/P row passes k_1 >= 0, E >= 0, E - |s_c| >= 0 with m = 2 Pi_{L-2} - 2 (S88-KTERM, S88-KP), all T, plain coefficient
+  tests. Independent.
+- P103_verify (partial): (C1) for 1,660 of 1,716 U parts (1,650 base, 8 split, 2 with T >= 4). 24 first-family U parts have
+  exact witnesses F < 0 at T >= 4 (compensation needed: S71, S85, S86, S87). 32 vertex-type parts (last FC + X or C1 + FC, and
+  mirrors; Propositions S80, S81) hold numerically (about 7 % at even T, tight at odd T) but the 8-piece bound is about 9 % short
+  at even T; the full-support chain bound (explore/v223) is exact on samples but its certificates fail for odd stop tiers at
+  even T, a = b = 1, c >= 3 (margin -> 0 as c grows). Open.
+- Correction: for even T, Theorem 25 has an extra last form (lib/h1 'L+1'); the U-COUPLED witnesses of verify_uparts.py now lie
+  above its root too (still 48). No certificate used that form.
+- Ledger: 54 of 115 independent; S151 open ids 13; 33 of 33 verifiers (incremental); test_s88 13/13, test_ledger 21/21,
+  test_runner 0 failures, test_uparts 'W rounded below W*' rejected after the change.
+- Next: the 32 vertex-type U parts (exact chain bound with a sharper treatment of large c, or the paper's S73/S74/S76 identities),
+  then the first family (S71, S85, S86, S87), then S137/S139, S140/S149, S150, S151. Commit messages: /tmp/cmsg39.txt next.

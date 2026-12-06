@@ -304,10 +304,11 @@ def h_exact(ns, d):
 
 
 def above_roots(ns):
-    """a rational z = W + 1 with Q(z) >= 0 and z >= beta/2 for every rule form and the last form (z above each largest root)"""
+    """a rational z = W + 1 with Q(z) >= 0 and z >= beta/2 for every rule form and every last form ('L' and, for even T, the
+    extra form 'L+1' of lib/h1) (z above each largest root)"""
     L = len(ns) - 1
-    be, de = h1.Path([('t', x - 1) for x in ns]).forms()['L']
-    fms = list(domains.rule(ns)) + [(int(be), int(de))]
+    lf = h1.Path([('t', x - 1) for x in ns]).forms()
+    fms = list(domains.rule(ns)) + [(int(lf[k][0]), int(lf[k][1])) for k in ('L', 'L+1') if k in lf]
     r = max((B_ + math.sqrt(B_ * B_ + 4 * (B_ - D_))) / 2 for B_, D_ in fms)
     z = Fr(math.ceil(r * 10 ** 6), 10 ** 6)
     check(all(z * z - B_ * z - (B_ - D_) >= 0 and 2 * z >= B_ for B_, D_ in fms), 'COUPLED: z above the largest roots')
@@ -332,7 +333,7 @@ for u, src in openl:
             break
     check(found is not None, f'COUPLED: no witness found for the open U part {src}')
     wit += 1
-led.append(dict(id='U-COUPLED', status='ANALYTIC_PROOF', what=f'{wit} U parts have exact F < 0 at a W above every Theorem 25 root (explicit '
+led.append(dict(id='U-COUPLED', status='ANALYTIC_PROOF', what=f'{wit} U parts have exact F < 0 at a W above every Theorem 25 root, the extra last form for even T included (explicit '
                 'paths, Lemma S64 recursion): (C1) is false for them; they are the coupled parts of P113_bad and are not certified here'))
 print(f'COUPLED {wit} witnesses ({time.time() - t00:.0f}s)', flush=True)
 # ---------------------------------------------------------------- COVERAGE (enumeration of all products)

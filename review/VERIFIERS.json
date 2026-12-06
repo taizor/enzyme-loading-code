@@ -642,7 +642,7 @@
    "success": "VERIFIED",
    "cost": "medium",
    "sha256": {
-    "verifiers/verify_uparts.py": "298a3f910549d0b447c6836baf52b02db77dd091d8e6ca9b560a857cfbf2ef05",
+    "verifiers/verify_uparts.py": "8f49280fc7a9de82de8899d9de8dd9b209d11f626ab1d676870a369ccdb4d33b",
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/u_parts_cert.json.gz": "60b29b43fd1acead9935db464ce72b896e80f7906eaa63d355d9965ef8da00be",
@@ -682,6 +682,38 @@
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5"
+   }
+  },
+  {
+   "script": "verify_s88.py",
+   "kind": "proof",
+   "results": "the class rising at L - 1 (Theorem S88), cut L - 2: K/P term bound and all 1,178 K/P rows (P105); (C1) for 1,660 of 1,716 U parts; the 56 others classified (24 first family with exact witnesses, 32 open)",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "certificates/s88_cert.json.gz",
+    "lib/core_d.py",
+    "lib/letters.py",
+    "lib/exact.py",
+    "lib/domains.py",
+    "lib/h1.py",
+    "lib/uparts.py",
+    "lib/deadparts.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "quick",
+   "sha256": {
+    "verifiers/verify_s88.py": "e251219830d82b03b34720ebbac24f8e55dace3a470f2ca11ec54779bab5cdaf",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s88_cert.json.gz": "c60fb86c303be0e4ecec4c5529d4e46b98f27c256cb3f1b5616e93a113fc99d4",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
     "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
     "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5"
    }

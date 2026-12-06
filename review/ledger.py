@@ -136,6 +136,10 @@ COVER.update({'P113_cert': _UP, 'P113_open': _UP})
 _CPL = ['CPL-CLASS', 'CPL-KTERM', 'CPL-REGION', 'CPL-ALIVE', 'CPL-DEAD', 'CPL-COVERAGE', 'DEAD-BELLMAN', 'U-DIAG', 'U-REGION', 'U-PIECES',
         'U-COUPLED', 'BOX-STRUCT', 'BOX-UBOUND', 'PREM-SIDED', 'PREM-S64']
 COVER.update({'P113_bad': _CPL, 'P114_sym': _CPL, 'P114_cone': _CPL})
+# v2.23 (notes/S88.md): the class rising at L - 1. All 1,178 K/P rows by the K/P term bound at the cut L - 2 (P105, the role of
+# Proposition S83); the U parts (P103_verify) stay partial: 1,660 of 1,716 certified, 24 first-family parts need compensation,
+# 32 vertex-type parts are open.
+COVER.update({'P105': ['S88-KTERM', 'S88-LEVEL2', 'S88-KP', 'S88-COVERAGE', 'CPL-CLASS', 'BOX-UBOUND', 'BOX-STRUCT', 'U-REGION']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -216,6 +220,9 @@ PREMISES.update({'P113_cert': _UPR, 'P113_open': _UPR})
 _CPR = _UPR + [('|y_t| <= 2 Pi_{t+1} - 2 for the U ratios (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
                ('level-1 dynamics of the letters (K, P parts, carriers)', 'PROVED (BOX-STRUCT, CPL-CLASS)')]
 PREMISES.update({'P113_bad': _CPR, 'P114_sym': _CPR, 'P114_cone': _CPR})
+PREMISES.update({'P105': [('W* + 1 >= beta_{L-1} and Q_k >= 0 above the largest roots (Theorem 25 forms)', 'PROVED (S113-WSTAR, definition of W*; U-REGION)'),
+                          ('|y_t| <= 2 Pi_{t+1} - 2 (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
+                          ('level-1 dynamics of the letters', 'PROVED (BOX-STRUCT, CPL-CLASS)')]})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')

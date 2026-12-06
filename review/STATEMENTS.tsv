@@ -108,7 +108,7 @@ Lemma S79	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no comput
 Proposition S80	Proposition	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Proposition S81	Proposition	Online Resource 1	S3.5	P103_sym,P103_sym2,P103_verify	P103_uvert2	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S82	Proposition	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Proposition S83	Proposition	Online Resource 1	S3.5	P105	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S83	Proposition	Online Resource 1	S3.5	P105	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Theorem S84	Theorem	Online Resource 1	S3.5	T106	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Theorem S85	Theorem	Online Resource 1	S3.5	T107	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S86	Proposition	Online Resource 1	S3.5	P108	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
