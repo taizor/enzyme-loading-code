@@ -217,3 +217,17 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   the S101-S120 route of S135, and Lemma 8 / Theorems 13-15 / Section 7 rows).
 - REVISION_MAP: S150 alphabet (paper 28,066 / 206,158 vs database 27,914 / 206,266), S138 (b), (d), S139 Step 2, S140 counts.
 
+## v2.26 (2026-12-07, partial): dependency closure, Lemmas S61/S62/S72, S141/S143/S146
+
+- Priority A (notes/DEPENDENCIES.md): review/deps extracts 595 candidate dependencies from the LaTeX; 54+ documented overrides;
+  deps/closure.py is fail-closed (tests/test_deps.py, 9 damages refused). STRUCTURE CLOSED, 117 results in the closure of
+  Theorems S151 and 25. Found missing from the old map: S95-S97 (L117, P118, P119) and the S88 paper route (11 rows).
+  OUTSIDE-MAP-AUDIT of the 33: REQUIRED-OPEN 14 (S88 route 11, S95-S97 3), REPLACED 14 (S101/S103 by TR-S125; the 11 rows
+  of the old S135 route by S135_chain; L88 by C3D-CONE), INDEPENDENT 3 (L83, L84, L94, new), OUTSIDE-S151 3 (L6_split,
+  P13_faces, S5_switch: main-text results outside the closure of Theorem 25).
+- verify_letters.py (L83, L84, L94), verify_s141.py (L163a, L163b, L165, L168_0, L168_a); P170, P170a, P170b REPLACED by
+  SHORT-O2/O3 (S148 is a case of S150).
+- Ledger: 75 of 115 independent; closure: INDEPENDENT 75, REPLACED 17, OUTSIDE-S151 3, REQUIRED-OPEN 20 (S144, S145, S147: 6;
+  S95-S97: 3; S88 route: 11, which becomes REPLACED once S88 and Theorem S151 have independent routes).
+- Next: the W bound W* + 1 >= n_L X'_{L'-1} + 2 (needed for j = L - 1), S145, S147, S144; S95-S97; P103_verify.
+

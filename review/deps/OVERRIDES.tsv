@@ -99,3 +99,6 @@ REPLACED	P138	-	S135_chain	old route of Corollary S135 (S116); the class is clos
 REPLACED	P140	-	S135_chain	old route of Corollary S135 (S118); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
 REPLACED	P141	-	S135_chain	old route of Corollary S135 (S119); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
 REPLACED	L142	-	S135_chain	old route of Corollary S135 (S120); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P170	-	SHORT-O2,SHORT-O3	Proposition S148 (short open paths, T = 2, 3, two-variable first letter) is a special case of Proposition S150 (every connected open-start word with T = 2 or 3, two- or three-variable first letter, W >= W*(n', ...) for every n'), verified independently (verify_short.py O2, O3)
+REPLACED	P170a	-	SHORT-O3	as P170: T = 3, rise at j = 1 = L - 1 (part (a)) is in the class of SHORT-O3
+REPLACED	P170b	-	SHORT-O2	as P170: T = 2 (part (b)) is the class of SHORT-O2

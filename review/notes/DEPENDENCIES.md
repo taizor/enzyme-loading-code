@@ -16,7 +16,11 @@ result (statement and proof, up to the next result or section) to another result
 obligations without a statement, invalid routes or replacements, context overrides for missing edges, overrides without a
 reason and cycles in the closure. `tests/test_deps.py`: 9 damages, all refused.
 
-## Result (v2.26)
+## Result (v2.26, after part 2: S141, S143, S146 closed; S148 replaced by S150)
+* INDEPENDENT 75, REPLACED 17, OUTSIDE-S151 3, REQUIRED-OPEN 20: P166, P167, P169a_0, P169a_1, P169b_0, P169b_1 (S144, S145,
+  S147), L117, P118, P119 (S95-S97), and the S88 route (11).
+
+## Result (v2.26, part 1)
 * STRUCTURE CLOSED: 117 results in the closure, no cycle after 54 documented overrides.
 * Classes: INDEPENDENT 70, REPLACED 14, OUTSIDE-S151 3 (L6_split = Lemma 8, P13_faces = Theorems 13-15, S5_switch = Section 7:
   main-text results outside the closure of Theorems 25 and S151), REQUIRED-OPEN 28.

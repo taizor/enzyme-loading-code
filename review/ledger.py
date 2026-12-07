@@ -160,6 +160,9 @@ COVER.update({'L160': ['S139-STEP1', 'S139-SPECIAL'] + _S139, 'P161_13': ['S139-
 # v2.25 (notes/S140.md): Proposition S140, open start with a three-variable first letter (all 106 starts x 33 last generators).
 COVER.update({'L115': ['S93-PROJ']})
 # v2.26 (notes/LETTERS.md): Lemmas S61, S62, S72 from the database (verify_letters.py)
+COVER.update({'L163a': ['S141-HULL', 'S141-WBOUND'], 'L163b': ['S141-ROWS', 'S141-WBOUND'],
+              'L165': ['S143-CHAIN', 'S146-ROWS', 'S146-E', 'S141-WBOUND'], 'L168_0': ['S146-OCT', 'S141-WBOUND'],
+              'L168_a': ['S146-OCT', 'S146-E', 'S141-WBOUND']})
 COVER.update({'L83': ['S61-LEVEL1'], 'L84': ['S62-LEVEL2', 'S93-PROJ'], 'L94': ['S72-MIRROR']})          # Lemma S93 (level 2 is level 1 projected), all 28 letters (verify_s139.py PROJ)
 COVER.update({'P162': ['S140-LETTERS', 'S140-BOUND', 'S140-VALUES', 'S93-PROJ', 'C3D-CONE']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
@@ -253,6 +256,10 @@ _S139P = [('W* + 1 > beta_i (rule forms; W >= 3 n_t, beta_i >= 3 n_i Pi_{i-1} M_
           ('the region of lib/uparts.py (cut L - 3) and the tau variables of lib/deadparts.py', 'PROVED (U-REGION, CPL-REGION)'),
           ('first and last letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)'),
           ('words with a bounce (Theorem S98)', 'separate obligation (not used here: the words of S139 have no bounce)')]
+_S141P = [('W* + 1 > beta_i of the extended path (n\', n_0, ..., n_L)', 'PROVED (S113-WSTAR)'),
+          ('W* + 1 >= n_L X_{L-1} of the extended path (Lemma S112)', 'PROVED (S112-S113-LAST)'),
+          ('first letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]
+PREMISES.update({k: _S141P for k in ('L163a', 'L163b', 'L165', 'L168_0', 'L168_a')})
 PREMISES.update({'P162': [('W* + 1 > beta_i for the extended path (n\', n_0, ..., n_L)', 'PROVED (S113-WSTAR)'),
                           ('words with a bounce (Theorem S98); the open start enters at the level-0 state (Lemma S57)', 'separate obligations / statement of the class'),
                           ('first and last letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]})

@@ -166,12 +166,12 @@ Proposition S137	Proposition	Online Resource 1	S3.9	P159	P159_num	analytic proof
 Lemma S138	Lemma	Online Resource 1	S3.9	L160	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S139	Proposition	Online Resource 1	S3.9	L160,P161,P161_13,P161_2,P161_2x	-	analytic proof in the paper	5 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S140	Proposition	Online Resource 1	S3.10	P162	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
-Lemma S141	Lemma	Online Resource 1	S3.10	L163a,L163b	-	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S141	Lemma	Online Resource 1	S3.10	L163a,L163b	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S142	Proposition	Online Resource 1	S3.10	-	P164	analytic proof in the paper	numerical, build or cross-check rows only
-Lemma S143	Lemma	Online Resource 1	S3.10	L165	L165_oct	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S143	Lemma	Online Resource 1	S3.10	L165	L165_oct	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S144	Proposition	Online Resource 1	S3.10	P166	P166_num	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S145	Proposition	Online Resource 1	S3.10	P167	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Lemma S146	Lemma	Online Resource 1	S3.10	L165,L168_0,L168_a	-	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S146	Lemma	Online Resource 1	S3.10	L165,L168_0,L168_a	-	analytic proof in the paper	3 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S147	Proposition	Online Resource 1	S3.10	P169a_0,P169a_1,P169b_0,P169b_1	-	analytic proof in the paper	4 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S148	Proposition	Online Resource 1	S3.10	P170,P170b,P170a	-	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Theorem S149	Theorem	Online Resource 1	S3.10	-	-	analytic proof in the paper	no computational obligation (proved by hand)
