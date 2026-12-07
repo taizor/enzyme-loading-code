@@ -97,22 +97,73 @@ def prove(u, fa, fb, fc, fa2, fb2, fc2):
                 return f'0 {todd}'
     for todd in (0, 1):
         for tauodd in (0, 1):
-            f = D.tau_forms(fa2, fb2, fc2, todd, tauodd)
-            f['G'] = f['G'] + [f['S0'] - 10, f['S1'] - 5, f['Pi'] - 16]   # T >= 4
-            sf, s1, s2 = (D.tofl2(x, fa2, fb2, fc2, f['fW']) for x in u)
-            d1, d2 = -s1, -s2
-            sg = [1 if U.nonneg(d1) else (-1 if U.nonneg(-d1) else 0), 1 if U.nonneg(d2) else (-1 if U.nonneg(-d2) else 0)]
-            if 0 in sg or sg[0] == sg[1]:
-                return 'signs tau'
-            absd = (sg[0] * d1, sg[1] * d2)
-            Pneg = absd[0] if sg[0] < 0 else absd[1]; Ppos = absd[0] if sg[0] > 0 else absd[1]
-            st = -1 if tauodd == todd else 1                     # d_tau = (-1)^{T + 1 - tau} d
-            Xm1, Pim1 = f['Xm1'], f['Pim1']
-            Zm1 = 2 * Pim1 - 1 - Xm1
-            for term, pc in stop_terms(f['nu'], (st * sg[0], st * sg[1]), absd, Xm1, Zm1, tauodd == 1, D.one2, OTHER):
-                C = (fa2 + 1) * (f['Lam'] * term + D.E1 * Ppos + D.E2 * Pneg) + fa2 * Pneg
-                if certify(sf - C, f['G'], pc, D.generators2) is None:
-                    return f'tau {todd} {tauodd}'
+            cases = [('gen', None)] if (todd, tauodd) != (0, 1) else [('tau1', TAU1), ('tau3', TAU3)]
+            for cname, cmap in cases:
+                r = tau_case(u, fa2, fb2, fc2, todd, tauodd, cname, cmap)
+                if r is not True:
+                    return f'tau {todd} {tauodd} {cname}'
+    return True
+
+
+g_ = list(D.ctx2.gens())
+A2_, B2_, C2_, N0_, R0_, R1_, V_, E1_, E2_, w_ = g_
+TAU1 = [A2_, B2_, C2_, N0_, 0 * A2_, 0 * A2_, V_, 5 + E1_, 2 + E2_, w_]      # tau = 1, T even >= 4
+TAU3 = [A2_, B2_, C2_, N0_, 2 + R0_, 1 + R1_, V_, 1 + E1_, E2_, w_]          # tau odd >= 3, T even
+
+
+def stop_exact_h0(nv, s_e, absd, n0p):
+    """stop on tier 1 with h_0 exact (the nine first-letter points)"""
+    out = []
+    for g, a_, b_ in CP.prune(OTHER, s_e[0], s_e[1], n):
+        lin = subst(a_, nv, D.one2) * s_e[0] * absd[0] + subst(b_, nv, D.one2) * s_e[1] * absd[1]
+        gg = sp.expand(g)
+        if gg == 0:
+            out.append((lin, None))
+            continue
+        sgn = 1 if CP._ge(gg, 0, n) else -1
+        gabs = subst(sgn * gg, nv, D.one2)
+        for (_, y1, y2) in H0:
+            out.append((lin + gabs * (subst(y1, n0p, D.one2) * sgn * s_e[0] * absd[0] + subst(y2, n0p, D.one2) * sgn * s_e[1] * absd[1]), None))
+    return out
+
+
+def extra_even(f, fa, fb, fc):
+    """the extra last form of even T (lib/h1 'L+1') in the tau = 1 slice: n_1 = nu, segment 2..T"""
+    nu, Lam, n0v = f['nu'], f['Lam'], f['n0']
+    e2x = (nu * Lam + D.E1) * (fa + 1) * (fb + 1) + fb
+    bx = n0v * nu * Lam * (fa + 1) * (fb + 1) * (fc + 1) + fc * (2 * e2x + 1) + (D.E2 * (fa + 1) * (fb + 1) + fa * (fb + 1)) * (fc + 1)
+    dx = (fb + 1) * (n0v * nu * Lam * (fa + 1) + D.E2 * (fa + 1) + fa)
+    return bx, dx
+
+
+def tau_case(u, fa2, fb2, fc2, todd, tauodd, cname, cmap):
+    f = D.tau_forms(fa2, fb2, fc2, todd, tauodd)
+    G = f['G'] + [f['S0'] - 10, f['S1'] - 5, f['Pi'] - 16]          # T >= 4
+    if cname == 'tau1':
+        bx, dx = extra_even(f, fa2, fb2, fc2)
+        z = f['z']
+        G = G + [z * z - bx * z - (bx - dx), z - bx, D.w2 * (z - bx), z * (z - bx)]
+    sf, s1, s2 = (D.tofl2(x, fa2, fb2, fc2, f['fW']) for x in u)
+    d1, d2 = -s1, -s2
+    sg = [1 if U.nonneg(d1) else (-1 if U.nonneg(-d1) else 0), 1 if U.nonneg(d2) else (-1 if U.nonneg(-d2) else 0)]
+    if 0 in sg or sg[0] == sg[1]:
+        return 'signs tau'
+    absd = (sg[0] * d1, sg[1] * d2)
+    Pneg = absd[0] if sg[0] < 0 else absd[1]; Ppos = absd[0] if sg[0] > 0 else absd[1]
+    st = -1 if tauodd == todd else 1                     # d_tau = (-1)^{T + 1 - tau} d
+    Xm1, Pim1 = f['Xm1'], f['Pim1']
+    Zm1 = 2 * Pim1 - 1 - Xm1
+    if cname == 'tau1':
+        terms = stop_exact_h0(f['nu'], (st * sg[0], st * sg[1]), absd, f['n0'])
+    else:
+        terms = stop_terms(f['nu'], (st * sg[0], st * sg[1]), absd, Xm1, Zm1, tauodd == 1, D.one2, OTHER)
+    comp = (lambda p: p) if cmap is None else (lambda p: p.compose(*cmap) if p is not None else None)
+    Gc = [comp(x) for x in G]
+    for term, pc in terms:
+        C = (fa2 + 1) * (f['Lam'] * term + D.E1 * Ppos + D.E2 * Pneg) + fa2 * Pneg
+        if certify(comp(sf - C), Gc, comp(pc), D.generators2) is None:
+            return False
+    return True
     return True
 
 if __name__ == '__main__':

@@ -179,3 +179,20 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   test_runner 0 failures, test_uparts 'W rounded below W*' rejected after the change.
 - Next: the 32 vertex-type U parts (exact chain bound with a sharper treatment of large c, or the paper's S73/S74/S76 identities),
   then the first family (S71, S85, S86, S87), then S137/S139, S140/S149, S150, S151. Commit messages: /tmp/cmsg39.txt next.
+
+## v2.24 (2026-12-07): S150 closed (notes/SHORT.md, verifiers/verify_short.py); S88 vertex parts explored
+
+- Proposition S150 (P172_1, P172_c2, P172_c3, P172_o2, P172_o3): every connected generator word of closed and open-start paths with
+  T = 2, 3 is >= 0 above W* (778, 27,914, 4,567, 206,266 nonzero values; 6 and 10 with a threshold form, as in the paper), the 26
+  one-tier open problems positive for W >= 2n - 1 < W*(n', n). Words from the database generators (Lemma S55 for the other letters;
+  some bound >= 2 n_t - 1 on every tier). T = 2 thresholds from Theorem S47 (hand proof; its forms equal lib/h1), T = 3 and open
+  paths from the forms of lib/h1 (beta >= delta, monotone in n'). verify_short.py 35 s; test_short 7/7.
+- At T = 3 the counts differ slightly from the paper's alphabet (27,914 vs 28,066 closed, 206,266 vs 206,158 open); both alphabets
+  generate all letters, so the conclusion does not depend on it.
+- S88 vertex-type U parts (P103_verify): (C1) is tight for them (odd T margin 0; even T margin -> 0 as a = c -> infinity); the sided
+  bound fails at even T; the chain bound with the tau = 1 slice (exact h_0, extra last form) certifies 16 of 32 in exploration; the
+  other 16 fail in a, b, c >= 3 (asymptotically tight). P103_verify stays partial.
+- Ledger: 59 of 115 independent; S151 open ids 8 (P103_verify, P159, L160, P161, P161_13, P161_2, P161_2x, P162); 34 of 34 verifiers
+  (incremental); test_ledger 21/21, test_runner 0 failures.
+- Next: S137/S139 (P159, L160, P161, P161_13, P161_2, P161_2x), S140 (P162), then P103_verify (asymptotic treatment of a, c ->
+  infinity, or the paper's S73/S74/S76 identities) and the first family. Commit messages: /tmp/cmsg41.txt next.

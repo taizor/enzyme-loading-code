@@ -111,11 +111,11 @@ P169b_0	proof	needed	Prop S147(b), even parity [draft 168]	B_tgens	RERUN_OUTPUT_
 P169b_1	proof	needed	Prop S147(b), odd parity [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
 P170b	proof	needed	Prop S148(b) (open T = 2) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
 P170a	proof	needed	Prop S148(a) (open T = 3, rise at j = 1) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
-P172_1	proof	needed	Prop S150 (one-tier open last letters) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
-P172_c2	proof	needed	Prop S150 (closed T = 2) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
-P172_o2	proof	needed	Prop S150 (open T = 2) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
-P172_c3	proof	needed	Prop S150 (closed T = 3) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
-P172_o3	proof	needed	Prop S150 (open T = 3) [draft 171]	B_tgens	RERUN_OUTPUT_ONLY
+P172_1	proof	needed	Prop S150 (one-tier open last letters) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
+P172_c2	proof	needed	Prop S150 (closed T = 2) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
+P172_o2	proof	needed	Prop S150 (open T = 2) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
+P172_c3	proof	needed	Prop S150 (closed T = 3) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
+P172_o3	proof	needed	Prop S150 (open T = 3) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
 T173	proof	needed	Thm S151 [main text: Theorem 25] (3 -> 2 tier monotonicity; closed one-tier problems) [draft 172]	-	INDEPENDENT_VERIFIED
 T96	proof	needed	Thm S74(a) (steps of the every-odd-T proof, T = 5..13) [draft 89]	-	RERUN_OUTPUT_ONLY
 T98	proof	needed	Thm S76, tau = 1 (P_1 = Q_{L+1}, T = 4..12) [draft 91]	-	RERUN_OUTPUT_ONLY

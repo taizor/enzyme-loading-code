@@ -7,3 +7,5 @@
 4. chainparts.py, chain_cert.py: the full-support chain bound; exact on samples; certificates fail only for odd tau at even T,
    a = b = 1, c >= 3 (margin -> 0 for large c).
 5. s88_cert.py: certificates/s88_cert.json.gz (1,660 U parts, 1,178 K/P rows), 40 s.
+6. chain_cert.py (v2.24): tau = 1 slice with exact h_0 and the extra even form, tau >= 3 with realizability bounds; 16 of the
+   32 vertex-type U parts certified on the base domain, 16 fail in a, b, c >= 3 at the stop on tier L - 2 (asymptotically tight).

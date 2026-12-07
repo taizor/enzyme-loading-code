@@ -55,8 +55,8 @@ H2: S137, S139	Proposition S139	P161_2	RERUN_VERIFIED	analytic proof in the pape
 H2: S137, S139	Proposition S139	P161_2x	RERUN_VERIFIED	analytic proof in the paper
 H2: S140, S149	Proposition S140	P162	RERUN_OUTPUT_ONLY	analytic proof in the paper
 H2: S140, S149	Theorem S149	-	no computational obligation	analytic proof in the paper
-H2: S150	Proposition S150	P172_1	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S150	Proposition S150	P172_c2	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S150	Proposition S150	P172_o2	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S150	Proposition S150	P172_c3	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S150	Proposition S150	P172_o3	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S150	Proposition S150	P172_1	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S150	Proposition S150	P172_c2	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S150	Proposition S150	P172_o2	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S150	Proposition S150	P172_c3	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S150	Proposition S150	P172_o3	INDEPENDENT_VERIFIED	analytic proof in the paper

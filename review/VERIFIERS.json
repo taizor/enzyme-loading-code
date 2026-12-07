@@ -719,6 +719,30 @@
    }
   },
   {
+   "script": "verify_short.py",
+   "kind": "proof",
+   "results": "Proposition S150: every connected generator word of a closed or open path with T = 2, 3 is >= 0 above W* (778, 27,914, 4,567, 206,266 nonzero values), the 26 one-tier open problems positive for W >= 2n - 1",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/core_d.py",
+    "lib/letters.py",
+    "lib/exact.py",
+    "lib/h1.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "quick",
+   "sha256": {
+    "verifiers/verify_short.py": "efc685173f87b24c8d81f1baa5081e896c98451c854edabe1ec11c6ef554e76f",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98"
+   }
+  },
+  {
    "script": "verify_shared.py",
    "kind": "proof",
    "results": "Proposition 11 (parallelP, sibP), Corollary 26 safe side (dual -> dual with shared phosphatase, input clamped), Proposition 16 (3-site -> single, 14 patterns at W = 7, 2 at 3 + sqrt 19) and the scope of Proposition 11, by the General Kernel Reduction Lemma",

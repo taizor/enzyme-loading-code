@@ -140,6 +140,10 @@ COVER.update({'P113_bad': _CPL, 'P114_sym': _CPL, 'P114_cone': _CPL})
 # Proposition S83); the U parts (P103_verify) stay partial: 1,660 of 1,716 certified, 24 first-family parts need compensation,
 # 32 vertex-type parts are open.
 COVER.update({'P105': ['S88-KTERM', 'S88-LEVEL2', 'S88-KP', 'S88-COVERAGE', 'CPL-CLASS', 'BOX-UBOUND', 'BOX-STRUCT', 'U-REGION']})
+# v2.24 (notes/SHORT.md): Proposition S150, the short paths (T = 2, 3 closed and open; one-tier open problems)
+_SH = ['C3D-CONE', 'C3C-LETTERS', 'C6-LEVELS', 'C6-COVERAGE', 'H1-SETUP']
+COVER.update({'P172_1': ['SHORT-ONE'] + _SH, 'P172_c2': ['SHORT-C2'] + _SH, 'P172_c3': ['SHORT-C3'] + _SH,
+              'P172_o2': ['SHORT-O2'] + _SH, 'P172_o3': ['SHORT-O3'] + _SH})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -220,6 +224,10 @@ PREMISES.update({'P113_cert': _UPR, 'P113_open': _UPR})
 _CPR = _UPR + [('|y_t| <= 2 Pi_{t+1} - 2 for the U ratios (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
                ('level-1 dynamics of the letters (K, P parts, carriers)', 'PROVED (BOX-STRUCT, CPL-CLASS)')]
 PREMISES.update({'P113_bad': _CPR, 'P114_sym': _CPR, 'P114_cone': _CPR})
+_SHP = [('Theorem S47 (the law for T = 2: W* = max(a, r))', 'PROVED by hand in the paper (no computational obligation); its forms equal lib/h1 (SHORT-C2)'),
+        ('W* is the largest root of the forms of the law (T >= 3), beta >= delta', 'PROVED (H1-SETUP; checked in verify_short.py)'),
+        ('every letter is a nonnegative combination of the generators for W >= 2n - 1 (Lemma S55)', 'PROVED (C3D-CONE)')]
+PREMISES.update({k: _SHP for k in ('P172_1', 'P172_c2', 'P172_c3', 'P172_o2', 'P172_o3')})
 PREMISES.update({'P105': [('W* + 1 >= beta_{L-1} and Q_k >= 0 above the largest roots (Theorem 25 forms)', 'PROVED (S113-WSTAR, definition of W*; U-REGION)'),
                           ('|y_t| <= 2 Pi_{t+1} - 2 (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
                           ('level-1 dynamics of the letters', 'PROVED (BOX-STRUCT, CPL-CLASS)')]})
