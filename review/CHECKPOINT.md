@@ -196,3 +196,24 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   (incremental); test_ledger 21/21, test_runner 0 failures.
 - Next: S137/S139 (P159, L160, P161, P161_13, P161_2, P161_2x), S140 (P162), then P103_verify (asymptotic treatment of a, c ->
   infinity, or the paper's S73/S74/S76 identities) and the first family. Commit messages: /tmp/cmsg41.txt next.
+
+## v2.25 (2026-12-07): S137, S139, S140 closed (notes/S137.md, notes/S139.md, notes/S140.md)
+
+- P159 (Proposition S137, Lemma S136): verify_s137.py; rule-form bounds, Lemma S136 (c), the 42 level-1 last generators
+  (24 mixed, 12 K/P-only, 6 U-only), 120 K/P checks, 22 (C1) parts, 8 mixed parts by alive and dead certificates.
+- L160, P161, P161_13, P161_2, P161_2x (Lemma S138, Proposition S139): verify_s139.py, lib/lev2.py; Lemma S93 from the
+  database; sided bounds propagated by every letter (U-DIAG not used: the extra points violate its base at n_0 = 1); point
+  starts with 4 split; Step 1 (703 pairs), Step 3 (16 KP parts), 56 special pairs (last-175/181/247/255) with alive certificates
+  for every KP source and dead certificates by DEAD2 (the dead support for every direction: 16 of the 56 have t_U of mixed sign).
+- P162 (Proposition S140): verify_s140.py; 106 starts x 48 generator rows above n_0 M (3 n_L + 4) - 2 < W*.
+- Negative tests: test_s137 16/16, test_s139 16/16, test_s140 6/6. Classified on the way: 6 inappropriate damages (true
+  claims or damages outside the checked set; replaced) and 1 verifier defect (verify_s139 did not compare the FC/C1 source
+  bounds with the leads; fixed, rejected now).
+- S88 residue persisted: research/S88_RESIDUE.json (1,660 certified; 24 first-family coupled; 32 vertex-type: 16 certified in
+  exploration only, 16 open; S81 sided failure about 6 % at even T, path [2, 1, 2, 1, 1, 1, 3, 8]).
+- S149 chain: the proof combines S141-S148 and Step 3 of S139; the S151 map omitted S141-S148 and Lemma S138. Added
+  (s151_map.py): 14 obligations of S141-S148 are RERUN_OUTPUT_ONLY. S151 map open: P103_verify + these 14 (15 ids).
+- Ledger: 67 of 115 needed obligations independent (48 not; L115 = Lemma S93 now by S93-PROJ; outside the map: dependencies of S88 (S61-S87), S98 (S93-S97),
+  the S101-S120 route of S135, and Lemma 8 / Theorems 13-15 / Section 7 rows).
+- REVISION_MAP: S150 alphabet (paper 28,066 / 206,158 vs database 27,914 / 206,266), S138 (b), (d), S139 Step 2, S140 counts.
+

@@ -149,6 +149,17 @@ COVER.update({'P172_1': ['SHORT-ONE'] + _SH, 'P172_c2': ['SHORT-C2'] + _SH, 'P17
 # certificates (dead chains of DEAD-BELLMAN ended at L - 1). Proposition S88 / S92 conclusions are not used.
 COVER.update({'P159': ['S137-RULE', 'S136-BOXE', 'S137-KP', 'S137-UCERT', 'S137-COUPLED', 'S137-COVERAGE', 'DEAD-BELLMAN', 'U-DIAG',
                        'U-REGION', 'U-PIECES', 'PREM-SIDED', 'BOX-STRUCT', 'BOX-UBOUND', 'CPL-CLASS']})
+# v2.25 (notes/S139.md): Lemma S138 and Proposition S139 (rise at tier 0). Point starts with h_0 <= F_0 (split ratios for
+# 017, 018, 021, 022), the sided bounds propagated by every letter (no U-DIAG), Step 1 by certificates on the region at the
+# cut L - 1, Step 3 (KP parts), and for the 56 pairs of last-175/181/247/255 alive and dead certificates; the dead support
+# by the DEAD2 lemma for every direction (mixed signs included), C1/FC stops with their offset.
+_S139 = ['S93-PROJ', 'S138-SIDED', 'S138-STARTS', 'S138-ALIVEKP', 'S139-COVERAGE', 'S137-RULE', 'U-REGION', 'C3D-CONE']
+COVER.update({'L160': ['S139-STEP1', 'S139-SPECIAL'] + _S139, 'P161_13': ['S139-STEP1', 'S139-KPPART', 'S139-SPECIAL'] + _S139,
+              'P161_2': ['S139-DEAD2', 'S139-SPECIAL', 'CPL-REGION'] + _S139, 'P161_2x': ['S139-DEAD2', 'S139-SPECIAL', 'CPL-REGION'] + _S139,
+              'P161': ['S139-DEAD2', 'S139-STEP1', 'S139-KPPART', 'S139-SPECIAL', 'CPL-REGION'] + _S139})
+# v2.25 (notes/S140.md): Proposition S140, open start with a three-variable first letter (all 106 starts x 33 last generators).
+COVER.update({'L115': ['S93-PROJ']})          # Lemma S93 (level 2 is level 1 projected), all 28 letters (verify_s139.py PROJ)
+COVER.update({'P162': ['S140-LETTERS', 'S140-BOUND', 'S140-VALUES', 'S93-PROJ', 'C3D-CONE']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -236,6 +247,14 @@ PREMISES.update({k: _SHP for k in ('P172_1', 'P172_c2', 'P172_c3', 'P172_o2', 'P
 PREMISES.update({'P105': [('W* + 1 >= beta_{L-1} and Q_k >= 0 above the largest roots (Theorem 25 forms)', 'PROVED (S113-WSTAR, definition of W*; U-REGION)'),
                           ('|y_t| <= 2 Pi_{t+1} - 2 (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
                           ('level-1 dynamics of the letters', 'PROVED (BOX-STRUCT, CPL-CLASS)')]})
+_S139P = [('W* + 1 > beta_i (rule forms; W >= 3 n_t, beta_i >= 3 n_i Pi_{i-1} M_i)', 'PROVED (S113-WSTAR, S137-RULE)'),
+          ('the region of lib/uparts.py (cut L - 3) and the tau variables of lib/deadparts.py', 'PROVED (U-REGION, CPL-REGION)'),
+          ('first and last letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)'),
+          ('words with a bounce (Theorem S98)', 'separate obligation (not used here: the words of S139 have no bounce)')]
+PREMISES.update({'P162': [('W* + 1 > beta_i for the extended path (n\', n_0, ..., n_L)', 'PROVED (S113-WSTAR)'),
+                          ('words with a bounce (Theorem S98); the open start enters at the level-0 state (Lemma S57)', 'separate obligations / statement of the class'),
+                          ('first and last letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]})
+PREMISES.update({k: _S139P for k in ('L160', 'P161', 'P161_13', 'P161_2', 'P161_2x')})
 PREMISES.update({'P159': [('W* + 1 > beta_i (rule forms of Theorem 25)', 'PROVED (S113-WSTAR; S137-RULE gives W >= 3 n_t and W >= n_s (2 Pi + 1))'),
                           ('|y_1| + |y_2| <= 2 Pi - 1 at an entry (U-DIAG at M = m)', 'PROVED (U-DIAG, PREM-SIDED)'),
                           ('level-1 dynamics of the letters (K rows, carriers)', 'PROVED (BOX-STRUCT, CPL-CLASS)')]})

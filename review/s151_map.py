@@ -15,8 +15,11 @@ COMP = [   # (component of Theorem S151, statements)
     ('H2: S135 (words rising once at 1 <= j <= L - 3)', ['Lemma S125', 'Lemma S126', 'Lemma S127', 'Lemma S128', 'Lemma S130',
                                                          'Proposition S131', 'Proposition S132', 'Lemma S133', 'Proposition S134',
                                                          'Proposition S121', 'Proposition S122', 'Proposition S123', 'Proposition S124', 'Corollary S135']),
-    ('H2: S137, S139', ['Lemma S136', 'Proposition S137', 'Proposition S139']),
-    ('H2: S140, S149', ['Proposition S140', 'Theorem S149']),
+    ('H2: S137, S139', ['Lemma S136', 'Proposition S137', 'Lemma S138', 'Proposition S139']),
+    # v2.25: the statements that the proof of Theorem S149 combines (Lemmas S141, S143, S146, Propositions S142, S144, S145,
+    # S147, S148) were missing from the map; their obligations are listed now (S149-CHAIN, notes/S151_MAP.md)
+    ('H2: S140, S149', ['Proposition S140', 'Lemma S141', 'Proposition S142', 'Lemma S143', 'Proposition S144', 'Proposition S145',
+                        'Lemma S146', 'Proposition S147', 'Proposition S148', 'Theorem S149']),
     ('H2: S150', ['Proposition S150']),
 ]
 rows = []

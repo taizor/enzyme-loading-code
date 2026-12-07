@@ -12,9 +12,9 @@
    ],
    "success": "REGRESSION PASSED",
    "sha256": {
-    "verifiers/regress_theorem18_small.py": "61f30932a0329d74c94efbabfc162ea23721081a95947d0b00e77f0b233b6e8a",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "verifiers/regress_theorem18_small.py": "61f30932a0329d74c94efbabfc162ea23721081a95947d0b00e77f0b233b6e8a"
    },
    "cost": "long"
   },
@@ -31,11 +31,11 @@
    "success": "VERIFIED",
    "cost": "fast",
    "sha256": {
-    "verifiers/verify_boxes.py": "9e8982797e4be4c8f722e61b67ecf5846605103c6da144e9b4ec85cbbe9c5bb5",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_boxes.py": "9e8982797e4be4c8f722e61b67ecf5846605103c6da144e9b4ec85cbbe9c5bb5"
    }
   },
   {
@@ -48,8 +48,8 @@
    "success": "VERIFIED",
    "cost": "fast",
    "sha256": {
-    "verifiers/verify_charts.py": "ea4720e77a7e59fcb96e553dba2b33984dd52e31320191f42a3f5834407a4e9c",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "verifiers/verify_charts.py": "ea4720e77a7e59fcb96e553dba2b33984dd52e31320191f42a3f5834407a4e9c"
    }
   },
   {
@@ -63,10 +63,10 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_composition.py": "4f9ae7e7436fcb1ffca9701df1286633e6c614d524b3c24a01fd070c329703a6",
     "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "verifiers/verify_composition.py": "4f9ae7e7436fcb1ffca9701df1286633e6c614d524b3c24a01fd070c329703a6"
    },
    "cost": "long"
   },
@@ -89,18 +89,18 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_a1.py": "49f21bc83be5ffe6a642f654752490c79e4645834118cd9036caccc5bc00bed3",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/core_a1.json": "ce54bada36241ea02ed1f0e848285e67b82008cda66743f635125a6cff5bce46",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
-    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
-    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
-    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
-    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
-    "certificates/core_a1.json": "ce54bada36241ea02ed1f0e848285e67b82008cda66743f635125a6cff5bce46"
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_a1.py": "49f21bc83be5ffe6a642f654752490c79e4645834118cd9036caccc5bc00bed3"
    },
    "cost": "long"
   },
@@ -119,14 +119,14 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_b23.py": "840f51c87b24e9f196a34655abe9350fcb435f67eac89c92c0915a155fafb4ae",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
-    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_b23.py": "840f51c87b24e9f196a34655abe9350fcb435f67eac89c92c0915a155fafb4ae"
    },
    "cost": "fast"
   },
@@ -149,18 +149,18 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_bj1.py": "0b5f8fa7eb1bf20cec931b111dbd471a909affe836fc1ed21ba8a672a1cb0425",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/core_bj1.json": "81b0689c804d2937a738fa6558217f059c2cc2bac5bb4958c263050d8a8d0577",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
-    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
-    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
-    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
-    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
-    "certificates/core_bj1.json": "81b0689c804d2937a738fa6558217f059c2cc2bac5bb4958c263050d8a8d0577"
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_bj1.py": "0b5f8fa7eb1bf20cec931b111dbd471a909affe836fc1ed21ba8a672a1cb0425"
    },
    "cost": "long"
   },
@@ -183,18 +183,18 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_bt1.py": "e1f8c2076ec426e2d3b56e061260109e3ea2d8e63c032f0ae013afeaadbd2eea",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/core_bt1.json": "7eca753e3a5233659e7607f5d71b56ec4814d1e861a76475786ccd733be30fa3",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
-    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
-    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
-    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
-    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
-    "certificates/core_bt1.json": "7eca753e3a5233659e7607f5d71b56ec4814d1e861a76475786ccd733be30fa3"
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_bt1.py": "e1f8c2076ec426e2d3b56e061260109e3ea2d8e63c032f0ae013afeaadbd2eea"
    },
    "cost": "long"
   },
@@ -213,14 +213,14 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_d1.py": "c7c0b516300adf6e1e4f6d28fa9b9551d03206c246ae980c6d59f64c852ff85b",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
-    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/core_d1.json": "513a1799726c2d2d7b3b527af413967df69355f28af92046cbd35dfd4a7a18c5",
-    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_d1.py": "c7c0b516300adf6e1e4f6d28fa9b9551d03206c246ae980c6d59f64c852ff85b"
    },
    "cost": "long"
   },
@@ -240,15 +240,15 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_d23.py": "e447f3a75d309deb9ddb7fef63f39b73c2258fd31728548f732fcfc5f7960f58",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
-    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/core_d23.json": "eb2d44a945011781ba960fd5a88cab86ae9fb8a4836809b57c92a084e1d00c76",
-    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/c23.py": "19286cd7dfd10cb61abec094fe4d9804947747ddbff25392bc231027a30e0b78",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/bilinear.py": "779a4057e36a1f58e04773c90346b90258855a6341fbb8562c4dad9996aabbbd",
+    "lib/c23.py": "19286cd7dfd10cb61abec094fe4d9804947747ddbff25392bc231027a30e0b78",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_d23.py": "e447f3a75d309deb9ddb7fef63f39b73c2258fd31728548f732fcfc5f7960f58"
    },
    "cost": "long"
   },
@@ -269,16 +269,16 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_t1.py": "e757f1eec9dc913625015d884653a9bff0f56d0238265a762e7cbfb15db94b73",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
-    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/core_t1.json": "154afcb83b8d7186824190dee2cf49e81c001439b701136fc533be178f423802",
-    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
     "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_t1.py": "e757f1eec9dc913625015d884653a9bff0f56d0238265a762e7cbfb15db94b73"
    },
    "cost": "long"
   },
@@ -298,15 +298,15 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_core_t23.py": "1f0e835e771d1ebe1d99d908ae6b15994f4dd3c39f3cbdbb84693e64945e69cc",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
-    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
     "lib/c23.py": "19286cd7dfd10cb61abec094fe4d9804947747ddbff25392bc231027a30e0b78",
     "lib/c23t.py": "5d501e7083cadcbe8bd15af0e009c63c5420dc8b32172bf10a0db34ec9f7abb6",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_t23.py": "1f0e835e771d1ebe1d99d908ae6b15994f4dd3c39f3cbdbb84693e64945e69cc"
    },
    "cost": "long"
   },
@@ -327,15 +327,15 @@
    "success": "VERIFIED",
    "cost": "fast",
    "sha256": {
-    "verifiers/verify_exit.py": "bf2e12064c028a04aacab23ec94c9b36666e6852efb4a052f61ac2bd86df4781",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
-    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
-    "lib/transport.py": "e6ec05363b7c14895d9174484a09005a5fc752442417da87628765bf00151011",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/transport.py": "e6ec05363b7c14895d9174484a09005a5fc752442417da87628765bf00151011",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_exit.py": "bf2e12064c028a04aacab23ec94c9b36666e6852efb4a052f61ac2bd86df4781"
    }
   },
   {
@@ -350,11 +350,11 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_generator_cones.py": "66cd98c4f46a17d2b9359e59a6c2a42695844de18807f46e1b0536988fb3f697",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_generator_cones.py": "66cd98c4f46a17d2b9359e59a6c2a42695844de18807f46e1b0536988fb3f697"
    },
    "cost": "fast"
   },
@@ -370,11 +370,11 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_h1.py": "304c932240c1e81ea98f0d7013512ae4ec251801f03cf17cc3e4ddba209c9a52",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
-    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_h1.py": "304c932240c1e81ea98f0d7013512ae4ec251801f03cf17cc3e4ddba209c9a52"
    },
    "cost": "long"
   },
@@ -396,16 +396,16 @@
    "success": "VERIFIED",
    "cost": "long",
    "sha256": {
-    "verifiers/verify_kindbc.py": "d8669b5d336fd5cc09815b4bfc416ccb699913bfdf536a91966be39f16bdc754",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
-    "lib/kindbc.py": "8dba0016cc0bfd0b7e4aef2c02db8fc7f50a1638304122f284c5f04c1d8699b3",
-    "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",
-    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
-    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
+    "lib/kindbc.py": "8dba0016cc0bfd0b7e4aef2c02db8fc7f50a1638304122f284c5f04c1d8699b3",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_kindbc.py": "d8669b5d336fd5cc09815b4bfc416ccb699913bfdf536a91966be39f16bdc754"
    }
   },
   {
@@ -423,14 +423,14 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_letter_algebra.py": "7a34ac0c5d642f9c0de368955250857017058434858eebfdda60ae647f69b143",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
     "lib/rootpoly.py": "e470fa205780765872442d6edd0573c735f2a5e29164e061efe259f0f02426ae",
     "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
-    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
-    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_letter_algebra.py": "7a34ac0c5d642f9c0de368955250857017058434858eebfdda60ae647f69b143"
    },
    "cost": "long"
   },
@@ -445,10 +445,10 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_levels.py": "6fbe11356e3ab8bf3109012a0bd57f1cfacafc81f21d505ab3a4d00df918e25a",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_levels.py": "6fbe11356e3ab8bf3109012a0bd57f1cfacafc81f21d505ab3a4d00df918e25a"
    },
    "cost": "fast"
   },
@@ -465,12 +465,12 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_mapk.py": "bcbaa2a8f7ac04c5a9dcbc63725c103117ce40166e71d02aa4b4cfa1e7925fd5",
-    "../data/counterexample_mapk_thermo.json": "94f971ca7da7769ddeed71106308ce12e42aeb22224dad0feac8fbaa9c72e955",
     "../data/counterexample_mapk_sharedP.json": "8d931420c856c3919bd0ceea770e05d2eb44dccddedc082bac58f6d1eaa0ee18",
-    "certificates/mapk_thermo_states.json": "0ecbd0999e41a213fed7463395156443a6f8854a04d46bb4d4770c12103d000a",
+    "../data/counterexample_mapk_thermo.json": "94f971ca7da7769ddeed71106308ce12e42aeb22224dad0feac8fbaa9c72e955",
     "certificates/mapk_sharedP_states.json": "4700cbddcf81b8f7aa81081bccac8ca9c27d2ec0fec0269f96a2cd3dcfb56e4e",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "certificates/mapk_thermo_states.json": "0ecbd0999e41a213fed7463395156443a6f8854a04d46bb4d4770c12103d000a",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "verifiers/verify_mapk.py": "bcbaa2a8f7ac04c5a9dcbc63725c103117ce40166e71d02aa4b4cfa1e7925fd5"
    },
    "cost": "fast"
   },
@@ -485,10 +485,10 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_modules.py": "3d503bd7d9ab80f2e1e064a9fa346728e2b545e0780c4ebbb64c1265804bc957",
     "certificates/modules.json": "edcc82167f2e6a610fcba2f436444d9b51c3d697692251c210516f57efcafa72",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "verifiers/verify_modules.py": "3d503bd7d9ab80f2e1e064a9fa346728e2b545e0780c4ebbb64c1265804bc957"
    },
    "cost": "long"
   },
@@ -509,15 +509,15 @@
    "success": "VERIFIED",
    "cost": "long",
    "sha256": {
-    "verifiers/verify_nonexit.py": "fbfd61848bde4aa836540e7ce06fb63493937b11e28c055bd34751fd6bd12805",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
-    "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",
-    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
-    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_nonexit.py": "fbfd61848bde4aa836540e7ce06fb63493937b11e28c055bd34751fd6bd12805"
    }
   },
   {
@@ -537,16 +537,16 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_phaseC.py": "72b00d74334bf1783d38b01e7b392bf805ec4a488325b45b6247f91d19030fea",
-    "lib/rootpoly.py": "e470fa205780765872442d6edd0573c735f2a5e29164e061efe259f0f02426ae",
-    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
-    "lib/mapkcomp.py": "b966d3767e9df12221bf663ce60470ef5acf9b998ab9b4ad1ac57a1299a206d8",
-    "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
     "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
-    "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/mapkcomp.py": "b966d3767e9df12221bf663ce60470ef5acf9b998ab9b4ad1ac57a1299a206d8",
     "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
     "lib/qsqrt.py": "7cf32a3ed2f82d702f1f434f7d6ea61799627540f89344b739d5df50efdeb12a",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/rootpoly.py": "e470fa205780765872442d6edd0573c735f2a5e29164e061efe259f0f02426ae",
+    "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
+    "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
+    "verifiers/verify_phaseC.py": "72b00d74334bf1783d38b01e7b392bf805ec4a488325b45b6247f91d19030fea"
    },
    "cost": "long"
   },
@@ -562,11 +562,11 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_prefix_end.py": "abbea6b5644717baae35dd4607f8acf14c9accc0cf182a91fc20cf167eddde93",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/prefix_end.json": "3a5008c13bc43a775dddfd2694aa8eef5a4f104c263c71a717d45675896dcf3e",
     "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_prefix_end.py": "abbea6b5644717baae35dd4607f8acf14c9accc0cf182a91fc20cf167eddde93"
    },
    "cost": "fast"
   },
@@ -588,17 +588,17 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_premises.py": "4f634921d13b7031ce7d093e91f01fda4070f924ae3aa9478549dfde9e78da18",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
     "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
-    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_premises.py": "4f634921d13b7031ce7d093e91f01fda4070f924ae3aa9478549dfde9e78da18"
    },
    "cost": "fast"
   },
@@ -616,12 +616,12 @@
    "success": "VERIFIED",
    "cost": "medium",
    "sha256": {
-    "verifiers/verify_rise2.py": "d22affc3a774e744923525c79f867d0aee43710f97e1a2f250eff34951735bea",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_rise2.py": "d22affc3a774e744923525c79f867d0aee43710f97e1a2f250eff34951735bea"
    }
   },
   {
@@ -642,16 +642,16 @@
    "success": "VERIFIED",
    "cost": "medium",
    "sha256": {
-    "verifiers/verify_uparts.py": "8f49280fc7a9de82de8899d9de8dd9b209d11f626ab1d676870a369ccdb4d33b",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/u_parts_cert.json.gz": "60b29b43fd1acead9935db464ce72b896e80f7906eaa63d355d9965ef8da00be",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
-    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68"
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_uparts.py": "8f49280fc7a9de82de8899d9de8dd9b209d11f626ab1d676870a369ccdb4d33b"
    }
   },
   {
@@ -673,17 +673,17 @@
    "success": "VERIFIED",
    "cost": "medium",
    "sha256": {
-    "verifiers/verify_coupled.py": "c25c0d54b4b70a2f73dcbd4339c56b3c65a357f0ead203622a79a731c4e8c342",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/coupled_cert.json.gz": "6909f68a0b39641a0a3900ad94e1fa0c20bdc279081723dc3524ba771a1d5a07",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/u_parts_cert.json.gz": "60b29b43fd1acead9935db464ce72b896e80f7906eaa63d355d9965ef8da00be",
-    "certificates/coupled_cert.json.gz": "6909f68a0b39641a0a3900ad94e1fa0c20bdc279081723dc3524ba771a1d5a07",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
-    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_coupled.py": "c25c0d54b4b70a2f73dcbd4339c56b3c65a357f0ead203622a79a731c4e8c342"
    }
   },
   {
@@ -705,17 +705,17 @@
    "success": "VERIFIED",
    "cost": "quick",
    "sha256": {
-    "verifiers/verify_s88.py": "e251219830d82b03b34720ebbac24f8e55dace3a470f2ca11ec54779bab5cdaf",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/s88_cert.json.gz": "c60fb86c303be0e4ecec4c5529d4e46b98f27c256cb3f1b5616e93a113fc99d4",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
-    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5"
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s88.py": "e251219830d82b03b34720ebbac24f8e55dace3a470f2ca11ec54779bab5cdaf"
    }
   },
   {
@@ -733,13 +733,13 @@
    "success": "VERIFIED",
    "cost": "quick",
    "sha256": {
-    "verifiers/verify_short.py": "efc685173f87b24c8d81f1baa5081e896c98451c854edabe1ec11c6ef554e76f",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
-    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98"
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_short.py": "efc685173f87b24c8d81f1baa5081e896c98451c854edabe1ec11c6ef554e76f"
    }
   },
   {
@@ -756,13 +756,13 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_shared.py": "d3b99784776fd08958fee83a6e496c6ba73ea7f31f25bd2c8b727dcd6be731f3",
     "certificates/shared.json": "8db588500df660f92c83b399fbe42035be9489903b27cd4cbe85a4d60422bc21",
-    "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
     "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
     "lib/qsqrt.py": "7cf32a3ed2f82d702f1f434f7d6ea61799627540f89344b739d5df50efdeb12a",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
+    "verifiers/verify_shared.py": "d3b99784776fd08958fee83a6e496c6ba73ea7f31f25bd2c8b727dcd6be731f3"
    },
    "cost": "long"
   },
@@ -779,12 +779,12 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_theorem18.py": "93ca9c6d41aa90b53cb97070c8d98c6ebc37800ce8323a41839efa37a9c4e26c",
     "../data/supp_S1_universal_formulas.csv": "84e6f305e233022d68cf702ccbf6c17ba3dec663298c2572406f681a9cc312b0",
     "../data/supp_S2_hull_vertex_values.csv": "62fe65005df293fd0766e2b2ca1f90b2b778322f52cfd0b7c6899574b008c1e1",
     "certificates/theorem18.json": "e1db37a4d87f8206255877778bc129ef430d6db2830c975014f59844bd80a834",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "verifiers/verify_theorem18.py": "93ca9c6d41aa90b53cb97070c8d98c6ebc37800ce8323a41839efa37a9c4e26c"
    },
    "cost": "fast"
   },
@@ -804,14 +804,14 @@
    "success": "VERIFIED",
    "cost": "fast",
    "sha256": {
-    "verifiers/verify_transport.py": "b9001d0bca9296ee3cdbace8506a3c9c951bd7e3321cc6d27a9a9ece9d3855e9",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
-    "lib/transport.py": "e6ec05363b7c14895d9174484a09005a5fc752442417da87628765bf00151011",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/transport.py": "e6ec05363b7c14895d9174484a09005a5fc752442417da87628765bf00151011",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_transport.py": "b9001d0bca9296ee3cdbace8506a3c9c951bd7e3321cc6d27a9a9ece9d3855e9"
    }
   },
   {
@@ -826,10 +826,10 @@
    "success": "VERIFIED",
    "cost": "fast",
    "sha256": {
-    "verifiers/verify_wlemma.py": "cc98eecd7df86a0b1943c2aad36e8f2dfa388932737a587e8362027ce4469fc6",
-    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
     "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "verifiers/verify_wlemma.py": "cc98eecd7df86a0b1943c2aad36e8f2dfa388932737a587e8362027ce4469fc6"
    }
   },
   {
@@ -843,10 +843,10 @@
    ],
    "success": "VERIFIED",
    "sha256": {
-    "verifiers/verify_word_grammar.py": "7074f2f4229446f5544320a188c0914ebafa59c10975daf9e0636e55fe6ba942",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06"
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_word_grammar.py": "7074f2f4229446f5544320a188c0914ebafa59c10975daf9e0636e55fe6ba942"
    },
    "cost": "fast"
   },
@@ -870,18 +870,76 @@
    "success": "VERIFIED",
    "cost": "quick",
    "sha256": {
-    "verifiers/verify_s137.py": "1c00c8204d51f7ae1a285353ab718376e9d91aa8aa7318f7597010d218f66757",
-    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
     "certificates/s137_cert.json.gz": "69ce284cc950c5bb0f00edd704405ba0e604a8871905b783f8f7255fb1c22be4",
     "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
-    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
-    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
-    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
-    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
-    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "lib/cut1.py": "0a0e5fc2fbaea31010f8ab6a3f7313479d22e6a2a3b71c906f06d5351979c43a",
     "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
-    "lib/cut1.py": "0a0e5fc2fbaea31010f8ab6a3f7313479d22e6a2a3b71c906f06d5351979c43a"
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s137.py": "1c00c8204d51f7ae1a285353ab718376e9d91aa8aa7318f7597010d218f66757"
+   }
+  },
+  {
+   "script": "verify_s139.py",
+   "kind": "proof",
+   "results": "Lemma S138 and Proposition S139 (closed words rising at tier 0, every T): Lemma S93 from the database, sided bounds propagated letter by letter, point starts (4 split), the dead support for every direction (DEAD2), Step 1 for 703 pairs, Step 3 (16 KP parts), alive and dead certificates for the 56 pairs of last-175/181/247/255",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/core_d.py",
+    "lib/letters.py",
+    "lib/exact.py",
+    "certificates/s139_cert.json.gz",
+    "lib/uparts.py",
+    "lib/deadparts.py",
+    "lib/cut1.py",
+    "lib/lev2.py",
+    "lib/domains.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "quick",
+   "sha256": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s139_cert.json.gz": "a4abc4327f9bdd387bcf21d1dcd377cd4e70db2e6c93c3e881d66f138fbf6ff6",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/cut1.py": "0a0e5fc2fbaea31010f8ab6a3f7313479d22e6a2a3b71c906f06d5351979c43a",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/lev2.py": "be33207469ea922937cb2c69adc72d49adbbe930399c48a83c763e9814838a5a",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s139.py": "0d203a837b69b9ab6f88524928b08c57ee1c70cd5f1f0011016be38e8e5ee104"
+   }
+  },
+  {
+   "script": "verify_s140.py",
+   "kind": "proof",
+   "results": "Proposition S140 (open start, three-variable first letter): letter bounds, W* > n_0 M (3 n_L + 4) - 2 for every n', 106 starts x 33 last generators nonnegative above that bound",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/core_d.py",
+    "lib/letters.py",
+    "lib/exact.py",
+    "lib/domains.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "quick",
+   "sha256": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s140.py": "36890dc7a0a15a57347de484208b4520a943417e3aba26ae153e626e45562376"
    }
   }
  ]
