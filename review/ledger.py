@@ -158,7 +158,9 @@ COVER.update({'L160': ['S139-STEP1', 'S139-SPECIAL'] + _S139, 'P161_13': ['S139-
               'P161_2': ['S139-DEAD2', 'S139-SPECIAL', 'CPL-REGION'] + _S139, 'P161_2x': ['S139-DEAD2', 'S139-SPECIAL', 'CPL-REGION'] + _S139,
               'P161': ['S139-DEAD2', 'S139-STEP1', 'S139-KPPART', 'S139-SPECIAL', 'CPL-REGION'] + _S139})
 # v2.25 (notes/S140.md): Proposition S140, open start with a three-variable first letter (all 106 starts x 33 last generators).
-COVER.update({'L115': ['S93-PROJ']})          # Lemma S93 (level 2 is level 1 projected), all 28 letters (verify_s139.py PROJ)
+COVER.update({'L115': ['S93-PROJ']})
+# v2.26 (notes/LETTERS.md): Lemmas S61, S62, S72 from the database (verify_letters.py)
+COVER.update({'L83': ['S61-LEVEL1'], 'L84': ['S62-LEVEL2', 'S93-PROJ'], 'L94': ['S72-MIRROR']})          # Lemma S93 (level 2 is level 1 projected), all 28 letters (verify_s139.py PROJ)
 COVER.update({'P162': ['S140-LETTERS', 'S140-BOUND', 'S140-VALUES', 'S93-PROJ', 'C3D-CONE']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',

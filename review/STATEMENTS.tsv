@@ -86,8 +86,8 @@ Lemma S57	Lemma	Online Resource 1	S3.3	L79	L79_open	analytic proof in the paper	
 Proposition S58	Proposition	Online Resource 1	S3.3	P80_mono	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S59	Proposition	Online Resource 1	S3.3	P81	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S60	Proposition	Online Resource 1	S3.3	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Lemma S61	Lemma	Online Resource 1	S3.4	L83	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Lemma S62	Lemma	Online Resource 1	S3.4	L84	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S61	Lemma	Online Resource 1	S3.4	L83	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Lemma S62	Lemma	Online Resource 1	S3.4	L84	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S63	Lemma	Online Resource 1	S3.4	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Lemma S64	Lemma	Online Resource 1	S3.4	-	L86	analytic proof in the paper	numerical, build or cross-check rows only
 Lemma S65	Lemma	Online Resource 1	S3.4	-	-	analytic proof in the paper	no computational obligation (proved by hand)
@@ -97,7 +97,7 @@ Lemma S68	Lemma	Online Resource 1	S3.5	-	L90	analytic proof in the paper	numeric
 Lemma S69	Lemma	Online Resource 1	S3.5	-	L91	analytic proof in the paper	numerical, build or cross-check rows only
 Lemma S70	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem S71	Theorem	Online Resource 1	S3.5	T93	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Lemma S72	Lemma	Online Resource 1	S3.5	L94	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S72	Lemma	Online Resource 1	S3.5	L94	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Theorem S73	Theorem	Online Resource 1	S3.5	T95	B_tails	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Theorem S74	Theorem	Online Resource 1	S3.5	T96	B_tails	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Lemma S75	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)

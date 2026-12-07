@@ -1,0 +1,101 @@
+kind	a	b	ids	reason
+CONTEXT	25	20	-	comparison: "weights of the kind used for Theorem 20"
+CONTEXT	S25	13	-	identification of a form with the forward law of Theorem 13 (remark)
+CONTEXT	S49	S53	-	remark: Theorem S53 proves that every form is attained (attainment is not used by the safe side)
+CONTEXT	S52	S53	-	forward pointer: Theorem S53 carries the reduction out
+CONTEXT	S53	S54	-	forward pointer: Theorem S54 supplies the competitor test
+CONTEXT	S53	S151	-	forward pointer: the safe side is Theorem S151
+CONTEXT	S54	S55	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S56	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S57	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S58	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S59	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S60	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S88	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S90	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S91	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S92	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S98	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S135	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S137	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S139	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S140	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S149	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S150	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S54	S151	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
+CONTEXT	S66	S72	-	description of the tail families (Lemma S72 is proved separately; S66 is replaced below)
+CONTEXT	S67	S74	-	remark: "The same remark applies to Theorem S74(a)"
+CONTEXT	S125	S126	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S127	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S128	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S129	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S130	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S131	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S132	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S133	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+CONTEXT	S125	S134	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
+ROUTE	S55	-	C3D-CONE	generator cones, independent (C3D-CONE)
+ROUTE	S56	-	-	independent obligations (ledger)
+ROUTE	S57	-	-	independent obligations (ledger)
+ROUTE	S58	-	-	H1: independent obligations
+ROUTE	S59	-	-	H1: independent obligations (any length)
+ROUTE	S90	-	S90_S92_chain	v2.20-v2.22 independent route (verify_rise2, verify_uparts, verify_coupled); analytic entry S90_S92_chain
+ROUTE	S91	-	S90_S92_chain	as S90
+ROUTE	S92	-	S90_S92_chain,DEAD-BELLMAN	as S90; dead words by DEAD-BELLMAN
+ROUTE	S93	-	S93-PROJ	Lemma S93 from the database (verify_s139.py PROJ)
+ROUTE	S121	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S122	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S123	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S124	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S125	-	TR-S125	transport lemma (verify_transport.py)
+ROUTE	S127	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S128	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S129	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S130	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S131	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S132	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S134	-	-	established by its independent obligations (all INDEPENDENT_VERIFIED, premises PROVED)
+ROUTE	S135	-	S135_chain	notes/S135_CHAIN.md: steps 1-6 use only ledger ids
+ROUTE	S137	-	S137-RULE,S136-BOXE,S137-COVERAGE	verify_s137.py
+ROUTE	S138	-	S138-STARTS,S138-SIDED,S138-ALIVEKP	verify_s139.py
+ROUTE	S139	-	S139-DEAD2,S139-STEP1,S139-SPECIAL,S139-KPPART,S139-COVERAGE	verify_s139.py
+ROUTE	S140	-	S140-LETTERS,S140-BOUND,S140-VALUES	verify_s140.py
+ROUTE	S150	-	-	verify_short.py (P172_*)
+CONTEXT	S61	S46	-	remark: "the structure behind Theorem S46 returns"
+CONTEXT	S29	S28	-	remark after Lemma S29: with Theorem S28 it proves the unsafe side (S29 does not use S28)
+CONTEXT	S46	S35	-	history of the computation (Theorem S35 left values open)
+CONTEXT	S14	S15	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S14	S16	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S14	S21	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S14	S23	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S15	S23	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S16	S21	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S19	S21	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S21	S23	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S10	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S12	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S14	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S16	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S19	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S21	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S23	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+CONTEXT	S5	S6	-	forward pointer in the outline of the one-phosphatase law ("below"; the later result is proved separately)
+PARTWISE	S143	S146	-	S143 uses only the recursion of Lemma S146 (a), (b), whose proof does not use S143; S146 (c) uses S143 (c)
+CONTEXT	S52	S46	-	analogy: "As Lemma S34 did for Theorem S46"
+CONTEXT	S46	13	-	remark: the same code reproduces the thresholds of Theorems 13, 14 and 18
+CONTEXT	18	13	-	remark: the forward side (Theorem 13) has the same short proof
+CONTEXT	15	12	-	figure caption comparing the critical constants of Theorems 13 and 12
+REPLACED	L88	-	C3D-CONE	Lemma S66 (last-letter cones by level) is used only as a hand input of Theorem S151; the independent routes use the database generators, whose cones are C3D-CONE
+REPLACED	L123	-	TR-S125,S78-S109	Lemma S101 is used by S102, S103 and S125 (rise at 1 <= j <= L - 3); the transport verifier re-derives its bounds (notes/S78_BOX.md section 5, notes/TRANSPORT.md)
+REPLACED	L125	-	TR-S125,S78-S109	Lemma S103 (boxes after a rise) is used only for Lemma S125, which TR-S125 proves directly
+REPLACED	P131	-	S135_chain	old route of Corollary S135 (S109); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P132	-	S135_chain	old route of Corollary S135 (S107/S110); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P133	-	S135_chain	old route of Corollary S135 (S111); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P135	-	S135_chain	old route of Corollary S135 (S113); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P136	-	S135_chain	old route of Corollary S135 (S114); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P136_dom	-	S135_chain	old route of Corollary S135 (S114); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	L137	-	S135_chain	old route of Corollary S135 (S115); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P138	-	S135_chain	old route of Corollary S135 (S116); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P140	-	S135_chain	old route of Corollary S135 (S118); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	P141	-	S135_chain	old route of Corollary S135 (S119); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
+REPLACED	L142	-	S135_chain	old route of Corollary S135 (S120); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes

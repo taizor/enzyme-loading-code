@@ -1,0 +1,29 @@
+# Proof-dependency closure (v2.26, Priority A)
+
+`deps/extract.py` reads the LaTeX of the paper and Online Resource 1 and lists every reference from the region of a numbered
+result (statement and proof, up to the next result or section) to another result, ranges "A--B" expanded: `deps/EDGES.tsv`
+(595 candidate edges, 178 results; source hashes in its first line). Every edge counts as a logical dependency unless
+`deps/OVERRIDES.tsv` says otherwise, with a reason:
+
+* CONTEXT a b: a remark, comparison, figure caption, outline or forward pointer ("below") that is not part of the proof of a;
+* PARTWISE a b: acyclic at the level of parts (S143 uses only the recursion of Lemma S146 (a), (b));
+* ROUTE r ids: r is established by an independent route; its paper edges are cut, every needed obligation of r must be
+  independent and every premise of those obligations proved, every id must exist;
+* REPLACED o ids: obligation o is replaced by existing ids (L88, L123, L125 and the 11 rows of the old S135 route).
+
+`deps/closure.py` computes the closure of Theorem S151 and Theorem 25 and classifies all 115 needed obligations
+(`deps/OBLIGATION_CLASSES.tsv`, `deps/PROOF_DEPENDENCIES.tsv`). It refuses (NOT CLOSED) on unknown results or obligations,
+obligations without a statement, invalid routes or replacements, context overrides for missing edges, overrides without a
+reason and cycles in the closure. `tests/test_deps.py`: 9 damages, all refused.
+
+## Result (v2.26)
+* STRUCTURE CLOSED: 117 results in the closure, no cycle after 54 documented overrides.
+* Classes: INDEPENDENT 70, REPLACED 14, OUTSIDE-S151 3 (L6_split = Lemma 8, P13_faces = Theorems 13-15, S5_switch = Section 7:
+  main-text results outside the closure of Theorems 25 and S151), REQUIRED-OPEN 28.
+* REQUIRED-OPEN: S141-S148 (14), S95-S97 (L117, P118, P119: the bounce class; missing from the old S151 map), and the paper route
+  of Theorem S88 (P103_verify, P103_sym, P103_sym2, P108, P109, T93, T95, T96, T98, T106, T107; the last ten become REPLACED once
+  S88 has an independent route and Theorem S151 is combined by an independent chain).
+* L83, L84, L94 (Lemmas S61, S62, S72) closed by verify_letters.py in v2.26.
+
+Hand proofs of the paper (results without a computational obligation) are accepted as proofs; they are listed in
+PROOF_DEPENDENCIES.tsv with route "paper".

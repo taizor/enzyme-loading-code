@@ -47,3 +47,14 @@ with open(os.path.join(R_, 'S151_MAP.tsv'), 'w') as f:
 pre = list(csv.DictReader(open(os.path.join(R_, 'PREMISE_IDS.tsv')), delimiter='\t'))
 openp = sorted({p['premise_id'] for p in pre if 'HAND PROOF' in p['status'] and 'PROVED' not in p['status'].split(';')[0]})
 print(f'S151 map: {len(rows)} lines; open computational obligations: {openc} dependency lines, {len(openu)} unique obligation ids; premise ids still hand proofs: {openp}')
+# v2.26 (Priority A): the authoritative open set comes from the fail-closed dependency closure (deps/closure.py) of Theorem
+# S151 and Theorem 25, not from the fixed component list above; the list above is kept as a reading aid.
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('closure', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deps', 'closure.py'))
+_cl = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cl)
+_errs, _cls, _C = _cl.run(quiet=True)
+_req = sorted(o for o, v in _cls.items() if v[0] == 'REQUIRED-OPEN')
+_miss = sorted(set(_req) - set(openu))
+print(f'dependency closure: {"STRUCTURE CLOSED" if not _errs else "NOT CLOSED (" + str(len(_errs)) + " errors)"}; REQUIRED-OPEN {len(_req)}: {", ".join(_req)}')
+if _miss:
+    print(f'  required by the closure but missing from the component list: {", ".join(_miss)}')

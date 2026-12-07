@@ -51,14 +51,14 @@ L79	proof	needed	Lemma S57 (the 727 final columns) [draft 72]	B_vletters	INDEPEN
 L79_open	numerical	numerical	remark after Lemma S57 (open-start thresholds: length 2 at 11 size pairs, length 3 at six sizes; numerical check) [draft 72]	B_vletters	RERUN_OUTPUT_ONLY (not a proof obligation)
 P80_mono	proof	needed	remark after Prop S58 (sub-path monotonicity symbolically for T = 4..9) [draft 73]	-	INDEPENDENT_VERIFIED
 P81	proof	needed	Prop S59 (the identities (A)-(E) for T = 4..11) [draft 107]	-	INDEPENDENT_VERIFIED
-L83	proof	needed	Lemma S61 (the 28 single-variable middle letters at level 1) [draft 74]	B_vletters	RERUN_OUTPUT_ONLY
-L84	proof	needed	Lemma S62 (the 28 single-variable middle letters at level 2) [draft 75]	B_vletters	RERUN_OUTPUT_ONLY
+L83	proof	needed	Lemma S61 (the 28 single-variable middle letters at level 1) [draft 74]	B_vletters	INDEPENDENT_VERIFIED
+L84	proof	needed	Lemma S62 (the 28 single-variable middle letters at level 2) [draft 75]	B_vletters	INDEPENDENT_VERIFIED
 L86	numerical	numerical	Lemma S64 check (the support recursion against all 28 maps, 360,634 steps; numerical) [draft 77]	B_vletters	RERUN_OUTPUT_ONLY (not a proof obligation)
 L88	proof	needed	Lemma S66 (the two last-cone columns closed by hand) [draft 79]	B_lastcone	RERUN_OUTPUT_ONLY
 L90	numerical	numerical	Lemma S68 (the identity with Q_t symbolically for T = 4..10, and 8,400 numerical threshold comparisons) [draft 82]	-	RERUN_VERIFIED (not a proof obligation)
 L91	numerical	numerical	Lemma S69 checks (11,945 pairs; entering letters at 2,550 pairs; numerical) [draft 84]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 T93	proof	needed	Thm S71 checks (3,000 sizes; 20,000 carrier words; the identity for Q_0 symbolically) [draft 86]	-	RERUN_OUTPUT_ONLY
-L94	proof	needed	Lemma S72 (mirror symmetry of the single-variable letters) [draft 87]	B_vletters	RERUN_OUTPUT_ONLY
+L94	proof	needed	Lemma S72 (mirror symmetry of the single-variable letters) [draft 87]	B_vletters	INDEPENDENT_VERIFIED
 T95	proof	needed	Thms S73 and S76 (the identities with Q_(L-1), Q_L, Q_(L+1), symbolically for T = 4..9) [draft 88; 91]	-	RERUN_OUTPUT_ONLY
 P113_num	numerical	numerical	Prop S91 (ingredients: tails at 8 sizes, region facts at 60 sizes, K box at 50 sizes; numerical) [draft 106]	B_rise2sym	RERUN_OUTPUT_ONLY (not a proof obligation)
 L115	proof	needed	Lemma S93 (level-2 single-variable letters as projected level-1 maps; symbolic) [draft 110]	B_vletters	INDEPENDENT_VERIFIED

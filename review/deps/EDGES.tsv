@@ -1,0 +1,597 @@
+# sources: manuscript.tex sha256 b2f5298f983e55a553045beb97099f29673c43f48e95147bda9c61c0f432475b, supplement.tex sha256 9ca24780f89e63ba9a11fe20a2b9ee4f2cd286fb55b1034e0a8a8e43aefb736f
+source	target	snippet
+1	2	ds for every network of this paper and all positive one-way fluxes, zero net fluxes included (the paragraph Rank after \hyperref[st:2]{Lemma 2}). The proof uses that the \(r\)-th c
+10	12	branches) all satisfy (I), with the overall sign fixed by \hyperref[st:2]{Lemma 2}. For modules with internal sharing (\hyperref[st:12]{Theorem 12}) the same holds once their certi
+10	2	ugh the induction. For a module or a subforest, let \(F\) be its determinant \(\det G\) times \(Πx\) and a fixed sign (\hyperref[st:2]{Lemma 2}), written in the certificate variabl
+10	7	n.} The module graph has one vertex per module and an edge from a module to every module that one of its forms drives; \hyperref[st:7]{Theorem 7} assumes that it is a forest when t
+10	8	d; before it, \(x_{y}\) is an ordinary variable of every factor. \textbf{The inductive invariant.} The signs in Lemmas \hyperref[st:8]{8}--\hyperref[st:10]{10} are those of polyno
+10	9	d; before it, \(x_{y}\) is an ordinary variable of every factor. \textbf{The inductive invariant.} The signs in Lemmas \hyperref[st:8]{8}--\hyperref[st:10]{10} are those of polyno
+11	5	 only. With multisite cycles the bound 1 already fails for the cycles themselves: a 3-site cycle has safe loading 1/2 (\hyperref[st:5]{Theorem 5}), and a 3-site cycle and a single 
+12	10	\label{st:12}\textbf{Theorem 12 (weighted composition).} Lemmas \hyperref[st:8]{8}--\hyperref[st:10]{10} are identities betw
+12	8	\label{st:12}\textbf{Theorem 12 (weighted composition).} Lemmas \hyperref[st:8]{8}--\hyperref[st:10]{10} are identities betw
+12	9	\label{st:12}\textbf{Theorem 12 (weighted composition).} Lemmas \hyperref[st:8]{8}--\hyperref[st:10]{10} are identities betw
+13	1	act steady states for every \(s\). \emph{Why the constant is \(a\).} In the limit \(s → ∞\), each tangent equation of \hyperref[st:1]{Theorem 1} becomes linear in \(z = d \log x\)
+13	15	of the all-forward pattern show that \(1/a\) is the forward threshold for (1,1), (1,2), (2,1), (2,2), (1,3) and (3,1) (\hyperref[st:15]{Proposition 15}). The 27 motifs of the exact
+13	18	 complexes. These are steady states with every loading below \(1/W\). With the size-independent integer weights of the \hyperref[st:18]{proof of Theorem 18} (unsafe side), \(−\)det
+13	2	rmalized determinant it suffices to show that \((−1)^{r} e_{r} Πx = \tfrac12\) \((W − a) t^{2.90}\) (\(1 + o(1)\)). By \hyperref[st:2]{Lemma 2}, \((−1)^{r} e_{r} Πx = (−1)^{r} \det
+14	13	\emph{Proof for all cycle sizes.} Write \(n = n_{\mathrm{up}}, m = n_{\mathrm{down}}\). The four steps of \hyperref[st:13]{Theorem 13} carry over as follows. \begin{e
+14	18	ame \(Γ\) arises at the top downstream rung. \emph{The regime.} \hyperref[st:14]{Theorem 14} itself also follows from \hyperref[st:18]{Theorem 18}: \(c_{\mathrm{rr}}(W) − c(W) = −
+15	12	}[tbp] \centering \includegraphics{figs/Fig3.pdf} \caption{The critical constants of Theorems~\hyperref[st:13]{13} and~\hyperref[st:12]{12} against the upstream cycle size. The for
+15	13	ition 15}).} a and \(W_{\mathrm{rev}}\) are the critical constants of the forward and the reversed mechanism (Theorems \hyperref[st:13]{13} and \hyperref[st:14]{14}). The last two 
+15	14	mathrm{rev}}\) are the critical constants of the forward and the reversed mechanism (Theorems \hyperref[st:13]{13} and \hyperref[st:14]{14}). The last two columns give the safe loa
+15	16	reversed ones (exact arithmetic in \(ℤ[\sqrt{33}]\)), and \(W = 7\) and \(W = 3 + \sqrt{19}\) for 3-site \(→\) single (\hyperref[st:16]{Proposition 16}). The forward columns use th
+15	4	tab:1]{Table 1} the threshold is \(1/\max(a, W_{\mathrm{rev}})\), and the upstream cycle's own threshold (\hyperref[st:4]{Proposition 4}) is never binding. The two me
+16	13	-forward pattern alone is certified at \(W = 4\) (38,473,542 monomials, none wrong-signed). With the forward family of \hyperref[st:13]{Theorem 13}, whose leading face \(2048(W − 4
+17	13	cided in integer or \(ℤ[\sqrt{d}]\) arithmetic. Just below \(W^{*}\) the certificate fails. The unsafe side comes from \hyperref[st:13]{Theorem 13} when \(W^{*} = a\), from \hyperr
+17	14	elow \(W^{*}\) the certificate fails. The unsafe side comes from \hyperref[st:13]{Theorem 13} when \(W^{*} = a\), from \hyperref[st:14]{Theorem 14} when \(n_{\mathrm{down}} = 1\), 
+17	18	wnstream cycle; \(†\) marks \(W^{*} = W_{\mathrm{rr}} > a\). A dash means that the motif was not certified separately; \hyperref[st:18]{Theorem 18} covers every size.}\label{tab:3}
+18	13	n box keeps the sign. The free-enzyme parts \(e^{−3τ}\) are positive, so every loading is \(< 1/W\). The forward side (\hyperref[st:13]{Theorem 13}) has the same short proof: at th
+19	5	ed pair next to a tier with its own phosphatase keeps the safe loading of the pair, or the lone cycle's own bound from \hyperref[st:5]{Theorem 5} if that is lower (Theorem S3). On
+19	S1	\label{pf:19}\emph{Proof.} Theorem S1. ∎ Other placements on three tiers behave differ
+19	S2	osphatase, reversed mechanisms are critical again; for three single cycles \(λ^{*} = 1/(1 + \sqrt{3})\) instead of 1/4 (Theorem S2). A shared pair next to a tier with its own phosp
+19	S3	ase keeps the safe loading of the pair, or the lone cycle's own bound from \hyperref[st:5]{Theorem 5} if that is lower (Theorem S3). On longer paths the critical forms follow one 
+2	1	 vanishes, and so does \(\det G\), whose \(r\) rows from \(J\) are dependent. The \(\operatorname{rank}\) condition of \hyperref[st:1]{Theorem 1} holds for every network of this pa
+20	18	\label{pf:20}\emph{Proof.} The safe side is Theorem S21 and the unsafe side Theorem S23. ∎ For \(T = 2\) this is \hyperref[st:18]{Theorem 18} and for \(T = 3\) \hyperref[st:1
+20	19	s Theorem S21 and the unsafe side Theorem S23. ∎ For \(T = 2\) this is \hyperref[st:18]{Theorem 18} and for \(T = 3\) \hyperref[st:19]{Theorem 19}. \(G_{4}, G_{5}\) a
+20	S12	side reduces, by a cut lemma and induction on the path length, to chain monomials with one species in each middle tier (Theorem S12). Their coefficients are products of explicit \(
+20	S13	one species in each middle tier (Theorem S12). Their coefficients are products of explicit \(4 × 4\) transfer matrices (Theorem S13), and a comparison of these products settles the
+20	S21	\label{pf:20}\emph{Proof.} The safe side is Theorem S21 and the unsafe side Theorem S23. ∎ For \(T = 2\
+20	S22	\). Weights read off a spanning forest of the target's conservation laws make it the unique maximum over all monomials (Lemma S22). For four to ten tiers the thresholds were also o
+20	S23	\label{pf:20}\emph{Proof.} The safe side is Theorem S21 and the unsafe side Theorem S23. ∎ For \(T = 2\) this is \hyperref[st:18]{Theor
+20	S4	um over all monomials (Lemma S22). For four to ten tiers the thresholds were also obtained by direct exact computation (Theorems S4, S5, S6, S14 and S19). Two phosphatases on four 
+20	S9	 obtained by direct exact computation (Theorems S4, S5, S6, S14 and S19). Two phosphatases on four tiers are treated in Proposition S9. 
+21	13	\label{pf:21}\emph{Proof.} Theorem S25. ∎ The first form is the forward law a of \hyperref[st:13]{Theorem 13}; the second is the same form wit
+21	S25	\label{pf:21}\emph{Proof.} Theorem S25. ∎ The first form is the forward law a of \hype
+21	S26	cycles, and 1/8 for a single and a three-site cycle. On three tiers, every placement of the kinase has an explicit law (Theorem S26). On longer paths a kinase on two tiers obeys a 
+22	21	outside the span add only their own bound \(n_{t} − 1\) from \hyperref[st:5]{Theorem 5}. For \(T' = 2\) the theorem is \hyperref[st:21]{Theorem 21}. The parity term comes from a si
+22	5	\label{pf:22}\emph{Proof.} Theorem S33. ∎ The tiers outside the span add only their own bound \(n_{t} − 1\) from \hyperref[st:5]{Theorem 5}. For \(T' = 2\) the theorem is \hy
+22	S29	lternates with the length of the span: the same family of states is critical for one parity and harmless for the other (Lemma S29). For a kinase on the two ends of a path, ring coo
+22	S31	 kinase on the two ends of a path, ring coordinates turn the coupling of the two ends into a ring of transfer matrices (Lemma S31 and Theorem S32). 
+22	S32	 two ends of a path, ring coordinates turn the coupling of the two ends into a ring of transfer matrices (Lemma S31 and Theorem S32). 
+22	S33	\label{pf:22}\emph{Proof.} Theorem S33. ∎ The tiers outside the span add only their ow
+23	21	23}\emph{Proof.} The unsafe side is Theorem S37 and the safe side Theorem S46. ∎ For \(T = 2\) the forms are those of \hyperref[st:21]{Theorem 21}. Every last-tier form is \(n_{L}
+23	S34	unsafe side is attained by explicit mechanisms for every length (Theorem S37). The safe side uses a six-state transfer (Lemma S34) and bounds on the words of a reduced grammar (Lem
+23	S37	\label{pf:23}\emph{Proof.} The unsafe side is Theorem S37 and the safe side Theorem S46. ∎ For \(T = 2\) 
+23	S38	length (Theorem S37). The safe side uses a six-state transfer (Lemma S34) and bounds on the words of a reduced grammar (Lemmas S38 and S42). 
+23	S46	\label{pf:23}\emph{Proof.} The unsafe side is Theorem S37 and the safe side Theorem S46. ∎ For \(T = 2\) the forms are those of \hyperr
+24	21	oubly reversed mechanism; and since \(q(n_{0}(n_{1} + 2) − 1) = −n_{0} n_{1} < 0\), it also exceeds the second form of \hyperref[st:21]{Theorem 21}. Sharing both enzymes is therefo
+24	S47	\label{pf:24}\emph{Proof.} Theorem S47. ∎ Since \(q = c_{\mathrm{rr}} − n_{1}(W + 1),\
+24	S48	atase also acts on the middle tier, and every mechanism that sequesters both enzymes at once has a quadratic threshold (Theorem S48). With both enzymes on every tier, the threshold
+25	20	 whose values collapse to a three-component affine chain (Lemma S52 and Theorem S53), and weights of the kind used for \hyperref[st:20]{Theorem 20} make its target dominant (Theore
+25	S151	\label{pf:25}\emph{Proof.} The unsafe side is Theorem S54 and the safe side Theorem S151. ∎ For \(T = 3\) the forms are those of Theore
+25	S48	25}\emph{Proof.} The unsafe side is Theorem S54 and the safe side Theorem S151. ∎ For \(T = 3\) the forms are those of Theorem S48, and Theorems S49 and S50 treat four and five ti
+25	S49	The unsafe side is Theorem S54 and the safe side Theorem S151. ∎ For \(T = 3\) the forms are those of Theorem S48, and Theorems S49 and S50 treat four and five tiers by direct cer
+25	S52	at a corner of the position boxes, through a 20-state transfer whose values collapse to a three-component affine chain (Lemma S52 and Theorem S53), and weights of the kind used for
+25	S53	 the position boxes, through a 20-state transfer whose values collapse to a three-component affine chain (Lemma S52 and Theorem S53), and weights of the kind used for \hyperref[st:
+25	S54	\label{pf:25}\emph{Proof.} The unsafe side is Theorem S54 and the safe side Theorem S151. ∎ For \(T = 3\)
+26	12	erns, 41.7 M monomials each) and with its input clamped (16 patterns, 14.5 M monomials each), all in exact arithmetic. \hyperref[st:12]{Theorem 12} then gives the stable sign at ev
+27	12	f \(X\). Then every steady state with all loadings at most the pair's threshold has the stable sign. This follows from \hyperref[st:12]{Theorem 12} and exact certificates at the pa
+27	15	orest of single, dual and 3-site cycles in which exactly one phosphatase is shared, by an adjacent pair \(X → Y\) from \hyperref[st:15]{Proposition 15}, and nothing else is attache
+27	7	h, with every cycle driven by the same affinity, and the switch's saddle sits below half saturation, a regime in which \hyperref[st:7]{Theorem 7} excludes such saddles, with one un
+3	1	es \(D ≥ 0\) for all rates and in particular for all \(c\) at fixed \(x\) and \(J\). \textbf{Certificates.} Expanding \hyperref[st:1]{Theorem 1} by Cauchy--Binet writes \((−1)^{r}
+4	5	2 (numerical, irreversible limit), and explicit unstable states exist with maximal loading 0.80, 0.90, 0.95 and 0.999. \hyperref[st:5]{Theorem 5} below extends both bounds to every
+5	1	 In a suitable basis (\(θ, δ, u_{0}\)) of \(\ker(S\tilde{K})\), the rows of \(\tilde{R}\) in \hyperref[st:1]{Theorem 1} are (\(1, 0,\allowbre
+6	4	}\) and \(s_{e}\) were computed exactly for \(n ≤ 10\). \hyperref[st:5]{Theorem 5} gives the dual and 3-site bounds of \hyperref[st:4]{Proposition 4} by hand. Independently, the ex
+6	5	\label{st:6}\textbf{Corollary 6 (finite affinity).} Suppose that every rung of the \(n\)-site cycle of \hyperref[st:5]{Theorem 5} has the same affinity \(η =\) A/RT
+7	11	ive several modules. Every phosphatase and every external kinase acts in one module only: sharing off a common path is \hyperref[st:11]{Proposition 11}, sharing along a path is \hy
+7	12	haring off a common path is \hyperref[st:11]{Proposition 11}, sharing along a path is \hyperref[sec:4]{Section 4}, and \hyperref[st:12]{Theorem 12} allows sharing inside one module
+7	5	e same holds at loading \(≤ 1/(n − 1)\); this follows from \hyperref[st:12]{Theorem 12} below and the module bounds of \hyperref[st:5]{Theorem 5}. The proof does not expand the wh
+9	8	 parts \(U_{1}\), \ldots, \(U_{k}\), and \(U_{i}[0]\) and \(U_{i}[1]\) are the coefficients \(P_{0}\) and \(P_{1}\) of \hyperref[st:8]{Lemma 8} for the part \(U_{i}\), then \begin
+S100	S64	pf:S100}\emph{Proof.} Write \(p_{t} = σ_{t}(u)\) and \(q_{t} = σ_{t}(−u)\), so \(p_{0} = β\) and \(q_{0} = −β\). As in \hyperref[st:S64]{Lemma S64}, \(σ_{t}(u)\) is the maximum ove
+S100	S68	−1)^{k} u) ≥ \vert{}x − z\vert{}\), where \(\tilde{X}\) and \(\tilde{Z}\) follow the recursions of \(X\) and \(Z\) in \hyperref[st:S68]{Lemma S68} from \(\tilde{X}_{0} = \tilde{Z}
+S102	S101	\label{st:S102}\textbf{Corollary S102} (the hypotheses of \hyperref[st:S101]{Lemma S101} for \(j ≤ L − 3\)). Let \(W ≥ 
+S102	S70	\label{pf:S102}\emph{Proof.} By \hyperref[st:S70]{Lemma S70}, \(Q_{j}(W) = z^{2} − bx − (b + 
+S102	S78	} ≥ 8 n_{j} X_{j−1}\). Consequently \(W + 1 ≥ n_{j}(2X_{j−1} + 1)\), and \(γ ≤ 1/13\) and \(θ < 0.41\) for the box of \hyperref[st:S78]{Lemma S78} with \(Π_{j}\). So, by \hyperref
+S103	S101	\label{st:S103}\textbf{Lemma S103} (boxes for the rows after a rise). Under the hypotheses of \hyperref[st:S101]{Lemma S101}, write the rows of \(l = vR\) 
+S103	S102	{} X ≥ 2, W + 1 ≥\) 8nX, \(γ ≤ 1/13\) and \(θ ≤ 0.41\), which hold for \(j ≤ L − 3\) and \(W ≥ W^{*}\) by \hyperref[st:S102]{Corollary S102}: \(\vert{}η_{i}\vert{} ≤ (
+S105	S104	re \(u\) is the larger direction at \(t\) and \(−u\) the larger direction at \(t − 1\). Subtracting the three terms of \hyperref[st:S104]{Lemma S104} gives the gap as the minimum o
+S105	S68	\label{st:S105}\textbf{Corollary S105} (the gap on the larger side). In the setting of \hyperref[st:S68]{Lemma S68}, with \(u_{0} = (x,
+S106	S104	\label{pf:S106}\emph{Proof.} The equality is \hyperref[st:S104]{Lemma S104} for \(w_{t}\), whose opposite 
+S106	S105	\label{st:S106}\textbf{Corollary S106} (the gap on the smaller side). In the setting of \hyperref[st:S105]{Corollary S105} let \(w_{t}\) be the small
+S106	S64	equality follows from \(s_{t} = \max(nβ_{t−1} + (n + 1)w^{+}\), \((n + 1)s_{t−1} + n w^{−}\)), the two-term formula of \hyperref[st:S64]{Lemma S64}. At \(t = 0, h_{0}(
+S107	S102	 1)\) of the carrier tiers add up to less than one: their sizes add up to at most \(Π_{j}\), and \(W + 1 ≥ 8Π_{j}\) by \hyperref[st:S102]{Corollary S102}, since \(X_{j−1} ≥ Π_{j}\)
+S107	S69	\(y_{s}\) is the \(U\) ratio after tier \(s\). The first part is at least \(t_{f} − h_{j−1}(−t_{U})\). By bound (i) of \hyperref[st:S69]{Lemma S69}, \(\vert{}y_{s}\vert{}_∞ ≤ 2Π_{s
+S107	S78	d continues with carriers: it has no \(U\) part, its \(K\) part is a positive multiple of the first coordinate vector (\hyperref[st:S78]{Lemma S78}), and its value is \(Λk_{1} ≥ 0\
+S107	S85	\label{pf:S107}\emph{Proof.} This is the second case of the \hyperref[pf:S85]{proof of Theorem S85}, which does not use the position of the cut. Th
+S109	S102	\label{pf:S109}\emph{Proof.} The box constants satisfy \(γ ≤ 2/W\) and \(θ ≤ 3Π_{j}/W\): by \hyperref[st:S102]{Corollary S102}, \(W + 1 ≥ 8Π_{j}\), so \(
+S109	S108	 the tail is linear in \(V\), in \(θ_{j}\) and in \(\bar{ρ}_{j}\). Thus \(V\) can be taken at the four similarities of \hyperref[st:S108]{Lemma S108} for each sign of \(G,\allowbre
+S109	S78	, \ldots, \(L − 1\), and every rise letter \(R_{j}\), the tail \(t = R_{j} g\) satisfies (C2) and (C3) with the box of \hyperref[st:S78]{Lemma S78} at the cut \(j − 1\). \leavevmo
+S109	S99	t \(T ≥ 5, 1 ≤ j ≤ L − 3\) and \(W ≥ W^{*}\). For every generator \(g\) of the kinds (\(a\)), (b), (c) of \hyperref[st:S99]{Lemma S99} whose similarity is an alternati
+S110	S107	\label{st:S110}\textbf{Proposition S110} (the hypotheses of \hyperref[st:S107]{Lemma S107} for the core tails). In the se
+S110	S109	110}\textbf{Proposition S110} (the hypotheses of \hyperref[st:S107]{Lemma S107} for the core tails). In the setting of \hyperref[st:S109]{Proposition S109}, every core tail of the 
+S111	S105	hose positive component is larger, at even \(t\). For \(h^{D}\) they give \(h − 2M\) on the larger side for \(t ≥ 1\) (\hyperref[st:S105]{Corollary S105}, since every term of the m
+S111	S106	hyperref[st:S105]{Corollary S105}, since every term of the minimum is at least \(2x\)), \(h − m\) on the smaller side (\hyperref[st:S106]{Corollary S106}), and \((X_{t} − 1)M\) for
+S111	S107	\label{pf:S111}\emph{Proof.} By \hyperref[st:S107]{Lemma S107} and \hyperref[st:S110]{Proposi
+S111	S109	:S111}\textbf{Proposition S111} (the alive words on the core tails that have the corresponding row). In the setting of \hyperref[st:S109]{Proposition S109}, let \(t\) be a core tai
+S111	S110	\label{pf:S111}\emph{Proof.} By \hyperref[st:S107]{Lemma S107} and \hyperref[st:S110]{Proposition S110} it is enough to show \(t
+S111	S68	) ≤ X_{t}M + Z_{t} m\) on the larger side of a mixed direction and \(X_{t}M + Z_{t} m − (M − m)\) on the smaller side (\hyperref[st:S68]{Lemma S68}). They give \(X_{t}M\) and \((X_
+S111	S92	 and \((X_{t} − 1)M\) on the two sides of a direction with two components of the same sign (the recursion in Step 2 of \hyperref[st:S92]{Proposition S92}). An axis direction counts
+S112	S68	}\) and the last form). For every \(T ≥ 4, W^{*} + 1 ≥ n_{L} X_{L−1}\), where \(X_{L−1}\) is the chain of \hyperref[st:S68]{Lemma S68} over the tiers 0, \ldots, \(L − 
+S113	S112	with its full sum over the suffix; \item the forms \(Q_{0}\) and \(Q_{j+1}\); \item the bound \(n_{L} X_{L−1}\) of \hyperref[st:S112]{Lemma S112}; \item for odd \(T\), the fu
+S114	S108	Σ_{k\,\mathrm{even},\,k\,≥\,2} n_{j+k} \operatorname{pr}(j+k+1, L−1)\), so that \(p + q = P − 1\) and, by \hyperref[st:S108]{Lemma S108}, the similarities are \(G = σP
+S114	S113	(a\)), (b), (c) that lacks a \(K\) or a \(P\) row satisfies (C1) at the cut \(j − 1\) for \(W ≥ W^{*}\). Together with \hyperref[st:S113]{Proposition S113}, (C1) holds for every su
+S115	S104	1}(e) + n\)); written as deficits from \(X_{t}\) this is the recursion for \(δ\). An axis direction counts as mixed in \hyperref[st:S104]{Lemma S104}. Its first two terms give the 
+S115	S64	\label{pf:S115}\emph{Proof.} On an axis the recursion of \hyperref[st:S64]{Lemma S64} reads \(h_{t}(e) = \max(nh_{t−1}
+S116	S113	\label{pf:S116}\emph{Proof.} The test of Propositions \hyperref[st:S113]{S113} and \hyperref[st:S114]{S114} is run 
+S116	S114	\label{pf:S116}\emph{Proof.} The test of Propositions \hyperref[st:S113]{S113} and \hyperref[st:S114]{S114} is run on these \(U\) parts (\texttt
+S117	S115	 chain gaps). Let the prefix occupy the tiers 0, \ldots, \(t\), and let \(γ_{t}\) and \(ε_{t}\) be the chain minima of \hyperref[st:S115]{Lemma S115}. For odd \(T, \ma
+S118	S105	X_{t}/2\). The dead support is bounded by \(M(X_{t} − G) + mZ_{t}\) on the larger side of a mixed direction. This uses \hyperref[st:S105]{Corollary S105}, whose gap is at least \(x
+S118	S115	ose gap is at least \(xγ_{t}\), and \(h = X_{t} x + Z_{t} z\) there. For a direction with both components of one sign, \hyperref[st:S115]{Lemma S115} gives the bound (\(M + m)(X_{t
+S118	S116	8}\textbf{Proposition S118} ((\(D\)) for the exceptional \(U\) parts, three parity classes). For the 24 \(U\) parts of \hyperref[st:S116]{Proposition S116}, (\(D\)) holds at the cu
+S118	S117	\label{pf:S118}\emph{Proof.} By \hyperref[st:S117]{Lemma S117}, \(W + 1 ≥ (n_{j} + 1)P[(n_{L}
+S119	S115	 1\) is odd, and the direction is mixed and on the smaller side, so \(h^{D} ≤ M(X_{t} − ε_{t}) + m(X_{t} − γ_{t})\) by \hyperref[st:S115]{Lemma S115}. Expose the last letter \(b = 
+S119	S116	ion S119} ((\(D\)) for the exceptional \(U\) parts with \(j\) and \(T\) even). (\(D\)) holds for the 24 \(U\) parts of \hyperref[st:S116]{Proposition S116} also when \(j\) and \(T\
+S119	S117	 \(ε_{t} = (b + 1)ε_{0} + b\), the excess is \((b + 1)e_{0} + b\), where \(e_{0}\) is the excess at tier \(t − 1\). By \hyperref[st:S117]{Lemma S117}, \(e_{0} ≥ (X_{0} − ε_{0} + 1)
+S119	S118	 for the 24 \(U\) parts of \hyperref[st:S116]{Proposition S116} also when \(j\) and \(T\) are both even. Together with \hyperref[st:S118]{Proposition S118}, (\(D\)) holds for all 2
+S119	S120	rts (\texttt{ksp\_core\_d3.py}). One branch, \(ε_{t} = (b + 1)ε_{0} + b\) with \((ε_{0} + 3)/2 ≤ γ_{0} ≤ ε_{0}\), uses \hyperref[st:S120]{Lemma S120} below in place of \hyperref[st
+S12	S11	ex each factor is evaluated at the vertex of its own tiers. The clamped factor is nonnegative for \(W ≥ n_{s} − 1\) by \hyperref[st:S11]{Lemma S11}, the sub-path value for \(W ≥ W^
+S120	S115	\begin{enumerate} \def\labelenumi{(\alph{enumi})} \setcounter{enumi}{2} \tightlist \item Chains as minima (\hyperref[st:S115]{Lemma S115}): \(γ_{s} = \min_{τ} X_{τ−1}Π_
+S120	S119	\label{st:S120}\textbf{Lemma S120} (the excess bound used in \hyperref[st:S119]{Proposition S119}). Take the weights of ev
+S121	S108	osition S109}. The similarity of the word on tiers \(j + 2\), \ldots, \(L − 1\) is taken from the four similarities of \hyperref[st:S108]{Lemma S108} for that word, and \(P = (n_{j
+S121	S109	W\). Otherwise \(X_{j−1} ≤ 3\), which forces \(j = 1\) and \(n_{0} ∈\) \{1, 2\}, and then the two domains and boxes of \hyperref[st:S109]{Proposition S109} for \(n_{0} = 1\) and \(
+S121	S61	eak{} −n), C_{1}\) with (\(1, −n\)) and FC with (\(−n, 1\)), in the notation of \hyperref[st:S61]{Lemma S61}) satisfy (C2) and (C3) for \(W ≥
+S122	S113	\label{pf:S122}\emph{Proof.} We use the machinery of Propositions \hyperref[st:S113]{S113} and \hyperref[st:S114]{S114}, used t
+S122	S114	\label{pf:S122}\emph{Proof.} We use the machinery of Propositions \hyperref[st:S113]{S113} and \hyperref[st:S114]{S114}, used there for (C1) of the kinds (a
+S122	S121	d)). Let \(1 ≤ j ≤ L − 4\). Then every \(U\) part of a tail of a generator of kind (d) with one of the four letters of \hyperref[st:S121]{Proposition S121} on tier \(j + 1\) satisf
+S122	S68	parametrization \((X', Z') = ((n_{0} + 1)Π° + S_{0}, n_{0}Π° + S_{1})\); the sided bounds of \hyperref[st:S68]{Lemma S68}; and the parametrization of the 
+S123	S108	ghtlist \item \emph{(C2) and (C3).} The tests of \hyperref[st:S121]{Proposition S121}, with the four similarities of \hyperref[st:S108]{Lemma S108} for \(S_{1}\) and \(P = (m + 1
+S123	S121	ying by \(W − n_{L} + 1\), and no \(ρ\) occurs. \begin{itemize} \tightlist \item \emph{(C2) and (C3).} The tests of \hyperref[st:S121]{Proposition S121}, with the four similarit
+S123	S122	\) row and (C3) to (C2), so the \(P\) rows need no separate test. \item \emph{(C1).} \(S_{1}\) is parametrized as in \hyperref[st:S122]{Proposition S122}, with bottom \(n_{j+1}\)
+S124	S108	asses with \(j\) and \(T\) of different parity occur. The checks are: the parametrization, which holds for every size (\hyperref[st:S108]{Lemma S108} for the word of one tier on ti
+S124	S114	es every \(P\) row is the mirror of a \(K\) row, so (C3) follows. \item (C1) for tier \(L − 1\): the sided bounds of \hyperref[st:S114]{Proposition S114} with the two-tier forms 
+S124	S123	d below tier \(L − 1\) has exactly two tiers, so \(e_{1} = 0\) and \(P_{1''} = n_{j+2} + 1\) in the parametrization of \hyperref[st:S123]{Proposition S123}. Only the parity classes
+S124	S99	 n_{L} + 1))/((W − n_{L} + 1)(W − n_{L−1} + 1))\) and \(ρ_{j+1} = W − n_{L−1} + 1\) are the exact values of the box of \hyperref[st:S99]{Lemma S99} (item 1, whose bounds follow by 
+S125	S101	} \mathrm{lead}_{g}\) over the groups \(U, K\) and \(P\). The hypotheses on the level-1 row are those of \hyperref[st:S101]{Lemma S101}, with three differences: \beg
+S125	S103	\label{pf:S125}\emph{Proof.} This is the bookkeeping of \hyperref[st:S103]{Lemma S103} with signs (\texttt{ksp\_lemma
+S125	S126	ar for kind (d)), so it suffices to treat the generators at the vertices of a polytope that contains the similarities (\hyperref[st:S126]{Lemma S126}), or to bound the similarities
+S125	S127	ns the similarities (\hyperref[st:S126]{Lemma S126}), or to bound the similarities by the transport intervals of Lemmas \hyperref[st:S127]{S127}--\hyperref[st:S130]{S130} and \hype
+S125	S128	ns the similarities (\hyperref[st:S126]{Lemma S126}), or to bound the similarities by the transport intervals of Lemmas \hyperref[st:S127]{S127}--\hyperref[st:S130]{S130} and \hype
+S125	S129	ns the similarities (\hyperref[st:S126]{Lemma S126}), or to bound the similarities by the transport intervals of Lemmas \hyperref[st:S127]{S127}--\hyperref[st:S130]{S130} and \hype
+S125	S130	ns the similarities (\hyperref[st:S126]{Lemma S126}), or to bound the similarities by the transport intervals of Lemmas \hyperref[st:S127]{S127}--\hyperref[st:S130]{S130} and \hype
+S125	S131	f Lemmas \hyperref[st:S127]{S127}--\hyperref[st:S130]{S130} and \hyperref[st:S133]{S133}. This is done in Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyper
+S125	S132	]{S127}--\hyperref[st:S130]{S130} and \hyperref[st:S133]{S133}. This is done in Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. \leav
+S125	S133	 to bound the similarities by the transport intervals of Lemmas \hyperref[st:S127]{S127}--\hyperref[st:S130]{S130} and \hyperref[st:S133]{S133}. This is done in Propositions \hyper
+S125	S134	130} and \hyperref[st:S133]{S133}. This is done in Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. 
+S125	S68	emma S101}, with three differences: \begin{itemize} \tightlist \item the \(U\) ratios lie in the sided intervals of \hyperref[st:S68]{Lemma S68}, {[}\(−(X − 1), X\)
+S125	S99	d \(c_{i}^{+}\) when \(g_{i} < 0\) (the \emph{block inequality}). The inclusion (\(B\)) states that every generator of \hyperref[st:S99]{Lemma S99} outside the core lies in the con
+S128	S125	t{} ≤ 1 = n\), so only the general shrink holds there. ∎ \textbf{The start for \(j\) even.} For \(j\) even the box of \hyperref[st:S125]{Lemma S125} for \(l_{2}/l_{0}\) is the sym
+S128	S127	\label{st:S128}\textbf{Lemma S128} (the defect lemma). In the setting of \hyperref[st:S127]{Lemma S127}, let the letter on tier \(t + 
+S129	S126	 four cases). The alternating words are core, and the pure carrier words are convex combinations of core generators by \hyperref[st:S126]{Lemma S126}. So the inclusion (\(B\)) hold
+S129	S127	\(L − 1\) contain a non-carrier letter, and let \(f\) be the tier of its last one. Then \(r'\) lies in the interval of \hyperref[st:S127]{Lemma S127} at \(t = L − 1\), shrunk on bo
+S129	S128	\label{pf:S129}\emph{Proof.} At tier \(f\) the shrink is that of \hyperref[st:S128]{Lemma S128}, applied to the full interval 
+S13	S5	) for PX, since the coefficient is affine in \(ξ\). Evaluated there, the products reproduce the tight part of Theorems \hyperref[st:S5]{S5} and \hyperref[st:S6]{S6}: all 40,539 val
+S13	S6	icient is affine in \(ξ\). Evaluated there, the products reproduce the tight part of Theorems \hyperref[st:S5]{S5} and \hyperref[st:S6]{S6}: all 40,539 values at five tiers lie abo
+S130	S128	el{st:S130}\textbf{Lemma S130} (the \(C_{0}\) defect, exact). For \(a C_{0}\) non-carrier with \(n = 1\) the shrink of \hyperref[st:S128]{Lemma S128} is \(D(X_{t} − 1)\) on both si
+S131	S126	\label{pf:S131}\emph{Proof.} By \hyperref[st:S126]{Lemma S126}, the alternating words are cor
+S131	S127	pure carrier words are convex combinations of core generators. Every other word has a letter that is not a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128
+S131	S128	mbinations of core generators. Every other word has a letter that is not a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128}, \hyperref[st:S129]{Corollary 
+S131	S129	very other word has a letter that is not a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128}, \hyperref[st:S129]{Corollary S129} and \hyperref[st:S130]{Lem
+S131	S130	t a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128}, \hyperref[st:S129]{Corollary S129} and \hyperref[st:S130]{Lemma S130}, its \(r'\) lies in the interv
+S132	S128	non-C_{0}\) letter on tier \(s\) followed by \(C_{0}\) letters. Take \(f\) to be the first largest suffix tier. Lemmas \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130} then gi
+S132	S130	s\) followed by \(C_{0}\) letters. Take \(f\) to be the first largest suffix tier. Lemmas \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130} then give the shrink \(S ≥ \min((D(
+S133	S127	\label{st:S133}\textbf{Lemma S133} (carrier slack). In the setting of \hyperref[st:S127]{Lemma S127}, a carrier on tier \(t + 1\) m
+S134	S127	 weight is \(r_{0} ≥ x_{8} = W − n_{L} + 1 > 0\). Hence the value is at least the column value on the full interval of \hyperref[st:S127]{Lemma S127}, plus \(x_{8}\) times the kind
+S134	S128	 ∏_{k>s}(n_{k} + 1)\) and \(e_{3}\) is the odd \(X\) offset of the tiers after \(s\). The first term comes from Lemmas \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130}, the se
+S134	S130	_{3}\) is the odd \(X\) offset of the tiers after \(s\). The first term comes from Lemmas \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130}, the second from \hyperref[st:S133]{
+S134	S132	st the column value on the full interval of \hyperref[st:S127]{Lemma S127}, plus \(x_{8}\) times the kind (e) value of \hyperref[st:S132]{Proposition S132}. With \(s\) exposed (\(K
+S134	S133	s after \(s\). The first term comes from Lemmas \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130}, the second from \hyperref[st:S133]{Lemma S133}. The third is the extra 1 on t
+S135	S121	ombines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the deco
+S135	S122	ombines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the deco
+S135	S123	ombines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the deco
+S135	S124	ombines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the deco
+S135	S125	th Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the decoupled criterion for the enlarged core) and \hyperref[st:S125]{Lemma S125}, this settles the class of wor
+S135	S131	rator of the level-2 right cone lies in the cone of the core generators plus the box slack. This combines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyper
+S135	S132	 cone lies in the cone of the core generators plus the box slack. This combines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With P
+S135	S134	 core generators plus the box slack. This combines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121
+S136	S112	item \(W + 1 ≥ n_{L} X_{L−1} + 2\), and for even \(T\) moreover \(W + 1 > n_{L}(X_{L−1} + 1) + G\), with \(G\) as in \hyperref[st:S112]{Lemma S112}. \item If a single-variable 
+S136	S64	\label{pf:S136}\emph{Proof.} (\(a\)) Write \(p_{t} = h_{t}(e_{1})\) and \(q_{t} = h_{t}(−e_{1})\). \hyperref[st:S64]{Lemma S64} gives \(p_{t} = \max(np_{t−1} + 
+S136	S68	up to the cut \(L − 1\)). Take the closed start, \(W ≥ W^{*}\) and \(t ≤ L − 1\), and write \(X_{t}\) for the chain of \hyperref[st:S68]{Lemma S68}. (\(a\)) The larger of \(h_{t}(
+S136	S96	 and \(\vert{}y_{1}\vert{} + \vert{}y_{2}\vert{} ≤ 2Π_{s} − 1\) by the diagonal bound in the \hyperref[pf:S96]{proof of Proposition S96}. Thus \(e ≥ W − n(2Π_{s} + 1) + 1\) at the 
+S137	S112	 at \(W^{*}\) at 150 random sizes with \(T = 4\) to 7. The inputs proved by hand are Lemmas \hyperref[st:S64]{S64} and \hyperref[st:S112]{S112}, \hyperref[st:S92]{Proposition S92} 
+S137	S136	1, 1)), z ≥ nh(−e_{1})\) and \(z ≥ n(1 + h(e_{1}))\), with \(h = h_{L−1}\), and the mirrors. \hyperref[st:S136]{Lemma S136}(a) bounds the diagonal by \(2\
+S137	S63	\label{pf:S137}\emph{Proof.} Write \(z = W + 1, n = n_{L}\) and \(X = X_{L−1}\). By \hyperref[st:S63]{Lemma S63} the value is \(t_{f} + y·t_{U}\)
+S137	S64	l1class.py}) is nonnegative at \(W^{*}\) at 150 random sizes with \(T = 4\) to 7. The inputs proved by hand are Lemmas \hyperref[st:S64]{S64} and \hyperref[st:S112]{S112}, \hyperre
+S137	S92	), and the mirrors of the last two. Their directions \(−t_{U} = −(M, m)\) are same-sign. Steps 1 and 2 of \hyperref[st:S92]{Proposition S92} hold at any cut, and at th
+S137	S93	} (Steps 1 and 2) and the diagonal bound of \hyperref[st:S96]{Proposition S96}. \emph{Class (i) in the coordinates of \hyperref[st:S93]{Lemma S93}.} A closed word that rises at ti
+S137	S96	t:S64]{S64} and \hyperref[st:S112]{S112}, \hyperref[st:S92]{Proposition S92} (Steps 1 and 2) and the diagonal bound of \hyperref[st:S96]{Proposition S96}. \emph{Class (i) in the c
+S138	S112	en \(t\) is the same with \(q\). The same-sign bound is \hyperref[st:S92]{Proposition S92}, Step 2. (c) For odd \(T\), \hyperref[st:S112]{Lemma S112} gives \(W + 1 ≥ β_{L} = nX + n
+S138	S136	ak{} L − 1) + Σ_{\mathrm{even}\,j\,∈\,[2,\,L−2]} n_{j} \operatorname{pr}(j + 1, L − 1)\). For even \(T\), \hyperref[st:S136]{Lemma S136}(b) gives \(W + 1 > n(X + 1) + 
+S138	S64	n the two support values, and the bounds satisfy the hypotheses \(a ≥ 0, b ≥ \max\vert{}u_{i}\vert{}\) of \hyperref[st:S64]{Lemma S64}, so the two-term recursion of \h
+S138	S92	nq\)) \(≤ B_{t} − (p − q)\), since \(B ≥ 2p\) and \(q ≤ p\); even \(t\) is the same with \(q\). The same-sign bound is \hyperref[st:S92]{Proposition S92}, Step 2. (c) For odd \(T\)
+S138	S93	\label{pf:S138}\emph{Proof.} (\(a\)) \hyperref[st:S93]{Lemma S93} fixes \(Y_{0}\) by \(κ^⊥·Y_{0} =
+S139	S104	row and \(τ ≥ 0\) otherwise. The Bellman reduction of \hyperref[st:S92]{Proposition S92} (same-sign directions) and of \hyperref[st:S104]{Lemma S104} (mixed directions), with the s
+S139	S137	= A_{τ}q + (K_{τ} + S'_{τ})p\) for a small part \(p\) of the other sign. Here \(A_{τ}, S'_{τ}\) are as in \hyperref[st:S137]{Proposition S137}, \(K_{τ} = n_{τ}c_{τ}M_{
+S139	S138	} ≠ 0\) and each parity of \(T\), the sign pattern of \(−t_{U}\) and the order of its parts are fixed on the domain of \hyperref[st:S138]{Lemma S138}(c). The bound of \hyperref[st:
+S139	S92	is \(X\) at a tier \(τ\), with \(τ ≥ 1\) when the start has a KP row and \(τ ≥ 0\) otherwise. The Bellman reduction of \hyperref[st:S92]{Proposition S92} (same-sign directions) and
+S14	18	e-tier sub-paths are safe for \(W ≥ n − 1\) in hull form (16 universal formulas, 17 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hy
+S14	S1	hs are safe for \(W ≥ n − 1\) in hull form (16 universal formulas, 17 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hyperref[st:S5]{
+S14	S12	\label{pf:S14}\emph{Proof.} Safe side. \hyperref[st:S12]{Theorem S12} applies: the one-tier sub-path
+S14	S13	\hyperref[st:S6]{S6}, and all 155 sub-path forms lie below seven-tier words coefficientwise. Only tight chains remain. \hyperref[st:S13]{Theorem S13} gives their hull vertex values
+S14	S15	re settled by \hyperref[st:S21]{Theorem S21} below. The unsafe side then needs a competitor test for the mechanisms of \hyperref[st:S15]{Theorem S15}, which exist for every \(T\); 
+S14	S16	s it for every \(T\). The third ingredient, the coefficientwise monotonicity of the word forms, holds for every \(T\) (\hyperref[st:S16]{Proposition S16} below). \textbf{Why the g
+S14	S21	sitivity property of products of the six matrices \(A_{k}(±n)\) between finitely many boundary vectors, are settled by \hyperref[st:S21]{Theorem S21} below. The unsafe side then ne
+S14	S23	e side then needs a competitor test for the mechanisms of \hyperref[st:S15]{Theorem S15}, which exist for every \(T\); \hyperref[st:S23]{Theorem S23} below provides it for every \(
+S14	S4	n − 1\) in hull form (16 universal formulas, 17 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5} and \hyperref[st:S
+S14	S5	16 universal formulas, 17 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5} and \hyperref[st:S6]{S6}, and all 155 su
+S14	S6	 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5} and \hyperref[st:S6]{S6}, and all 155 sub-path forms lie below se
+S140	S58	), so with \hyperref[st:S98]{Theorem S98} and \hyperref[st:S60]{Proposition S60} these words satisfy the hypothesis of \hyperref[st:S58]{Proposition S58}. \phantomsecti
+S140	S60	{} n_{0}, \dots{}, n_{L})\) for every \(n' ≥ 1\), so with \hyperref[st:S98]{Theorem S98} and \hyperref[st:S60]{Proposition S60} these words satisfy the hy
+S140	S93	k_{2}\vert{} ≤ k_{1}\); the PU row is the mirror; the KP row has \(kp ≥\) \textbar kt\textbar, \textbar pt\textbar. By \hyperref[st:S93]{Lemma S93} the leads stay, and \(z = kp/k_{
+S140	S96	\(n_{0} M(3n_{L} + 4)\), and \(W^{*}(n', n_{0}, \dots{}, n_{L}) > β − 2\) as in \hyperref[st:S96]{Proposition S96}. ∎ \phantomsec
+S140	S97	(m_{0} + 1)M − 1\) with \(m_{0} = \max(\vert{}kp_{0}\vert{}/k_{1}, 1)\). The KP row keeps \(q ≥ 1\) as in \hyperref[st:S97]{Proposition S97}, so its part of the value 
+S140	S98	und is below \(W^{*}(n', n_{0}, \dots{}, n_{L})\) for every \(n' ≥ 1\), so with \hyperref[st:S98]{Theorem S98} and \hyperref[st:S60]{Proposit
+S141	S136	closed sets \(H'_{t}\) and, for dead prefixes, \(D'_{t}\) of the extended path, and their \(K\) and \(P\) rows satisfy \hyperref[st:S136]{Lemma S136}(c). \phantomsectio
+S142	S136	{}, n_{L}\)), with the \(U\) ratio in \(H'_{L}\) (in \(D'_{L}\) if dead) and a \(K\) or \(P\) row obeying \hyperref[st:S136]{Lemma S136}(c). The \hyperref[pf:S137]{pro
+S142	S137	{pf:S142}\emph{Proof.} By \hyperref[st:S141]{Lemma S141}, the value of such a word against a last generator is that of \hyperref[st:S137]{Proposition S137} for the closed path (\(n
+S142	S141	\label{pf:S142}\emph{Proof.} By \hyperref[st:S141]{Lemma S141}, the value of such a word agai
+S143	S136	)M − 1\) at tier \(L − 1\), where \(σ\) bounds \(\vert{}s_{0}\vert{}\). Open prefixes exceed the closed small sides of \hyperref[st:S136]{Lemma S136}(a): numerically, the \(U\) rat
+S143	S146	 and \(e_{t} = \max(0\), \((n_{t} + 1)e_{t−1} − 2n_{t}[t\) odd{]}) \(≤ \operatorname{pr}(1,t)e_{0}\) (the recursion of \hyperref[st:S146]{Lemma S146}) (\texttt{ksp\_iii\_prefpoly.p
+S144	S143	\label{pf:S144}\emph{Proof (computer-assisted, symbolic).} By \hyperref[st:S143]{Lemma S143}(c), \(e_{j−1}(W − z_{0} + 1) ≤
+S145	S144	ttt{ksp\_iii\_sigdeadcert.py}, 144 cases). The range of \(e\) follows from the bound in the \hyperref[pf:S144]{proof of Proposition S144} and \(W − Z_{j−1} + 1 ≥ 5Z_{j−1} + 2\). \(
+S146	S143	\label{pf:S146}\emph{Proof.} (c) The recursion gives \(e_{t} ≤ (n_{t} + 1)e_{t−1}\). By \hyperref[st:S143]{Lemma S143}(c), \(n_{0} \operatorname{pr}(
+S146	S144	\label{st:S146}\textbf{Lemma S146 (open prefixes).} Let \(W\) be at least the bounds of \hyperref[st:S144]{Proposition S144}, so that \(W ≥ X_{t} + 2
+S147	S138	 \(kp ∓ l_{7} ≥ 0\) on the same region (\texttt{ksp\_iii\_kpboxcert.py}, 209 cases for each parity). (c) This is as in \hyperref[st:S138]{Lemma S138}(d). An entry from the KU row s
+S147	S144	\label{st:S147}\textbf{Proposition S147 (the rows right after the rise).} Under the hypotheses of \hyperref[st:S144]{Proposition S144}, let \(l = vR_{j}\) be t
+S147	S145	\label{pf:S147}\emph{Proof.} (\(a\)) Dead prefixes are \hyperref[st:S145]{Proposition S145}. A live prefix is descri
+S147	S146	el{pf:S147}\emph{Proof.} (\(a\)) Dead prefixes are \hyperref[st:S145]{Proposition S145}. A live prefix is described by \hyperref[st:S146]{Lemma S146}: \(y ∈ O_{j−1}, c
+S148	S142	th the bounds \(B_{1}\) and \(B_{2}\) of \hyperref[st:S144]{Proposition S144}. Part (b) closes the case \(T = 2\) that \hyperref[st:S142]{Proposition S142} leaves to numerics. \le
+S148	S144	).} (\(a\)) Let the open-start path have \(T = 3\) tiers, and consider the words that rise at \(j = 1 = L − 1\), which \hyperref[st:S144]{Proposition S144} leaves out. Each of thei
+S149	S139	 at least \(‖\mathrm{lead}‖(q_{k} − ‖q_{l}‖_{1}) ≥ 0\) by \hyperref[st:S147]{Proposition S147}(b, \(c\)) and Step 3 of \hyperref[st:S139]{Proposition S139}. Words with a bounce are
+S149	S142	\label{pf:S149}\emph{Proof.} Words that stay at level 1 are \hyperref[st:S142]{Proposition S142} for \(T ≥ 3\) and \hyper
+S149	S144	) for \(T = 2\). Words that rise once at tier \(j\): for \(T ≥ 4\) the KU and PU parts are nonnegative by Propositions \hyperref[st:S144]{S144}, \hyperref[st:S145]{S145} and \hyper
+S149	S145	t rise once at tier \(j\): for \(T ≥ 4\) the KU and PU parts are nonnegative by Propositions \hyperref[st:S144]{S144}, \hyperref[st:S145]{S145} and \hyperref[st:S147]{S147}(a) with
+S149	S146	re nonnegative by Propositions \hyperref[st:S144]{S144}, \hyperref[st:S145]{S145} and \hyperref[st:S147]{S147}(a) with \hyperref[st:S146]{Lemma S146}, and the KP part is at least \
+S149	S147	r \(T ≥ 4\) the KU and PU parts are nonnegative by Propositions \hyperref[st:S144]{S144}, \hyperref[st:S145]{S145} and \hyperref[st:S147]{S147}(a) with \hyperref[st:S146]{Lemma S14
+S149	S148	\label{pf:S149}\emph{Proof.} Words that stay at level 1 are \hyperref[st:S142]{Proposition S142} for \(T ≥ 3\) and \hyperref[st:S148]{Proposition S148}(b) for \(T = 2\). Words 
+S149	S98	erref[st:S147]{Proposition S147}(b, \(c\)) and Step 3 of \hyperref[st:S139]{Proposition S139}. Words with a bounce are \hyperref[st:S98]{Theorem S98}, and words without a bounce ri
+S15	S13	_{0}\), 0, 0{]}, the \(+\)form with \(v = n_{0} − 1\). The four rules above are one-line products with the matrices of \hyperref[st:S13]{Theorem S13}. The \(−\)form {[}\(1,\allowbr
+S15	S23	changes sign exactly at \(K_{w}\) (or at \(R_{T}\)). For \(T ≤ 10\) the competitor test was first done by computation; \hyperref[st:S23]{Theorem S23} turns these monomials into wro
+S150	S47	a_{t}\) and \(W = B + w\), for one of the following lower bounds \(B\) of \(W^{*}\). For a closed path with \(T = 2\) (\hyperref[st:S47]{Theorem S47}), \(B\) is \(a = n_{1}(n_{0} +
+S150	S58	\label{st:S150}\textbf{Proposition S150 (the short paths of \hyperref[st:S58]{Proposition S58}).} Every connected word of
+S151	S100	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
+S151	S101	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
+S151	S102	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
+S151	S103	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
+S151	S104	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
+S151	S112	ref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperref[st:S112]{S112}, with \hyperref[st:S88]{Theorem S88}
+S151	S121	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
+S151	S122	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
+S151	S123	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
+S151	S124	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
+S151	S134	 respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the exit letters of kind (d) in \hyperref[st:S134]{Proposition S134} were run once, when the 
+S151	S135	8]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤ j ≤ L − 3\) (\hyperref[st:S135]{Corollary S135}). Words with a bounce are 
+S151	S136	S104} and \hyperref[st:S112]{S112}, with \hyperref[st:S88]{Theorem S88} and the results between, and the hand steps of \hyperref[st:S136]{Lemma S136} to \hyperref[st:S151]{Theorem 
+S151	S137	 is \hyperref[st:S150]{Proposition S150}. For \(T ≥ 4\) a closed connected word without a bounce either does not rise (\hyperref[st:S137]{Proposition S137}) or rises once: at tier 
+S151	S139	 connected word without a bounce either does not rise (\hyperref[st:S137]{Proposition S137}) or rises once: at tier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperre
+S151	S140	 and lengths 2 and 3 are \hyperref[st:S150]{Proposition S150}. For length at least 4, a three-variable first letter is \hyperref[st:S140]{Proposition S140} and a two-variable first
+S151	S149	h at least 4, a three-variable first letter is \hyperref[st:S140]{Proposition S140} and a two-variable first letter is \hyperref[st:S149]{Theorem S149}. \hyperref[st:S58]{Propositi
+S151	S150	are positive for \(W ≥ 2n − 1\) for all 17 such letters (same script). For (H2), take closed paths first. \(T ≤ 3\) is \hyperref[st:S150]{Proposition S150}. For \(T ≥ 4\) a closed 
+S151	S47	wo-tier sub-paths, so \(W^{*}(n_{0}, n_{1}, n_{2})\) is at least both two-tier thresholds of \hyperref[st:S47]{Theorem S47}; and \(\max(a, r)
+S151	S54	f a \(T\)-tier path. For every \(T ≥ 3\), all sizes and \(W ≥ W^{*}\), the Jacobian has the stable sign. Together with \hyperref[st:S54]{Theorem S54}, the two-enzyme law holds for 
+S151	S55	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
+S151	S56	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
+S151	S57	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
+S151	S58	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
+S151	S59	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
+S151	S60	ef[st:S135]{Corollary S135}). Words with a bounce are \hyperref[st:S98]{Theorem S98}. Open-start paths are weakened by \hyperref[st:S60]{Proposition S60}. Length 1 and lengths 2 an
+S151	S61	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S62	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S63	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S64	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S65	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S66	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S67	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S68	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S69	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S70	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S71	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S72	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S73	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S74	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S75	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S76	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S77	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S78	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S79	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S80	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S81	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S82	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S83	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S84	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S85	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S86	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S87	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S88	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S89	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S90	ier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperref[st:S88]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤
+S151	S91	ier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperref[st:S88]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤
+S151	S92	ier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperref[st:S88]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤
+S151	S93	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S98	]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤ j ≤ L − 3\) (\hyperref[st:S135]{Corollary S135}). Words with a bounce are \hyperref[st:S98]{Theorem S98}. Open-start paths are weakened
+S151	S99	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
+S16	S12	} + t)\) has nonnegative coefficients in the \(m_{t}\) and \(t\), so \(R_{L} ≤ K_{w}\). Hence the second hypothesis of \hyperref[st:S12]{Theorem S12} holds for every \(T\), and the
+S16	S21	of the sub-path forms. What remained of the safe side of the one-phosphatase law for every \(T\) was the tight chains; \hyperref[st:S21]{Theorem S21} settles them. \pha
+S18	S17	 n_{0}\){]} reduces to \(x_{0} = 1 ± n_{0}\). \end{enumerate} If a middle tier is \(X\) or PX, split at the last one (\hyperref[st:S17]{Lemma S17}). An \(X\) start at \(±N\) is a 
+S19	S12	\label{pf:S19}\emph{Proof.} Safe side. By induction on \(T\), \hyperref[st:S12]{Theorem S12}, \hyperref[st:S16]{Proposition
+S19	S14	icient at a hull vertex is \(W − K_{w}\), and for \(R_{T}\) one whose coefficient is \(Q_{T}\). The competitor test of \hyperref[st:S14]{Theorem S14} lists every superset pattern t
+S19	S15	6]{Proposition S16} and \hyperref[st:S18]{Theorem S18} give it for every \(T ≤ 11\). Unsafe side for \(T = 8\), 9, 10. \hyperref[st:S15]{Theorem S15} gives, for every word, a tight
+S19	S16	\label{pf:S19}\emph{Proof.} Safe side. By induction on \(T\), \hyperref[st:S12]{Theorem S12}, \hyperref[st:S16]{Proposition S16} and \hyperref[st:S18]{Theo
+S19	S18	\emph{Proof.} Safe side. By induction on \(T\), \hyperref[st:S12]{Theorem S12}, \hyperref[st:S16]{Proposition S16} and \hyperref[st:S18]{Theorem S18} give it for every \(T ≤ 11\). 
+S19	S21	. In that form they hold for every \(T\), which proves the safe side of the one-phosphatase law for every path length (\hyperref[st:S21]{Theorem S21}). The proof compares two lette
+S2	S1	 root of \(Q_{1}\) and \(R_{2}\) that of \(Q_{2}\), the same polynomial with \(n_{0}\) and \(n_{1}\) exchanged. Unlike \hyperref[st:S1]{Theorem S1}, reversed mechanisms are critica
+S21	S12	\label{pf:S21}\emph{Proof.} By induction on \(T\), \hyperref[st:S12]{Theorem S12} and \hyperref[st:S16]{Proposit
+S21	S16	\label{pf:S21}\emph{Proof.} By induction on \(T\), \hyperref[st:S12]{Theorem S12} and \hyperref[st:S16]{Proposition S16} reduce the claim to the ti
+S21	S17	d letters: \(m\) after the \(−\)form, \(h\) after the \(+\)form, or an \(X\) end. (\(A\)). The \(X\) ends follow from \hyperref[st:S17]{Lemma S17} and the composition rule. An \(h
+S21	S18	\(T\), \hyperref[st:S12]{Theorem S12} and \hyperref[st:S16]{Proposition S16} reduce the claim to the tight chains, and \hyperref[st:S18]{Theorem S18} reduces these to (\(A\)), (\(B
+S21	S19	 canonical composite for \(v ≥ 2\) (\(T ≤ 9\)), and the three bounds on canonical composites hold for \(T ≤ 11\). With \hyperref[st:S19]{Theorem S19}, the one-phosphatase law holds
+S21	S20	rt is in the \(−\)form. \begin{itemize} \tightlist \item If the count is even, which happens exactly for odd \(T\), \hyperref[st:S20]{Lemma S20} with \(B = d(gm)^{(T−1)/2}\) end
+S21	S23	osites hold for \(T ≤ 11\). With \hyperref[st:S19]{Theorem S19}, the one-phosphatase law holds in full for \(T ≤ 10\). \hyperref[st:S23]{Theorem S23} below supplies the competitor 
+S23	S14	Q_{T}\) by \hyperref[st:S15]{Theorem S15}, dominates along the monomial curve, as in Theorems \hyperref[st:S6]{S6} and \hyperref[st:S14]{S14}. ∎ Enumerating the bases among the ta
+S23	S15	 every critical form of the one-phosphatase law (every word of \(G_{T}\), and \(R_{T}\) for even \(T\)), the target of \hyperref[st:S15]{Theorem S15} is the unique maximum of a wei
+S23	S19	didate for \(T ≤ 7\). The depth weights replace the brute-force competitor test of Theorems \hyperref[st:S14]{S14} and \hyperref[st:S19]{S19}. 
+S23	S21	e maximum of a weight over all monomials with a nonzero coefficient. Hence \(λ^{*} ≤ 1/W^{*}_{T}\) at every size. With \hyperref[st:S21]{Theorem S21}, \(λ^{*} = 1/W^{*}_{T}\) for o
+S23	S22	 \(F_{p}\). Thus there is no cycle, and each tree has one half-edge. Give each target variable the weight \(−δ(v)\) of \hyperref[st:S22]{Lemma S22}, and every other variable, inclu
+S23	S6	W + 1)(W − K_{w}\)) or \(Q_{T}\) by \hyperref[st:S15]{Theorem S15}, dominates along the monomial curve, as in Theorems \hyperref[st:S6]{S6} and \hyperref[st:S14]{S14}. ∎ Enumerati
+S25	13	a^* \;=\; \frac{1}{\max\big(n_B(n_A+2)-1,\; n_A(n_B+2)-1\big)} . \end{equation} The first form is the forward law a of Theorem 13; the second is the same form with the two cycles 
+S25	S24	 and by its own kinase otherwise. Tiers with two kinase routes carry two-dimensional positions in the triangle hull of \hyperref[st:S24]{Lemma S24}, the others the interval of Sect
+S26	S25	ther tiers. With \(K\) on every tier the forms are asymmetric, and the middle tier carries the factor \(n_{0} + 2\) of \hyperref[st:S25]{Theorem S25}. No placement has a reversed m
+S27	S25	ε_{T} = 1\) for even \(T\) and 0 for odd \(T\). Tiers outside the span of \(S\) add only their own \(n − 1\). Theorems \hyperref[st:S25]{S25}--\hyperref[st:S27]{S27} prove the fir
+S27	S26	ε_{T} = 1\) for even \(T\) and 0 for odd \(T\). Tiers outside the span of \(S\) add only their own \(n − 1\). Theorems \hyperref[st:S25]{S25}--\hyperref[st:S27]{S27} prove the fir
+S27	S28	 and \(S =\) \{0,2\} on four; \hyperref[st:S33]{Theorem S33} below proves the second for every placement on two tiers. \hyperref[st:S28]{Theorem S28} below proves the unsafe side f
+S27	S30	ef[st:S28]{Theorem S28} below proves the unsafe side for every \(T\) and \hyperref[st:S32]{Theorem S32} the safe side; \hyperref[st:S30]{Theorem S30} treats \(T = 5\) by direct com
+S27	S32	cond for every placement on two tiers. \hyperref[st:S28]{Theorem S28} below proves the unsafe side for every \(T\) and \hyperref[st:S32]{Theorem S32} the safe side; \hyperref[st:S3
+S27	S33	rst statement for \(T ≤ 4\) and the second for \(S =\) \{0,1\} and \{1,2\} on three tiers and \(S =\) \{0,2\} on four; \hyperref[st:S33]{Theorem S33} below proves the second for ev
+S28	S29	straight-path vertex, the vertex coefficient \(W − K_{i}\) for odd \(T\) and (\(W + 1)(W − K_{i}\)) for even \(T\), by \hyperref[st:S29]{Lemma S29} below (and directly from the uni
+S29	S28	 the two-end kinase law is the sign \(σ\): the same family is critical for one parity and harmless for the other. With \hyperref[st:S28]{Theorem S28} this proves the unsafe side of
+S3	18	lowbreak{} W_{\mathrm{rr}}, n_{\mathrm{lone}} − 1)\), where a and \(W_{\mathrm{rr}}\) are the constants of Theorem 18 for the shared pair and \(n_{\mathrm{lone}}\) is 
+S3	5	e loading \(1/\max(a, W_{\mathrm{rr}})\) and the lone cycle's own bound \(1/(n_{\mathrm{lone}} − 1)\) from Theorem 5; equivalently, \(W^{*} = 1/λ^{*}\) is the larger o
+S3	S1	gn just above), and 160 random states at loading \(≤ λ^{*}\) have the stable sign. ∎ Together, Theorem 18 and Theorems \hyperref[st:S1]{S1}--\hyperref[st:S3]{S3} cover every place
+S3	S2	gn just above), and 160 random states at loading \(≤ λ^{*}\) have the stable sign. ∎ Together, Theorem 18 and Theorems \hyperref[st:S1]{S1}--\hyperref[st:S3]{S3} cover every place
+S30	S28	\label{pf:S30}\emph{Proof.} The unsafe side is \hyperref[st:S28]{Theorem S28}. For the safe side, a nonzero 
+S31	S10	\label{pf:S31}\emph{Proof.} Expand both determinants along the cut after tier \(t\), as in \hyperref[st:S10]{Lemma S10}. The variables to the left use t
+S31	S29	 = 5\) and 123 at \(T = 6\). Every formula with a factor joining tier 0 and tier \(L\) is tight. The sign \(σ_{T}\) of \hyperref[st:S29]{Lemma S29} is the sign of the crossed secto
+S32	S28	\label{pf:S32}\emph{Proof.} The unsafe side is \hyperref[st:S28]{Theorem S28}. For the safe side, let \(W ≥ 
+S32	S30	t part of \(T = 5\) is 11,664 vertex values, all certified by one form or by convex combinations of the forms in 42 s; \hyperref[st:S30]{Theorem S30} needed about six hours. In exa
+S32	S31	safe side, let \(W ≥ M = \max_{i} K_{i}\), so that \(W ≥ 2n_{t} − 1\) on every tier. Monomials that are not tight. By \hyperref[st:S31]{Lemma S31}(i) the coefficient is a product 
+S33	S22	plexes are edges whose enzyme column is a half-edge at one end, and every edge is a sum. The \hyperref[pf:S22]{proof of Lemma S22} uses nothing else, so the depth weights make each
+S33	S28	32]{proof of Theorem S32}, so that proof applies with \(T'\) tiers. Unsafe side. For \(a ≤ i ≤ b\) take the target of \hyperref[st:S28]{Theorem S28} on the span, with tier a on it
+S33	S29	 free parts of the \(F_{s}\) and the free forms downstream. The outside factors equal 1 and the span factor is that of \hyperref[st:S29]{Lemma S29}, so the vertex coefficient is \(
+S33	S31	\label{pf:S33}\emph{Proof.} Safe side. Use the coordinates of \hyperref[st:S31]{Lemma S31}, with a top form \(P_{t}\) on ev
+S33	S32	 \(\max_{t∉[a,b]}(n_{t} − 1)\). Tiers outside the span add only their own \(n − 1\), as the two-end kinase law states. \hyperref[st:S32]{Theorem S32} is the case \(a = 0,\allowbrea
+S34	S10	\label{pf:S34}\emph{Proof.} Expand along every cut, as in Lemmas \hyperref[st:S10]{S10} and \hyperref[st:S31]{S31}. Once \(K\)
+S34	S26	and the minimizing sequence, multiplied symbolically, gives the critical form. This search recovers the three forms of \hyperref[st:S26]{Theorem S26}. 
+S34	S31	\label{pf:S34}\emph{Proof.} Expand along every cut, as in Lemmas \hyperref[st:S10]{S10} and \hyperref[st:S31]{S31}. Once \(K\) or \(z_{K}\) is covered it
+S35	S22	the monomial form a rooted spanning forest of the law graph of \hyperref[st:S33]{Theorem S33}, so the depth weights of \hyperref[st:S22]{Lemma S22} make it the unique maximum. An e
+S35	S25	\) on every tier of a \(T\)-tier path, \(λ^{*} = 1/\max_{i} K_{i}\). The rule reproduces every proved case. These are \hyperref[st:S25]{Theorem S25} (\(T = 2\)), \hyperref[st:S26]
+S35	S26	*} = 1/\max_{i} K_{i}\). The rule reproduces every proved case. These are \hyperref[st:S25]{Theorem S25} (\(T = 2\)), \hyperref[st:S26]{Theorem S26} for \(S =\) \{0, 1, 2\} (\(T =
+S35	S33	\(W + 1\) and \(W + n_{t} + 1\). The species columns of the monomial form a rooted spanning forest of the law graph of \hyperref[st:S33]{Theorem S33}, so the depth weights of \hype
+S35	S34	mum. An enumeration of all bases confirms this, with 11 to 143 competitors, each lighter by at least 1. Safe side. By \hyperref[st:S34]{Lemma S34} every hull vertex value is a pro
+S36	S35	\label{pf:S36}\emph{Proof.} As for \hyperref[st:S35]{Theorem S35}. For each tier the search give
+S37	S22	\) and rooted at the free form there. Each \(F_{t}\) hangs on its phosphatase complex or carries its own free part. So \hyperref[st:S22]{Lemma S22} makes the monomial the unique ma
+S37	S25	ded, for every tier and every \(T ≤ 10\). \hyperref[st:S36]{Theorem S36} is the case \(T = 6\). Together with Theorems \hyperref[st:S25]{S25}, \hyperref[st:S26]{S26} and \hyperref[
+S37	S26	every \(T ≤ 10\). \hyperref[st:S36]{Theorem S36} is the case \(T = 6\). Together with Theorems \hyperref[st:S25]{S25}, \hyperref[st:S26]{S26} and \hyperref[st:S35]{S35}, the every-
+S37	S34	\label{pf:S37}\emph{Proof.} Of the six states of \hyperref[st:S34]{Lemma S34} we need four: \(f\) (no shared c
+S37	S35	[st:S36]{Theorem S36} is the case \(T = 6\). Together with Theorems \hyperref[st:S25]{S25}, \hyperref[st:S26]{S26} and \hyperref[st:S35]{S35}, the every-tier kinase law thus holds 
+S37	S36	 Multiplying the letters symbolically reproduces the rule, factor \(q\) included, for every tier and every \(T ≤ 10\). \hyperref[st:S36]{Theorem S36} is the case \(T = 6\). Togethe
+S39	S37	ficient condition for every generator vertex value to be nonnegative for all \(W ≥ \max_{i} K_{i}\). When it succeeds, \hyperref[st:S37]{Theorem S37} gives \(λ^{*} = 1/\max_{i} K_{
+S39	S38	). Every segment is checked in three parts. \begin{enumerate} \def\labelenumi{(\roman{enumi})} \item Dead words use \hyperref[st:S38]{Lemma S38}. \item Alive words ending in a
+S4	S1	 ones on shorter paths. \(H_{1}, H_{5}\) and \(H_{6}\) are \(F_{1}, F_{2}\) and \(F_{3}\) of \hyperref[st:S1]{Theorem S1} evaluated at the sizes (\(e,\all
+S40	S25	\label{pf:S40}\emph{Proof.} \(T ≤ 5\) is \hyperref[st:S35]{Theorem S35} together with Theorems \hyperref[st:S25]{S25} and \hyperref[st:S26]{S26}, so let \(6
+S40	S26	bel{pf:S40}\emph{Proof.} \(T ≤ 5\) is \hyperref[st:S35]{Theorem S35} together with Theorems \hyperref[st:S25]{S25} and \hyperref[st:S26]{S26}, so let \(6 ≤ T ≤ 9\). \hyperref[st:S3
+S40	S35	\label{pf:S40}\emph{Proof.} \(T ≤ 5\) is \hyperref[st:S35]{Theorem S35} together with Theorems \hyperr
+S40	S37	f[st:S35]{Theorem S35} together with Theorems \hyperref[st:S25]{S25} and \hyperref[st:S26]{S26}, so let \(6 ≤ T ≤ 9\). \hyperref[st:S37]{Theorem S37} gives the unsafe side. For the
+S40	S38	em \emph{Dead words.} The condition \((n_{L}+1)dl ≤ W+1, n_{L} dh ≤ W − n_{L} + 1\) on the recursion of \hyperref[st:S38]{Lemma S38} is a maximum over backward paths
+S42	S40	hen \(K_{0}\) starts from \(dh_{0} = n_{0}\). Numerically every dead chain is still safe for \(T = 4\), \ldots, 9, and \hyperref[st:S40]{Theorem S40} covers \(T ≤ 9\) exactly. \te
+S43	S42	\def\labelenumi{(\alph{enumi})} \setcounter{enumi}{2} \tightlist \item Otherwise, \(B\) is the assignment of \hyperref[st:S42]{Lemma S42}. A start \(dh_{0}\) is \(K_{0}\)
+S43	S45	r every \(T\). The dead words that pass through cut letters also need the monotonicity of forms under sub-paths, which \hyperref[st:S45]{Lemma S45} below proves for every \(T\). \
+S44	S42	e scaled invariant holds for \(O'\) against \(B\). The finals compare as follows. Against \(K_{L}\), they are those of \hyperref[st:S42]{Lemma S42}. Against the full chains \(K_{0}
+S44	S43	tier by tier, where \(O'\) is a \(Y\) chain of flips and keeps with the finals L3 and L4. Assign \(B\) to \(O'\) as in \hyperref[st:S43]{Lemma S43}, with \(K_{L}\) in case (c). The
+S45	S43	 final do not lower it. Entered sub-chains are first replaced by \(Y\) chains, as in \hyperref[st:S44]{Corollary S44}. \hyperref[st:S43]{Lemma S43} and \hyperref[st:S44]{Corollary 
+S45	S44	the remaining flips and the path's final do not lower it. Entered sub-chains are first replaced by \(Y\) chains, as in \hyperref[st:S44]{Corollary S44}. \hyperref[st:S43]{Lemma S43
+S46	13	hatase \(P\) act on both cycles. The same code with \(P\) in place of the two phosphatases reproduces the thresholds of Theorems 13, 14 and 18 when \(K\) acts on A alone: 2, 5, 7, 
+S46	S35	r tier 2, which equals \(F_{2}\) when \(n_{0} = 1\). It agreed with 30 random size vectors. The exact certification of \hyperref[st:S35]{Theorem S35} then left 90 values open, and 
+S46	S37	\label{pf:S46}\emph{Proof.} \hyperref[st:S37]{Theorem S37} gives the unsafe side. For the
+S46	S38	 \(T\) replaced by a proof for every \(T\): \begin{itemize} \tightlist \item Dead words reduce to backward paths of \hyperref[st:S38]{Lemma S38}, then by \hyperref[st:S41]{Lemma
+S46	S39	yperref[st:S40]{Theorem S40} remains an independent computational proof for \(T ≤ 9\), and the per-size certificate of \hyperref[st:S39]{Proposition S39} agrees at every size teste
+S46	S40	a S38}, the entered-interval lemma, the box lemma and the segment domination rest on \(T\)-free symbolic certificates. \hyperref[st:S40]{Theorem S40} remains an independent computa
+S46	S41	(T\): \begin{itemize} \tightlist \item Dead words reduce to backward paths of \hyperref[st:S38]{Lemma S38}, then by \hyperref[st:S41]{Lemma S41} to chains of the reduced grammar
+S46	S42	 S38}, then by \hyperref[st:S41]{Lemma S41} to chains of the reduced grammar, and these are dominated by forms (Lemmas \hyperref[st:S42]{S42} and \hyperref[st:S43]{S43}). \item A
+S46	S43	:S41]{Lemma S41} to chains of the reduced grammar, and these are dominated by forms (Lemmas \hyperref[st:S42]{S42} and \hyperref[st:S43]{S43}). \item Alive words ending in a pure
+S46	S44	entered paths of the entered-interval lemma and \hyperref[st:S41]{Lemma S41}(b), and these satisfy their conditions by \hyperref[st:S44]{Corollary S44}. \item Alive words ending 
+S46	S45	S44}. \item Alive words ending in a column with \(c_{b} > 0\) are covered by the box lemma, which is \(T\)-free once \hyperref[st:S45]{Lemma S45}(a) holds. \item Segments reduc
+S47	S25	eeds \(W_{\mathrm{rr}}\); and since \(q(n_{0}(n_{1} + 2) − 1) = −n_{0} n_{1} < 0\), it also exceeds the second form of \hyperref[st:S25]{Theorem S25}. Sharing both enzymes is there
+S48	S26	r 1 with its own phosphatase): \(λ^{*} = 1/\max_{i}\) (\(n_{i} ∏_{j≠i}(n_{j} + 1) − 1\)), the law of the kinase alone (\hyperref[st:S26]{Theorem S26}). \item \(K\) and \(P\) on a
+S49	S48	\label{pf:S49}\emph{Proof.} We used the same pipeline as for \hyperref[st:S48]{Theorem S48}. There are 24,992 universal fo
+S49	S53	(j+1, L−2))\). These are the forms computed by \texttt{ksp\_rule.py} (\(\mathrm{last}_{\mathrm{even}}\)). \hyperref[st:S53]{Theorem S53} proves that every form is atta
+S5	S10	sec:S1.2]{Section S1.2} proves both observations for every \(T\): every coefficient that is not a tight chain factors (\hyperref[st:S10]{Lemma S10}), and the inductive bound follow
+S5	S12	a tight chain factors (\hyperref[st:S10]{Lemma S10}), and the inductive bound follows by induction on the path length (\hyperref[st:S12]{Theorem S12}). 
+S5	S14	erref[st:S23]{Theorem S23} the unsafe side; Theorems \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5}, \hyperref[st:S6]{S6}, \hyperref[st:S14]{S14} and \hyperref[st:S19]{S19} treat \(T ≤
+S5	S16	 three to six tiers. Every sub-path form in turn lies below a word of the full path, coefficientwise, for every \(T\) (\hyperref[st:S16]{Proposition S16}). On sample sizes the non-
+S5	S19	the unsafe side; Theorems \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5}, \hyperref[st:S6]{S6}, \hyperref[st:S14]{S14} and \hyperref[st:S19]{S19} treat \(T ≤ 10\) by direct computation
+S5	S21	/W^{*}\), where \(W^{*}\) is the maximum of \(K_{w}\) over \(w ∈ G_{T}\), together with \(R_{T}\) when \(T\) is even. \hyperref[st:S21]{Theorem S21} proves the safe side of the la
+S5	S23	with \(R_{T}\) when \(T\) is even. \hyperref[st:S21]{Theorem S21} proves the safe side of the law for every \(T\) and \hyperref[st:S23]{Theorem S23} the unsafe side; Theorems \hyp
+S5	S4	orem S21} proves the safe side of the law for every \(T\) and \hyperref[st:S23]{Theorem S23} the unsafe side; Theorems \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5}, \hyperref[st:S6]{
+S5	S6	r every \(T\) and \hyperref[st:S23]{Theorem S23} the unsafe side; Theorems \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5}, \hyperref[st:S6]{S6}, \hyperref[st:S14]{S14} and \hyperref[st
+S50	S49	\label{pf:S50}\emph{Proof.} There are 221,537 universal formulas, too many for the in-memory certificate of \hyperref[st:S49]{Theorem S49}. We therefore stream them. Eac
+S52	S34	) of the carriers, where \(Λ\) and \(Ρ\) have the chosen \(λ\) and \(ρ\) as rows (the ring-coordinate Cauchy--Binet of \hyperref[st:S34]{Lemma S34}). Order the variables by tier, t
+S52	S46	 = 4\) and 148 sampled at \(T = 5\), with no mismatch (\texttt{ksp\_ring.py}). As \hyperref[st:S34]{Lemma S34} did for \hyperref[st:S46]{Theorem S46}, this reduces the two-enzyme l
+S52	S53	s the two-enzyme law for all \(T\) to the letters of these tier matrices at the hull corners and the chains they form. \hyperref[st:S53]{Theorem S53} carries this out at the canoni
+S53	S151	und for \(T = 5\) and 7. \hyperref[st:S54]{Theorem S54} supplies the competitor test; the safe side for every \(T\) is \hyperref[st:S151]{Theorem S151}. 
+S53	S51	every tier of a \(T\)-tier path, \(T ≥ 3\). For every form \(Q\) of the two-enzyme law, the canonical target of \(Q\) (\hyperref[st:S51]{Proposition S51}) has a realizable corner a
+S53	S52	\(t\) the local coordinates \(K < P < U_{t−1} < U_{t}\) and \(z_{K} < z_{P} < P_{t−1} < P_{t}\), and take the entry of \hyperref[st:S52]{Lemma S52} with the sign (\(−1)^(ε_{L} + ε_
+S53	S54	ak{} n_{i}[i\) odd{]}) and \(x_{i} = (n_{i}, 0)\). These come from the corners found for \(T = 5\) and 7. \hyperref[st:S54]{Theorem S54} supplies the competitor test; 
+S54	S135	.7} (\hyperref[st:S98]{Theorem S98}); \item one rise at a tier \(1 ≤ j ≤ L − 3\): \hyperref[sec:S3.8]{Section S3.8} (\hyperref[st:S135]{Corollary S135}); \item no rise, or one 
+S54	S137	ref[st:S135]{Corollary S135}); \item no rise, or one rise at tier 0: \hyperref[sec:S3.9]{Section S3.9} (Propositions \hyperref[st:S137]{S137} and \hyperref[st:S139]{S139}). \end{
+S54	S139	; \item no rise, or one rise at tier 0: \hyperref[sec:S3.9]{Section S3.9} (Propositions \hyperref[st:S137]{S137} and \hyperref[st:S139]{S139}). \end{itemize} Open starts are tre
+S54	S140	7]{S137} and \hyperref[st:S139]{S139}). \end{itemize} Open starts are treated in \hyperref[sec:S3.10]{Section S3.10} (\hyperref[st:S140]{Proposition S140} and \hyperref[st:S149]{T
+S54	S149	end{itemize} Open starts are treated in \hyperref[sec:S3.10]{Section S3.10} (\hyperref[st:S140]{Proposition S140} and \hyperref[st:S149]{Theorem S149}), where \hyperref[st:S60]{Pr
+S54	S150	threshold of the path extended by one tier. The short paths, closed with \(T ≤ 3\) and open with length at most 3, are \hyperref[st:S150]{Proposition S150}, and \hyperref[st:S151]{
+S54	S151	 5 by direct certificates, and by this theorem its unsafe side holds for every \(T\). The safe side for every \(T\) is \hyperref[st:S151]{Theorem S151}. \textbf{Structure of the p
+S54	S22	 path \(U_{1}\), \ldots, \(U_{L−1}, K\). \end{itemize} Give each target variable the weight \(−δ(v)\) of \hyperref[st:S22]{Lemma S22}, and every other variable, inclu
+S54	S23	with a gap of at least 1. Its coefficient at the corner of \hyperref[st:S53]{Theorem S53} is the form \(Q\). So, as in \hyperref[st:S23]{Theorem S23}, the target term dominates alo
+S54	S49	et. The depth weights replace the LP over matchable patterns used in \hyperref[st:S51]{Proposition S51}. With Theorems \hyperref[st:S49]{S49} and \hyperref[st:S50]{S50}, the two-en
+S54	S50	ce the LP over matchable patterns used in \hyperref[st:S51]{Proposition S51}. With Theorems \hyperref[st:S49]{S49} and \hyperref[st:S50]{S50}, the two-enzyme law holds for \(T = 3\
+S54	S51	ors, and each weighs at least 1 less than the target. The depth weights replace the LP over matchable patterns used in \hyperref[st:S51]{Proposition S51}. With Theorems \hyperref[s
+S54	S53	ique maximum over all monomials with a nonzero coefficient, with a gap of at least 1. Its coefficient at the corner of \hyperref[st:S53]{Theorem S53} is the form \(Q\). So, as in \
+S54	S55	ry \(T\) (\hyperref[st:S151]{Theorem S151}; computer-assisted). \hyperref[sec:S3.3]{Section S3.3} reduces it, by Lemmas \hyperref[st:S55]{S55}--\hyperref[st:S57]{S57} and \hyperref
+S54	S56	ry \(T\) (\hyperref[st:S151]{Theorem S151}; computer-assisted). \hyperref[sec:S3.3]{Section S3.3} reduces it, by Lemmas \hyperref[st:S55]{S55}--\hyperref[st:S57]{S57} and \hyperref
+S54	S57	ry \(T\) (\hyperref[st:S151]{Theorem S151}; computer-assisted). \hyperref[sec:S3.3]{Section S3.3} reduces it, by Lemmas \hyperref[st:S55]{S55}--\hyperref[st:S57]{S57} and \hyperref
+S54	S58	-assisted). \hyperref[sec:S3.3]{Section S3.3} reduces it, by Lemmas \hyperref[st:S55]{S55}--\hyperref[st:S57]{S57} and \hyperref[st:S58]{Proposition S58}, to two hypotheses: (H1), 
+S54	S59	S57} and \hyperref[st:S58]{Proposition S58}, to two hypotheses: (H1), the sub-path monotonicity of \(W^{*}\), which is \hyperref[st:S59]{Proposition S59}; and (H2), that every conn
+S54	S60	\hyperref[sec:S3.10]{Section S3.10} (\hyperref[st:S140]{Proposition S140} and \hyperref[st:S149]{Theorem S149}), where \hyperref[st:S60]{Proposition S60} allows the threshold of th
+S54	S88	ed by these events: \begin{itemize} \tightlist \item one rise at tier \(L − 1\): \hyperref[sec:S3.5]{Section S3.5} (\hyperref[st:S88]{Theorem S88}). This class contains the cano
+S54	S90	 the main last form for even \(T\); \item one rise at tier \(L − 2\): \hyperref[sec:S3.6]{Section S3.6} (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}); \item at 
+S54	S91	 the main last form for even \(T\); \item one rise at tier \(L − 2\): \hyperref[sec:S3.6]{Section S3.6} (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}); \item at 
+S54	S92	 the main last form for even \(T\); \item one rise at tier \(L − 2\): \hyperref[sec:S3.6]{Section S3.6} (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}); \item at 
+S54	S98	tions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}); \item at least one bounce: \hyperref[sec:S3.7]{Section S3.7} (\hyperref[st:S98]{Theorem S98}); \item one rise at a tier \
+S56	S52	\label{st:S56}\textbf{Lemma S56} (levels). Call \(k_{L} + p_{L} + u_{L}\) the level of a state of \hyperref[st:S52]{Lemma S52}. A vertex letter with \(k\) vari
+S56	S55	ements are checked on all 1,078 vertex letters, with the substitution \(n = 1 + a, W = 2n − 1 + s\) as in \hyperref[st:S55]{Lemma S55} (\texttt{ksp\_levels.py}). For l
+S57	S47	 open-start problems nevertheless appear to have the closed threshold. For length 2 they have exactly the threshold of \hyperref[st:S47]{Theorem S47} at 11 size pairs, and for leng
+S57	S55	mns. We take the support from an LP at a sample point, solve for the coefficients exactly, and check their signs as in \hyperref[st:S55]{Lemma S55}; no column is left open (\texttt
+S57	S56	mma S55}; no column is left open (\texttt{ksp\_prefix\_end.py}). The tail from the final state has positive entries by \hyperref[st:S56]{Lemma S56}. ∎ The open start has no such r
+S58	S56	ause it concerns only the columns into the final state, not the start. Take a word with an internal cut at level 0. By \hyperref[st:S56]{Lemma S56} it is a positive multiple of a w
+S58	S57	\emph{Proof.} We induct on the length, for both types of path at once. Take a word with an internal cut at level 3. By \hyperref[st:S57]{Lemma S57} it is a nonnegative combination 
+S59	S58	t:S59}\textbf{Proposition S59} (sub-path monotonicity, (H1) for every \(T\)). For every \(T ≥ 4\), every comparison of \hyperref[st:S58]{Proposition S58}'s remark satisfies \(Δβ ≥ 
+S60	S56	wbreak{} b\){]} arises in two ways only. Either a word of a longer path is at level 0 at the cut after tier \(a − 1\) (\hyperref[st:S56]{Lemma S56}), or an open-start word on {[}\(
+S60	S57	56}), or an open-start word on {[}\(a, b'\){]} with \(b' > b\) is at level 3 at the cut after tier \(b\) (\hyperref[st:S57]{Lemma S57}). Starting from the full path {[
+S60	S58	\label{st:S60}\textbf{Proposition S60} (the open start needs a larger threshold). In \hyperref[st:S58]{Proposition S58} the hypothesis on open-sta
+S60	S59	 ≥ 1\), and the word only has to be nonnegative for \(W ≥ W^{*}(n_{0}, \dots{}, n_{L})\). By \hyperref[st:S59]{Proposition S59}, applied one tier at a tim
+S61	S46	\) added in the (\(f, e_{2}\)) entry, and kills both rows. \end{itemize} At level 1 the structure behind \hyperref[st:S46]{Theorem S46} therefore returns. \(X\) kills
+S61	S53	P\) row at a cut comes from the last entering letter, followed by carriers only. The background letters A and \(B\) of \hyperref[st:S53]{Theorem S53} are \(C_{0}\) with \((g,\allow
+S62	S61	 as (kt, pt, kp). Let (\(a, b, g\)) be read from the level-1 block of the same letter, as in \hyperref[st:S61]{Lemma S61}. Then \(KU → KU = PU → PU = [[1,
+S63	S61	\label{pf:S63}\emph{Proof.} By \hyperref[st:S61]{Lemma S61}, an entry sets \(c = f\) and \(D
+S64	S63	 reduced alphabet of the remark, except for the bound of two on the letters of ratio \(+n\), which is not needed. With \hyperref[st:S63]{Lemma S63}, single-variable level-1 prefixe
+S65	S61	\label{pf:S65}\emph{Proof.} Read the columns of the blocks of \hyperref[st:S61]{Lemma S61}. ∎ 
+S66	S53	}: a two-variable generator letter on tier \(L − 1\) followed by a last generator into level 1. The canonical words of \hyperref[st:S53]{Theorem S53} that rise at tier \(L − 1\) ha
+S66	S55	\label{pf:S66}\emph{Proof.} As for \hyperref[st:S55]{Lemma S55}. The generators are extreme at 2
+S66	S72	f[st:S53]{Theorem S53} that rise at tier \(L − 1\) have tails in three families, each closed under the mirror \(S\) of \hyperref[st:S72]{Lemma S72}, and each with \(C_{0}\) at the 
+S67	S61	s a right vector with a \(U\) row only, because \(X, C_{1}\) and FC have no \(K → K\) or \(P → P\) block (\hyperref[st:S61]{Lemma S61}). Its value against a prefix is 
+S67	S64	ough the carriers with \hyperref[st:S65]{Lemma S65} and then through \(E\), and \(h_{t−1}\) is the support function of \hyperref[st:S64]{Lemma S64}. \item For every word of carri
+S67	S65	−a) ≥ 0\). Here (\(a_{0}, a\)) is the \(U\) row obtained by carrying \(r\) back through the carriers with \hyperref[st:S65]{Lemma S65} and then through \(E\), and \(h_
+S67	S74	 have \(f = 0\) and no \(U\) row; with a killer above they have value 0, which is harmless. The same remark applies to \hyperref[st:S74]{Theorem S74}(a).) The rows of \(r\) are com
+S68	S42	x, then an \(X\) letter, then alternating carriers. This is the two-dimensional counterpart of the phase comparison of \hyperref[st:S42]{Lemma S42}, and it is simpler, because the 
+S68	S53	pf:S68}\emph{Proof.} Write \(x = A_{L}\) and \(z = W + 1\), so \(x > z > 0\), and \(u_{0} = (x, −z)\). By \hyperref[st:S53]{Theorem S53} the carried tail at cut \(t\) 
+S68	S55	y \(Q_{t}(W) ≥ 0\) is equivalent to \(W ≥ W_{t}\) in the region \(W ≥ 2n_{t} − 1\), because \(Q_{t}(2n_{t} − 1) < 0\) (\hyperref[st:S55]{Lemma S55}). ∎ \emph{Checks.} The claim ab
+S68	S64	_{f} = R_{t}\) and \(s_{U} = ∓M_{t} u_{0}\), where \(R_{t}\) is the quantity \(R_{f}\) given there. Since every map of \hyperref[st:S64]{Lemma S64} is a similarity, only \(p_{t} = 
+S68	S67	\label{st:S68}\textbf{Lemma S68} (the killers after the alternating carriers). Take the alternating carrier word in \hyperref[st:S67]{Proposition S67}. For a tier \(t\) with \(1
+S69	S64	t \item The sup-norm of \(H_{t−1}\) is at most \(2Π_{t} − 2\). It is \(n_{0} + 1\) on \(H_{0}\), and each map of \hyperref[st:S64]{Lemma S64} gives \(m ↦ (n + 1)m + n + 1\) a
+S69	S65	K_{1}, −1)\) and \(s_{P} = Λ(−(2c + 1), z)\), and \(s_{U} = ∓M_{t}(x, −z)\). By \hyperref[st:S65]{Lemma S65} a carrier maps \(s_{c}\) to \(−(
+S69	S67	{st:S69}\textbf{Lemma S69} (the entering letters after the alternating carriers). Take the alternating carrier word in \hyperref[st:S67]{Proposition S67} and a tier \(t\) with \(1 
+S69	S68	st \item \(R_{t} ≥ 0\) for \(W ≥ W_{t}\), because \(R_{t} = Q_{t} + nM_{t}(β_{t−1} + c_{t})\) in the notation of \hyperref[st:S68]{Lemma S68}. \end{enumerate} \item \begi
+S70	S68	d of carriers and write its \(U\) row at cut \(t\) as \(s_{U} = −σu_{0}\), with \(u_{0} = (x, −z)\) as in \hyperref[st:S68]{Lemma S68}. A carrier (\(g, v\
+S71	S53	 M_{0}(x + z) ≥ 0\), and the left side equals \(Q_{0}(W)\); this identity is the mirror image of the case \(i = 0\) of \hyperref[st:S53]{Theorem S53}, and was verified symbolically
+S71	S67	\label{pf:S71}\emph{Proof.} By \hyperref[st:S67]{Proposition S67} it is enough to check its 
+S71	S68	\_checks.py}). The brute-force thresholds reported after \hyperref[st:S67]{Proposition S67} agree. The proofs of Lemmas \hyperref[st:S68]{S68}--\hyperref[st:S70]{S70} and of this t
+S71	S69	\_checks.py}). The brute-force thresholds reported after \hyperref[st:S67]{Proposition S67} agree. The proofs of Lemmas \hyperref[st:S68]{S68}--\hyperref[st:S70]{S70} and of this t
+S71	S70	\_checks.py}). The brute-force thresholds reported after \hyperref[st:S67]{Proposition S67} agree. The proofs of Lemmas \hyperref[st:S68]{S68}--\hyperref[st:S70]{S70} and of this t
+S72	S61	\label{pf:S72}\emph{Proof.} The letters are explicit (\hyperref[st:S61]{Lemma S61}). The statement was checked on a
+S72	S67	 + z\), and \(u_{0} = (x, −z), u_{0'} = (x', −z)\). Computed symbolically as in \hyperref[st:S67]{Proposition S67} (\texttt{ksp\_tails\_sym.p
+S72	S71	ddle letters and all 9 first letters at four pairs (\(n, W\)) (\texttt{ksp\_mirror.py}). ∎ In particular \hyperref[st:S71]{Theorem S71} also holds for the mirror imag
+S73	S53	 \(T\). Thus the minimum is \(s_{f} − bβ_{L−2}\). This is the value of the canonical word of the form \(i = L − 1\) in \hyperref[st:S53]{Theorem S53}, which is \(Q_{L−1}(W)\); the 
+S73	S65	\label{pf:S73}\emph{Proof.} Since the \(K\) and \(P\) rows vanish, \hyperref[st:S65]{Lemma S65} shows that every letter, of any 
+S73	S68	The minimum is \(s_{f} − b h_{L−2}(∓u_{0})\). The sign is the one for which the claim in the \hyperref[pf:S68]{proof of Lemma S68} gives the value \(β_{L−2}\): it is \(q_{L−2}\) fo
+S74	S53	h \(x'\) in place of \(x\); that proof uses only \(x' > z > 0\). The right side equals \(Q_{L}(W)\) (canonical word of \hyperref[st:S53]{Theorem S53}; verified symbolically for \(T
+S74	S65	\label{pf:S74}\emph{Proof.} Carriers keep \(s_{K} = 0\) and \(s_{c} = 0\) and multiply \(s_{P}\) by \(W − g\) (\hyperref[st:S65]{Lemma S65}). (\(a\)) \emph{Words that neve
+S74	S68	 is at least \(s_{f} − (b + 1)h_{L−2}(u_{0'}) = z^{2} − bx' − (b + 1)β'_{L−2}\), where \(β'\) is the sequence \(β\) of \hyperref[st:S68]{Lemma S68} computed with \(x'\) in place of
+S74	S69	{Lemma S65} gives \(a = g w\) with \(w = s_{U} + s_{P}\) and \(a_{0} = s_{f} + s_{p} + WΛ'z + v·w\). With bound (i) of \hyperref[st:S69]{Lemma S69}, \(a_{0} − h_{t−1}(−a) ≥ (W − 1)
+S74	S71	h{An FC letter after carriers.} Let the carriers have ratios \(g_{j}\) and put \(Λ' = (W + b + 1)∏(W − g_{j})\). As in \hyperref[st:S71]{Theorem S71}(b), \(s_{P} = Λ'(−2c,\allowbre
+S74	S72	nd{enumerate} For even \(T\) the tail of the second family has the rows of the odd case up to the mirror \(S\), so by \hyperref[st:S72]{Lemma S72} we may work with the rows displa
+S75	S64	emph{Proof.} The free letters on a middle tier are the \(X\) and \(C_{1}\) letters, after which everything is free and \hyperref[st:S64]{Lemma S64} applies, and the carriers. With 
+S75	S70	 + nz + x')\) for \(σ > 0\) and \(n \max(p + x', q + z)\) for \(σ < 0\); the carriers give the options of \hyperref[st:S70]{Lemma S70}. The value for the big sign is a
+S75	S74	_{0'}, s_{K} = 0\) and a \(P\) row, and call a word \emph{free} if no FC letter sees the \(P\) row, as in \hyperref[st:S74]{Theorem S74}(a). Let \(G_{t}^{±}\) be the l
+S76	S53	 \hyperref[st:S76]{S76} are by hand. The three identities with \(Q_{L−1}, Q_{L}\) and \(Q_{L+1}\) rest on \hyperref[st:S53]{Theorem S53} and on symbolic verification f
+S76	S64	2}(−s_{U}) ≥ 0\). This concerns the \(U\) part alone, and it is exact, because \(H_{L−2}\) is the set of \(U\) ratios (\hyperref[st:S64]{Lemma S64}). \item (C2) \(c s_{c} + s_{K}
+S76	S69	}(X_{τ−1} + 1)\), the bracket is at most \(c\), and \(P_{τ} ≥ Q_{τ}\) because \(bz ≥ (b + 1)K_{τ}c\) by bound (iii) of \hyperref[st:S69]{Lemma S69}. If \(c\) is larger, we compare 
+S76	S71	 only if \(P_{τ} = z^{2} − bx' − (b + 1)C'_{τ} ≥ 0\) for every \(τ ≤ L − 2\). Let \(C_{τ}\) be the cost of the word of \hyperref[st:S71]{Theorem S71}(a) that stops with \(X\) on ti
+S76	S72	he largest root of the \(P_{τ}\) for even \(T\), at all 52 sizes tried with \(T = 4\), \ldots, 7. The proofs of Lemmas \hyperref[st:S72]{S72} and \hyperref[st:S75]{S75} and of Theo
+S76	S73	ried with \(T = 4\), \ldots, 7. The proofs of Lemmas \hyperref[st:S72]{S72} and \hyperref[st:S75]{S75} and of Theorems \hyperref[st:S73]{S73}, \hyperref[st:S74]{S74} and \hyperref[
+S76	S74	 are nonnegative, and \(s_{f} ≥ 0\) at every cut. For an FC letter on a tier \(t ≥ 1\) after carriers, the estimate of \hyperref[st:S74]{Theorem S74}(c) applies with the bounds \(2
+S76	S75	\label{pf:S76}\emph{Proof.} By \hyperref[st:S75]{Lemma S75} the free words are nonnegative i
+S77	S71	\label{pf:S77}\emph{Proof.} Write the cost of \hyperref[st:S71]{Theorem S71}(a) as \(C_{τ} = X_{τ}x + Z_{τ}
+S78	S69	 0)\), where \(y\) is the \(U\) ratio after that tier; its sup-norm is at most \(2Π − 2\) by bound (i) of \hyperref[st:S69]{Lemma S69}. Hence \(D_{1} ≥ W − 2Π + 2\) an
+S78	S73	s add up to at most \(Π\), which gives the bound. ∎ The inequality \(W + 1 ≥ 3Π\) follows from \(Q_{L−1}(W) ≥ 0\) and \hyperref[st:S73]{Theorem S73}, since \(β_{L−2} ≥ z((c + 2)Π 
+S79	S64	d off the nine points of \(H_{0}\). For \(u = (p, q)\), write \(a = h_{t−1}(u)\) and \(d = h_{t−1}(−u)\). \hyperref[st:S64]{Lemma S64} gives \(h_{t}(u) = \max(na + (n 
+S79	S68	and therefore \(s_{t} + 2M ≤ (n + 1)(s_{t−1} + 2M)\) because \(n ≥ 1\). (b) The claim in the \hyperref[pf:S68]{proof of Lemma S68} extends to \(x ≥ z ≥ 0\) by continuity of the sup
+S8	18	 \(λ^{*} = 1/\max(W^{*}_{\mathrm{span}}, n_{j} − 1)\), where \(W^{*}_{\mathrm{span}}\) is the threshold of Theorem 18, 19 or 20 for the sub-path spanned by \(S\) and \
+S8	S2	bove \(\max(W^{*}_{\mathrm{span}}, n_{j} − 1)\). For PQPR and QPRP, 6 and 7 values contain the cubic that \hyperref[st:S2]{Theorem S2} settles by a region split. Unsaf
+S8	S7	er concentration and free-enzyme part, leave no competitor among all patterns of the placement, for every size. Unlike \hyperref[st:S7]{Theorem S7}, no chain target has the form it
+S80	S68	and V3 with odd \(T\) this is \hyperref[st:S73]{Theorem S73}. For the other parity \(h\) is the smaller of the pair of \hyperref[st:S68]{Lemma S68}, which is at most \(β_{L−2} − (x
+S80	S73	\label{pf:S80}\emph{Proof.} For V2 with even \(T\) and V3 with odd \(T\) this is \hyperref[st:S73]{Theorem S73}. For the other parity \(h\) is
+S80	S74	nd for V3 with even \(T\) it gives \(z^{2} − bx − b(β_{L−2} − (x − z)) = Q_{L−1}(W) ≥ 0\). For V6 with odd \(T\) it is \hyperref[st:S74]{Theorem S74}(a). For V6 with even \(T,\allo
+S80	S76	(n_{0} x' + (n_{0} + 1)z\) on tier 0. Each of these is at most the corresponding cost in the \hyperref[pf:S76]{proof of Theorem S76}, because \(nX_{τ−1}z ≥ z\), so that proof appli
+S80	S79	Theorem S76}, because \(nX_{τ−1}z ≥ z\), so that proof applies unchanged. For V7 we need \(z ≥ b(c + 1)h(−e_{1})\). By \hyperref[st:S79]{Lemma S79}(b), \(h(±e_{1})\) is at most the
+S81	S68	 odd. For V8, \(−s_{U} = (x_{8}, −z_{8})\) with \(x_{8} = c(b + 1)z + c\) and \(z_{8} = z − bc > 0\), and \hyperref[st:S68]{Lemma S68} applies directly: \(h ≤ Xx_{8} +
+S81	S79	\label{pf:S81}\emph{Proof.} We use two bounds for \(h = h_{L−2}\). First, for \(M ≥ m ≥ 0\) the recursion of \hyperref[st:S79]{Lemma S79} is monotone and its terms \(−nm\
+S81	S80	\(Q_{L}(W) ≥ 0\) with \(W > 0\). Then (C1) holds for V1, V5, V8, V9 and V10 and for their mirror images. Together with \hyperref[st:S80]{Proposition S80}, all ten vertices satisfy 
+S82	S78	\label{pf:S82}\emph{Proof.} By \hyperref[st:S78]{Lemma S78} and \(Π ≥ 4, W ≥ 4b
+S82	S80	 \hyperref[st:S78]{Lemma S78} and \(Π ≥ 4, W ≥ 4b(c + 2) − 1\). The vertices satisfy (C1) by Propositions \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, the set of
+S82	S81	8} and \(Π ≥ 4, W ≥ 4b(c + 2) − 1\). The vertices satisfy (C1) by Propositions \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, the set of (\(s_{f}, s_{
+S83	S78	\label{pf:S83}\emph{Proof.} Put \(κ = b(c + 2)\). By the remark after \hyperref[st:S78]{Lemma S78}, \(Π ≤ (W + 1)/κ\), and \(Π ≥ 4\
+S83	S82	, which need no knowledge of the signs of \(s_{K2}\) and \(s_{c}\). Each is certified by the coefficient test used for \hyperref[st:S82]{Proposition S82}, on the same domain. The 4
+S84	S78	the prefix. They are nonnegative by \hyperref[st:S82]{Proposition S82}, and by \hyperref[st:S83]{Proposition S83} with \hyperref[st:S78]{Lemma S78}. ∎ 
+S84	S82	e sum of the contributions of the \(U\) part, the \(K\) part and the \(P\) part of the prefix. They are nonnegative by \hyperref[st:S82]{Proposition S82}, and by \hyperref[st:S83]{
+S84	S83	t, the \(K\) part and the \(P\) part of the prefix. They are nonnegative by \hyperref[st:S82]{Proposition S82}, and by \hyperref[st:S83]{Proposition S83} with \hyperref[st:S78]{Lem
+S85	S68	ak{} 0))\), where \(Λ = ∏(W − g_{j}) ≥ 1, s_{c'}\) is the carried entry and \(Y\) lies in \(H_{L−2}\). By \hyperref[st:S68]{Lemma S68}, \(s_{U}·Y ≥ −(XA + ZB)\) with t
+S85	S70	r), and anything below. In the first case the \(K\) and \(P\) rows are not seen, and the value is \(s_{f} + s_{U}·Y\). \hyperref[st:S70]{Lemma S70} uses only \(x > z > 0\), so with
+S85	S71	\label{st:S85}\textbf{Theorem S85} (a general form of \hyperref[st:S71]{Theorem S71}). Let \(T ≥ 4\) and \(W ≥ W^{*
+S85	S72	hen \(r\) has a nonnegative value against every word made of single-variable letters on tiers 0, \ldots, \(L − 2\). By \hyperref[st:S72]{Lemma S72} the same holds for a tail whose 
+S86	S68	})} \item \emph{The domain and the region of (\(X, Z\)).} Write \(β_{L−2} = Xx + Zz\). The recursion of \hyperref[st:S68]{Lemma S68} gives \(X_{0} + Z_{0} = 2n_{0} +
+S86	S72	 \(s_{P}·y_{t} ≥ −h_{t−1}(−s_{P})\). The sets \(H_{t}\) are invariant under the exchange of the two \(U\) coordinates (\hyperref[st:S72]{Lemma S72}), so \(h_{t−1}(q, −
+S86	S77	on S86} (the entering letters of the second essential tail). Let \(T ≥ 4\) and \(W ≥ W^{*}\). Then the tail \(r''\) of \hyperref[st:S77]{Proposition S77} and its mirror image have 
+S86	S79	−1}(−(z'', −q))\). The claim in the \hyperref[pf:S68]{proof of Lemma S68}, which holds for \(x ≥ z ≥ 0\) (\hyperref[st:S79]{Lemma S79}(b)), bounds this by \(X_{t−1}z''
+S86	S85	\) for a first letter), \(Λ ≥ 1\), and \(\vert{}s_{p'}\vert{} ≤ \vert{}s_{p}\vert{} + Λ\vert{}s_{P}\vert{}_{1}\) as in \hyperref[st:S85]{Theorem S85}. For \(r''\) the row is \(s_{P
+S87	S68	}u_{1}\vert{}, \vert{}u_{2}\vert{}) ≤ X\vert{}u\vert{}_{1}\). For \(u_{1}u_{2} ≤ 0\) this is the claim of \hyperref[st:S68]{Lemma S68}, with the exchange symmetry when
+S87	S81	}\vert{}\). For \(u_{1}u_{2} ≥ 0\) it is the bound \(h(±(M, m)) ≤ XM\) from the \hyperref[pf:S81]{proof of Proposition S81}. And \(Z < X\) because \(X ≥ Π + 1\). Since
+S87	S82	C1) follows from \(s_{f} bx ≥ z(z − b)(−u_{1} ± u_{2})\). Both inequalities pass the coefficient test on the domain of \hyperref[st:S82]{Proposition S82} (\texttt{ksp\_lastpair.py}
+S87	S83	 on the domain of \hyperref[st:S82]{Proposition S82} (\texttt{ksp\_lastpair.py}). Conditions (C2) and (C3) are part of \hyperref[st:S83]{Proposition S83}. ∎ \phantomsec
+S88	S71	\item ten are a nonnegative multiple of the canonical tail or its mirror plus a vector that satisfies the criterion (\hyperref[st:S71]{Theorem S71} and \hyperref[st:S72]{Lemma S7
+S88	S72	ple of the canonical tail or its mirror plus a vector that satisfies the criterion (\hyperref[st:S71]{Theorem S71} and \hyperref[st:S72]{Lemma S72}); \item 18 satisfy the hypothe
+S88	S77	theses of \hyperref[st:S85]{Theorem S85}; \item the second essential tail and its mirror are settled by Propositions \hyperref[st:S77]{S77} and \hyperref[st:S86]{S86}, and four m
+S88	S84	\label{pf:S88}\emph{Proof.} The tails outside the first family are covered by \hyperref[st:S84]{Theorem S84}. There are 240 distinct nonzer
+S88	S85	 the criterion (\hyperref[st:S71]{Theorem S71} and \hyperref[st:S72]{Lemma S72}); \item 18 satisfy the hypotheses of \hyperref[st:S85]{Theorem S85}; \item the second essential 
+S88	S86	{Theorem S85}; \item the second essential tail and its mirror are settled by Propositions \hyperref[st:S77]{S77} and \hyperref[st:S86]{S86}, and four more tails are a nonnegative
+S88	S87	ultiple of one of them plus a vector that satisfies the criterion; \item the last tail and its mirror are settled by \hyperref[st:S87]{Proposition S87}. \end{itemize} The value 
+S89	S71	\label{pf:S89}\emph{Proof.} The first form is the case \(τ = L − 2\) of the costs \(C_{τ}\) in \hyperref[st:S71]{Theorem S71}(a). The second is the identity
+S89	S73	he case \(τ = L − 2\) of the costs \(C_{τ}\) in \hyperref[st:S71]{Theorem S71}(a). The second is the identity used for \hyperref[st:S73]{Theorem S73} and \hyperref[st:S80]{Proposit
+S89	S80	\(C_{τ}\) in \hyperref[st:S71]{Theorem S71}(a). The second is the identity used for \hyperref[st:S73]{Theorem S73} and \hyperref[st:S80]{Proposition S80}. The third is the closed f
+S89	S81	 used for \hyperref[st:S73]{Theorem S73} and \hyperref[st:S80]{Proposition S80}. The third is the closed form used for \hyperref[st:S81]{Proposition S81}, rewritten with \(X = (a +
+S9	18	break{} a(n_{2}, n_{3}), W_{\mathrm{rr}}(n_{2}, n_{3}))\), with the constants of Theorem 18. \item Nested pairs (\(P\) on 0 and 3, \(Q\) on
+S9	S2	constant terms change sign, so lower bounds for their roots come from the thresholds of the sub-paths (Theorems 18 and \hyperref[st:S2]{S2}), each checked against a core by \(−h(L)
+S9	S8	\) and \(W_{\mathrm{rr}}(n_{0}, n_{1})\), no chain monomial has the form itself as its coefficient. As in \hyperref[st:S8]{Proposition S8}, a target has coefficient (\
+S90	S68	e{x})\). Since \(\tilde{z} ≥ \tilde{x} ≥ 0\) and the cut \(L − 3\) is even, the claim in the \hyperref[pf:S68]{proof of Lemma S68} gives the value \(β_{L−3}(\tilde{z},
+S90	S72	\label{pf:S90}\emph{Proof.} By the exchange symmetry of \(H\) (\hyperref[st:S72]{Lemma S72}), \(h(−\tilde{x}, \
+S90	S89	ak{} \tilde{x})\). Here \(s_{f} = W^{2} −\) W(abc \(+ ac + c − 2\)) \(−\) 2abc \(− ac − c + 1\), which is the \(ρ\) of \hyperref[st:S89]{Lemma S89}. Since \(β_{L−3}(\tilde{z},\allo
+S90	S91	for \(T = 4\), 6, 8 and 10, and numerically at 300 sizes (\texttt{ksp\_V\_checks.py}). The \(K\) row satisfies (C2) by \hyperref[st:S91]{Proposition S91}. ∎ \phantomsec
+S91	S68	{2}\vert{}\) when the signs are mixed, and \(\max\vert{}u_{i}\vert{}\) when they agree. This follows from the claim of \hyperref[st:S68]{Lemma S68}, \hyperref[st:S79]{Lemma S79}(b)
+S91	S72	 way as Theorems \hyperref[st:S84]{S84} and \hyperref[st:S88]{S88}. Its hand inputs are Lemmas \hyperref[st:S68]{S68}, \hyperref[st:S72]{S72}, \hyperref[st:S78]{S78}, \hyperref[st:
+S91	S78	\label{pf:S91}\emph{Proof.} \hyperref[st:S78]{Lemma S78} holds at any cut, with \(Π'\) in
+S91	S79	e mixed, and \(\max\vert{}u_{i}\vert{}\) when they agree. This follows from the claim of \hyperref[st:S68]{Lemma S68}, \hyperref[st:S79]{Lemma S79}(b) and the \hyperref[pf:S81]{pro
+S91	S81	lows from the claim of \hyperref[st:S68]{Lemma S68}, \hyperref[st:S79]{Lemma S79}(b) and the \hyperref[pf:S81]{proof of Proposition S81}. Each condition is then linear and decreasi
+S91	S82	 of two proved \(U\) parts and (\(1, 0\)), with \(λ, μ, ν ≥ 0\) certified as in \hyperref[st:S82]{Proposition S82} (\texttt{ksp\_rise2\_cert.
+S91	S84	s belong to 48 tails, one each. ∎ \hyperref[st:S91]{Proposition S91} is computer-assisted in the same way as Theorems \hyperref[st:S84]{S84} and \hyperref[st:S88]{S88}. Its hand i
+S91	S85	t family. For words whose last non-carrier letter enters \(K\) or \(P\), the estimate in the \hyperref[pf:S85]{proof of Theorem S85}, carried out at the cut \(L − 3\), settles all 
+S91	S88	ach. ∎ \hyperref[st:S91]{Proposition S91} is computer-assisted in the same way as Theorems \hyperref[st:S84]{S84} and \hyperref[st:S88]{S88}. Its hand inputs are Lemmas \hyperref[
+S91	S89	 for the sup-norm of \(H\) and the sum of the sizes of the carrier tiers. It needs \(W + 1 ≥ 3Π'\), which follows from \hyperref[st:S89]{Lemma S89}. All tests below are coefficient
+S91	S92	parities (\texttt{ksp\_bad\_sym.py}). The words whose last non-carrier letter is \(X\), the dead words, are treated in \hyperref[st:S92]{Proposition S92}. \phantomsecti
+S92	S64	an reduction).} Let \(Γ^{±}_{t}\) be the largest cost of a dead word on tiers 0, \ldots, \(t\) with top sign \(±\). By \hyperref[st:S64]{Lemma S64} and the tables of the seven \(X\
+S92	S70	{τ} = A'_{τ} x + B'_{τ} z\) is defined by \(C_{τ} = (a + 1)C'_{τ} + az\), where \(C_{τ}\) is the first-family chain of \hyperref[st:S70]{Lemma S70}, so that \(Q_{τ} = z^{2} − bx − 
+S92	S91	every \(T ≥ 4\) and every \(W ≥ W^{*}\), every dead word that ends in one of the 48 coupled tails is nonnegative. With \hyperref[st:S91]{Proposition S91} and the estimate for the \
+S93	S62	ically in (\(n, W\)) for all 28 single-variable letters (\texttt{ksp\_lev2proj.py}); it is the content of \hyperref[st:S62]{Lemma S62} written in these coordinates. \
+S93	S64	rs. The support function of \(S = \{(G, V)\}\) in a direction (\(β, γ\)) is the recursion of \hyperref[st:S64]{Lemma S64}, started from (\(β,
+S95	S93	h{leads} at level 2; at level 2 they are \(KU·kt, KU·pt, PU·kt\) and \(PU·pt\), the leads of \hyperref[st:S93]{Lemma S93}. Then, for all \(n\) and \(W\): 
+S95	S94	\label{st:S95}\textbf{Lemma S95} (bounces factor out of (\(B_{L}\)) and (\(B_{R}\))). Call the four coordinates of \hyperref[st:S94]{Lemma S94} the \emph{block} at level 1 and 
+S96	S55	\(δ_{j} < 2β_{j} − 1\) gives \(Q_{j}(β_{j} − 2) < 0\). Further \(β_{j} ≥ 3n_{j}Π_{j}M_{j}\) (\hyperref[pf:S55]{proof of Lemma S55}) and \(M_{j} ≥ 2\) for \(j ≤ L − 2\), so \(W ≥ 6n
+S96	S61	ter or by \(C_{1}\) on a tier \(s ≤ j − 1, D = y' + (W, 0)\) with \(‖y'‖_∞ ≤ 2Π_{s+1} − 1\) (\hyperref[st:S61]{Lemma S61} and bound (i) of \hyperref[st:S6
+S96	S64	 largest support value \(m_{t}\) in the four diagonal directions starts at \(m_{0} ≤ 2n_{0} + 1\). In these directions \hyperref[st:S64]{Lemma S64} reads \(h_{t}(1, −1
+S96	S69	owbreak{} D = y' + (W, 0)\) with \(‖y'‖_∞ ≤ 2Π_{s+1} − 1\) (\hyperref[st:S61]{Lemma S61} and bound (i) of \hyperref[st:S69]{Lemma S69}, with \(2n_{0} + 1\) at tier 0).
+S97	S93	a kp coordinate of at least \(A'\) (for \(W ≥ 3n_{j}\)). The \(P\) inequalities are the mirror. \emph{The KU row.} By \hyperref[st:S93]{Lemma S93} a level-2 letter keeps the leads
+S97	S96	}\) and \(W\) with nonnegative coefficients once \(W ≥ n_{j}M_{j}(4n_{L} + 5) − 2\). \emph{The bound on \(W\).} As in \hyperref[st:S96]{Proposition S96}, \(W ≥ W_{j} > β_{j} − 2\)
+S98	S55	. ∎ The proof uses no search: it consists of exact identities and polynomial inequalities in the letters, with Lemmas \hyperref[st:S55]{S55}, \hyperref[st:S61]{S61}, \hyperref[st:
+S98	S61	earch: it consists of exact identities and polynomial inequalities in the letters, with Lemmas \hyperref[st:S55]{S55}, \hyperref[st:S61]{S61}, \hyperref[st:S62]{S62} and \hyperref[
+S98	S62	act identities and polynomial inequalities in the letters, with Lemmas \hyperref[st:S55]{S55}, \hyperref[st:S61]{S61}, \hyperref[st:S62]{S62} and \hyperref[st:S93]{S93} and the for
+S98	S93	al inequalities in the letters, with Lemmas \hyperref[st:S55]{S55}, \hyperref[st:S61]{S61}, \hyperref[st:S62]{S62} and \hyperref[st:S93]{S93} and the forms of the two-enzyme law. 
+S98	S94	\label{pf:S98}\emph{Proof.} \hyperref[st:S94]{Lemma S94}, with (\(B_{L}\)) from \hyperref
+S98	S95	h (\(B_{L}\)) from \hyperref[st:S96]{Proposition S96} and (\(B_{R}\)) from \hyperref[st:S97]{Proposition S97}, through \hyperref[st:S95]{Lemma S95}. ∎ The proof uses no search: it
+S98	S96	\label{pf:S98}\emph{Proof.} \hyperref[st:S94]{Lemma S94}, with (\(B_{L}\)) from \hyperref[st:S96]{Proposition S96} and (\(B_{R}\)) from \hype
+S98	S97	ph{Proof.} \hyperref[st:S94]{Lemma S94}, with (\(B_{L}\)) from \hyperref[st:S96]{Proposition S96} and (\(B_{R}\)) from \hyperref[st:S97]{Proposition S97}, through \hyperref[st:S95]
+S99	S93	\label{pf:S99}\emph{Proof.} Items 1 to 3 are \hyperref[st:S93]{Lemma S93} read from the right. The bound o
