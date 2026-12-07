@@ -47,7 +47,7 @@ H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P146b_top	INDEP
 H2: S135 (words rising once at 1 <= j <= L - 3)	Proposition S124	P146b_j1	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S135 (words rising once at 1 <= j <= L - 3)	Corollary S135	-	no computational obligation	analytic proof in the paper
 H2: S137, S139	Lemma S136	-	no computational obligation	analytic proof in the paper
-H2: S137, S139	Proposition S137	P159	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S137, S139	Proposition S137	P159	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S137, S139	Proposition S139	L160	RERUN_VERIFIED	analytic proof in the paper
 H2: S137, S139	Proposition S139	P161	RERUN_OUTPUT_ONLY	analytic proof in the paper
 H2: S137, S139	Proposition S139	P161_13	RERUN_VERIFIED	analytic proof in the paper

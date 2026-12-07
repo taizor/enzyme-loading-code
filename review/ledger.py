@@ -144,6 +144,11 @@ COVER.update({'P105': ['S88-KTERM', 'S88-LEVEL2', 'S88-KP', 'S88-COVERAGE', 'CPL
 _SH = ['C3D-CONE', 'C3C-LETTERS', 'C6-LEVELS', 'C6-COVERAGE', 'H1-SETUP']
 COVER.update({'P172_1': ['SHORT-ONE'] + _SH, 'P172_c2': ['SHORT-C2'] + _SH, 'P172_c3': ['SHORT-C3'] + _SH,
               'P172_o2': ['SHORT-O2'] + _SH, 'P172_o3': ['SHORT-O3'] + _SH})
+# v2.25 (notes/S137.md): Proposition S137, closed words without a rise (every T): the 42 level-1 last generators at the cut
+# L - 1. K/P rows by Lemma S136 (c) (the K term >= t_K1 - |t_c|), 22 U parts by (C1), 8 mixed generators by direct alive and dead
+# certificates (dead chains of DEAD-BELLMAN ended at L - 1). Proposition S88 / S92 conclusions are not used.
+COVER.update({'P159': ['S137-RULE', 'S136-BOXE', 'S137-KP', 'S137-UCERT', 'S137-COUPLED', 'S137-COVERAGE', 'DEAD-BELLMAN', 'U-DIAG',
+                       'U-REGION', 'U-PIECES', 'PREM-SIDED', 'BOX-STRUCT', 'BOX-UBOUND', 'CPL-CLASS']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
               'C157_cover': ['TR-PROPAGATE', 'EXIT-SETUP', 'EXIT-CHARTS', 'EXIT-D2', 'CH-SEG', 'CH-START', 'CH-REGION', 'CH-ONES',
                              'NX-COVER', 'NX-COVERAGE', 'NX-REGIONS', 'NX-SIX']})
@@ -231,6 +236,9 @@ PREMISES.update({k: _SHP for k in ('P172_1', 'P172_c2', 'P172_c3', 'P172_o2', 'P
 PREMISES.update({'P105': [('W* + 1 >= beta_{L-1} and Q_k >= 0 above the largest roots (Theorem 25 forms)', 'PROVED (S113-WSTAR, definition of W*; U-REGION)'),
                           ('|y_t| <= 2 Pi_{t+1} - 2 (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
                           ('level-1 dynamics of the letters', 'PROVED (BOX-STRUCT, CPL-CLASS)')]})
+PREMISES.update({'P159': [('W* + 1 > beta_i (rule forms of Theorem 25)', 'PROVED (S113-WSTAR; S137-RULE gives W >= 3 n_t and W >= n_s (2 Pi + 1))'),
+                          ('|y_1| + |y_2| <= 2 Pi - 1 at an entry (U-DIAG at M = m)', 'PROVED (U-DIAG, PREM-SIDED)'),
+                          ('level-1 dynamics of the letters (K rows, carriers)', 'PROVED (BOX-STRUCT, CPL-CLASS)')]})
 PREMISES['P143'][3] = ('Lemma S126 (alternating words are the core)', 'PROVED (notes/S126_POLYTOPE.md, verify_premises.py S126)')
 PREMISES['P144'][3] = ('last-form coefficients and W* + 1 >= beta_L, beta - 1 (Lemma S112, Proposition S113)',
                        'HAND PROOF (paper); delta - beta <= n_L X_{L-1} PROVED (notes/S112_INEQUALITY.md)')

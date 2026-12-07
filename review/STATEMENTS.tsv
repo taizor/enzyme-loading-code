@@ -162,7 +162,7 @@ Lemma S133	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no compu
 Proposition S134	Proposition	Online Resource 1	S3.8	C157_d2,C157_d1,C157_d1bnb,C157_cover,P156x	-	analytic proof in the paper	5 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Corollary S135	Corollary	Online Resource 1	S3.8	-	C157_audit	analytic proof in the paper	numerical, build or cross-check rows only
 Lemma S136	Lemma	Online Resource 1	S3.9	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Proposition S137	Proposition	Online Resource 1	S3.9	P159	P159_num	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S137	Proposition	Online Resource 1	S3.9	P159	P159_num	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S138	Lemma	Online Resource 1	S3.9	L160	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_VERIFIED
 Proposition S139	Proposition	Online Resource 1	S3.9	L160,P161,P161_13,P161_2,P161_2x	-	analytic proof in the paper	5 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S140	Proposition	Online Resource 1	S3.10	P162	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY

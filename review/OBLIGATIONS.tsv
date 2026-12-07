@@ -94,7 +94,7 @@ P113_open	proof	needed	Prop S91 (the last 125 U parts) [draft 106]	P113_cert	IND
 P113_bad	proof	needed	Prop S91 (48 coupled tails, entering words) [draft 106]	B_rise2num	INDEPENDENT_VERIFIED
 P114_cone	proof	needed	Prop S92 (42 cone certificates) [draft 109]	P113_cert	INDEPENDENT_VERIFIED
 P114_sym	proof	needed	Prop S92 Step 3 (identities and signs) [draft 109]	B_uhull2	INDEPENDENT_VERIFIED
-P159	proof	needed	Prop S137 (closed words that do not rise) [draft 159]	B_tgens	RERUN_OUTPUT_ONLY
+P159	proof	needed	Prop S137 (closed words that do not rise) [draft 159]	B_tgens	INDEPENDENT_VERIFIED
 P161_13	proof	needed	Prop S139 Steps 1 and 3 (rise at tier 0) [draft 161]	B_tgens	RERUN_VERIFIED
 P161_2	proof	needed	Prop S139 Step 2 (dead words, X stops) [draft 161]	B_tgens	RERUN_VERIFIED
 P161_2x	proof	needed	Prop S139 Step 2 (dead words, C1/FC stops) [draft 161]	B_tgens	RERUN_VERIFIED
