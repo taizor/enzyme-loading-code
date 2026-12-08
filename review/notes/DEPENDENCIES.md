@@ -54,3 +54,8 @@ reason and cycles in the closure. `tests/test_deps.py`: 9 damages, all refused.
 
 Hand proofs of the paper (results without a computational obligation) are accepted as proofs; they are listed in
 PROOF_DEPENDENCIES.tsv with route "paper".
+
+## v2.27 final counts
+
+After verify_extbound.py, verify_s145.py and verify_bounce.py: INDEPENDENT 84, REPLACED 3, OUTSIDE-S151 3, UNUSED 14,
+REQUIRED-OPEN 11 (P103_verify, P103_sym, P103_sym2, T93, T95, T96, T98, T106, T107, P108, P109; notes/S88_OBLIGATIONS.md).

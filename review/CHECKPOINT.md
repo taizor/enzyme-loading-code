@@ -231,3 +231,25 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   S95-S97: 3; S88 route: 11, which becomes REPLACED once S88 and Theorem S151 have independent routes).
 - Next: the W bound W* + 1 >= n_L X'_{L'-1} + 2 (needed for j = L - 1), S145, S147, S144; S95-S97; P103_verify.
 
+
+## v2.27 (2026-12-08): dependency hardening, extended-path bound, S144/S145/S147, the bounce class (S95-S97)
+
+- 報告言語（v2.27 指示）: ユーザーへの報告（進捗・結果・数学的説明・完了判定・失敗・次工程の提案・引継ぎ
+  プロンプト）はすべて日本語で行う。本文は800字以内、リンク・完全な SHA-256・再現手順は別に示す。原稿・コード・
+  ID・ログ・README は英語のままでよい。以後の版でもこの規則を継承する。
+- DEPENDENCY-HARDENING (notes/DEPENDENCIES.md, deps/REPLACEMENTS.tsv, deps/PARTS.tsv): self-loops refused; REPLACED needs
+  an audited record bound to a note section by SHA-256 (SAME: IMPLIES and routed targets; USES: every paper user routed);
+  ROUTE registers its dependencies (PID:/ID: leaves); PARTWISE parts acyclic; stale output hashes and duplicate ids refused.
+  test_deps 18/18. The 14 unaudited REPLACED rows became UNUSED; P170, P170a, P170b audited (SAME, SHORT-O2/O3).
+  Recount (A4): old outside-map 33 -> INDEPENDENT 3, REQUIRED-OPEN 13, OUTSIDE 3, UNUSED 14; P103_verify was in the map.
+- EXTENDED-THRESHOLD-BOUND (notes/EXTBOUND.md, verify_extbound.py): W* + 1 >= n_L X'_{L'-1} + 2 for every extended path
+  (beta_L - c X_{L-1} - 2 >= 1 even, >= 4 odd, on the region; (1, 1, 3) regression; 900 paths). test_extbound 5/5.
+- S144, S145, S147 (notes/S144_S147.md, verify_s145.py, lib/rise.py): P166, P167, P169a_0/1, P169b_0/1 INDEPENDENT
+  (290 final-step cases; B1 from the exact beta'_0; tight variant o = 3). test_s145 8/8.
+- BOUNCE-COMPLETE (notes/BOUNCE.md, verify_bounce.py): L117, P118, P119 INDEPENDENT. test_bounce 17/17 (one true stronger
+  claim replaced). S149-COMPLETE: every obligation in the closures of Theorems S98 (38 results) and S149 (64 results) is
+  INDEPENDENT or audited REPLACED.
+- S88-PROGRESS (notes/S88_OBLIGATIONS.md): the 11 rows assessed one by one; none replaced; plan for v2.28.
+- Ledger 84 of 115 independent; closure INDEPENDENT 84, REPLACED 3, OUTSIDE-S151 3, UNUSED 14, REQUIRED-OPEN 11 (P103_verify,
+  P103_sym, P103_sym2, T93, T95, T96, T98, T106, T107, P108, P109). 42 of 42 verifiers (incremental).
+- Next: the S88 route (notes/S88_OBLIGATIONS.md order), then PRIORITY7. Commit messages: /tmp/cmsg51.txt next.

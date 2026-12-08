@@ -1,1 +1,1 @@
-enzyme-loading-code v2.26 (working version, partial), 2026-12-07 (fail-closed dependency closure; Lemmas S61, S62, S72, S141, S143, S146; 75 of 115 obligations independently verified)
+enzyme-loading-code v2.27 (working version, partial), 2026-12-08 (hardened dependency closure; extended-path bound; Propositions S144, S145, S147; the bounce class S95-S97; 84 of 115 obligations independently verified)
