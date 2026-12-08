@@ -1,4 +1,27 @@
-# Proof-dependency closure (v2.26, Priority A)
+# Proof-dependency closure (v2.26, hardened in v2.27)
+
+## v2.27 hardening (Priority A)
+* Self-loops are cycles (an edge X -> X is refused).
+* The ledger ids come only from outputs recorded by the last verifier run (out/RUN.json hashes); a stale or unrecorded
+  output and a duplicate id are refused.
+* REPLACED needs an audited record (deps/REPLACEMENTS.tsv) bound to notes/REPLACEMENTS.md by its SHA-256 and naming the
+  obligation, its result and every replacing id in its own section. Kind SAME (another proof IMPLIES the result): the
+  replacing ids must prove results with an independent route. Kind USES (the result is no longer used): every paper user of
+  the result must have an independent route. The existence of an id is no longer enough (P103_verify -> S137-RULE refused).
+  Limitation: the implication of a SAME record is checked by the audit of the note, not by the program.
+* A ROUTE registers its own dependencies: the results it names (column b) and, as proved leaves, its ids and the premise ids
+  of its obligations; cycles through routes are detected.
+* PARTWISE needs part-level rows (deps/PARTS.tsv), which must stay within the pair and be acyclic.
+* The Verification paragraph after Theorem S151 (who reviewed which hand inputs) is not part of the proof: its references are
+  CONTEXT. The proof itself cites S47, S54, S58-S60, S88, S90-S92, S98, S135, S137, S139, S140, S149, S150.
+* The 14 former replacements of v2.26 (old S135 route, L88, L123, L125) had no audit; they are now UNUSED (outside the
+  closure), which is not counted as closed. The 3 replacements of S148 by S150 are audited (SAME).
+* tests/test_deps.py: 18 damages, all refused.
+
+Recount (unique ids): of the 33 non-independent rows outside the old S151 map, REQUIRED-OPEN 13 (S88 route 10: P103_sym,
+P103_sym2, P108, P109, T93, T95, T96, T98, T106, T107; S95-S97: L117, P118, P119), INDEPENDENT 3, OUTSIDE-S151 3, UNUSED 14.
+P103_verify was inside the old map (with the 6 rows of S144, S145, S147): REQUIRED-OPEN 7 there. Total REQUIRED-OPEN 20.
+
 
 `deps/extract.py` reads the LaTeX of the paper and Online Resource 1 and lists every reference from the region of a numbered
 result (statement and proof, up to the next result or section) to another result, ranges "A--B" expanded: `deps/EDGES.tsv`

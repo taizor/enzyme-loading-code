@@ -1,0 +1,6 @@
+source	target	reason
+S143	S146(a)	the paragraph "The open start with a rise: the final step" in the region of S143 uses the octagon of Lemma S146 (a)
+S143	S146(c)	same paragraph: e_t <= pr(1, t) e_0 (the recursion of Lemma S146)
+S146(c)	S143(c)	proof of S146 (c): n_0 pr(1, t - 1) <= Z_{t-1} by Lemma S143 (c)
+S146(a)	S146(c)	the step of (a) uses e_{t-1} <= Z_{t-1}/(2 n_t)
+S146(b)	S146(a)	the entries of (b) use y' in O_t

@@ -85,20 +85,51 @@ CONTEXT	S52	S46	-	analogy: "As Lemma S34 did for Theorem S46"
 CONTEXT	S46	13	-	remark: the same code reproduces the thresholds of Theorems 13, 14 and 18
 CONTEXT	18	13	-	remark: the forward side (Theorem 13) has the same short proof
 CONTEXT	15	12	-	figure caption comparing the critical constants of Theorems 13 and 12
-REPLACED	L88	-	C3D-CONE	Lemma S66 (last-letter cones by level) is used only as a hand input of Theorem S151; the independent routes use the database generators, whose cones are C3D-CONE
-REPLACED	L123	-	TR-S125,S78-S109	Lemma S101 is used by S102, S103 and S125 (rise at 1 <= j <= L - 3); the transport verifier re-derives its bounds (notes/S78_BOX.md section 5, notes/TRANSPORT.md)
-REPLACED	L125	-	TR-S125,S78-S109	Lemma S103 (boxes after a rise) is used only for Lemma S125, which TR-S125 proves directly
-REPLACED	P131	-	S135_chain	old route of Corollary S135 (S109); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P132	-	S135_chain	old route of Corollary S135 (S107/S110); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P133	-	S135_chain	old route of Corollary S135 (S111); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P135	-	S135_chain	old route of Corollary S135 (S113); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P136	-	S135_chain	old route of Corollary S135 (S114); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P136_dom	-	S135_chain	old route of Corollary S135 (S114); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	L137	-	S135_chain	old route of Corollary S135 (S115); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P138	-	S135_chain	old route of Corollary S135 (S116); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P140	-	S135_chain	old route of Corollary S135 (S118); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	P141	-	S135_chain	old route of Corollary S135 (S119); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
-REPLACED	L142	-	S135_chain	old route of Corollary S135 (S120); the class is closed by notes/S135_CHAIN.md and its users S121-S125 have independent routes
 REPLACED	P170	-	SHORT-O2,SHORT-O3	Proposition S148 (short open paths, T = 2, 3, two-variable first letter) is a special case of Proposition S150 (every connected open-start word with T = 2 or 3, two- or three-variable first letter, W >= W*(n', ...) for every n'), verified independently (verify_short.py O2, O3)
 REPLACED	P170a	-	SHORT-O3	as P170: T = 3, rise at j = 1 = L - 1 (part (a)) is in the class of SHORT-O3
 REPLACED	P170b	-	SHORT-O2	as P170: T = 2 (part (b)) is the class of SHORT-O2
+CONTEXT	S151	S55	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S56	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S57	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S61	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S62	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S63	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S64	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S65	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S66	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S67	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S68	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S69	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S70	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S71	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S72	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S73	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S74	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S75	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S76	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S77	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S78	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S79	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S80	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S81	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S82	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S83	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S84	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S85	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S86	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S87	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S89	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S93	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S99	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S100	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S101	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S102	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S103	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S104	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S112	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S121	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S122	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S123	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S124	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S134	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+CONTEXT	S151	S136	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
