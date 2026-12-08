@@ -163,6 +163,11 @@ COVER.update({'L115': ['S93-PROJ']})
 COVER.update({'L163a': ['S141-HULL', 'S141-WBOUND'], 'L163b': ['S141-ROWS', 'S141-WBOUND'],
               'L165': ['S143-CHAIN', 'S146-ROWS', 'S146-E', 'S141-WBOUND'], 'L168_0': ['S146-OCT', 'S141-WBOUND'],
               'L168_a': ['S146-OCT', 'S146-E', 'S141-WBOUND']})
+# v2.27 (notes/EXTBOUND.md, notes/S144_S147.md): the threshold bound of the extended path; Propositions S144, S145, S147
+_RISE = ['S141-WBOUND', 'EXT-BOUND', 'S146-OCT', 'S146-ROWS', 'S146-E', 'S143-CHAIN', 'S140-LETTERS', 'C3D-CONE']
+COVER.update({'P167': ['S145-DEAD'] + _RISE, 'P169a_0': ['S147-LIVE'] + _RISE, 'P169a_1': ['S147-LIVE'] + _RISE,
+              'P169b_0': ['S147-KP'] + _RISE, 'P169b_1': ['S147-KP'] + _RISE,
+              'P166': ['S144-FINAL', 'S144-B0', 'S145-DEAD', 'S147-LIVE'] + _RISE})
 COVER.update({'L83': ['S61-LEVEL1'], 'L84': ['S62-LEVEL2', 'S93-PROJ'], 'L94': ['S72-MIRROR']})          # Lemma S93 (level 2 is level 1 projected), all 28 letters (verify_s139.py PROJ)
 COVER.update({'P162': ['S140-LETTERS', 'S140-BOUND', 'S140-VALUES', 'S93-PROJ', 'C3D-CONE']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
@@ -260,6 +265,7 @@ _S141P = [('W* + 1 > beta_i of the extended path (n\', n_0, ..., n_L)', 'PROVED 
           ('W* + 1 >= n_L X_{L-1} of the extended path (Lemma S112)', 'PROVED (S112-S113-LAST)'),
           ('first letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]
 PREMISES.update({k: _S141P for k in ('L163a', 'L163b', 'L165', 'L168_0', 'L168_a')})
+PREMISES.update({k: _S141P for k in ('P166', 'P167', 'P169a_0', 'P169a_1', 'P169b_0', 'P169b_1')})
 PREMISES.update({'P162': [('W* + 1 > beta_i for the extended path (n\', n_0, ..., n_L)', 'PROVED (S113-WSTAR)'),
                           ('words with a bounce (Theorem S98); the open start enters at the level-0 state (Lemma S57)', 'separate obligations / statement of the class'),
                           ('first and last letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]})

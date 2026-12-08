@@ -985,6 +985,60 @@
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "verifiers/verify_s141.py": "e2ac4bbc848df572052b39a50edc2cca408085c2fb1f94f2d1dcafc57da00f22"
    }
+  },
+  {
+   "script": "verify_extbound.py",
+   "kind": "proof",
+   "results": "W*(n', n_0, ..., n_L) + 1 >= n_L X'_{L'-1}(1) + 2 for every n' and L' >= 3 (region of the extended path, both parities); regression (1, 1, 3)",
+   "inputs": [
+    "lib/uparts.py",
+    "lib/cut1.py",
+    "lib/deadparts.py",
+    "lib/h1.py",
+    "lib/exact.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "quick",
+   "sha256": {
+    "lib/cut1.py": "0a0e5fc2fbaea31010f8ab6a3f7313479d22e6a2a3b71c906f06d5351979c43a",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "verifiers/verify_extbound.py": "df5528e5b274be97b2cb2dca72b658a9b121055e3a10ae6a4b34486299b0f05a"
+   }
+  },
+  {
+   "script": "verify_s145.py",
+   "kind": "proof",
+   "results": "Propositions S145, S147 (a), (b), S144: post-rise KU/PU/KP rows on the octagon and the K/P cones, beta'_0 of the extended path, 290 final-step cases",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/core_d.py",
+    "lib/letters.py",
+    "lib/exact.py",
+    "lib/rise.py",
+    "lib/lev2.py",
+    "lib/uparts.py",
+    "lib/deadparts.py",
+    "lib/domains.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "quick",
+   "sha256": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/lev2.py": "be33207469ea922937cb2c69adc72d49adbbe930399c48a83c763e9814838a5a",
+    "lib/rise.py": "3672095a277a07329ae01c2b938c3d18c2db96f53fc1221f9b46e385a7dc673c",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s145.py": "99c4ecaf10196d33d46e35eaf7ee675c39a1f56c6b7c84ef80ebf447a6477738"
+   }
   }
  ]
 }

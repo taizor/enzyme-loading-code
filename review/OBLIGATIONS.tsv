@@ -101,14 +101,14 @@ P161_2x	proof	needed	Prop S139 Step 2 (dead words, C1/FC stops) [draft 161]	B_tg
 L163a	proof	needed	Lemma S141(a) [draft 162]	B_tgens	INDEPENDENT_VERIFIED
 L163b	proof	needed	Lemma S141(b) [draft 162]	B_tgens	INDEPENDENT_VERIFIED
 L165	proof	needed	Lemmas S143, S146(b) (hand steps) [draft 164, 167]	-	INDEPENDENT_VERIFIED
-P166	proof	needed	Prop S144 (final step of the rise, 150 cases) [draft 165]	B_tgens	RERUN_OUTPUT_ONLY
-P167	proof	needed	Prop S145 (dead post-rise rows, 144 cases) [draft 166]	B_tgens	RERUN_OUTPUT_ONLY
+P166	proof	needed	Prop S144 (final step of the rise, 150 cases) [draft 165]	B_tgens	INDEPENDENT_VERIFIED
+P167	proof	needed	Prop S145 (dead post-rise rows, 144 cases) [draft 166]	B_tgens	INDEPENDENT_VERIFIED
 L168_0	proof	needed	Lemma S146 (base case) [draft 167]	B_tgens	INDEPENDENT_VERIFIED
 L168_a	proof	needed	Lemma S146(a) (support recursion) [draft 167]	B_tgens	INDEPENDENT_VERIFIED
-P169a_0	proof	needed	Prop S147(a), even parity (288 cases) [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
-P169a_1	proof	needed	Prop S147(a), odd parity (288 cases) [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
-P169b_0	proof	needed	Prop S147(b), even parity [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
-P169b_1	proof	needed	Prop S147(b), odd parity [draft 168]	B_tgens	RERUN_OUTPUT_ONLY
+P169a_0	proof	needed	Prop S147(a), even parity (288 cases) [draft 168]	B_tgens	INDEPENDENT_VERIFIED
+P169a_1	proof	needed	Prop S147(a), odd parity (288 cases) [draft 168]	B_tgens	INDEPENDENT_VERIFIED
+P169b_0	proof	needed	Prop S147(b), even parity [draft 168]	B_tgens	INDEPENDENT_VERIFIED
+P169b_1	proof	needed	Prop S147(b), odd parity [draft 168]	B_tgens	INDEPENDENT_VERIFIED
 P170b	proof	needed	Prop S148(b) (open T = 2) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
 P170a	proof	needed	Prop S148(a) (open T = 3, rise at j = 1) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
 P172_1	proof	needed	Prop S150 (one-tier open last letters) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
