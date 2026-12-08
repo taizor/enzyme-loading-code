@@ -168,6 +168,9 @@ _RISE = ['S141-WBOUND', 'EXT-BOUND', 'S146-OCT', 'S146-ROWS', 'S146-E', 'S143-CH
 COVER.update({'P167': ['S145-DEAD'] + _RISE, 'P169a_0': ['S147-LIVE'] + _RISE, 'P169a_1': ['S147-LIVE'] + _RISE,
               'P169b_0': ['S147-KP'] + _RISE, 'P169b_1': ['S147-KP'] + _RISE,
               'P166': ['S144-FINAL', 'S144-B0', 'S145-DEAD', 'S147-LIVE'] + _RISE})
+# v2.27 (notes/BOUNCE.md): Lemma S95, Propositions S96, S97 (the bounce class), verify_bounce.py
+COVER.update({'L117': ['S94-EMPTY', 'S95-IDS'], 'P118': ['S96-FL', 'S96-SUPPORT', 'S96-FIRST', 'S95-IDS', 'S137-RULE'],
+              'P119': ['S97-FR', 'S97-CHAIN', 'S95-IDS', 'S137-RULE']})
 COVER.update({'L83': ['S61-LEVEL1'], 'L84': ['S62-LEVEL2', 'S93-PROJ'], 'L94': ['S72-MIRROR']})          # Lemma S93 (level 2 is level 1 projected), all 28 letters (verify_s139.py PROJ)
 COVER.update({'P162': ['S140-LETTERS', 'S140-BOUND', 'S140-VALUES', 'S93-PROJ', 'C3D-CONE']})
 COVER.update({'C157_d1': _NX, 'C157_d1bnb': _NX,
@@ -266,6 +269,9 @@ _S141P = [('W* + 1 > beta_i of the extended path (n\', n_0, ..., n_L)', 'PROVED 
           ('first letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]
 PREMISES.update({k: _S141P for k in ('L163a', 'L163b', 'L165', 'L168_0', 'L168_a')})
 PREMISES.update({k: _S141P for k in ('P166', 'P167', 'P169a_0', 'P169a_1', 'P169b_0', 'P169b_1')})
+_BOUNCEP = [('W* + 1 > beta_j (rule forms), beta_j >= 3 n_j Pi M_j, W >= 12 n_0 - 1 at tier 0', 'PROVED (S113-WSTAR, S137-RULE, S138-STARTS)'),
+             ('first, rise and last letters are nonnegative combinations of the generators (Lemma S55); domination and the identities of S95 (a) pass to such combinations', 'PROVED (C3D-CONE)')]
+PREMISES.update({k: _BOUNCEP for k in ('L117', 'P118', 'P119')})
 PREMISES.update({'P162': [('W* + 1 > beta_i for the extended path (n\', n_0, ..., n_L)', 'PROVED (S113-WSTAR)'),
                           ('words with a bounce (Theorem S98); the open start enters at the level-0 state (Lemma S57)', 'separate obligations / statement of the class'),
                           ('first and last letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]})

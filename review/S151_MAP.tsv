@@ -59,15 +59,15 @@ H2: S140, S149	Lemma S141	L163a	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Lemma S141	L163b	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Proposition S142	-	no computational obligation	analytic proof in the paper
 H2: S140, S149	Lemma S143	L165	INDEPENDENT_VERIFIED	analytic proof in the paper
-H2: S140, S149	Proposition S144	P166	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S140, S149	Proposition S145	P167	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S140, S149	Proposition S144	P166	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S140, S149	Proposition S145	P167	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Lemma S146	L165	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Lemma S146	L168_0	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Lemma S146	L168_a	INDEPENDENT_VERIFIED	analytic proof in the paper
-H2: S140, S149	Proposition S147	P169a_0	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S140, S149	Proposition S147	P169a_1	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S140, S149	Proposition S147	P169b_0	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S140, S149	Proposition S147	P169b_1	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S140, S149	Proposition S147	P169a_0	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S140, S149	Proposition S147	P169a_1	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S140, S149	Proposition S147	P169b_0	INDEPENDENT_VERIFIED	analytic proof in the paper
+H2: S140, S149	Proposition S147	P169b_1	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Proposition S148	P170	RERUN_OUTPUT_ONLY	analytic proof in the paper
 H2: S140, S149	Proposition S148	P170b	RERUN_OUTPUT_ONLY	analytic proof in the paper
 H2: S140, S149	Proposition S148	P170a	RERUN_OUTPUT_ONLY	analytic proof in the paper

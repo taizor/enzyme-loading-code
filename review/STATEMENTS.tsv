@@ -120,9 +120,9 @@ Proposition S91	Proposition	Online Resource 1	S3.6	P113_kp,P113_cert,P113_open,P
 Proposition S92	Proposition	Online Resource 1	S3.6	P114_cone,P114_sym	B_uhull2	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S93	Lemma	Online Resource 1	S3.7	L115	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S94	Lemma	Online Resource 1	S3.7	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Lemma S95	Lemma	Online Resource 1	S3.7	L117	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Proposition S96	Proposition	Online Resource 1	S3.7	P118	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Proposition S97	Proposition	Online Resource 1	S3.7	P119	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma S95	Lemma	Online Resource 1	S3.7	L117	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Proposition S96	Proposition	Online Resource 1	S3.7	P118	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
+Proposition S97	Proposition	Online Resource 1	S3.7	P119	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Theorem S98	Theorem	Online Resource 1	S3.7	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Lemma S99	Lemma	Online Resource 1	S3.8	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Lemma S100	Lemma	Online Resource 1	S3.8	-	L122	analytic proof in the paper	numerical, build or cross-check rows only

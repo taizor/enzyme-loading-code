@@ -62,9 +62,9 @@ L94	proof	needed	Lemma S72 (mirror symmetry of the single-variable letters) [dra
 T95	proof	needed	Thms S73 and S76 (the identities with Q_(L-1), Q_L, Q_(L+1), symbolically for T = 4..9) [draft 88; 91]	-	RERUN_OUTPUT_ONLY
 P113_num	numerical	numerical	Prop S91 (ingredients: tails at 8 sizes, region facts at 60 sizes, K box at 50 sizes; numerical) [draft 106]	B_rise2sym	RERUN_OUTPUT_ONLY (not a proof obligation)
 L115	proof	needed	Lemma S93 (level-2 single-variable letters as projected level-1 maps; symbolic) [draft 110]	B_vletters	INDEPENDENT_VERIFIED
-L117	proof	needed	Lemma S95 (bounces factor out; symbolic) [draft 153]	B_vletters	RERUN_OUTPUT_ONLY
-P118	proof	needed	Prop S96 ((F_L) for every T; symbolic) [draft 154]	B_vletters	RERUN_OUTPUT_ONLY
-P119	proof	needed	Prop S97 ((F_R) for every T; symbolic) [draft 155]	B_vletters	RERUN_OUTPUT_ONLY
+L117	proof	needed	Lemma S95 (bounces factor out; symbolic) [draft 153]	B_vletters	INDEPENDENT_VERIFIED
+P118	proof	needed	Prop S96 ((F_L) for every T; symbolic) [draft 154]	B_vletters	INDEPENDENT_VERIFIED
+P119	proof	needed	Prop S97 ((F_R) for every T; symbolic) [draft 155]	B_vletters	INDEPENDENT_VERIFIED
 L122	numerical	numerical	Lemma S100 checks (20,000 segments, 99,979 steps; numerical) [draft 113]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 C127	numerical	numerical	Cor S105 checks (217,750 values; 8,302 cases; numerical) [draft 120]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 P159_num	numerical	numerical	Prop S137 survey (the 12 pairs that need the dead support; numerical) [draft 159]	-	RERUN_OUTPUT_ONLY (not a proof obligation)

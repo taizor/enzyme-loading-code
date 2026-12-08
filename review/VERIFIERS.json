@@ -1039,6 +1039,30 @@
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "verifiers/verify_s145.py": "99c4ecaf10196d33d46e35eaf7ee675c39a1f56c6b7c84ef80ebf447a6477738"
    }
+  },
+  {
+   "script": "verify_bounce.py",
+   "kind": "proof",
+   "results": "Lemmas S94, S95, Propositions S96, S97 (the bounce class, Theorem S98): exact identities of the 144 rise generators, 28 single-variable letters and the empty letter; F_L (U terms, K/P rows, first letters); F_R (psi through the level-2 letters, pairing with the last generators)",
+   "inputs": [
+    "research/TIER_LETTER_DATABASE.json",
+    "certificates/generator_cones.json",
+    "lib/core_d.py",
+    "lib/letters.py",
+    "lib/exact.py",
+    "lib/domains.py"
+   ],
+   "success": "VERIFIED",
+   "cost": "quick",
+   "sha256": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_bounce.py": "0565fe6c869b6464f1eb9518c4912f91d27607a8baa021fbe44aae52d5c6f7fc"
+   }
   }
  ]
 }
