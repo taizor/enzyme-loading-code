@@ -1,0 +1,5042 @@
+[
+{
+"tail": "W**2 + W*b - W*c + 2*W - b**2 + b*c + b - c + 1|-W - b**2 + b*c + b - c - 1|-W*b + W - b**2 + b*c - b - c + 1|-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b*c - b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b*c - b + c + 1|W*b**2 + W*c - W + b**2 - b*c + b + c - 1|W - b**2 + b*c + b - c + 1|W*b - W*c - W - b**2 + b*c + b - c - 1|W**2 - W*b - W*c + 2*W - b**2 + b*c - b - c + 1",
+"U": "W**2 + W*b - W*c + 2*W - b**2 + b*c + b - c + 1|-W - b**2 + b*c + b - c - 1|-W*b + W - b**2 + b*c - b - c + 1",
+"K": "-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b*c - b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b*c - b + c + 1|W*b**2 + W*c - W + b**2 - b*c + b + c - 1",
+"P": "W - b**2 + b*c + b - c + 1|W**2 - W*b - W*c + 2*W - b**2 + b*c - b - c + 1|W*b - W*c - W - b**2 + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-007",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|W*b - W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1|W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1|-W*b + W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1",
+"U": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|W*b - W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1",
+"K": "W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"P": "-W*b + W + b*c - b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-008",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b*c + b - c + 1|W*b - W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1|-W**2*b - 2*W*b + W*c - W - b*c - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1|W + b*c + b - c + 1|-W*c - W + b*c + b - c - 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b*c + b - c + 1|W*b - W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1",
+"K": "-W**2*b - 2*W*b + W*c - W - b*c - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"P": "W + b*c + b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-009",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1|W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1|-W*b + W + b*c - b - c + 1|W*b - W*c - W + b*c + b - c - 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1",
+"U": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1",
+"K": "W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"P": "-W*b + W + b*c - b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|W*b - W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-010",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1|-W + b**2 + b*c - c - 1|-W*b + W + b**2 + b*c - 2*b - c + 1|W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 - b*c + c + 1|W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1|-W*b + W + b**2 + b*c - 2*b - c + 1|-W*c - W + b**2 + b*c - c - 1|W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1",
+"U": "W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1|-W + b**2 + b*c - c - 1|-W*b + W + b**2 + b*c - 2*b - c + 1",
+"K": "W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 - b*c + c + 1|W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1",
+"P": "-W*b + W + b**2 + b*c - 2*b - c + 1|W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1|-W*c - W + b**2 + b*c - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-011",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W + b*c - c + 1|-W + b*c - c - 1|-W*b + W + b*c - 2*b - c + 1|W*c - W - b*c + c - 1|W**3 + 3*W**2 + W*c + 3*W - b*c + c + 1|W**2*b + 2*W*b + W*c - W - b*c + 2*b + c - 1|W + b*c - c + 1|-W*c - W + b*c - c - 1|W**2 - 2*W*b - W*c + 2*W + b*c - 2*b - c + 1",
+"U": "W**2 - W*c + 2*W + b*c - c + 1|-W + b*c - c - 1|-W*b + W + b*c - 2*b - c + 1",
+"K": "W*c - W - b*c + c - 1|W**3 + 3*W**2 + W*c + 3*W - b*c + c + 1|W**2*b + 2*W*b + W*c - W - b*c + 2*b + c - 1",
+"P": "W + b*c - c + 1|W**2 - 2*W*b - W*c + 2*W + b*c - 2*b - c + 1|-W*c - W + b*c - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-012",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*b - W - b*c - b - c - 1|W*b + W - b*c + b - c + 1|W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1|W*b + W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1",
+"U": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*b - W - b*c - b - c - 1|W*b + W - b*c + b - c + 1",
+"K": "W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"P": "W*b + W - b*c + b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-025",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b*c - b - c + 1|-W*b - W - b*c - b - c - 1|W*b + W - b*c + b - c + 1|W**2*b + 2*W*b + W*c - W + b*c + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1|W - b*c - b - c + 1|-W*c - W - b*c - b - c - 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b*c - b - c + 1|-W*b - W - b*c - b - c - 1|W*b + W - b*c + b - c + 1",
+"K": "W**2*b + 2*W*b + W*c - W + b*c + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"P": "W - b*c - b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-026",
+"last-168"
+]
+],
+"u_mode": "base4"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W - b*c - b - c - 1|W*b + W - b*c + b - c + 1|W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1|W*b + W - b*c + b - c + 1|-W*b - W*c - W - b*c - b - c - 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1",
+"U": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W - b*c - b - c - 1|W*b + W - b*c + b - c + 1",
+"K": "W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"P": "W*b + W - b*c + b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*b - W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-027",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - b**2 - b*c - c + 1|-W*b - W - b**2 - b*c - 2*b - c - 1|W*b + W - b**2 - b*c - c + 1|W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b + W*c + 3*W + b**2 + b*c + 2*b + c + 1|W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1|W*b + W - b**2 - b*c - c + 1|-W*b - W*c - W - b**2 - b*c - 2*b - c - 1|W**2 - W*c + 2*W - b**2 - b*c - c + 1",
+"U": "W**2 - W*c + 2*W - b**2 - b*c - c + 1|-W*b - W - b**2 - b*c - 2*b - c - 1|W*b + W - b**2 - b*c - c + 1",
+"K": "W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b + W*c + 3*W + b**2 + b*c + 2*b + c + 1|W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1",
+"P": "W*b + W - b**2 - b*c - c + 1|W**2 - W*c + 2*W - b**2 - b*c - c + 1|-W*b - W*c - W - b**2 - b*c - 2*b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-028",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W + b**2 - b*c - c + 1|-W*b - W + b**2 - b*c - c - 1|W*b + W + b**2 - b*c + 2*b - c + 1|-W*b**2 + W*c - W - b**2 + b*c + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + b*c + c + 1|-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 + b*c - 2*b + c - 1|W + b**2 - b*c - c + 1|W*b - W*c - W + b**2 - b*c - c - 1|W**2 + 2*W*b - W*c + 2*W + b**2 - b*c + 2*b - c + 1",
+"U": "W**2 - W*c + 2*W + b**2 - b*c - c + 1|-W*b - W + b**2 - b*c - c - 1|W*b + W + b**2 - b*c + 2*b - c + 1",
+"K": "-W*b**2 + W*c - W - b**2 + b*c + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + b*c + c + 1|-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 + b*c - 2*b + c - 1",
+"P": "W + b**2 - b*c - c + 1|W**2 + 2*W*b - W*c + 2*W + b**2 - b*c + 2*b - c + 1|W*b - W*c - W + b**2 - b*c - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-029",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - b*c - c + 1|-W - b*c - c - 1|W*b + W - b*c + 2*b - c + 1|W*c - W + b*c + c - 1|W**3 + 3*W**2 + W*c + 3*W + b*c + c + 1|-W**2*b - 2*W*b + W*c - W + b*c - 2*b + c - 1|W - b*c - c + 1|-W*c - W - b*c - c - 1|W**2 + 2*W*b - W*c + 2*W - b*c + 2*b - c + 1",
+"U": "W**2 - W*c + 2*W - b*c - c + 1|-W - b*c - c - 1|W*b + W - b*c + 2*b - c + 1",
+"K": "W*c - W + b*c + c - 1|W**3 + 3*W**2 + W*c + 3*W + b*c + c + 1|-W**2*b - 2*W*b + W*c - W + b*c - 2*b + c - 1",
+"P": "W - b*c - c + 1|W**2 + 2*W*b - W*c + 2*W - b*c + 2*b - c + 1|-W*c - W - b*c - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-030",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b**2 - b - c + 1|W*b - W - b**2 + b - c - 1|W - b**2 + b - c + 1|W*b**2 + W*c - W + b**2 + b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b + c + 1|-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b + c - 1|-W*b + W - b**2 - b - c + 1|-W*c - W - b**2 + b - c - 1|W**2 + W*b - W*c + 2*W - b**2 + b - c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b**2 - b - c + 1|W*b - W - b**2 + b - c - 1|W - b**2 + b - c + 1",
+"K": "W*b**2 + W*c - W + b**2 + b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b + c + 1|-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b + c - 1",
+"P": "-W*b + W - b**2 - b - c + 1|W**2 + W*b - W*c + 2*W - b**2 + b - c + 1|-W*c - W - b**2 + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-043",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W + b - c - 1|W + b - c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|W + b - c + 1|-W*c - W + b - c - 1|W**2 + W*b - W*c + 2*W + b - c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W + b - c - 1|W + b - c + 1",
+"K": "-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1",
+"P": "W + b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|-W*c - W + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-044",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b - c + 1|-W + b - c - 1|W + b - c + 1|W*c - W + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|-W*b + W - b - c + 1|W*b - W*c - W + b - c - 1|W**2 + W*b - W*c + 2*W + b - c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b - c + 1|-W + b - c - 1|W + b - c + 1",
+"K": "W*c - W + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1",
+"P": "-W*b + W - b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W*c - W + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-045",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b - c + 1|-W + b - c - 1|W + b - c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|W + b - c + 1|W*b - W*c - W + b - c - 1|W**2 + W*b - W*c + 2*W + b - c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b - c + 1|-W + b - c - 1|W + b - c + 1",
+"K": "-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1",
+"P": "W + b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W*c - W + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-046",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W - b - c - 1|W - b - c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W - b - c + 1|-W*c - W - b - c - 1|W**2 - W*b - W*c + 2*W - b - c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W - b - c - 1|W - b - c + 1",
+"K": "W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1",
+"P": "W - b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*c - W - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-047",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b - c + 1|-W - b - c - 1|W - b - c + 1|W*c - W - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W*b + W + b - c + 1|-W*b - W*c - W - b - c - 1|W**2 - W*b - W*c + 2*W - b - c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b - c + 1|-W - b - c - 1|W - b - c + 1",
+"K": "W*c - W - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1",
+"P": "W*b + W + b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W*c - W - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-048",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b - c + 1|-W - b - c - 1|W - b - c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W - b - c + 1|-W*b - W*c - W - b - c - 1|W**2 - W*b - W*c + 2*W - b - c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b - c + 1|-W - b - c - 1|W - b - c + 1",
+"K": "W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1",
+"P": "W - b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W*c - W - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-049",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b - W*c + 2*W + b**2 + 2*b - c + 1|W*b - W + b**2 - c - 1|W + b**2 - c + 1|-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 - 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + c + 1|-W*b**2 + W*c - W - b**2 + c - 1|W*b + W + b**2 + 2*b - c + 1|-W*b - W*c - W + b**2 - c - 1|W**2 - W*c + 2*W + b**2 - c + 1",
+"U": "W**2 + 2*W*b - W*c + 2*W + b**2 + 2*b - c + 1|W*b - W + b**2 - c - 1|W + b**2 - c + 1",
+"K": "-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 - 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + c + 1|-W*b**2 + W*c - W - b**2 + c - 1",
+"P": "W*b + W + b**2 + 2*b - c + 1|W**2 - W*c + 2*W + b**2 - c + 1|-W*b - W*c - W + b**2 - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-050",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b - W*c + 2*W - 2*b - c + 1|-W - c - 1|W - c + 1|W**2*b + 2*W*b + W*c - W + 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1|-W*b + W - 2*b - c + 1|-W*c - W - c - 1|W**2 - W*c + 2*W - c + 1",
+"U": "W**2 - 2*W*b - W*c + 2*W - 2*b - c + 1|-W - c - 1|W - c + 1",
+"K": "W**2*b + 2*W*b + W*c - W + 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"P": "-W*b + W - 2*b - c + 1|W**2 - W*c + 2*W - c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-051",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b - W*c + 2*W + 2*b - c + 1|-W - c - 1|W - c + 1|-W**2*b - 2*W*b + W*c - W - 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1|W*b + W + 2*b - c + 1|-W*c - W - c - 1|W**2 - W*c + 2*W - c + 1",
+"U": "W**2 + 2*W*b - W*c + 2*W + 2*b - c + 1|-W - c - 1|W - c + 1",
+"K": "-W**2*b - 2*W*b + W*c - W - 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"P": "W*b + W + 2*b - c + 1|W**2 - W*c + 2*W - c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-052",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - c + 1|-W*b - W - c - 1|W - c + 1|W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1|W - c + 1|W*b - W*c - W - c - 1|W**2 - W*c + 2*W - c + 1",
+"U": "W**2 - W*c + 2*W - c + 1|-W*b - W - c - 1|W - c + 1",
+"K": "W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"P": "W - c + 1|W**2 - W*c + 2*W - c + 1|W*b - W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-054",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - c + 1|W*b - W - c - 1|W - c + 1|W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1|W - c + 1|-W*b - W*c - W - c - 1|W**2 - W*c + 2*W - c + 1",
+"U": "W**2 - W*c + 2*W - c + 1|W*b - W - c - 1|W - c + 1",
+"K": "W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"P": "W - c + 1|W**2 - W*c + 2*W - c + 1|-W*b - W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-055",
+"last-168"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W - b**2 - b*c + b + c + 1|-W - b**2 - b*c + b + c - 1|-W*b + W - b**2 - b*c - b + c + 1|-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 + b*c - b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 + b*c - b - c + 1|W*b**2 - W*c - W + b**2 + b*c + b - c - 1|W - b**2 - b*c + b + c + 1|W*b + W*c - W - b**2 - b*c + b + c - 1|W**2 - W*b + W*c + 2*W - b**2 - b*c - b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W - b**2 - b*c + b + c + 1|-W - b**2 - b*c + b + c - 1|-W*b + W - b**2 - b*c - b + c + 1",
+"K": "-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 + b*c - b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 + b*c - b - c + 1|W*b**2 - W*c - W + b**2 + b*c + b - c - 1",
+"P": "W - b**2 - b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b**2 - b*c - b + c + 1|W*b + W*c - W - b**2 - b*c + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-007",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b - W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|W*c - W - b*c + b + c - 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b - W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1",
+"K": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-008",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W - b*c + b + c + 1|W*b - W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1|-W**2*b - 2*W*b - W*c - W + b*c - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1|W - b*c + b + c + 1|W*c - W - b*c + b + c - 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W - b*c + b + c + 1|W*b - W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1",
+"K": "-W**2*b - 2*W*b - W*c - W + b*c - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"P": "W - b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-009",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|W*b + W*c - W - b*c + b + c - 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1",
+"K": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b + W*c - W - b*c + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-010",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1|-W + b**2 - b*c + c - 1|-W*b + W + b**2 - b*c - 2*b + c + 1|W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 + b*c - c + 1|W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1|-W*b + W + b**2 - b*c - 2*b + c + 1|W*c - W + b**2 - b*c + c - 1|W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1",
+"U": "W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1|-W + b**2 - b*c + c - 1|-W*b + W + b**2 - b*c - 2*b + c + 1",
+"K": "W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 + b*c - c + 1|W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1",
+"P": "-W*b + W + b**2 - b*c - 2*b + c + 1|W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1|W*c - W + b**2 - b*c + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-011",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W - b*c + c + 1|-W - b*c + c - 1|-W*b + W - b*c - 2*b + c + 1|-W*c - W + b*c - c - 1|W**3 + 3*W**2 - W*c + 3*W + b*c - c + 1|W**2*b + 2*W*b - W*c - W + b*c + 2*b - c - 1|W - b*c + c + 1|W*c - W - b*c + c - 1|W**2 - 2*W*b + W*c + 2*W - b*c - 2*b + c + 1",
+"U": "W**2 + W*c + 2*W - b*c + c + 1|-W - b*c + c - 1|-W*b + W - b*c - 2*b + c + 1",
+"K": "-W*c - W + b*c - c - 1|W**3 + 3*W**2 - W*c + 3*W + b*c - c + 1|W**2*b + 2*W*b - W*c - W + b*c + 2*b - c - 1",
+"P": "W - b*c + c + 1|W**2 - 2*W*b + W*c + 2*W - b*c - 2*b + c + 1|W*c - W - b*c + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-012",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b - W + b*c - b + c - 1|W*b + W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|W*c - W + b*c - b + c - 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b - W + b*c - b + c - 1|W*b + W + b*c + b + c + 1",
+"K": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-025",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W + b*c - b + c + 1|-W*b - W + b*c - b + c - 1|W*b + W + b*c + b + c + 1|W**2*b + 2*W*b - W*c - W - b*c + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1|W + b*c - b + c + 1|W*c - W + b*c - b + c - 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W + b*c - b + c + 1|-W*b - W + b*c - b + c - 1|W*b + W + b*c + b + c + 1",
+"K": "W**2*b + 2*W*b - W*c - W - b*c + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W + b*c - b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-026",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W + b*c - b + c - 1|W*b + W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|-W*b + W*c - W + b*c - b + c - 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W + b*c - b + c - 1|W*b + W + b*c + b + c + 1",
+"K": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b + W*c - W + b*c - b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-027",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W - b**2 + b*c + c + 1|-W*b - W - b**2 + b*c - 2*b + c - 1|W*b + W - b**2 + b*c + c + 1|W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b - W*c + 3*W + b**2 - b*c + 2*b - c + 1|W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1|W*b + W - b**2 + b*c + c + 1|-W*b + W*c - W - b**2 + b*c - 2*b + c - 1|W**2 + W*c + 2*W - b**2 + b*c + c + 1",
+"U": "W**2 + W*c + 2*W - b**2 + b*c + c + 1|-W*b - W - b**2 + b*c - 2*b + c - 1|W*b + W - b**2 + b*c + c + 1",
+"K": "W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b - W*c + 3*W + b**2 - b*c + 2*b - c + 1|W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1",
+"P": "W*b + W - b**2 + b*c + c + 1|W**2 + W*c + 2*W - b**2 + b*c + c + 1|-W*b + W*c - W - b**2 + b*c - 2*b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-028",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + b**2 + b*c + c + 1|-W*b - W + b**2 + b*c + c - 1|W*b + W + b**2 + b*c + 2*b + c + 1|-W*b**2 - W*c - W - b**2 - b*c - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - b*c - c + 1|-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - b*c - 2*b - c - 1|W + b**2 + b*c + c + 1|W*b + W*c - W + b**2 + b*c + c - 1|W**2 + 2*W*b + W*c + 2*W + b**2 + b*c + 2*b + c + 1",
+"U": "W**2 + W*c + 2*W + b**2 + b*c + c + 1|-W*b - W + b**2 + b*c + c - 1|W*b + W + b**2 + b*c + 2*b + c + 1",
+"K": "-W*b**2 - W*c - W - b**2 - b*c - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - b*c - c + 1|-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - b*c - 2*b - c - 1",
+"P": "W + b**2 + b*c + c + 1|W**2 + 2*W*b + W*c + 2*W + b**2 + b*c + 2*b + c + 1|W*b + W*c - W + b**2 + b*c + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-029",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + b*c + c + 1|-W + b*c + c - 1|W*b + W + b*c + 2*b + c + 1|-W*c - W - b*c - c - 1|W**3 + 3*W**2 - W*c + 3*W - b*c - c + 1|-W**2*b - 2*W*b - W*c - W - b*c - 2*b - c - 1|W + b*c + c + 1|W*c - W + b*c + c - 1|W**2 + 2*W*b + W*c + 2*W + b*c + 2*b + c + 1",
+"U": "W**2 + W*c + 2*W + b*c + c + 1|-W + b*c + c - 1|W*b + W + b*c + 2*b + c + 1",
+"K": "-W*c - W - b*c - c - 1|W**3 + 3*W**2 - W*c + 3*W - b*c - c + 1|-W**2*b - 2*W*b - W*c - W - b*c - 2*b - c - 1",
+"P": "W + b*c + c + 1|W**2 + 2*W*b + W*c + 2*W + b*c + 2*b + c + 1|W*c - W + b*c + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-030",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b**2 - b + c + 1|W*b - W - b**2 + b + c - 1|W - b**2 + b + c + 1|W*b**2 - W*c - W + b**2 + b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 - b - c + 1|-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 - b - c - 1|-W*b + W - b**2 - b + c + 1|W*c - W - b**2 + b + c - 1|W**2 + W*b + W*c + 2*W - b**2 + b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b**2 - b + c + 1|W*b - W - b**2 + b + c - 1|W - b**2 + b + c + 1",
+"K": "W*b**2 - W*c - W + b**2 + b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 - b - c + 1|-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 - b - c - 1",
+"P": "-W*b + W - b**2 - b + c + 1|W**2 + W*b + W*c + 2*W - b**2 + b + c + 1|W*c - W - b**2 + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-043",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b + c + 1|W*b - W + b + c - 1|W + b + c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|W + b + c + 1|W*c - W + b + c - 1|W**2 + W*b + W*c + 2*W + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b + c + 1|W*b - W + b + c - 1|W + b + c + 1",
+"K": "-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1",
+"P": "W + b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*c - W + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-044",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b + c + 1|-W + b + c - 1|W + b + c + 1|-W*c - W + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|-W*b + W - b + c + 1|W*b + W*c - W + b + c - 1|W**2 + W*b + W*c + 2*W + b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b + c + 1|-W + b + c - 1|W + b + c + 1",
+"K": "-W*c - W + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1",
+"P": "-W*b + W - b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*b + W*c - W + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-045",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b + c + 1|-W + b + c - 1|W + b + c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|W + b + c + 1|W*b + W*c - W + b + c - 1|W**2 + W*b + W*c + 2*W + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b + c + 1|-W + b + c - 1|W + b + c + 1",
+"K": "-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1",
+"P": "W + b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*b + W*c - W + b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-046",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b + c + 1|-W*b - W - b + c - 1|W - b + c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W - b + c + 1|W*c - W - b + c - 1|W**2 - W*b + W*c + 2*W - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b + c + 1|-W*b - W - b + c - 1|W - b + c + 1",
+"K": "W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1",
+"P": "W - b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|W*c - W - b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-047",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b + c + 1|-W - b + c - 1|W - b + c + 1|-W*c - W - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W*b + W + b + c + 1|-W*b + W*c - W - b + c - 1|W**2 - W*b + W*c + 2*W - b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b + c + 1|-W - b + c - 1|W - b + c + 1",
+"K": "-W*c - W - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1",
+"P": "W*b + W + b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|-W*b + W*c - W - b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-048",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b + c + 1|-W - b + c - 1|W - b + c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W - b + c + 1|-W*b + W*c - W - b + c - 1|W**2 - W*b + W*c + 2*W - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b + c + 1|-W - b + c - 1|W - b + c + 1",
+"K": "W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1",
+"P": "W - b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|-W*b + W*c - W - b + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-049",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b + W*c + 2*W + b**2 + 2*b + c + 1|W*b - W + b**2 + c - 1|W + b**2 + c + 1|-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - c + 1|-W*b**2 - W*c - W - b**2 - c - 1|W*b + W + b**2 + 2*b + c + 1|-W*b + W*c - W + b**2 + c - 1|W**2 + W*c + 2*W + b**2 + c + 1",
+"U": "W**2 + 2*W*b + W*c + 2*W + b**2 + 2*b + c + 1|W*b - W + b**2 + c - 1|W + b**2 + c + 1",
+"K": "-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - c + 1|-W*b**2 - W*c - W - b**2 - c - 1",
+"P": "W*b + W + b**2 + 2*b + c + 1|W**2 + W*c + 2*W + b**2 + c + 1|-W*b + W*c - W + b**2 + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-050",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b + W*c + 2*W - 2*b + c + 1|-W + c - 1|W + c + 1|W**2*b + 2*W*b - W*c - W + 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1|-W*b + W - 2*b + c + 1|W*c - W + c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 - 2*W*b + W*c + 2*W - 2*b + c + 1|-W + c - 1|W + c + 1",
+"K": "W**2*b + 2*W*b - W*c - W + 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"P": "-W*b + W - 2*b + c + 1|W**2 + W*c + 2*W + c + 1|W*c - W + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-051",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b + W*c + 2*W + 2*b + c + 1|-W + c - 1|W + c + 1|-W**2*b - 2*W*b - W*c - W - 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1|W*b + W + 2*b + c + 1|W*c - W + c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 + 2*W*b + W*c + 2*W + 2*b + c + 1|-W + c - 1|W + c + 1",
+"K": "-W**2*b - 2*W*b - W*c - W - 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"P": "W*b + W + 2*b + c + 1|W**2 + W*c + 2*W + c + 1|W*c - W + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-052",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|-W*b - W + c - 1|W + c + 1|-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1|W + c + 1|W*b + W*c - W + c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|-W*b - W + c - 1|W + c + 1",
+"K": "-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"P": "W + c + 1|W**2 + W*c + 2*W + c + 1|W*b + W*c - W + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-054",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|W*b - W + c - 1|W + c + 1|-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1|W + c + 1|-W*b + W*c - W + c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|W*b - W + c - 1|W + c + 1",
+"K": "-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"P": "W + c + 1|W**2 + W*c + 2*W + c + 1|-W*b + W*c - W + c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-055",
+"last-174"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1|-W*b + W - b**2*c - b**2 - b*c - b + c + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1|W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1|W - b**2*c - b**2 + b*c + b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1|W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1|-W*b + W - b**2*c - b**2 - b*c - b + c + 1",
+"K": "-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1|W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1",
+"P": "W - b**2*c - b**2 + b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-007",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1",
+"K": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-008",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"P": "W + b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-009",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1",
+"K": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-010",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1|-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1|-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1|W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1",
+"U": "W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1|-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1",
+"K": "W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1",
+"P": "-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-011",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1|-W*b + W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1|W + c + 1|-W*c - W - c - 1|W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1|-W*b + W - 2*b*c - 2*b + c + 1",
+"K": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1",
+"P": "W + c + 1|W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-012",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1",
+"K": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-025",
+"last-175"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W - b*c - b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-026",
+"last-175"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1",
+"K": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-027",
+"last-175"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W*b + W - b**2*c - b**2 + c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 2*W*c + 3*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1|W*b + W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1",
+"U": "W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W*b + W - b**2*c - b**2 + c + 1",
+"K": "W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 2*W*c + 3*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1",
+"P": "W*b + W - b**2*c - b**2 + c + 1|W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-028",
+"last-175"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*c + 2*W + b**2*c + b**2 + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|-W*b**2 - W*c - W - b**2*c - b**2 - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W + b**2*c + b**2 + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1",
+"U": "W**2 + W*c + 2*W + b**2*c + b**2 + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1",
+"K": "-W*b**2 - W*c - W - b**2*c - b**2 - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1",
+"P": "W + b**2*c + b**2 + c + 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-029",
+"last-175"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1|W*b + W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1|W + c + 1|-W*c - W - c - 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1|W*b + W + 2*b*c + 2*b + c + 1",
+"K": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1",
+"P": "W + c + 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-030",
+"last-175"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1|W - b**2*c - b**2 + b*c + b + c + 1|W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1|-W*b + W - b**2*c - b**2 - b*c - b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1|W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1|W - b**2*c - b**2 + b*c + b + c + 1",
+"K": "W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1",
+"P": "-W*b + W - b**2*c - b**2 - b*c - b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-043",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|W + b*c + b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|W + b*c + b + c + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1",
+"P": "W + b*c + b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-044",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|-W*b + W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|W + b*c + b + c + 1",
+"K": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1",
+"P": "-W*b + W - b*c - b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-045",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|W + b*c + b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|W + b*c + b + c + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1",
+"P": "W + b*c + b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-046",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W - b*c - b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W - b*c - b + c + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1",
+"P": "W - b*c - b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-047",
+"last-175"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W*b + W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W - b*c - b + c + 1",
+"K": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1",
+"P": "W*b + W + b*c + b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-048",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W - b*c - b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1",
+"U": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W - b*c - b + c + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1",
+"P": "W - b*c - b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-049",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1|W + b**2*c + b**2 + c + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|-W*b**2 - W*c - W - b**2*c - b**2 - c - 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1|W**2 + W*c + 2*W + b**2*c + b**2 + c + 1",
+"U": "W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1|W + b**2*c + b**2 + c + 1",
+"K": "-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|-W*b**2 - W*c - W - b**2*c - b**2 - c - 1",
+"P": "W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W**2 + W*c + 2*W + b**2*c + b**2 + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-050",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1|W + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1|-W*b + W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1|W + c + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"P": "-W*b + W - 2*b*c - 2*b + c + 1|W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-051",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1|W + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1|W*b + W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1|W + c + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"P": "W*b + W + 2*b*c + 2*b + c + 1|W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-052",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|-W*b*c - W*b - W*c - W - c - 1|W + c + 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1|W + c + 1|W*b*c + W*b - W*c - W - c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|-W*b*c - W*b - W*c - W - c - 1|W + c + 1",
+"K": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"P": "W + c + 1|W**2 + W*c + 2*W + c + 1|W*b*c + W*b - W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-054",
+"last-175"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|W*b*c + W*b - W*c - W - c - 1|W + c + 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1|W + c + 1|-W*b*c - W*b - W*c - W - c - 1|W**2 + W*c + 2*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|W*b*c + W*b - W*c - W - c - 1|W + c + 1",
+"K": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"P": "W + c + 1|W**2 + W*c + 2*W + c + 1|-W*b*c - W*b - W*c - W - c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-055",
+"last-175"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + 2*b*c + b + 1|-W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1|-W*b + W - b**2*c - b**2 - b + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - 2*b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - 2*b*c - b + 2*c + 1|W*b**2 - W + b**2*c + b**2 + b - 1|W - b**2*c - b**2 + 2*b*c + b + 1|W*b*c + W*b - 2*W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1|W**2 - W*b + 2*W - b**2*c - b**2 - b + 1",
+"U": "W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + 2*b*c + b + 1|-W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1|-W*b + W - b**2*c - b**2 - b + 1",
+"K": "-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - 2*b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - 2*b*c - b + 2*c + 1|W*b**2 - W + b**2*c + b**2 + b - 1",
+"P": "W - b**2*c - b**2 + 2*b*c + b + 1|W**2 - W*b + 2*W - b**2*c - b**2 - b + 1|W*b*c + W*b - 2*W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-007",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1|-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1|-W*b + W - b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1|W**2 - W*b + 2*W - b + 1",
+"U": "W**2 - W*b + 2*W - b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1",
+"K": "-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1",
+"P": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-008",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W + 2*b*c + b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1|-W**2*b - W*b*c - 2*W*b - W - 2*b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1|W + 2*b*c + b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1|W**2 - W*b + 2*W - b + 1",
+"U": "W**2 + W*b*c + W*b + 2*W + 2*b*c + b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W - 2*b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1",
+"P": "W + 2*b*c + b + 1|W**2 - W*b + 2*W - b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-009",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|-W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1|-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1|-W*b + W - b + 1|W*b*c + W*b - 2*W*c - W + 2*b*c + b - 2*c - 1|W**2 - W*b + 2*W - b + 1",
+"U": "W**2 - W*b + 2*W - b + 1|-W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1",
+"K": "-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1",
+"P": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|W*b*c + W*b - 2*W*c - W + 2*b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-010",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1|-W*c - W + b**2*c + b**2 + b*c - 2*c - 1|-W*b + W + b**2*c + b**2 - b*c - 2*b + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 - b*c + 2*c + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1|-W*b + W + b**2*c + b**2 - b*c - 2*b + 1|-2*W*c - W + b**2*c + b**2 + b*c - 2*c - 1|W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1",
+"U": "W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1|-W*c - W + b**2*c + b**2 + b*c - 2*c - 1|-W*b + W + b**2*c + b**2 - b*c - 2*b + 1",
+"K": "W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 - b*c + 2*c + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1",
+"P": "-W*b + W + b**2*c + b**2 - b*c - 2*b + 1|W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1|-2*W*c - W + b**2*c + b**2 + b*c - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-011",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + b*c + 1|-W*c - W + b*c - 2*c - 1|-W*b + W - b*c - 2*b + 1|-W - b*c - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W - b*c + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + 2*b - 1|W + b*c + 1|-2*W*c - W + b*c - 2*c - 1|W**2 - W*b*c - 2*W*b + 2*W - b*c - 2*b + 1",
+"U": "W**2 + 2*W + b*c + 1|-W*c - W + b*c - 2*c - 1|-W*b + W - b*c - 2*b + 1",
+"K": "-W - b*c - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W - b*c + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + 2*b - 1",
+"P": "W + b*c + 1|W**2 - W*b*c - 2*W*b + 2*W - b*c - 2*b + 1|-2*W*c - W + b*c - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-012",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1|-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1|W*b + W + b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1|W**2 + W*b + 2*W + b + 1",
+"U": "W**2 + W*b + 2*W + b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1",
+"K": "-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1",
+"P": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-025",
+"last-181"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 - W*b*c - W*b + 2*W - 2*b*c - b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1|W**2*b + W*b*c + 2*W*b - W + 2*b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1|W - 2*b*c - b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1|W**2 + W*b + 2*W + b + 1",
+"U": "W**2 - W*b*c - W*b + 2*W - 2*b*c - b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W + 2*b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1",
+"P": "W - 2*b*c - b + 1|W**2 + W*b + 2*W + b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-026",
+"last-181"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|-W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1|-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1|W*b + W + b + 1|-W*b*c - W*b - 2*W*c - W - 2*b*c - b - 2*c - 1|W**2 + W*b + 2*W + b + 1",
+"U": "W**2 + W*b + 2*W + b + 1|-W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1",
+"K": "-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1",
+"P": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|-W*b*c - W*b - 2*W*c - W - 2*b*c - b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-027",
+"last-181"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1|W*b + W - b**2*c - b**2 - b*c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 3*W*c + 3*W + b**2*c + b**2 + 3*b*c + 2*b + 2*c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1|W*b + W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - 2*W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1|W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1",
+"U": "W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1|W*b + W - b**2*c - b**2 - b*c + 1",
+"K": "W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 3*W*c + 3*W + b**2*c + b**2 + 3*b*c + 2*b + 2*c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1",
+"P": "W*b + W - b**2*c - b**2 - b*c + 1|W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - 2*W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-028",
+"last-181"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + 2*W + b**2*c + b**2 - b*c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - b*c - 2*c - 1|W*b + W + b**2*c + b**2 + b*c + 2*b + 1|-W*b**2 - W - b**2*c - b**2 + b*c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + b*c + 2*c + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - b*c - 2*b - 1|W + b**2*c + b**2 - b*c + 1|W*b*c + W*b - 2*W*c - W + b**2*c + b**2 - b*c - 2*c - 1|W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + b*c + 2*b + 1",
+"U": "W**2 + 2*W + b**2*c + b**2 - b*c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - b*c - 2*c - 1|W*b + W + b**2*c + b**2 + b*c + 2*b + 1",
+"K": "-W*b**2 - W - b**2*c - b**2 + b*c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + b*c + 2*c + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - b*c - 2*b - 1",
+"P": "W + b**2*c + b**2 - b*c + 1|W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + b*c + 2*b + 1|W*b*c + W*b - 2*W*c - W + b**2*c + b**2 - b*c - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-029",
+"last-181"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + 2*W - b*c + 1|-W*c - W - b*c - 2*c - 1|W*b + W + b*c + 2*b + 1|-W + b*c - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + b*c + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - 2*b - 1|W - b*c + 1|-2*W*c - W - b*c - 2*c - 1|W**2 + W*b*c + 2*W*b + 2*W + b*c + 2*b + 1",
+"U": "W**2 + 2*W - b*c + 1|-W*c - W - b*c - 2*c - 1|W*b + W + b*c + 2*b + 1",
+"K": "-W + b*c - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + b*c + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - 2*b - 1",
+"P": "W - b*c + 1|W**2 + W*b*c + 2*W*b + 2*W + b*c + 2*b + 1|-2*W*c - W - b*c - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-030",
+"last-181"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b + 2*W - b**2*c - b**2 - b*c - b + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1|W - b**2*c - b**2 + b*c + b + 1|W*b**2 - W + b**2*c + b**2 + b*c + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - b*c - b + 2*c + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - b*c - b - 1|-W*b + W - b**2*c - b**2 - b*c - b + 1|-2*W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1|W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + b*c + b + 1",
+"U": "W**2 - W*b + 2*W - b**2*c - b**2 - b*c - b + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1|W - b**2*c - b**2 + b*c + b + 1",
+"K": "W*b**2 - W + b**2*c + b**2 + b*c + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - b*c - b + 2*c + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - b*c - b - 1",
+"P": "-W*b + W - b**2*c - b**2 - b*c - b + 1|W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + b*c + b + 1|-2*W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-043",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W + b*c + b + 1|-2*W*c - W + b*c + b - 2*c - 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1",
+"U": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1",
+"P": "W + b*c + b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|-2*W*c - W + b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-044",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b*c - b + 1|-W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1|-W + b*c + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|-W*b + W - b*c - b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1",
+"U": "W**2 - W*b + 2*W - b*c - b + 1|-W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1",
+"K": "-W + b*c + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1",
+"P": "-W*b + W - b*c - b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-045",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|-W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W + b*c + b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1",
+"U": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|-W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1",
+"P": "W + b*c + b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-046",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W - b*c - b + 1|-2*W*c - W - b*c - b - 2*c - 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1",
+"U": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1",
+"P": "W - b*c - b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-2*W*c - W - b*c - b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-047",
+"last-181"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + 2*W + b*c + b + 1|-W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1|-W - b*c - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W*b + W + b*c + b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1",
+"U": "W**2 + W*b + 2*W + b*c + b + 1|-W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1",
+"K": "-W - b*c - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1",
+"P": "W*b + W + b*c + b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-048",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W - b*c - b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1",
+"U": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1",
+"P": "W - b*c - b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-049",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + 2*b*c + 2*b + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - 2*c - 1|W + b**2*c + b**2 + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - 2*b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + 2*c + 1|-W*b**2 - W - b**2*c - b**2 - 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + 1|-W*b*c - W*b - 2*W*c - W + b**2*c + b**2 - 2*c - 1|W**2 + 2*W + b**2*c + b**2 + 1",
+"U": "W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + 2*b*c + 2*b + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - 2*c - 1|W + b**2*c + b**2 + 1",
+"K": "-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - 2*b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + 2*c + 1|-W*b**2 - W - b**2*c - b**2 - 1",
+"P": "W*b + W + b**2*c + b**2 + 2*b*c + 2*b + 1|W**2 + 2*W + b**2*c + b**2 + 1|-W*b*c - W*b - 2*W*c - W + b**2*c + b**2 - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-050",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + 2*W - 2*b*c - 2*b + 1|-W*c - W - 2*c - 1|W + 1|W**2*b + W*b*c + 2*W*b - W + 2*b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1|-W*b + W - 2*b*c - 2*b + 1|-2*W*c - W - 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 - W*b*c - 2*W*b + 2*W - 2*b*c - 2*b + 1|-W*c - W - 2*c - 1|W + 1",
+"K": "W**2*b + W*b*c + 2*W*b - W + 2*b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"P": "-W*b + W - 2*b*c - 2*b + 1|W**2 + 2*W + 1|-2*W*c - W - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-051",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + 2*W + 2*b*c + 2*b + 1|-W*c - W - 2*c - 1|W + 1|-W**2*b - W*b*c - 2*W*b - W - 2*b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1|W*b + W + 2*b*c + 2*b + 1|-2*W*c - W - 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 + W*b*c + 2*W*b + 2*W + 2*b*c + 2*b + 1|-W*c - W - 2*c - 1|W + 1",
+"K": "-W**2*b - W*b*c - 2*W*b - W - 2*b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"P": "W*b + W + 2*b*c + 2*b + 1|W**2 + 2*W + 1|-2*W*c - W - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-052",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + 1|-W*b*c - W*b - W*c - W - 2*c - 1|W + 1|-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1|W + 1|W*b*c + W*b - 2*W*c - W - 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 + 2*W + 1|-W*b*c - W*b - W*c - W - 2*c - 1|W + 1",
+"K": "-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"P": "W + 1|W**2 + 2*W + 1|W*b*c + W*b - 2*W*c - W - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-054",
+"last-181"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + 2*W + 1|W*b*c + W*b - W*c - W - 2*c - 1|W + 1|-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1|W + 1|-W*b*c - W*b - 2*W*c - W - 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 + 2*W + 1|W*b*c + W*b - W*c - W - 2*c - 1|W + 1",
+"K": "-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"P": "W + 1|W**2 + 2*W + 1|-W*b*c - W*b - 2*W*c - W - 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-055",
+"last-181"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - 2*b*c + b + 1|W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1|-W*b + W + b**2*c - b**2 - b + 1|-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + 2*b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + 2*b*c - b - 2*c + 1|W*b**2 - W - b**2*c + b**2 + b - 1|W + b**2*c - b**2 - 2*b*c + b + 1|-W*b*c + W*b + 2*W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1|W**2 - W*b + 2*W + b**2*c - b**2 - b + 1",
+"U": "W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - 2*b*c + b + 1|W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1|-W*b + W + b**2*c - b**2 - b + 1",
+"K": "-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + 2*b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + 2*b*c - b - 2*c + 1|W*b**2 - W - b**2*c + b**2 + b - 1",
+"P": "W + b**2*c - b**2 - 2*b*c + b + 1|W**2 - W*b + 2*W + b**2*c - b**2 - b + 1|-W*b*c + W*b + 2*W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-007",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1|-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1|-W*b + W - b + 1|2*W*c - W - 2*b*c + b + 2*c - 1|W**2 - W*b + 2*W - b + 1",
+"U": "W**2 - W*b + 2*W - b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1",
+"K": "-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1",
+"P": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|2*W*c - W - 2*b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-008",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W - 2*b*c + b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1|-W**2*b + W*b*c - 2*W*b - W + 2*b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1|W - 2*b*c + b + 1|2*W*c - W - 2*b*c + b + 2*c - 1|W**2 - W*b + 2*W - b + 1",
+"U": "W**2 - W*b*c + W*b + 2*W - 2*b*c + b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1",
+"K": "-W**2*b + W*b*c - 2*W*b - W + 2*b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1",
+"P": "W - 2*b*c + b + 1|W**2 - W*b + 2*W - b + 1|2*W*c - W - 2*b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-009",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1|-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1|-W*b + W - b + 1|-W*b*c + W*b + 2*W*c - W - 2*b*c + b + 2*c - 1|W**2 - W*b + 2*W - b + 1",
+"U": "W**2 - W*b + 2*W - b + 1|W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1",
+"K": "-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1",
+"P": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|-W*b*c + W*b + 2*W*c - W - 2*b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-010",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1|W*c - W - b**2*c + b**2 - b*c + 2*c - 1|-W*b + W - b**2*c + b**2 + b*c - 2*b + 1|W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 + b*c - 2*c + 1|W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1|-W*b + W - b**2*c + b**2 + b*c - 2*b + 1|2*W*c - W - b**2*c + b**2 - b*c + 2*c - 1|W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1",
+"U": "W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1|W*c - W - b**2*c + b**2 - b*c + 2*c - 1|-W*b + W - b**2*c + b**2 + b*c - 2*b + 1",
+"K": "W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 + b*c - 2*c + 1|W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1",
+"P": "-W*b + W - b**2*c + b**2 + b*c - 2*b + 1|W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1|2*W*c - W - b**2*c + b**2 - b*c + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-011",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W - b*c + 1|W*c - W - b*c + 2*c - 1|-W*b + W + b*c - 2*b + 1|-W + b*c - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W + b*c - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + 2*b - 1|W - b*c + 1|2*W*c - W - b*c + 2*c - 1|W**2 + W*b*c - 2*W*b + 2*W + b*c - 2*b + 1",
+"U": "W**2 + 2*W - b*c + 1|W*c - W - b*c + 2*c - 1|-W*b + W + b*c - 2*b + 1",
+"K": "-W + b*c - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W + b*c - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + 2*b - 1",
+"P": "W - b*c + 1|W**2 + W*b*c - 2*W*b + 2*W + b*c - 2*b + 1|2*W*c - W - b*c + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-012",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1|-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1|W*b + W + b + 1|2*W*c - W + 2*b*c - b + 2*c - 1|W**2 + W*b + 2*W + b + 1",
+"U": "W**2 + W*b + 2*W + b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1",
+"K": "-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1",
+"P": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|2*W*c - W + 2*b*c - b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-025",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - W*b + 2*W + 2*b*c - b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1|W**2*b - W*b*c + 2*W*b - W - 2*b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1|W + 2*b*c - b + 1|2*W*c - W + 2*b*c - b + 2*c - 1|W**2 + W*b + 2*W + b + 1",
+"U": "W**2 + W*b*c - W*b + 2*W + 2*b*c - b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1",
+"K": "W**2*b - W*b*c + 2*W*b - W - 2*b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1",
+"P": "W + 2*b*c - b + 1|W**2 + W*b + 2*W + b + 1|2*W*c - W + 2*b*c - b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-026",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1|-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1|W*b + W + b + 1|W*b*c - W*b + 2*W*c - W + 2*b*c - b + 2*c - 1|W**2 + W*b + 2*W + b + 1",
+"U": "W**2 + W*b + 2*W + b + 1|W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1",
+"K": "-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1",
+"P": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|W*b*c - W*b + 2*W*c - W + 2*b*c - b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-027",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1|W*b + W + b**2*c - b**2 + b*c + 1|W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1|W**3 + 2*W**2*b - W**2*c + 3*W**2 + W*b**2 - 2*W*b*c + 4*W*b - 3*W*c + 3*W - b**2*c + b**2 - 3*b*c + 2*b - 2*c + 1|W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1|W*b + W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + 2*W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1|W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1",
+"U": "W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1|W*b + W + b**2*c - b**2 + b*c + 1",
+"K": "W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1|W**3 + 2*W**2*b - W**2*c + 3*W**2 + W*b**2 - 2*W*b*c + 4*W*b - 3*W*c + 3*W - b**2*c + b**2 - 3*b*c + 2*b - 2*c + 1|W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1",
+"P": "W*b + W + b**2*c - b**2 + b*c + 1|W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + 2*W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-028",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W - b**2*c + b**2 + b*c + 1|W*b*c - W*b + W*c - W - b**2*c + b**2 + b*c + 2*c - 1|W*b + W - b**2*c + b**2 - b*c + 2*b + 1|-W*b**2 - W + b**2*c - b**2 - b*c - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - b*c - 2*c + 1|-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + b*c - 2*b - 1|W - b**2*c + b**2 + b*c + 1|-W*b*c + W*b + 2*W*c - W - b**2*c + b**2 + b*c + 2*c - 1|W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - b*c + 2*b + 1",
+"U": "W**2 + 2*W - b**2*c + b**2 + b*c + 1|W*b*c - W*b + W*c - W - b**2*c + b**2 + b*c + 2*c - 1|W*b + W - b**2*c + b**2 - b*c + 2*b + 1",
+"K": "-W*b**2 - W + b**2*c - b**2 - b*c - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - b*c - 2*c + 1|-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + b*c - 2*b - 1",
+"P": "W - b**2*c + b**2 + b*c + 1|W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - b*c + 2*b + 1|-W*b*c + W*b + 2*W*c - W - b**2*c + b**2 + b*c + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-029",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + b*c + 1|W*c - W + b*c + 2*c - 1|W*b + W - b*c + 2*b + 1|-W - b*c - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - b*c - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - 2*b - 1|W + b*c + 1|2*W*c - W + b*c + 2*c - 1|W**2 - W*b*c + 2*W*b + 2*W - b*c + 2*b + 1",
+"U": "W**2 + 2*W + b*c + 1|W*c - W + b*c + 2*c - 1|W*b + W - b*c + 2*b + 1",
+"K": "-W - b*c - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - b*c - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - 2*b - 1",
+"P": "W + b*c + 1|W**2 - W*b*c + 2*W*b + 2*W - b*c + 2*b + 1|2*W*c - W + b*c + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-030",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W + b**2*c - b**2 + b*c - b + 1|-W*b*c + W*b + W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1|W + b**2*c - b**2 - b*c + b + 1|W*b**2 - W - b**2*c + b**2 - b*c + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + b*c - b - 2*c + 1|-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + b*c - b - 1|-W*b + W + b**2*c - b**2 + b*c - b + 1|2*W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1|W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - b*c + b + 1",
+"U": "W**2 - W*b + 2*W + b**2*c - b**2 + b*c - b + 1|-W*b*c + W*b + W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1|W + b**2*c - b**2 - b*c + b + 1",
+"K": "W*b**2 - W - b**2*c + b**2 - b*c + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + b*c - b - 2*c + 1|-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + b*c - b - 1",
+"P": "-W*b + W + b**2*c - b**2 + b*c - b + 1|W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - b*c + b + 1|2*W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-043",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W - b*c + b + 1|2*W*c - W - b*c + b + 2*c - 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1",
+"U": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1",
+"K": "-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1",
+"P": "W - b*c + b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|2*W*c - W - b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-044",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W + b*c - b + 1|W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1|-W - b*c + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|-W*b + W + b*c - b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1",
+"U": "W**2 - W*b + 2*W + b*c - b + 1|W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1",
+"K": "-W - b*c + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1",
+"P": "-W*b + W + b*c - b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-045",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W - b*c + b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1",
+"U": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1",
+"K": "-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1",
+"P": "W - b*c + b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-046",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W + b*c - b + 1|2*W*c - W + b*c - b + 2*c - 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1",
+"U": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1",
+"K": "W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1",
+"P": "W + b*c - b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|2*W*c - W + b*c - b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-047",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + 2*W - b*c + b + 1|W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1|-W + b*c - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W*b + W - b*c + b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1",
+"U": "W**2 + W*b + 2*W - b*c + b + 1|W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1",
+"K": "-W + b*c - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1",
+"P": "W*b + W - b*c + b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-048",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W + b*c - b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1",
+"U": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1",
+"K": "W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1",
+"P": "W + b*c - b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-049",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - 2*b*c + 2*b + 1|-W*b*c + W*b + W*c - W - b**2*c + b**2 + 2*c - 1|W - b**2*c + b**2 + 1|-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + 2*b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - 2*c + 1|-W*b**2 - W + b**2*c - b**2 - 1|W*b + W - b**2*c + b**2 - 2*b*c + 2*b + 1|W*b*c - W*b + 2*W*c - W - b**2*c + b**2 + 2*c - 1|W**2 + 2*W - b**2*c + b**2 + 1",
+"U": "W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - 2*b*c + 2*b + 1|-W*b*c + W*b + W*c - W - b**2*c + b**2 + 2*c - 1|W - b**2*c + b**2 + 1",
+"K": "-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + 2*b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - 2*c + 1|-W*b**2 - W + b**2*c - b**2 - 1",
+"P": "W*b + W - b**2*c + b**2 - 2*b*c + 2*b + 1|W**2 + 2*W - b**2*c + b**2 + 1|W*b*c - W*b + 2*W*c - W - b**2*c + b**2 + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-050",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - 2*W*b + 2*W + 2*b*c - 2*b + 1|W*c - W + 2*c - 1|W + 1|W**2*b - W*b*c + 2*W*b - W - 2*b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1|-W*b + W + 2*b*c - 2*b + 1|2*W*c - W + 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 + W*b*c - 2*W*b + 2*W + 2*b*c - 2*b + 1|W*c - W + 2*c - 1|W + 1",
+"K": "W**2*b - W*b*c + 2*W*b - W - 2*b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"P": "-W*b + W + 2*b*c - 2*b + 1|W**2 + 2*W + 1|2*W*c - W + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-051",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + 2*W*b + 2*W - 2*b*c + 2*b + 1|W*c - W + 2*c - 1|W + 1|-W**2*b + W*b*c - 2*W*b - W + 2*b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1|W*b + W - 2*b*c + 2*b + 1|2*W*c - W + 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 - W*b*c + 2*W*b + 2*W - 2*b*c + 2*b + 1|W*c - W + 2*c - 1|W + 1",
+"K": "-W**2*b + W*b*c - 2*W*b - W + 2*b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"P": "W*b + W - 2*b*c + 2*b + 1|W**2 + 2*W + 1|2*W*c - W + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-052",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + 1|W*b*c - W*b + W*c - W + 2*c - 1|W + 1|-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1|W + 1|-W*b*c + W*b + 2*W*c - W + 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 + 2*W + 1|W*b*c - W*b + W*c - W + 2*c - 1|W + 1",
+"K": "-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"P": "W + 1|W**2 + 2*W + 1|-W*b*c + W*b + 2*W*c - W + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-054",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + 1|-W*b*c + W*b + W*c - W + 2*c - 1|W + 1|-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1|W + 1|W*b*c - W*b + 2*W*c - W + 2*c - 1|W**2 + 2*W + 1",
+"U": "W**2 + 2*W + 1|-W*b*c + W*b + W*c - W + 2*c - 1|W + 1",
+"K": "-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"P": "W + 1|W**2 + 2*W + 1|W*b*c - W*b + 2*W*c - W + 2*c - 1",
+"kinds": [
+[
+"C0+FC"
+],
+[
+"C0+C1"
+]
+],
+"gens": [
+[
+"mid-055",
+"last-183"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1|-W*b + W + b**2 + b*c - 2*b - c + 1|-W + b**2 + b*c - c - 1|-W*b + W + b**2 + b*c - 2*b - c + 1|W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1|-W*c - W + b**2 + b*c - c - 1|W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1|W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 - b*c + c + 1",
+"U": "W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1|-W*b + W + b**2 + b*c - 2*b - c + 1|-W + b**2 + b*c - c - 1",
+"K": "-W*b + W + b**2 + b*c - 2*b - c + 1|W**2 - 2*W*b - W*c + 2*W + b**2 + b*c - 2*b - c + 1|-W*c - W + b**2 + b*c - c - 1",
+"P": "W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 - b*c + c + 1|W**2*b - W*b**2 + 2*W*b + W*c - W - b**2 - b*c + 2*b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-013",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W + b*c - c + 1|-W*b + W + b*c - 2*b - c + 1|-W + b*c - c - 1|W + b*c - c + 1|W**2 - 2*W*b - W*c + 2*W + b*c - 2*b - c + 1|-W*c - W + b*c - c - 1|W*c - W - b*c + c - 1|W**2*b + 2*W*b + W*c - W - b*c + 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W - b*c + c + 1",
+"U": "W**2 - W*c + 2*W + b*c - c + 1|-W*b + W + b*c - 2*b - c + 1|-W + b*c - c - 1",
+"K": "W + b*c - c + 1|W**2 - 2*W*b - W*c + 2*W + b*c - 2*b - c + 1|-W*c - W + b*c - c - 1",
+"P": "W*c - W - b*c + c - 1|W**3 + 3*W**2 + W*c + 3*W - b*c + c + 1|W**2*b + 2*W*b + W*c - W - b*c + 2*b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-015",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W - b**2 + b*c + b - c + 1|-W*b + W - b**2 + b*c - b - c + 1|-W - b**2 + b*c + b - c - 1|W - b**2 + b*c + b - c + 1|W**2 - W*b - W*c + 2*W - b**2 + b*c - b - c + 1|W*b - W*c - W - b**2 + b*c + b - c - 1|-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b*c - b + c - 1|W*b**2 + W*c - W + b**2 - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b*c - b + c + 1",
+"U": "W**2 + W*b - W*c + 2*W - b**2 + b*c + b - c + 1|-W*b + W - b**2 + b*c - b - c + 1|-W - b**2 + b*c + b - c - 1",
+"K": "W - b**2 + b*c + b - c + 1|W**2 - W*b - W*c + 2*W - b**2 + b*c - b - c + 1|W*b - W*c - W - b**2 + b*c + b - c - 1",
+"P": "-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b*c - b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b*c - b + c + 1|W*b**2 + W*c - W + b**2 - b*c + b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-017",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b*c + b - c + 1|-W*b + W + b*c - b - c + 1|W*b - W + b*c + b - c - 1|W + b*c + b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1|-W**2*b - 2*W*b + W*c - W - b*c - b + c - 1|W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b*c + b - c + 1|-W*b + W + b*c - b - c + 1|W*b - W + b*c + b - c - 1",
+"K": "W + b*c + b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W**2*b - 2*W*b + W*c - W - b*c - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-019",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*b + W + b*c - b - c + 1|W*b - W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1|W*c - W - b*c + b + c - 1|W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*b + W + b*c - b - c + 1|W*b - W + b*c + b - c - 1",
+"K": "-W*b + W + b*c - b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"P": "W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-020",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*b + W + b*c - b - c + 1|-W + b*c + b - c - 1|-W*b + W + b*c - b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|W*b - W*c - W + b*c + b - c - 1|W*c - W - b*c + b + c - 1|W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 - W*b - W*c + 2*W + b*c - b - c + 1|-W*b + W + b*c - b - c + 1|-W + b*c + b - c - 1",
+"K": "-W*b + W + b*c - b - c + 1|W**2 - W*b - W*c + 2*W + b*c - b - c + 1|W*b - W*c - W + b*c + b - c - 1",
+"P": "W*c - W - b*c + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-021",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - b**2 - b*c - c + 1|W*b + W - b**2 - b*c - c + 1|-W*b - W - b**2 - b*c - 2*b - c - 1|W*b + W - b**2 - b*c - c + 1|W**2 - W*c + 2*W - b**2 - b*c - c + 1|-W*b - W*c - W - b**2 - b*c - 2*b - c - 1|W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1|W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b + W*c + 3*W + b**2 + b*c + 2*b + c + 1",
+"U": "W**2 - W*c + 2*W - b**2 - b*c - c + 1|W*b + W - b**2 - b*c - c + 1|-W*b - W - b**2 - b*c - 2*b - c - 1",
+"K": "W*b + W - b**2 - b*c - c + 1|W**2 - W*c + 2*W - b**2 - b*c - c + 1|-W*b - W*c - W - b**2 - b*c - 2*b - c - 1",
+"P": "W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b + W*c + 3*W + b**2 + b*c + 2*b + c + 1|W**2*b + W*b**2 + 2*W*b + W*c - W + b**2 + b*c + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-031",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W + b**2 - b*c - c + 1|W*b + W + b**2 - b*c + 2*b - c + 1|-W*b - W + b**2 - b*c - c - 1|W + b**2 - b*c - c + 1|W**2 + 2*W*b - W*c + 2*W + b**2 - b*c + 2*b - c + 1|W*b - W*c - W + b**2 - b*c - c - 1|-W*b**2 + W*c - W - b**2 + b*c + c - 1|-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 + b*c - 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + b*c + c + 1",
+"U": "W**2 - W*c + 2*W + b**2 - b*c - c + 1|W*b + W + b**2 - b*c + 2*b - c + 1|-W*b - W + b**2 - b*c - c - 1",
+"K": "W + b**2 - b*c - c + 1|W**2 + 2*W*b - W*c + 2*W + b**2 - b*c + 2*b - c + 1|W*b - W*c - W + b**2 - b*c - c - 1",
+"P": "-W*b**2 + W*c - W - b**2 + b*c + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + b*c + c + 1|-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 + b*c - 2*b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-033",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - b*c - c + 1|W*b + W - b*c + 2*b - c + 1|-W - b*c - c - 1|W - b*c - c + 1|W**2 + 2*W*b - W*c + 2*W - b*c + 2*b - c + 1|-W*c - W - b*c - c - 1|W*c - W + b*c + c - 1|-W**2*b - 2*W*b + W*c - W + b*c - 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W + b*c + c + 1",
+"U": "W**2 - W*c + 2*W - b*c - c + 1|W*b + W - b*c + 2*b - c + 1|-W - b*c - c - 1",
+"K": "W - b*c - c + 1|W**2 + 2*W*b - W*c + 2*W - b*c + 2*b - c + 1|-W*c - W - b*c - c - 1",
+"P": "W*c - W + b*c + c - 1|W**3 + 3*W**2 + W*c + 3*W + b*c + c + 1|-W**2*b - 2*W*b + W*c - W + b*c - 2*b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-035",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b*c - b - c + 1|W*b + W - b*c + b - c + 1|-W*b - W - b*c - b - c - 1|W - b*c - b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1|W**2*b + 2*W*b + W*c - W + b*c + b + c - 1|W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b*c - b - c + 1|W*b + W - b*c + b - c + 1|-W*b - W - b*c - b - c - 1",
+"K": "W - b*c - b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W**2*b + 2*W*b + W*c - W + b*c + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-037",
+"last-246"
+]
+],
+"u_mode": "base4"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|W*b + W - b*c + b - c + 1|-W*b - W - b*c - b - c - 1|W*b + W - b*c + b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1|W*c - W + b*c - b + c - 1|W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|W*b + W - b*c + b - c + 1|-W*b - W - b*c - b - c - 1",
+"K": "W*b + W - b*c + b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-038",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|W*b + W - b*c + b - c + 1|-W - b*c - b - c - 1|W*b + W - b*c + b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*b - W*c - W - b*c - b - c - 1|W*c - W + b*c - b + c - 1|W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 + W*b - W*c + 2*W - b*c + b - c + 1|W*b + W - b*c + b - c + 1|-W - b*c - b - c - 1",
+"K": "W*b + W - b*c + b - c + 1|W**2 + W*b - W*c + 2*W - b*c + b - c + 1|-W*b - W*c - W - b*c - b - c - 1",
+"P": "W*c - W + b*c - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-039",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b - c + 1|W - b - c + 1|-W*b - W - b - c - 1|W - b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*c - W - b - c - 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b - c + 1|W - b - c + 1|-W*b - W - b - c - 1",
+"K": "W - b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*c - W - b - c - 1",
+"P": "W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-056",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b - c + 1|W - b - c + 1|-W - b - c - 1|W*b + W + b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W*c - W - b - c - 1|W*c - W - b + c - 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b - c + 1|W - b - c + 1|-W - b - c - 1",
+"K": "W*b + W + b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W*c - W - b - c - 1",
+"P": "W*c - W - b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-057",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b - c + 1|W - b - c + 1|-W - b - c - 1|W - b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W*c - W - b - c - 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b - c + 1|W - b - c + 1|-W - b - c - 1",
+"K": "W - b - c + 1|W**2 - W*b - W*c + 2*W - b - c + 1|-W*b - W*c - W - b - c - 1",
+"P": "W**2*b + 2*W*b + W*c - W + b + c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b + W*c + 3*W + b + c + 1|W**2*b + 2*W*b + W*c - W + b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-058",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b**2 - b - c + 1|W - b**2 + b - c + 1|W*b - W - b**2 + b - c - 1|-W*b + W - b**2 - b - c + 1|W**2 + W*b - W*c + 2*W - b**2 + b - c + 1|-W*c - W - b**2 + b - c - 1|W*b**2 + W*c - W + b**2 + b + c - 1|-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b + c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b**2 - b - c + 1|W - b**2 + b - c + 1|W*b - W - b**2 + b - c - 1",
+"K": "-W*b + W - b**2 - b - c + 1|W**2 + W*b - W*c + 2*W - b**2 + b - c + 1|-W*c - W - b**2 + b - c - 1",
+"P": "W*b**2 + W*c - W + b**2 + b + c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b + W*c + 3*W + b**2 - b + c + 1|-W**2*b + W*b**2 - 2*W*b + W*c - W + b**2 - b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-062",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b - c + 1|W + b - c + 1|W*b - W + b - c - 1|W + b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|-W*c - W + b - c - 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b - c + 1|W + b - c + 1|W*b - W + b - c - 1",
+"K": "W + b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|-W*c - W + b - c - 1",
+"P": "-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-064",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b - W*c + 2*W - b - c + 1|W + b - c + 1|-W + b - c - 1|-W*b + W - b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W*c - W + b - c - 1|W*c - W + b + c - 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1",
+"U": "W**2 - W*b - W*c + 2*W - b - c + 1|W + b - c + 1|-W + b - c - 1",
+"K": "-W*b + W - b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W*c - W + b - c - 1",
+"P": "W*c - W + b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-065",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b - W*c + 2*W + b - c + 1|W + b - c + 1|-W + b - c - 1|W + b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W*c - W + b - c - 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1",
+"U": "W**2 + W*b - W*c + 2*W + b - c + 1|W + b - c + 1|-W + b - c - 1",
+"K": "W + b - c + 1|W**2 + W*b - W*c + 2*W + b - c + 1|W*b - W*c - W + b - c - 1",
+"P": "-W**2*b - 2*W*b + W*c - W - b + c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b + W*c + 3*W - b + c + 1|-W**2*b - 2*W*b + W*c - W - b + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-066",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b - W*c + 2*W + b**2 + 2*b - c + 1|W + b**2 - c + 1|W*b - W + b**2 - c - 1|W*b + W + b**2 + 2*b - c + 1|W**2 - W*c + 2*W + b**2 - c + 1|-W*b - W*c - W + b**2 - c - 1|-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 - 2*b + c - 1|-W*b**2 + W*c - W - b**2 + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + c + 1",
+"U": "W**2 + 2*W*b - W*c + 2*W + b**2 + 2*b - c + 1|W + b**2 - c + 1|W*b - W + b**2 - c - 1",
+"K": "W*b + W + b**2 + 2*b - c + 1|W**2 - W*c + 2*W + b**2 - c + 1|-W*b - W*c - W + b**2 - c - 1",
+"P": "-W**2*b - W*b**2 - 2*W*b + W*c - W - b**2 - 2*b + c - 1|W**3 + 3*W**2 - W*b**2 + W*c + 3*W - b**2 + c + 1|-W*b**2 + W*c - W - b**2 + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-070",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b - W*c + 2*W + 2*b - c + 1|W - c + 1|-W - c - 1|W*b + W + 2*b - c + 1|W**2 - W*c + 2*W - c + 1|-W*c - W - c - 1|-W**2*b - 2*W*b + W*c - W - 2*b + c - 1|W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1",
+"U": "W**2 + 2*W*b - W*c + 2*W + 2*b - c + 1|W - c + 1|-W - c - 1",
+"K": "W*b + W + 2*b - c + 1|W**2 - W*c + 2*W - c + 1|-W*c - W - c - 1",
+"P": "-W**2*b - 2*W*b + W*c - W - 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-072",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b - W*c + 2*W - 2*b - c + 1|W - c + 1|-W - c - 1|-W*b + W - 2*b - c + 1|W**2 - W*c + 2*W - c + 1|-W*c - W - c - 1|W**2*b + 2*W*b + W*c - W + 2*b + c - 1|W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1",
+"U": "W**2 - 2*W*b - W*c + 2*W - 2*b - c + 1|W - c + 1|-W - c - 1",
+"K": "-W*b + W - 2*b - c + 1|W**2 - W*c + 2*W - c + 1|-W*c - W - c - 1",
+"P": "W**2*b + 2*W*b + W*c - W + 2*b + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-073",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - c + 1|W - c + 1|-W*b - W - c - 1|W - c + 1|W**2 - W*c + 2*W - c + 1|W*b - W*c - W - c - 1|W*c - W + c - 1|W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1",
+"U": "W**2 - W*c + 2*W - c + 1|W - c + 1|-W*b - W - c - 1",
+"K": "W - c + 1|W**2 - W*c + 2*W - c + 1|W*b - W*c - W - c - 1",
+"P": "W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-075",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*c + 2*W - c + 1|W - c + 1|W*b - W - c - 1|W - c + 1|W**2 - W*c + 2*W - c + 1|-W*b - W*c - W - c - 1|W*c - W + c - 1|W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1",
+"U": "W**2 - W*c + 2*W - c + 1|W - c + 1|W*b - W - c - 1",
+"K": "W - c + 1|W**2 - W*c + 2*W - c + 1|-W*b - W*c - W - c - 1",
+"P": "W*c - W + c - 1|W**3 + 3*W**2 + W*c + 3*W + c + 1|W*c - W + c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-076",
+"last-246"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1|-W*b + W + b**2*c + b**2 - b*c - 2*b + 1|-W*c - W + b**2*c + b**2 + b*c - 2*c - 1|-W*b + W + b**2*c + b**2 - b*c - 2*b + 1|W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1|-2*W*c - W + b**2*c + b**2 + b*c - 2*c - 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 - b*c + 2*c + 1",
+"U": "W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1|-W*b + W + b**2*c + b**2 - b*c - 2*b + 1|-W*c - W + b**2*c + b**2 + b*c - 2*c - 1",
+"K": "-W*b + W + b**2*c + b**2 - b*c - 2*b + 1|W**2 - W*b*c - 2*W*b + 2*W + b**2*c + b**2 - b*c - 2*b + 1|-2*W*c - W + b**2*c + b**2 + b*c - 2*c - 1",
+"P": "W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 - b*c + 2*c + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W - b**2*c - b**2 + b*c + 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-013",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + b*c + 1|-W*b + W - b*c - 2*b + 1|-W*c - W + b*c - 2*c - 1|W + b*c + 1|W**2 - W*b*c - 2*W*b + 2*W - b*c - 2*b + 1|-2*W*c - W + b*c - 2*c - 1|-W - b*c - 1|W**2*b + W*b*c + 2*W*b - W + b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W - b*c + 2*c + 1",
+"U": "W**2 + 2*W + b*c + 1|-W*b + W - b*c - 2*b + 1|-W*c - W + b*c - 2*c - 1",
+"K": "W + b*c + 1|W**2 - W*b*c - 2*W*b + 2*W - b*c - 2*b + 1|-2*W*c - W + b*c - 2*c - 1",
+"P": "-W - b*c - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W - b*c + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-015",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + 2*b*c + b + 1|-W*b + W - b**2*c - b**2 - b + 1|-W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1|W - b**2*c - b**2 + 2*b*c + b + 1|W**2 - W*b + 2*W - b**2*c - b**2 - b + 1|W*b*c + W*b - 2*W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - 2*b*c - b - 1|W*b**2 - W + b**2*c + b**2 + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - 2*b*c - b + 2*c + 1",
+"U": "W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + 2*b*c + b + 1|-W*b + W - b**2*c - b**2 - b + 1|-W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1",
+"K": "W - b**2*c - b**2 + 2*b*c + b + 1|W**2 - W*b + 2*W - b**2*c - b**2 - b + 1|W*b*c + W*b - 2*W*c - W - b**2*c - b**2 + 2*b*c + b - 2*c - 1",
+"P": "-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - 2*b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - 2*b*c - b + 2*c + 1|W*b**2 - W + b**2*c + b**2 + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-017",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W + 2*b*c + b + 1|-W*b + W - b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1|W + 2*b*c + b + 1|W**2 - W*b + 2*W - b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1|-W**2*b - W*b*c - 2*W*b - W - 2*b*c - b - 1|-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1",
+"U": "W**2 + W*b*c + W*b + 2*W + 2*b*c + b + 1|-W*b + W - b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1",
+"K": "W + 2*b*c + b + 1|W**2 - W*b + 2*W - b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W - 2*b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-019",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1|-W + b - 1|-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1",
+"U": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|W*b*c + W*b - W*c - W + 2*b*c + b - 2*c - 1",
+"K": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|-2*W*c - W + 2*b*c + b - 2*c - 1",
+"P": "-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-020",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|-W*c - W + 2*b*c + b - 2*c - 1|-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|W*b*c + W*b - 2*W*c - W + 2*b*c + b - 2*c - 1|-W + b - 1|-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1",
+"U": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|-W*c - W + 2*b*c + b - 2*c - 1",
+"K": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|W*b*c + W*b - 2*W*c - W + 2*b*c + b - 2*c - 1",
+"P": "-W + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - 2*b*c - b + 2*c + 1|-W + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-021",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1|W*b + W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1|W*b + W - b**2*c - b**2 - b*c + 1|W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - 2*W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 3*W*c + 3*W + b**2*c + b**2 + 3*b*c + 2*b + 2*c + 1",
+"U": "W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1|W*b + W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1",
+"K": "W*b + W - b**2*c - b**2 - b*c + 1|W**2 - W*b*c + 2*W - b**2*c - b**2 - b*c + 1|-W*b*c - W*b - 2*W*c - W - b**2*c - b**2 - 3*b*c - 2*b - 2*c - 1",
+"P": "W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 3*W*c + 3*W + b**2*c + b**2 + 3*b*c + 2*b + 2*c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W + b**2*c + b**2 + b*c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-031",
+"last-247"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + 2*W + b**2*c + b**2 - b*c + 1|W*b + W + b**2*c + b**2 + b*c + 2*b + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - b*c - 2*c - 1|W + b**2*c + b**2 - b*c + 1|W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + b*c + 2*b + 1|W*b*c + W*b - 2*W*c - W + b**2*c + b**2 - b*c - 2*c - 1|-W*b**2 - W - b**2*c - b**2 + b*c - 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + b*c + 2*c + 1",
+"U": "W**2 + 2*W + b**2*c + b**2 - b*c + 1|W*b + W + b**2*c + b**2 + b*c + 2*b + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - b*c - 2*c - 1",
+"K": "W + b**2*c + b**2 - b*c + 1|W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + b*c + 2*b + 1|W*b*c + W*b - 2*W*c - W + b**2*c + b**2 - b*c - 2*c - 1",
+"P": "-W*b**2 - W - b**2*c - b**2 + b*c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + b*c + 2*c + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - b*c - 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-033",
+"last-247"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + 2*W - b*c + 1|W*b + W + b*c + 2*b + 1|-W*c - W - b*c - 2*c - 1|W - b*c + 1|W**2 + W*b*c + 2*W*b + 2*W + b*c + 2*b + 1|-2*W*c - W - b*c - 2*c - 1|-W + b*c - 1|-W**2*b - W*b*c - 2*W*b - W - b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + b*c + 2*c + 1",
+"U": "W**2 + 2*W - b*c + 1|W*b + W + b*c + 2*b + 1|-W*c - W - b*c - 2*c - 1",
+"K": "W - b*c + 1|W**2 + W*b*c + 2*W*b + 2*W + b*c + 2*b + 1|-2*W*c - W - b*c - 2*c - 1",
+"P": "-W + b*c - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + b*c + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-035",
+"last-247"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b*c - W*b + 2*W - 2*b*c - b + 1|W*b + W + b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1|W - 2*b*c - b + 1|W**2 + W*b + 2*W + b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1|W**2*b + W*b*c + 2*W*b - W + 2*b*c + b - 1|-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1",
+"U": "W**2 - W*b*c - W*b + 2*W - 2*b*c - b + 1|W*b + W + b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1",
+"K": "W - 2*b*c - b + 1|W**2 + W*b + 2*W + b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W + 2*b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-037",
+"last-247"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1|-W - b - 1|-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1",
+"U": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|-W*b*c - W*b - W*c - W - 2*b*c - b - 2*c - 1",
+"K": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|-2*W*c - W - 2*b*c - b - 2*c - 1",
+"P": "-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-038",
+"last-247"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|-W*c - W - 2*b*c - b - 2*c - 1|W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|-W*b*c - W*b - 2*W*c - W - 2*b*c - b - 2*c - 1|-W - b - 1|-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1",
+"U": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|-W*c - W - 2*b*c - b - 2*c - 1",
+"K": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|-W*b*c - W*b - 2*W*c - W - 2*b*c - b - 2*c - 1",
+"P": "-W - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + 2*b*c + b + 2*c + 1|-W - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-039",
+"last-247"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|W - b*c - b + 1|-W*b*c - W*b - W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-2*W*c - W - b*c - b - 2*c - 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1",
+"U": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|W - b*c - b + 1|-W*b*c - W*b - W*c - W - b*c - b - 2*c - 1",
+"K": "W - b*c - b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-2*W*c - W - b*c - b - 2*c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-056",
+"last-247"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + 2*W + b*c + b + 1|W - b*c - b + 1|-W*c - W - b*c - b - 2*c - 1|W*b + W + b*c + b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1|-W - b*c - b - 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1",
+"U": "W**2 + W*b + 2*W + b*c + b + 1|W - b*c - b + 1|-W*c - W - b*c - b - 2*c - 1",
+"K": "W*b + W + b*c + b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1",
+"P": "-W - b*c - b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-057",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|W - b*c - b + 1|-W*c - W - b*c - b - 2*c - 1|W - b*c - b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1",
+"U": "W**2 - W*b*c - W*b + 2*W - b*c - b + 1|W - b*c - b + 1|-W*c - W - b*c - b - 2*c - 1",
+"K": "W - b*c - b + 1|W**2 - W*b*c - W*b + 2*W - b*c - b + 1|-W*b*c - W*b - 2*W*c - W - b*c - b - 2*c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W + b*c + b - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 3*W*c + 3*W + b*c + b + 2*c + 1|W**2*b + W*b*c + 2*W*b - W + b*c + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-058",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b**2*c - b**2 - b*c - b + 1|W - b**2*c - b**2 + b*c + b + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1|-W*b + W - b**2*c - b**2 - b*c - b + 1|W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + b*c + b + 1|-2*W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1|W*b**2 - W + b**2*c + b**2 + b*c + b - 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - b*c - b + 2*c + 1",
+"U": "W**2 - W*b + 2*W - b**2*c - b**2 - b*c - b + 1|W - b**2*c - b**2 + b*c + b + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1",
+"K": "-W*b + W - b**2*c - b**2 - b*c - b + 1|W**2 + W*b*c + W*b + 2*W - b**2*c - b**2 + b*c + b + 1|-2*W*c - W - b**2*c - b**2 + b*c + b - 2*c - 1",
+"P": "W*b**2 - W + b**2*c + b**2 + b*c + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 3*W*c + 3*W + b**2*c + b**2 - b*c - b + 2*c + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W + b**2*c + b**2 - b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-062",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W + b*c + b + 1|W*b*c + W*b - W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|-2*W*c - W + b*c + b - 2*c - 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1",
+"U": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W + b*c + b + 1|W*b*c + W*b - W*c - W + b*c + b - 2*c - 1",
+"K": "W + b*c + b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|-2*W*c - W + b*c + b - 2*c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-064",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b*c - b + 1|W + b*c + b + 1|-W*c - W + b*c + b - 2*c - 1|-W*b + W - b*c - b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1|-W + b*c + b - 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1",
+"U": "W**2 - W*b + 2*W - b*c - b + 1|W + b*c + b + 1|-W*c - W + b*c + b - 2*c - 1",
+"K": "-W*b + W - b*c - b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1",
+"P": "-W + b*c + b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-065",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W + b*c + b + 1|-W*c - W + b*c + b - 2*c - 1|W + b*c + b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1",
+"U": "W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W + b*c + b + 1|-W*c - W + b*c + b - 2*c - 1",
+"K": "W + b*c + b + 1|W**2 + W*b*c + W*b + 2*W + b*c + b + 1|W*b*c + W*b - 2*W*c - W + b*c + b - 2*c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 3*W*c + 3*W - b*c - b + 2*c + 1|-W**2*b - W*b*c - 2*W*b - W - b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-066",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + 2*b*c + 2*b + 1|W + b**2*c + b**2 + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - 2*c - 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + 1|W**2 + 2*W + b**2*c + b**2 + 1|-W*b*c - W*b - 2*W*c - W + b**2*c + b**2 - 2*c - 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - 2*b*c - 2*b - 1|-W*b**2 - W - b**2*c - b**2 - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + 2*c + 1",
+"U": "W**2 + W*b*c + 2*W*b + 2*W + b**2*c + b**2 + 2*b*c + 2*b + 1|W + b**2*c + b**2 + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - 2*c - 1",
+"K": "W*b + W + b**2*c + b**2 + 2*b*c + 2*b + 1|W**2 + 2*W + b**2*c + b**2 + 1|-W*b*c - W*b - 2*W*c - W + b**2*c + b**2 - 2*c - 1",
+"P": "-W**2*b - W*b**2 - W*b*c - 2*W*b - W - b**2*c - b**2 - 2*b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 3*W*c + 3*W - b**2*c - b**2 + 2*c + 1|-W*b**2 - W - b**2*c - b**2 - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-070",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + 2*W + 2*b*c + 2*b + 1|W + 1|-W*c - W - 2*c - 1|W*b + W + 2*b*c + 2*b + 1|W**2 + 2*W + 1|-2*W*c - W - 2*c - 1|-W**2*b - W*b*c - 2*W*b - W - 2*b*c - 2*b - 1|-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1",
+"U": "W**2 + W*b*c + 2*W*b + 2*W + 2*b*c + 2*b + 1|W + 1|-W*c - W - 2*c - 1",
+"K": "W*b + W + 2*b*c + 2*b + 1|W**2 + 2*W + 1|-2*W*c - W - 2*c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W - 2*b*c - 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-072",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + 2*W - 2*b*c - 2*b + 1|W + 1|-W*c - W - 2*c - 1|-W*b + W - 2*b*c - 2*b + 1|W**2 + 2*W + 1|-2*W*c - W - 2*c - 1|W**2*b + W*b*c + 2*W*b - W + 2*b*c + 2*b - 1|-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1",
+"U": "W**2 - W*b*c - 2*W*b + 2*W - 2*b*c - 2*b + 1|W + 1|-W*c - W - 2*c - 1",
+"K": "-W*b + W - 2*b*c - 2*b + 1|W**2 + 2*W + 1|-2*W*c - W - 2*c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W + 2*b*c + 2*b - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-073",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + 1|W + 1|-W*b*c - W*b - W*c - W - 2*c - 1|W + 1|W**2 + 2*W + 1|W*b*c + W*b - 2*W*c - W - 2*c - 1|-W - 1|-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1",
+"U": "W**2 + 2*W + 1|W + 1|-W*b*c - W*b - W*c - W - 2*c - 1",
+"K": "W + 1|W**2 + 2*W + 1|W*b*c + W*b - 2*W*c - W - 2*c - 1",
+"P": "-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-075",
+"last-247"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + 2*W + 1|W + 1|W*b*c + W*b - W*c - W - 2*c - 1|W + 1|W**2 + 2*W + 1|-W*b*c - W*b - 2*W*c - W - 2*c - 1|-W - 1|-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1",
+"U": "W**2 + 2*W + 1|W + 1|W*b*c + W*b - W*c - W - 2*c - 1",
+"K": "W + 1|W**2 + 2*W + 1|-W*b*c - W*b - 2*W*c - W - 2*c - 1",
+"P": "-W - 1|W**3 + W**2*c + 3*W**2 + 3*W*c + 3*W + 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-076",
+"last-247"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1|-W*b + W + b**2 - b*c - 2*b + c + 1|-W + b**2 - b*c + c - 1|-W*b + W + b**2 - b*c - 2*b + c + 1|W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1|W*c - W + b**2 - b*c + c - 1|W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1|W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 + b*c - c + 1",
+"U": "W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1|-W*b + W + b**2 - b*c - 2*b + c + 1|-W + b**2 - b*c + c - 1",
+"K": "-W*b + W + b**2 - b*c - 2*b + c + 1|W**2 - 2*W*b + W*c + 2*W + b**2 - b*c - 2*b + c + 1|W*c - W + b**2 - b*c + c - 1",
+"P": "W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 + b*c - c + 1|W**2*b - W*b**2 + 2*W*b - W*c - W - b**2 + b*c + 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-013",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W - b*c + c + 1|-W*b + W - b*c - 2*b + c + 1|-W - b*c + c - 1|W - b*c + c + 1|W**2 - 2*W*b + W*c + 2*W - b*c - 2*b + c + 1|W*c - W - b*c + c - 1|-W*c - W + b*c - c - 1|W**2*b + 2*W*b - W*c - W + b*c + 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W + b*c - c + 1",
+"U": "W**2 + W*c + 2*W - b*c + c + 1|-W*b + W - b*c - 2*b + c + 1|-W - b*c + c - 1",
+"K": "W - b*c + c + 1|W**2 - 2*W*b + W*c + 2*W - b*c - 2*b + c + 1|W*c - W - b*c + c - 1",
+"P": "-W*c - W + b*c - c - 1|W**3 + 3*W**2 - W*c + 3*W + b*c - c + 1|W**2*b + 2*W*b - W*c - W + b*c + 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-015",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W - b**2 - b*c + b + c + 1|-W*b + W - b**2 - b*c - b + c + 1|-W - b**2 - b*c + b + c - 1|W - b**2 - b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b**2 - b*c - b + c + 1|W*b + W*c - W - b**2 - b*c + b + c - 1|-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 + b*c - b - c - 1|W*b**2 - W*c - W + b**2 + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 + b*c - b - c + 1",
+"U": "W**2 + W*b + W*c + 2*W - b**2 - b*c + b + c + 1|-W*b + W - b**2 - b*c - b + c + 1|-W - b**2 - b*c + b + c - 1",
+"K": "W - b**2 - b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b**2 - b*c - b + c + 1|W*b + W*c - W - b**2 - b*c + b + c - 1",
+"P": "-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 + b*c - b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 + b*c - b - c + 1|W*b**2 - W*c - W + b**2 + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-017",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W - b*c + b + c + 1|-W*b + W - b*c - b + c + 1|W*b - W - b*c + b + c - 1|W - b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1|-W**2*b - 2*W*b - W*c - W + b*c - b - c - 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1",
+"U": "W**2 + W*b + W*c + 2*W - b*c + b + c + 1|-W*b + W - b*c - b + c + 1|W*b - W - b*c + b + c - 1",
+"K": "W - b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"P": "-W**2*b - 2*W*b - W*c - W + b*c - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-019",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|W*b - W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1|-W*c - W + b*c + b - c - 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|W*b - W - b*c + b + c - 1",
+"K": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*c - W - b*c + b + c - 1",
+"P": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-020",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|-W - b*c + b + c - 1|-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b + W*c - W - b*c + b + c - 1|-W*c - W + b*c + b - c - 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|-W - b*c + b + c - 1",
+"K": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b + W*c - W - b*c + b + c - 1",
+"P": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W + b*c - b - c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-021",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W - b**2 + b*c + c + 1|W*b + W - b**2 + b*c + c + 1|-W*b - W - b**2 + b*c - 2*b + c - 1|W*b + W - b**2 + b*c + c + 1|W**2 + W*c + 2*W - b**2 + b*c + c + 1|-W*b + W*c - W - b**2 + b*c - 2*b + c - 1|W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1|W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b - W*c + 3*W + b**2 - b*c + 2*b - c + 1",
+"U": "W**2 + W*c + 2*W - b**2 + b*c + c + 1|W*b + W - b**2 + b*c + c + 1|-W*b - W - b**2 + b*c - 2*b + c - 1",
+"K": "W*b + W - b**2 + b*c + c + 1|W**2 + W*c + 2*W - b**2 + b*c + c + 1|-W*b + W*c - W - b**2 + b*c - 2*b + c - 1",
+"P": "W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1|W**3 + 2*W**2*b + 3*W**2 + W*b**2 + 4*W*b - W*c + 3*W + b**2 - b*c + 2*b - c + 1|W**2*b + W*b**2 + 2*W*b - W*c - W + b**2 - b*c - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-031",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + b**2 + b*c + c + 1|W*b + W + b**2 + b*c + 2*b + c + 1|-W*b - W + b**2 + b*c + c - 1|W + b**2 + b*c + c + 1|W**2 + 2*W*b + W*c + 2*W + b**2 + b*c + 2*b + c + 1|W*b + W*c - W + b**2 + b*c + c - 1|-W*b**2 - W*c - W - b**2 - b*c - c - 1|-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - b*c - 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - b*c - c + 1",
+"U": "W**2 + W*c + 2*W + b**2 + b*c + c + 1|W*b + W + b**2 + b*c + 2*b + c + 1|-W*b - W + b**2 + b*c + c - 1",
+"K": "W + b**2 + b*c + c + 1|W**2 + 2*W*b + W*c + 2*W + b**2 + b*c + 2*b + c + 1|W*b + W*c - W + b**2 + b*c + c - 1",
+"P": "-W*b**2 - W*c - W - b**2 - b*c - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - b*c - c + 1|-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - b*c - 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-033",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + b*c + c + 1|W*b + W + b*c + 2*b + c + 1|-W + b*c + c - 1|W + b*c + c + 1|W**2 + 2*W*b + W*c + 2*W + b*c + 2*b + c + 1|W*c - W + b*c + c - 1|-W*c - W - b*c - c - 1|-W**2*b - 2*W*b - W*c - W - b*c - 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W - b*c - c + 1",
+"U": "W**2 + W*c + 2*W + b*c + c + 1|W*b + W + b*c + 2*b + c + 1|-W + b*c + c - 1",
+"K": "W + b*c + c + 1|W**2 + 2*W*b + W*c + 2*W + b*c + 2*b + c + 1|W*c - W + b*c + c - 1",
+"P": "-W*c - W - b*c - c - 1|W**3 + 3*W**2 - W*c + 3*W - b*c - c + 1|-W**2*b - 2*W*b - W*c - W - b*c - 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-035",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W + b*c - b + c + 1|W*b + W + b*c + b + c + 1|-W*b - W + b*c - b + c - 1|W + b*c - b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1|W**2*b + 2*W*b - W*c - W - b*c + b - c - 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1",
+"U": "W**2 - W*b + W*c + 2*W + b*c - b + c + 1|W*b + W + b*c + b + c + 1|-W*b - W + b*c - b + c - 1",
+"K": "W + b*c - b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"P": "W**2*b + 2*W*b - W*c - W - b*c + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-037",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W*b - W + b*c - b + c - 1|W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1|-W*c - W - b*c - b - c - 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W*b - W + b*c - b + c - 1",
+"K": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*c - W + b*c - b + c - 1",
+"P": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-038",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W + b*c - b + c - 1|W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b + W*c - W + b*c - b + c - 1|-W*c - W - b*c - b - c - 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W + b*c - b + c - 1",
+"K": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b + W*c - W + b*c - b + c - 1",
+"P": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W - b*c + b - c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-039",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b + c + 1|W - b + c + 1|-W*b - W - b + c - 1|W - b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|W*c - W - b + c - 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b + c + 1|W - b + c + 1|-W*b - W - b + c - 1",
+"K": "W - b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|W*c - W - b + c - 1",
+"P": "W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-056",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b + c + 1|W - b + c + 1|-W - b + c - 1|W*b + W + b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|-W*b + W*c - W - b + c - 1|-W*c - W - b - c - 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b + c + 1|W - b + c + 1|-W - b + c - 1",
+"K": "W*b + W + b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|-W*b + W*c - W - b + c - 1",
+"P": "-W*c - W - b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-057",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b + c + 1|W - b + c + 1|-W - b + c - 1|W - b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|-W*b + W*c - W - b + c - 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b + c + 1|W - b + c + 1|-W - b + c - 1",
+"K": "W - b + c + 1|W**2 - W*b + W*c + 2*W - b + c + 1|-W*b + W*c - W - b + c - 1",
+"P": "W**2*b + 2*W*b - W*c - W + b - c - 1|W**3 + W**2*b + 3*W**2 + 2*W*b - W*c + 3*W + b - c + 1|W**2*b + 2*W*b - W*c - W + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-058",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b**2 - b + c + 1|W - b**2 + b + c + 1|W*b - W - b**2 + b + c - 1|-W*b + W - b**2 - b + c + 1|W**2 + W*b + W*c + 2*W - b**2 + b + c + 1|W*c - W - b**2 + b + c - 1|W*b**2 - W*c - W + b**2 + b - c - 1|-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 - b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 - b - c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b**2 - b + c + 1|W - b**2 + b + c + 1|W*b - W - b**2 + b + c - 1",
+"K": "-W*b + W - b**2 - b + c + 1|W**2 + W*b + W*c + 2*W - b**2 + b + c + 1|W*c - W - b**2 + b + c - 1",
+"P": "W*b**2 - W*c - W + b**2 + b - c - 1|W**3 - W**2*b + 3*W**2 + W*b**2 - 2*W*b - W*c + 3*W + b**2 - b - c + 1|-W**2*b + W*b**2 - 2*W*b - W*c - W + b**2 - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-062",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b + c + 1|W + b + c + 1|W*b - W + b + c - 1|W + b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*c - W + b + c - 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b + c + 1|W + b + c + 1|W*b - W + b + c - 1",
+"K": "W + b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*c - W + b + c - 1",
+"P": "-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-064",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b + c + 1|W + b + c + 1|-W + b + c - 1|-W*b + W - b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*b + W*c - W + b + c - 1|-W*c - W + b - c - 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b + c + 1|W + b + c + 1|-W + b + c - 1",
+"K": "-W*b + W - b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*b + W*c - W + b + c - 1",
+"P": "-W*c - W + b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-065",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b + c + 1|W + b + c + 1|-W + b + c - 1|W + b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*b + W*c - W + b + c - 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b + c + 1|W + b + c + 1|-W + b + c - 1",
+"K": "W + b + c + 1|W**2 + W*b + W*c + 2*W + b + c + 1|W*b + W*c - W + b + c - 1",
+"P": "-W**2*b - 2*W*b - W*c - W - b - c - 1|W**3 - W**2*b + 3*W**2 - 2*W*b - W*c + 3*W - b - c + 1|-W**2*b - 2*W*b - W*c - W - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-066",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b + W*c + 2*W + b**2 + 2*b + c + 1|W + b**2 + c + 1|W*b - W + b**2 + c - 1|W*b + W + b**2 + 2*b + c + 1|W**2 + W*c + 2*W + b**2 + c + 1|-W*b + W*c - W + b**2 + c - 1|-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - 2*b - c - 1|-W*b**2 - W*c - W - b**2 - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - c + 1",
+"U": "W**2 + 2*W*b + W*c + 2*W + b**2 + 2*b + c + 1|W + b**2 + c + 1|W*b - W + b**2 + c - 1",
+"K": "W*b + W + b**2 + 2*b + c + 1|W**2 + W*c + 2*W + b**2 + c + 1|-W*b + W*c - W + b**2 + c - 1",
+"P": "-W**2*b - W*b**2 - 2*W*b - W*c - W - b**2 - 2*b - c - 1|W**3 + 3*W**2 - W*b**2 - W*c + 3*W - b**2 - c + 1|-W*b**2 - W*c - W - b**2 - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-070",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W*b + W*c + 2*W + 2*b + c + 1|W + c + 1|-W + c - 1|W*b + W + 2*b + c + 1|W**2 + W*c + 2*W + c + 1|W*c - W + c - 1|-W**2*b - 2*W*b - W*c - W - 2*b - c - 1|-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1",
+"U": "W**2 + 2*W*b + W*c + 2*W + 2*b + c + 1|W + c + 1|-W + c - 1",
+"K": "W*b + W + 2*b + c + 1|W**2 + W*c + 2*W + c + 1|W*c - W + c - 1",
+"P": "-W**2*b - 2*W*b - W*c - W - 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-072",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - 2*W*b + W*c + 2*W - 2*b + c + 1|W + c + 1|-W + c - 1|-W*b + W - 2*b + c + 1|W**2 + W*c + 2*W + c + 1|W*c - W + c - 1|W**2*b + 2*W*b - W*c - W + 2*b - c - 1|-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1",
+"U": "W**2 - 2*W*b + W*c + 2*W - 2*b + c + 1|W + c + 1|-W + c - 1",
+"K": "-W*b + W - 2*b + c + 1|W**2 + W*c + 2*W + c + 1|W*c - W + c - 1",
+"P": "W**2*b + 2*W*b - W*c - W + 2*b - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-073",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|W + c + 1|-W*b - W + c - 1|W + c + 1|W**2 + W*c + 2*W + c + 1|W*b + W*c - W + c - 1|-W*c - W - c - 1|-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|W + c + 1|-W*b - W + c - 1",
+"K": "W + c + 1|W**2 + W*c + 2*W + c + 1|W*b + W*c - W + c - 1",
+"P": "-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-075",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|W + c + 1|W*b - W + c - 1|W + c + 1|W**2 + W*c + 2*W + c + 1|-W*b + W*c - W + c - 1|-W*c - W - c - 1|-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|W + c + 1|W*b - W + c - 1",
+"K": "W + c + 1|W**2 + W*c + 2*W + c + 1|-W*b + W*c - W + c - 1",
+"P": "-W*c - W - c - 1|W**3 + 3*W**2 - W*c + 3*W - c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-076",
+"last-250"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1|-W*b + W - b**2*c + b**2 + b*c - 2*b + 1|W*c - W - b**2*c + b**2 - b*c + 2*c - 1|-W*b + W - b**2*c + b**2 + b*c - 2*b + 1|W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1|2*W*c - W - b**2*c + b**2 - b*c + 2*c - 1|W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1|W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 + b*c - 2*c + 1",
+"U": "W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1|-W*b + W - b**2*c + b**2 + b*c - 2*b + 1|W*c - W - b**2*c + b**2 - b*c + 2*c - 1",
+"K": "-W*b + W - b**2*c + b**2 + b*c - 2*b + 1|W**2 + W*b*c - 2*W*b + 2*W - b**2*c + b**2 + b*c - 2*b + 1|2*W*c - W - b**2*c + b**2 - b*c + 2*c - 1",
+"P": "W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 + b*c - 2*c + 1|W**2*b - W*b**2 - W*b*c + 2*W*b - W + b**2*c - b**2 - b*c + 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-013",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W - b*c + 1|-W*b + W + b*c - 2*b + 1|W*c - W - b*c + 2*c - 1|W - b*c + 1|W**2 + W*b*c - 2*W*b + 2*W + b*c - 2*b + 1|2*W*c - W - b*c + 2*c - 1|-W + b*c - 1|W**2*b - W*b*c + 2*W*b - W - b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W + b*c - 2*c + 1",
+"U": "W**2 + 2*W - b*c + 1|-W*b + W + b*c - 2*b + 1|W*c - W - b*c + 2*c - 1",
+"K": "W - b*c + 1|W**2 + W*b*c - 2*W*b + 2*W + b*c - 2*b + 1|2*W*c - W - b*c + 2*c - 1",
+"P": "-W + b*c - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W + b*c - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-015",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - 2*b*c + b + 1|-W*b + W + b**2*c - b**2 - b + 1|W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1|W + b**2*c - b**2 - 2*b*c + b + 1|W**2 - W*b + 2*W + b**2*c - b**2 - b + 1|-W*b*c + W*b + 2*W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1|-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + 2*b*c - b - 1|W*b**2 - W - b**2*c + b**2 + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + 2*b*c - b - 2*c + 1",
+"U": "W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - 2*b*c + b + 1|-W*b + W + b**2*c - b**2 - b + 1|W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1",
+"K": "W + b**2*c - b**2 - 2*b*c + b + 1|W**2 - W*b + 2*W + b**2*c - b**2 - b + 1|-W*b*c + W*b + 2*W*c - W + b**2*c - b**2 - 2*b*c + b + 2*c - 1",
+"P": "-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + 2*b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + 2*b*c - b - 2*c + 1|W*b**2 - W - b**2*c + b**2 + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-017",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W - 2*b*c + b + 1|-W*b + W - b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1|W - 2*b*c + b + 1|W**2 - W*b + 2*W - b + 1|2*W*c - W - 2*b*c + b + 2*c - 1|-W**2*b + W*b*c - 2*W*b - W + 2*b*c - b - 1|-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1",
+"U": "W**2 - W*b*c + W*b + 2*W - 2*b*c + b + 1|-W*b + W - b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1",
+"K": "W - 2*b*c + b + 1|W**2 - W*b + 2*W - b + 1|2*W*c - W - 2*b*c + b + 2*c - 1",
+"P": "-W**2*b + W*b*c - 2*W*b - W + 2*b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-019",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|2*W*c - W - 2*b*c + b + 2*c - 1|-W + b - 1|-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1",
+"U": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|-W*b*c + W*b + W*c - W - 2*b*c + b + 2*c - 1",
+"K": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|2*W*c - W - 2*b*c + b + 2*c - 1",
+"P": "-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-020",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|W*c - W - 2*b*c + b + 2*c - 1|-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|-W*b*c + W*b + 2*W*c - W - 2*b*c + b + 2*c - 1|-W + b - 1|-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1",
+"U": "W**2 - W*b + 2*W - b + 1|-W*b + W - b + 1|W*c - W - 2*b*c + b + 2*c - 1",
+"K": "-W*b + W - b + 1|W**2 - W*b + 2*W - b + 1|-W*b*c + W*b + 2*W*c - W - 2*b*c + b + 2*c - 1",
+"P": "-W + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + 2*b*c - b - 2*c + 1|-W + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-021",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1|W*b + W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1|W*b + W + b**2*c - b**2 + b*c + 1|W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + 2*W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1|W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1|W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1|W**3 + 2*W**2*b - W**2*c + 3*W**2 + W*b**2 - 2*W*b*c + 4*W*b - 3*W*c + 3*W - b**2*c + b**2 - 3*b*c + 2*b - 2*c + 1",
+"U": "W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1|W*b + W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1",
+"K": "W*b + W + b**2*c - b**2 + b*c + 1|W**2 + W*b*c + 2*W + b**2*c - b**2 + b*c + 1|W*b*c - W*b + 2*W*c - W + b**2*c - b**2 + 3*b*c - 2*b + 2*c - 1",
+"P": "W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1|W**3 + 2*W**2*b - W**2*c + 3*W**2 + W*b**2 - 2*W*b*c + 4*W*b - 3*W*c + 3*W - b**2*c + b**2 - 3*b*c + 2*b - 2*c + 1|W**2*b + W*b**2 - W*b*c + 2*W*b - W - b**2*c + b**2 - b*c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-031",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W - b**2*c + b**2 + b*c + 1|W*b + W - b**2*c + b**2 - b*c + 2*b + 1|W*b*c - W*b + W*c - W - b**2*c + b**2 + b*c + 2*c - 1|W - b**2*c + b**2 + b*c + 1|W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - b*c + 2*b + 1|-W*b*c + W*b + 2*W*c - W - b**2*c + b**2 + b*c + 2*c - 1|-W*b**2 - W + b**2*c - b**2 - b*c - 1|-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - b*c - 2*c + 1",
+"U": "W**2 + 2*W - b**2*c + b**2 + b*c + 1|W*b + W - b**2*c + b**2 - b*c + 2*b + 1|W*b*c - W*b + W*c - W - b**2*c + b**2 + b*c + 2*c - 1",
+"K": "W - b**2*c + b**2 + b*c + 1|W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - b*c + 2*b + 1|-W*b*c + W*b + 2*W*c - W - b**2*c + b**2 + b*c + 2*c - 1",
+"P": "-W*b**2 - W + b**2*c - b**2 - b*c - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - b*c - 2*c + 1|-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + b*c - 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-033",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + b*c + 1|W*b + W - b*c + 2*b + 1|W*c - W + b*c + 2*c - 1|W + b*c + 1|W**2 - W*b*c + 2*W*b + 2*W - b*c + 2*b + 1|2*W*c - W + b*c + 2*c - 1|-W - b*c - 1|-W**2*b + W*b*c - 2*W*b - W + b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - b*c - 2*c + 1",
+"U": "W**2 + 2*W + b*c + 1|W*b + W - b*c + 2*b + 1|W*c - W + b*c + 2*c - 1",
+"K": "W + b*c + 1|W**2 - W*b*c + 2*W*b + 2*W - b*c + 2*b + 1|2*W*c - W + b*c + 2*c - 1",
+"P": "-W - b*c - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - b*c - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - 2*b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-035",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - W*b + 2*W + 2*b*c - b + 1|W*b + W + b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1|W + 2*b*c - b + 1|W**2 + W*b + 2*W + b + 1|2*W*c - W + 2*b*c - b + 2*c - 1|W**2*b - W*b*c + 2*W*b - W - 2*b*c + b - 1|-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1",
+"U": "W**2 + W*b*c - W*b + 2*W + 2*b*c - b + 1|W*b + W + b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1",
+"K": "W + 2*b*c - b + 1|W**2 + W*b + 2*W + b + 1|2*W*c - W + 2*b*c - b + 2*c - 1",
+"P": "W**2*b - W*b*c + 2*W*b - W - 2*b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-037",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|2*W*c - W + 2*b*c - b + 2*c - 1|-W - b - 1|-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1",
+"U": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|W*b*c - W*b + W*c - W + 2*b*c - b + 2*c - 1",
+"K": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|2*W*c - W + 2*b*c - b + 2*c - 1",
+"P": "-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-038",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|W*c - W + 2*b*c - b + 2*c - 1|W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|W*b*c - W*b + 2*W*c - W + 2*b*c - b + 2*c - 1|-W - b - 1|-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1",
+"U": "W**2 + W*b + 2*W + b + 1|W*b + W + b + 1|W*c - W + 2*b*c - b + 2*c - 1",
+"K": "W*b + W + b + 1|W**2 + W*b + 2*W + b + 1|W*b*c - W*b + 2*W*c - W + 2*b*c - b + 2*c - 1",
+"P": "-W - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - 2*b*c + b - 2*c + 1|-W - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-039",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W + b*c - b + 1|W*b*c - W*b + W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|2*W*c - W + b*c - b + 2*c - 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1",
+"U": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W + b*c - b + 1|W*b*c - W*b + W*c - W + b*c - b + 2*c - 1",
+"K": "W + b*c - b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|2*W*c - W + b*c - b + 2*c - 1",
+"P": "W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-056",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b + 2*W - b*c + b + 1|W + b*c - b + 1|W*c - W + b*c - b + 2*c - 1|W*b + W - b*c + b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1|-W + b*c - b - 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1",
+"U": "W**2 + W*b + 2*W - b*c + b + 1|W + b*c - b + 1|W*c - W + b*c - b + 2*c - 1",
+"K": "W*b + W - b*c + b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1",
+"P": "-W + b*c - b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-057",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W + b*c - b + 1|W*c - W + b*c - b + 2*c - 1|W + b*c - b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1",
+"U": "W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W + b*c - b + 1|W*c - W + b*c - b + 2*c - 1",
+"K": "W + b*c - b + 1|W**2 + W*b*c - W*b + 2*W + b*c - b + 1|W*b*c - W*b + 2*W*c - W + b*c - b + 2*c - 1",
+"P": "W**2*b - W*b*c + 2*W*b - W - b*c + b - 1|W**3 + W**2*b - W**2*c + 3*W**2 - W*b*c + 2*W*b - 3*W*c + 3*W - b*c + b - 2*c + 1|W**2*b - W*b*c + 2*W*b - W - b*c + b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-058",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W + b**2*c - b**2 + b*c - b + 1|W + b**2*c - b**2 - b*c + b + 1|-W*b*c + W*b + W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1|-W*b + W + b**2*c - b**2 + b*c - b + 1|W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - b*c + b + 1|2*W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1|W*b**2 - W - b**2*c + b**2 - b*c + b - 1|-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + b*c - b - 2*c + 1",
+"U": "W**2 - W*b + 2*W + b**2*c - b**2 + b*c - b + 1|W + b**2*c - b**2 - b*c + b + 1|-W*b*c + W*b + W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1",
+"K": "-W*b + W + b**2*c - b**2 + b*c - b + 1|W**2 - W*b*c + W*b + 2*W + b**2*c - b**2 - b*c + b + 1|2*W*c - W + b**2*c - b**2 - b*c + b + 2*c - 1",
+"P": "W*b**2 - W - b**2*c + b**2 - b*c + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b**2 + W*b*c - 2*W*b - 3*W*c + 3*W - b**2*c + b**2 + b*c - b - 2*c + 1|-W**2*b + W*b**2 + W*b*c - 2*W*b - W - b**2*c + b**2 + b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-062",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|W - b*c + b + 1|-W*b*c + W*b + W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|2*W*c - W - b*c + b + 2*c - 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1",
+"U": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|W - b*c + b + 1|-W*b*c + W*b + W*c - W - b*c + b + 2*c - 1",
+"K": "W - b*c + b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|2*W*c - W - b*c + b + 2*c - 1",
+"P": "-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-064",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + 2*W + b*c - b + 1|W - b*c + b + 1|W*c - W - b*c + b + 2*c - 1|-W*b + W + b*c - b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1|-W - b*c + b - 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1",
+"U": "W**2 - W*b + 2*W + b*c - b + 1|W - b*c + b + 1|W*c - W - b*c + b + 2*c - 1",
+"K": "-W*b + W + b*c - b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1",
+"P": "-W - b*c + b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-065",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|W - b*c + b + 1|W*c - W - b*c + b + 2*c - 1|W - b*c + b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1",
+"U": "W**2 - W*b*c + W*b + 2*W - b*c + b + 1|W - b*c + b + 1|W*c - W - b*c + b + 2*c - 1",
+"K": "W - b*c + b + 1|W**2 - W*b*c + W*b + 2*W - b*c + b + 1|-W*b*c + W*b + 2*W*c - W - b*c + b + 2*c - 1",
+"P": "-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1|W**3 - W**2*b - W**2*c + 3*W**2 + W*b*c - 2*W*b - 3*W*c + 3*W + b*c - b - 2*c + 1|-W**2*b + W*b*c - 2*W*b - W + b*c - b - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-066",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - 2*b*c + 2*b + 1|W - b**2*c + b**2 + 1|-W*b*c + W*b + W*c - W - b**2*c + b**2 + 2*c - 1|W*b + W - b**2*c + b**2 - 2*b*c + 2*b + 1|W**2 + 2*W - b**2*c + b**2 + 1|W*b*c - W*b + 2*W*c - W - b**2*c + b**2 + 2*c - 1|-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + 2*b*c - 2*b - 1|-W*b**2 - W + b**2*c - b**2 - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - 2*c + 1",
+"U": "W**2 - W*b*c + 2*W*b + 2*W - b**2*c + b**2 - 2*b*c + 2*b + 1|W - b**2*c + b**2 + 1|-W*b*c + W*b + W*c - W - b**2*c + b**2 + 2*c - 1",
+"K": "W*b + W - b**2*c + b**2 - 2*b*c + 2*b + 1|W**2 + 2*W - b**2*c + b**2 + 1|W*b*c - W*b + 2*W*c - W - b**2*c + b**2 + 2*c - 1",
+"P": "-W**2*b - W*b**2 + W*b*c - 2*W*b - W + b**2*c - b**2 + 2*b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - W*b**2 - 3*W*c + 3*W + b**2*c - b**2 - 2*c + 1|-W*b**2 - W + b**2*c - b**2 - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-070",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + 2*W*b + 2*W - 2*b*c + 2*b + 1|W + 1|W*c - W + 2*c - 1|W*b + W - 2*b*c + 2*b + 1|W**2 + 2*W + 1|2*W*c - W + 2*c - 1|-W**2*b + W*b*c - 2*W*b - W + 2*b*c - 2*b - 1|-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1",
+"U": "W**2 - W*b*c + 2*W*b + 2*W - 2*b*c + 2*b + 1|W + 1|W*c - W + 2*c - 1",
+"K": "W*b + W - 2*b*c + 2*b + 1|W**2 + 2*W + 1|2*W*c - W + 2*c - 1",
+"P": "-W**2*b + W*b*c - 2*W*b - W + 2*b*c - 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-072",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c - 2*W*b + 2*W + 2*b*c - 2*b + 1|W + 1|W*c - W + 2*c - 1|-W*b + W + 2*b*c - 2*b + 1|W**2 + 2*W + 1|2*W*c - W + 2*c - 1|W**2*b - W*b*c + 2*W*b - W - 2*b*c + 2*b - 1|-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1",
+"U": "W**2 + W*b*c - 2*W*b + 2*W + 2*b*c - 2*b + 1|W + 1|W*c - W + 2*c - 1",
+"K": "-W*b + W + 2*b*c - 2*b + 1|W**2 + 2*W + 1|2*W*c - W + 2*c - 1",
+"P": "W**2*b - W*b*c + 2*W*b - W - 2*b*c + 2*b - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-073",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + 1|W + 1|W*b*c - W*b + W*c - W + 2*c - 1|W + 1|W**2 + 2*W + 1|-W*b*c + W*b + 2*W*c - W + 2*c - 1|-W - 1|-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1",
+"U": "W**2 + 2*W + 1|W + 1|W*b*c - W*b + W*c - W + 2*c - 1",
+"K": "W + 1|W**2 + 2*W + 1|-W*b*c + W*b + 2*W*c - W + 2*c - 1",
+"P": "-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-075",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + 2*W + 1|W + 1|-W*b*c + W*b + W*c - W + 2*c - 1|W + 1|W**2 + 2*W + 1|W*b*c - W*b + 2*W*c - W + 2*c - 1|-W - 1|-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1",
+"U": "W**2 + 2*W + 1|W + 1|-W*b*c + W*b + W*c - W + 2*c - 1",
+"K": "W + 1|W**2 + 2*W + 1|W*b*c - W*b + 2*W*c - W + 2*c - 1",
+"P": "-W - 1|W**3 - W**2*c + 3*W**2 - 3*W*c + 3*W - 2*c + 1|-W - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-076",
+"last-251"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1|-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1",
+"U": "W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1",
+"K": "-W*b + W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|W**2 - W*b*c - 2*W*b + W*c + 2*W + b**2*c + b**2 - 2*b*c - 2*b + c + 1|-W*c - W + b**2*c + b**2 - c - 1",
+"P": "W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|W**2*b - W*b**2 + W*b*c + 2*W*b - W*c - W - b**2*c - b**2 + 2*b*c + 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-013",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|-W*b + W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1|W + c + 1|W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1|-W*c - W - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|-W*b + W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1",
+"K": "W + c + 1|W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1|-W*c - W - c - 1",
+"P": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-015",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1|-W*b + W - b**2*c - b**2 - b*c - b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1|W - b**2*c - b**2 + b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1|W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1|-W*b + W - b**2*c - b**2 - b*c - b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1",
+"K": "W - b**2*c - b**2 + b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1",
+"P": "-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1|W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-017",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|-W*b + W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|W + b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|-W*b + W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"K": "W + b*c + b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-019",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|-W*c - W + b*c + b - c - 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"K": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-020",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W*c - W + b*c + b - c - 1|-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|-W*b + W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"K": "-W*b + W - b*c - b + c + 1|W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"P": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-021",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1|W*b + W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W*b + W - b**2*c - b**2 + c + 1|W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 2*W*c + 3*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1",
+"U": "W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1|W*b + W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1",
+"K": "W*b + W - b**2*c - b**2 + c + 1|W**2 - W*b*c + W*c + 2*W - b**2*c - b**2 + c + 1|-W*b*c - W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1",
+"P": "W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1|W**3 + 2*W**2*b + W**2*c + 3*W**2 + W*b**2 + 2*W*b*c + 4*W*b + 2*W*c + 3*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W**2*b + W*b**2 + W*b*c + 2*W*b - W*c - W + b**2*c + b**2 - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-031",
+"last-255"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*c + 2*W + b**2*c + b**2 + c + 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1|W + b**2*c + b**2 + c + 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1|-W*b**2 - W*c - W - b**2*c - b**2 - c - 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1",
+"U": "W**2 + W*c + 2*W + b**2*c + b**2 + c + 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1",
+"K": "W + b**2*c + b**2 + c + 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1",
+"P": "-W*b**2 - W*c - W - b**2*c - b**2 - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-033",
+"last-255"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|W*b + W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1|W + c + 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1|-W*c - W - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|W*b + W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1",
+"K": "W + c + 1|W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1|-W*c - W - c - 1",
+"P": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-035",
+"last-255"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|W*b + W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W - b*c - b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|W*b + W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"K": "W - b*c - b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-037",
+"last-255"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|-W*c - W - b*c - b - c - 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"K": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"P": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-038",
+"last-255"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|-W*c - W - b*c - b - c - 1|-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W*b + W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"K": "W*b + W + b*c + b + c + 1|W**2 + W*b + W*c + 2*W + b*c + b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"P": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|-W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-039",
+"last-255"
+]
+],
+"u_mode": "split"
+},
+{
+"tail": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W - b*c - b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"K": "W - b*c - b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-056",
+"last-255"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W*b + W + b*c + b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|-W*c - W - b*c - b - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 + W*b + W*c + 2*W + b*c + b + c + 1|W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1",
+"K": "W*b + W + b*c + b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"P": "-W*c - W - b*c - b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-057",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1|W - b*c - b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1",
+"U": "W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|W - b*c - b + c + 1|-W*c - W - b*c - b - c - 1",
+"K": "W - b*c - b + c + 1|W**2 - W*b*c - W*b + W*c + 2*W - b*c - b + c + 1|-W*b*c - W*b - W*c - W - b*c - b - c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1|W**3 + W**2*b + W**2*c + 3*W**2 + W*b*c + 2*W*b + 2*W*c + 3*W + b*c + b + c + 1|W**2*b + W*b*c + 2*W*b - W*c - W + b*c + b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-058",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1|W - b**2*c - b**2 + b*c + b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1|-W*b + W - b**2*c - b**2 - b*c - b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1|W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b**2*c - b**2 - b*c - b + c + 1|W - b**2*c - b**2 + b*c + b + c + 1|W*b*c + W*b - W*c - W - b**2*c - b**2 + b*c + b - c - 1",
+"K": "-W*b + W - b**2*c - b**2 - b*c - b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W - b**2*c - b**2 + b*c + b + c + 1|-W*c - W - b**2*c - b**2 + b*c + b - c - 1",
+"P": "W*b**2 - W*c - W + b**2*c + b**2 + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 + W*b**2 - W*b*c - 2*W*b + 2*W*c + 3*W + b**2*c + b**2 - b*c - b + c + 1|-W**2*b + W*b**2 - W*b*c - 2*W*b - W*c - W + b**2*c + b**2 - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-062",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|W + b*c + b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"K": "W + b*c + b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-064",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|-W*b + W - b*c - b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W*c - W + b*c + b - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 - W*b + W*c + 2*W - b*c - b + c + 1|W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1",
+"K": "-W*b + W - b*c - b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"P": "-W*c - W + b*c + b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-065",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1|W + b*c + b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1",
+"U": "W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W + b*c + b + c + 1|-W*c - W + b*c + b - c - 1",
+"K": "W + b*c + b + c + 1|W**2 + W*b*c + W*b + W*c + 2*W + b*c + b + c + 1|W*b*c + W*b - W*c - W + b*c + b - c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1|W**3 - W**2*b + W**2*c + 3*W**2 - W*b*c - 2*W*b + 2*W*c + 3*W - b*c - b + c + 1|-W**2*b - W*b*c - 2*W*b - W*c - W - b*c - b - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-066",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W + b**2*c + b**2 + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1|W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W**2 + W*c + 2*W + b**2*c + b**2 + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1|-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|-W*b**2 - W*c - W - b**2*c - b**2 - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1",
+"U": "W**2 + W*b*c + 2*W*b + W*c + 2*W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W + b**2*c + b**2 + c + 1|W*b*c + W*b - W*c - W + b**2*c + b**2 - c - 1",
+"K": "W*b + W + b**2*c + b**2 + 2*b*c + 2*b + c + 1|W**2 + W*c + 2*W + b**2*c + b**2 + c + 1|-W*b*c - W*b - W*c - W + b**2*c + b**2 - c - 1",
+"P": "-W**2*b - W*b**2 - W*b*c - 2*W*b - W*c - W - b**2*c - b**2 - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 - W*b**2 + 2*W*c + 3*W - b**2*c - b**2 + c + 1|-W*b**2 - W*c - W - b**2*c - b**2 - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-070",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1|W + c + 1|-W*c - W - c - 1|W*b + W + 2*b*c + 2*b + c + 1|W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1|-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1",
+"U": "W**2 + W*b*c + 2*W*b + W*c + 2*W + 2*b*c + 2*b + c + 1|W + c + 1|-W*c - W - c - 1",
+"K": "W*b + W + 2*b*c + 2*b + c + 1|W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1",
+"P": "-W**2*b - W*b*c - 2*W*b - W*c - W - 2*b*c - 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-072",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1|W + c + 1|-W*c - W - c - 1|-W*b + W - 2*b*c - 2*b + c + 1|W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1|W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1",
+"U": "W**2 - W*b*c - 2*W*b + W*c + 2*W - 2*b*c - 2*b + c + 1|W + c + 1|-W*c - W - c - 1",
+"K": "-W*b + W - 2*b*c - 2*b + c + 1|W**2 + W*c + 2*W + c + 1|-W*c - W - c - 1",
+"P": "W**2*b + W*b*c + 2*W*b - W*c - W + 2*b*c + 2*b - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-073",
+"last-255"
+]
+],
+"u_mode": "base"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|W + c + 1|-W*b*c - W*b - W*c - W - c - 1|W + c + 1|W**2 + W*c + 2*W + c + 1|W*b*c + W*b - W*c - W - c - 1|-W*c - W - c - 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|W + c + 1|-W*b*c - W*b - W*c - W - c - 1",
+"K": "W + c + 1|W**2 + W*c + 2*W + c + 1|W*b*c + W*b - W*c - W - c - 1",
+"P": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-075",
+"last-255"
+]
+],
+"u_mode": "open"
+},
+{
+"tail": "W**2 + W*c + 2*W + c + 1|W + c + 1|W*b*c + W*b - W*c - W - c - 1|W + c + 1|W**2 + W*c + 2*W + c + 1|-W*b*c - W*b - W*c - W - c - 1|-W*c - W - c - 1|-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1",
+"U": "W**2 + W*c + 2*W + c + 1|W + c + 1|W*b*c + W*b - W*c - W - c - 1",
+"K": "W + c + 1|W**2 + W*c + 2*W + c + 1|-W*b*c - W*b - W*c - W - c - 1",
+"P": "-W*c - W - c - 1|W**3 + W**2*c + 3*W**2 + 2*W*c + 3*W + c + 1|-W*c - W - c - 1",
+"kinds": [
+[
+"C0+C1"
+],
+[
+"C0+FC"
+]
+],
+"gens": [
+[
+"mid-076",
+"last-255"
+]
+],
+"u_mode": "base"
+}
+]

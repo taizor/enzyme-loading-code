@@ -133,3 +133,4 @@ CONTEXT	S151	S123	-	cited only in the Verification paragraph after the proof of 
 CONTEXT	S151	S124	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
 CONTEXT	S151	S134	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
 CONTEXT	S151	S136	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
+ROUTE	S88	-	S88_route	v2.28 independent route (verify_s88, verify_vertex, verify_firstfam); the paper route through S71, S72, S77, S84-S87 is no longer used (notes/S88_OBLIGATIONS.md)

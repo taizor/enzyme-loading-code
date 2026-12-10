@@ -168,6 +168,14 @@ _RISE = ['S141-WBOUND', 'EXT-BOUND', 'S146-OCT', 'S146-ROWS', 'S146-E', 'S143-CH
 COVER.update({'P167': ['S145-DEAD'] + _RISE, 'P169a_0': ['S147-LIVE'] + _RISE, 'P169a_1': ['S147-LIVE'] + _RISE,
               'P169b_0': ['S147-KP'] + _RISE, 'P169b_1': ['S147-KP'] + _RISE,
               'P166': ['S144-FINAL', 'S144-B0', 'S145-DEAD', 'S147-LIVE'] + _RISE})
+# v2.28 (notes/VERTEX.md, notes/FIRSTFAM.md): Theorem S88 completed by verify_vertex.py and verify_firstfam.py
+_S88NEW = ['S88-UCERT', 'VX-TABLE', 'VX-CHAIN', 'VX-SLICES', 'VX-CERT']
+COVER.update({'P103_verify': _S88NEW, 'P103_sym': ['VX-S81', 'S88-UCERT'], 'P103_sym2': ['VX-S81', 'S88-UCERT'],
+              'T106': ['FF-MAP', 'FF-CLASS', 'FF-DOM', 'FF-QFORMS', 'FF-CERT', 'S88-UCERT', 'S88-KP', 'S88-KTERM', 'VX-CERT']})
+_S88P = [('sided bounds of h_{j-1} (PREM-SIDED) and the exact recursion of Lemma S64', 'PROVED (SIDED, PREM-S64)'),
+         ('Theorem 25 forms valid for W >= W* (Q_tau, z >= beta_tau, the extra last form of even T)', 'PROVED (S113-WSTAR, U-REGION, CPL-REGION)'),
+         ('letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]
+PREMISES.update({k_: _S88P for k_ in ('P103_verify', 'P103_sym', 'P103_sym2', 'T106')})
 # v2.27 (notes/BOUNCE.md): Lemma S95, Propositions S96, S97 (the bounce class), verify_bounce.py
 COVER.update({'L117': ['S94-EMPTY', 'S95-IDS'], 'P118': ['S96-FL', 'S96-SUPPORT', 'S96-FIRST', 'S95-IDS', 'S137-RULE'],
               'P119': ['S97-FR', 'S97-CHAIN', 'S95-IDS', 'S137-RULE']})
@@ -305,6 +313,11 @@ ANALYTIC = [('Thm7_composition', 'Thm 7: Lemmas 8-10, the invariant (I) and the 
             ('S135_chain', 'Corollary S135 and Proposition S134 (v2.19): the linear chain generators -> core + box slack -> decoupled criterion (notes/S135_CHAIN.md); rows C157_*, P143-P146, L147-L152, P156x',
              ['BOX-GEN', 'PREM-S99', 'PREM-S126', 'TR-S127', 'TR-S128', 'TR-S130', 'TR-S133', 'TR-BASE', 'TR-KAPPA', 'TR-PROPAGATE', 'TR-S125',
               'BOX-STRUCT', 'BOX-K', 'BOX-CONST', 'BOX-REGIONS', 'PREM-S64', 'PREM-SIDED', 'NX-REGIONS', 'BC-REGIONS', 'EXIT-D2', 'EXIT-KINDE']),
+            ('S88_route', 'Theorem S88 (v2.28): every tail of the class rising at L - 1 is nonnegative against every single-variable prefix: '
+             'U parts outside the first family by (C1) (1,444 by S88-UCERT, 32 by the exact chain decomposition), K/P rows by S88-KP, '
+             'the 240 first-family tails: 216 direct, 24 by alive compensation and the dead chain bound (notes/S88.md, VERTEX.md, FIRSTFAM.md)',
+             ['S88-KTERM', 'S88-LEVEL2', 'S88-KP', 'S88-UCERT', 'S88-COVERAGE', 'VX-TABLE', 'VX-CHAIN', 'VX-SLICES', 'VX-CERT',
+              'FF-CLASS', 'FF-DOM', 'FF-QFORMS', 'FF-MAP', 'FF-CERT', 'U-DIAG', 'U-REGION', 'CPL-REGION', 'PREM-SIDED', 'PREM-S64']),
             ('S90_S92_chain', 'Propositions S89-S92 (v2.22): every tail of the class rising at L - 2 is nonnegative against every single-variable prefix; '
              'non-coupled U parts by (C1) with the K/P rows by (C2)/(C3) (decoupled criterion), the 48 coupled tails by alive compensation and '
              'the dead chain bound; prefixes classified by the top non-carrier letter (notes/COUPLED.md, notes/U_PARTS.md, notes/RISE2.md)',
