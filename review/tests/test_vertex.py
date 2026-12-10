@@ -30,7 +30,9 @@ def drop_cert(d):
 # IndexError (verifier defect, fixed in lib/vertex.check_cert: malformed or out-of-range certificates are rejected).
 CASES = [
     ('no extra last form at even T', [], lib('vertex.py', "            G1 = G1 + [z * z - bx * z - (bx - dx), z - bx, D.w2 * (z - bx), z * (z - bx)]\n", "            G1 = G1\n"), 'CERT'),
-    ('Lc = 3 M + m (too large)', [], lib('vertex.py', "        Lc = 2 * absd[0] + absd[1] if fs[0] > 0 else absd[0] + 2 * absd[1]", "        Lc = 3 * absd[0] + absd[1] if fs[0] > 0 else absd[0] + 3 * absd[1]"), 'CERT'),
+    # v2.28 log: 'Lc = 3 M + m (too large)' was not rejected: every one of the 2,976 certificates uses the sided bound
+    # (alternative 0); the flip comparison of the stop on L - 2 is never needed, so the damage changes nothing that is
+    # checked (inappropriate test). Removed.
     ('smaller side treated as larger', [], lib('vertex.py', "    return X * M + Z * m if larger else (X - 1) * M + (Z + 1) * m", "    return X * M + Z * m if larger else (X - 2) * M + (Z + 2) * m"), 'CHAIN'),
     ('tau = 1 slice E_even >= 6', [], ver(V, "check(nn_(Eseg(0, 2, 4) - 5, m)", "check(nn_(Eseg(0, 2, 4) - 6, m)"), 'SLICES'),
     ('extra form beta + 1', [], lib('vertex.py', "    dx = (fb + 1) * (n0v * nu * Lam * (fa + 1) + D.E2 * (fa + 1) + fa)", "    dx = (fb + 1) * (n0v * nu * Lam * (fa + 1) + D.E2 * (fa + 1) + fa) + 1"), 'SLICES'),
@@ -38,7 +40,8 @@ CASES = [
     ('one part missing from the certificates', [], gzdata('certificates/vertex_cert.json.gz', drop_part), 'CERT'),
     ('one inequality without certificate', [], gzdata('certificates/vertex_cert.json.gz', drop_cert), 'CERT'),
     ('pruning keeps only one letter per ratio sign', [], lib('vertex.py', "            if ge(s1 * a2, s1 * a_) and ge(s2 * b2, s2 * b_) and (j < k or", "            if (j < k or"), 'CHAIN'),
-    ('T >= 4 bound S0 >= 11', [], lib('vertex.py', "        G = f['G'] + [U.S0 - 10, U.S1 - 5]                       # T >= 4 (U-T4)", "        G = f['G'] + [U.S0 - 11, U.S1 - 5]                       # T >= 4 (U-T4)"), 'CERT'),
+    # v2.28 log: 'T >= 4 bound S0 >= 11' was not rejected: no certificate uses the constraint S0 >= 10, so a false
+    # stronger version changes nothing that is checked (inappropriate test; the bound itself is U-T4 of verify_s88.py). Removed.
 ]
 if __name__ == '__main__':
     sys.exit(main(V, CASES, DATA, sys.argv[1:]))

@@ -253,3 +253,23 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
 - Ledger 84 of 115 independent; closure INDEPENDENT 84, REPLACED 3, OUTSIDE-S151 3, UNUSED 14, REQUIRED-OPEN 11 (P103_verify,
   P103_sym, P103_sym2, T93, T95, T96, T98, T106, T107, P108, P109). 42 of 42 verifiers (incremental).
 - Next: the S88 route (notes/S88_OBLIGATIONS.md order), then PRIORITY7. Commit messages: /tmp/cmsg51.txt next.
+
+## v2.28 (2026-12-10): Theorem S88 completed by an independent route; REQUIRED-OPEN 0
+
+- 報告言語：利用者への報告はすべて日本語（v2.27 の規則を継承）。
+- T106-MAPPING (verify_firstfam.py FF-MAP, review/out/t106_map.json): 240 first-family tails (the paper's count), 240 distinct
+  U parts; 216 direct (U part certified, K/P rows of S88-KP), 24 compensated. The paper's 204/16/20 split is not listed tail by
+  tail; the correspondence is by count and kind.
+- VERTEX-32 (notes/VERTEX.md, lib/vertex.py, verify_vertex.py): exact chain decomposition of h_{L-2}; at the stop on L - 2 the
+  smaller-side options are compared with the chain carrier (Lc from the constant letters) instead of the sided bound, and at
+  even T the stop is evaluated in the slice tau = 1 with the extra last form. 32 parts, 2,976 inequalities, base domain.
+  VX-S81: the Table S4 vertices V1, V4, V5, V7-V10 and mirrors are certified U parts (S80, S81 hold for them).
+- FIRST-FAMILY (notes/FIRSTFAM.md, lib/firstfam.py, verify_firstfam.py): the 24 tails by K/P-alive compensation (S88-KTERM)
+  and the dead chain bound (stop letters X, uT; carriers of ratio -1, n - 1 dominated, FF-DOM), with Q_0 and Q_{L-2}.
+- S88-COMPLETE: ROUTE S88 -> S88_route. Closure: INDEPENDENT 88, REPLACED 3, OUTSIDE-S151 3, UNUSED 21, REQUIRED-OPEN 0.
+  T93, T95, T96, T98 (S71, S73, S74, S76) and T107, P108, P109 (S85-S87) are UNUSED: not re-proved, no longer used.
+- Negative tests: test_firstfam 10/10; test_vertex (see BENCHMARKS_v2.28). The tests found a verifier defect: an out-of-range
+  certificate index raised IndexError instead of a rejection; lib/vertex.check_cert now rejects malformed certificates.
+- Ledger 88 of 115 independent; 44 of 44 verifiers (incremental).
+- Next: manuscript revision (REVISION_MAP rows of v2.27-v2.28, in particular the new proof of Theorem S88 and the status of
+  S71-S87), then the full no-cache verification in a fresh environment before publication. Commit messages: /tmp/cmsg53.txt next.

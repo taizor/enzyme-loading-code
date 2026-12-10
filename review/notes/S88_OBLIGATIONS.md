@@ -19,3 +19,21 @@ independent verifier covers only part of what each claims (instruction of v2.27:
 Order proposed for v2.28: (1) the tail-to-U-part map (T106 overlap, cheap); (2) the identities of S71, S73, S74, S76 from
 lib/h1 (T93, T95, T96, T98), first on the paper's finite ranges, then in the variables of lib/uparts; (3) the first family by
 compensation (T107, P108, P109); (4) the 16 open vertex parts (asymptotic treatment of a, c -> infinity) or the repaired S81.
+
+
+## v2.28: outcome
+
+Theorem S88 now has an independent route (ROUTE S88 -> S88_route in deps/OVERRIDES.tsv; ledger analytic entry S88_route):
+S88-UCERT (1,660 U parts), VX-* (the 32 vertex-type U parts, notes/VERTEX.md), S88-KP and S88-KTERM (the 1,178 K/P rows),
+FF-* (the 240 first-family tails, 24 of them by compensation, notes/FIRSTFAM.md), S88-COVERAGE (3,792 nonzero products,
+2,907 distinct tails, 1,716 U parts).
+
+| obligation | v2.28 class | reason |
+|---|---|---|
+| P103_verify | INDEPENDENT | (C1) for all 1,476 U parts outside the first family: S88-UCERT + VX-CERT |
+| P103_sym, P103_sym2 | INDEPENDENT | the Table S4 vertices of S81 (V1, V5, V8, V9, V10 and mirrors) are certified U parts (VX-S81) |
+| T106 | INDEPENDENT | the 240 first-family tails: map and proof (FF-MAP, FF-CERT) |
+| T93, T95, T96, T98 | UNUSED | Theorems S71, S73, S74, S76 are used only by S72, S75, S77, S78, S80, S85, S88, S89 (paper edges); with the new route of S88 none of them is in the closure of S151 (deps/closure.py). Not re-proved; the manuscript must either keep them as unverified remarks or drop them |
+| T107, P108, P109 | UNUSED | Theorems S85, S86, S87: their only users in the closure were S86 and S88; the tails they settle are among the 240 first-family tails proved by FF-CERT. Their own hypotheses ((X), (E), the 23 conditions, the coefficient tests) are not re-checked |
+
+REQUIRED-OPEN: 0.

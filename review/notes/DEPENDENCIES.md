@@ -59,3 +59,9 @@ PROOF_DEPENDENCIES.tsv with route "paper".
 
 After verify_extbound.py, verify_s145.py and verify_bounce.py: INDEPENDENT 84, REPLACED 3, OUTSIDE-S151 3, UNUSED 14,
 REQUIRED-OPEN 11 (P103_verify, P103_sym, P103_sym2, T93, T95, T96, T98, T106, T107, P108, P109; notes/S88_OBLIGATIONS.md).
+
+## v2.28 final counts
+
+ROUTE S88 -> S88_route (notes/S88_OBLIGATIONS.md, section v2.28). INDEPENDENT 88, REPLACED 3, OUTSIDE-S151 3, UNUSED 21,
+REQUIRED-OPEN 0. The 7 newly UNUSED rows (T93, T95, T96, T98, T107, P108, P109) belong to Theorems S71, S73, S74, S76, S85-S87,
+which no result in the closure of Theorem S151 uses any more.

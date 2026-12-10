@@ -106,14 +106,14 @@ Proposition S77	Proposition	Online Resource 1	S3.5	-	B_tailIIp	analytic proof in
 Lemma S78	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Lemma S79	Lemma	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Proposition S80	Proposition	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Proposition S81	Proposition	Online Resource 1	S3.5	P103_sym,P103_sym2,P103_verify	P103_uvert2	analytic proof in the paper	3 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Proposition S81	Proposition	Online Resource 1	S3.5	P103_sym,P103_sym2,P103_verify	P103_uvert2	analytic proof in the paper	3 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S82	Proposition	Online Resource 1	S3.5	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Proposition S83	Proposition	Online Resource 1	S3.5	P105	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
-Theorem S84	Theorem	Online Resource 1	S3.5	T106	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S84	Theorem	Online Resource 1	S3.5	T106	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Theorem S85	Theorem	Online Resource 1	S3.5	T107	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S86	Proposition	Online Resource 1	S3.5	P108	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
 Proposition S87	Proposition	Online Resource 1	S3.5	P109	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Theorem S88	Theorem	Online Resource 1	S3.5	P103_verify,P105	B_alltails2	analytic proof in the paper	2 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem S88	Theorem	Online Resource 1	S3.5	P103_verify,P105	B_alltails2	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma S89	Lemma	Online Resource 1	S3.6	-	L111	analytic proof in the paper	numerical, build or cross-check rows only
 Proposition S90	Proposition	Online Resource 1	S3.6	P112_sym	B_tailV,P112_num	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition S91	Proposition	Online Resource 1	S3.6	P113_kp,P113_cert,P113_open,P113_bad	B_rise2sym,B_rise2num,P113_num,P113_vert	analytic proof in the paper	4 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)

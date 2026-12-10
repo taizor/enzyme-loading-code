@@ -175,7 +175,6 @@ COVER.update({'P103_verify': _S88NEW, 'P103_sym': ['VX-S81', 'S88-UCERT'], 'P103
 _S88P = [('sided bounds of h_{j-1} (PREM-SIDED) and the exact recursion of Lemma S64', 'PROVED (SIDED, PREM-S64)'),
          ('Theorem 25 forms valid for W >= W* (Q_tau, z >= beta_tau, the extra last form of even T)', 'PROVED (S113-WSTAR, U-REGION, CPL-REGION)'),
          ('letters are nonnegative combinations of the generators (Lemma S55)', 'PROVED (C3D-CONE)')]
-PREMISES.update({k_: _S88P for k_ in ('P103_verify', 'P103_sym', 'P103_sym2', 'T106')})
 # v2.27 (notes/BOUNCE.md): Lemma S95, Propositions S96, S97 (the bounce class), verify_bounce.py
 COVER.update({'L117': ['S94-EMPTY', 'S95-IDS'], 'P118': ['S96-FL', 'S96-SUPPORT', 'S96-FIRST', 'S95-IDS', 'S137-RULE'],
               'P119': ['S97-FR', 'S97-CHAIN', 'S95-IDS', 'S137-RULE']})
@@ -260,6 +259,7 @@ _UPR = [('W* + 1 >= beta_i for beta_{L-1}, beta_{L-2}, beta_0 (rule forms) and t
 PREMISES.update({'P113_cert': _UPR, 'P113_open': _UPR})
 _CPR = _UPR + [('|y_t| <= 2 Pi_{t+1} - 2 for the U ratios (Lemma S69 (i))', 'PROVED (BOX-UBOUND)'),
                ('level-1 dynamics of the letters (K, P parts, carriers)', 'PROVED (BOX-STRUCT, CPL-CLASS)')]
+PREMISES.update({k_: _S88P for k_ in ('P103_verify', 'P103_sym', 'P103_sym2', 'T106')})
 PREMISES.update({'P113_bad': _CPR, 'P114_sym': _CPR, 'P114_cone': _CPR})
 _SHP = [('Theorem S47 (the law for T = 2: W* = max(a, r))', 'PROVED by hand in the paper (no computational obligation); its forms equal lib/h1 (SHORT-C2)'),
         ('W* is the largest root of the forms of the law (T >= 3), beta >= delta', 'PROVED (H1-SETUP; checked in verify_short.py)'),
