@@ -88,49 +88,29 @@ CONTEXT	15	12	-	figure caption comparing the critical constants of Theorems 13 a
 REPLACED	P170	-	SHORT-O2,SHORT-O3	Proposition S148 (short open paths, T = 2, 3, two-variable first letter) is a special case of Proposition S150 (every connected open-start word with T = 2 or 3, two- or three-variable first letter, W >= W*(n', ...) for every n'), verified independently (verify_short.py O2, O3)
 REPLACED	P170a	-	SHORT-O3	as P170: T = 3, rise at j = 1 = L - 1 (part (a)) is in the class of SHORT-O3
 REPLACED	P170b	-	SHORT-O2	as P170: T = 2 (part (b)) is the class of SHORT-O2
-CONTEXT	S151	S55	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S56	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S57	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S61	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S62	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S63	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S64	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S65	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S66	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S67	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S68	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S69	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S70	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S71	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S72	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S73	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S74	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S75	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S76	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S77	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S78	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S79	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S80	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S81	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S82	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S83	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S84	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S85	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S86	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S87	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S89	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S93	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S99	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S100	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S101	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S102	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S103	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S104	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S112	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S121	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S122	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S123	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S124	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S134	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-CONTEXT	S151	S136	-	cited only in the Verification paragraph after the proof of Theorem S151 (who reviewed which hand inputs), not in the proof
-ROUTE	S88	-	S88_route	v2.28 independent route (verify_s88, verify_vertex, verify_firstfam); the paper route through S71, S72, S77, S84-S87 is no longer used (notes/S88_OBLIGATIONS.md)
+ROUTE	S88	S55,S82,S83,S84	S88_route	v2.28 independent route (verify_s88, verify_vertex, verify_firstfam); the paper route through S71, S72, S77, S84-S87 is no longer used (notes/S88_OBLIGATIONS.md)
+CONTEXT	S148	S150	-	v2.29 remark: Proposition S148 is the case T = 2, 3 of Proposition S150
+CONTEXT	S148	S151	-	v2.29 remark: Proposition S148 is the case T = 2, 3 of Proposition S150
+CONTEXT	S66	S64	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S68	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S71	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S73	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S74	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S75	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S76	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S77	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S78	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S80	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S81	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S82	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S83	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S84	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S85	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S86	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S87	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S66	S88	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
+CONTEXT	S81	S82	-	v2.29 remark: Propositions S80, S81 are not used by Proposition S82
+CONTEXT	S82	S151	-	v2.29: reference to the forms of Theorem S151 (definitions) or a forward pointer to Proposition S83
+CONTEXT	S82	S83	-	v2.29: reference to the forms of Theorem S151 (definitions) or a forward pointer to Proposition S83
+CONTEXT	S88	S151	-	v2.29: reference to the forms of Theorem S151 (definitions)
+CONTEXT	S78	S151	-	v2.29: reference to the forms of Theorem S151 (definitions of beta_{L-1}, delta_{L-1})

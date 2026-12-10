@@ -1,4 +1,4 @@
-# sources: manuscript.tex sha256 b2f5298f983e55a553045beb97099f29673c43f48e95147bda9c61c0f432475b, supplement.tex sha256 9ca24780f89e63ba9a11fe20a2b9ee4f2cd286fb55b1034e0a8a8e43aefb736f
+# sources: manuscript.tex sha256 8ffe63f1bc0a106e9b5948fa635030fb0bd23200b9ae8dcfdbd441a5144c779f, supplement.tex sha256 918a5a4ff942819caa10fb07d2b9de2054f37a7abab648c4cd77edfe2302c526
 source	target	snippet
 1	2	ds for every network of this paper and all positive one-way fluxes, zero net fluxes included (the paragraph Rank after \hyperref[st:2]{Lemma 2}). The proof uses that the \(r\)-th c
 10	12	branches) all satisfy (I), with the overall sign fixed by \hyperref[st:2]{Lemma 2}. For modules with internal sharing (\hyperref[st:12]{Theorem 12}) the same holds once their certi
@@ -163,10 +163,11 @@ S13	S5	) for PX, since the coefficient is affine in \(ξ\). Evaluated there, the
 S13	S6	icient is affine in \(ξ\). Evaluated there, the products reproduce the tight part of Theorems \hyperref[st:S5]{S5} and \hyperref[st:S6]{S6}: all 40,539 values at five tiers lie abo
 S130	S128	el{st:S130}\textbf{Lemma S130} (the \(C_{0}\) defect, exact). For \(a C_{0}\) non-carrier with \(n = 1\) the shrink of \hyperref[st:S128]{Lemma S128} is \(D(X_{t} − 1)\) on both si
 S131	S126	\label{pf:S131}\emph{Proof.} By \hyperref[st:S126]{Lemma S126}, the alternating words are cor
-S131	S127	pure carrier words are convex combinations of core generators. Every other word has a letter that is not a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128
-S131	S128	mbinations of core generators. Every other word has a letter that is not a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128}, \hyperref[st:S129]{Corollary 
-S131	S129	very other word has a letter that is not a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128}, \hyperref[st:S129]{Corollary S129} and \hyperref[st:S130]{Lem
-S131	S130	t a carrier. By \hyperref[st:S127]{Lemma S127}, \hyperref[st:S128]{Lemma S128}, \hyperref[st:S129]{Corollary S129} and \hyperref[st:S130]{Lemma S130}, its \(r'\) lies in the interv
+S131	S127	he tier \(f\) of the last letter that is not a carrier, with only carriers after it (\(j + 1 ≤ f ≤ L − 1\)). By Lemmas \hyperref[st:S127]{S127}, \hyperref[st:S128]{S128} and \hyper
+S131	S128	letter that is not a carrier, with only carriers after it (\(j + 1 ≤ f ≤ L − 1\)). By Lemmas \hyperref[st:S127]{S127}, \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130} and \hy
+S131	S129	(\(j + 1 ≤ f ≤ L − 1\)). By Lemmas \hyperref[st:S127]{S127}, \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130} and \hyperref[st:S129]{Corollary S129}, \(r'\) at \(L − 1\) lies 
+S131	S130	 with only carriers after it (\(j + 1 ≤ f ≤ L − 1\)). By Lemmas \hyperref[st:S127]{S127}, \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130} and \hyperref[st:S129]{Corollary S12
+S131	S134	} + 1)\) and \(k = 1\) for \(n_{f} = 1, k = 2\) for \(n_{f} ≥ 2\). The configurations of the exit tier of \hyperref[st:S134]{Proposition S134} parametrize every path, 
 S132	S128	non-C_{0}\) letter on tier \(s\) followed by \(C_{0}\) letters. Take \(f\) to be the first largest suffix tier. Lemmas \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130} then gi
 S132	S130	s\) followed by \(C_{0}\) letters. Take \(f\) to be the first largest suffix tier. Lemmas \hyperref[st:S128]{S128} and \hyperref[st:S130]{S130} then give the shrink \(S ≥ \min((D(
 S133	S127	\label{st:S133}\textbf{Lemma S133} (carrier slack). In the setting of \hyperref[st:S127]{Lemma S127}, a carrier on tier \(t + 1\) m
@@ -180,9 +181,12 @@ S135	S122	ombines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132
 S135	S123	ombines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the deco
 S135	S124	ombines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the deco
 S135	S125	th Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} (the decoupled criterion for the enlarged core) and \hyperref[st:S125]{Lemma S125}, this settles the class of wor
+S135	S126	 S99}. (2) Alternating carrier words give the core, and pure carrier words are convex combinations of core generators (\hyperref[st:S126]{Lemma S126}). (3) Every other generator li
 S135	S131	rator of the level-2 right cone lies in the cone of the core generators plus the box slack. This combines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyper
 S135	S132	 cone lies in the cone of the core generators plus the box slack. This combines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With P
 S135	S134	 core generators plus the box slack. This combines Propositions \hyperref[st:S131]{S131}, \hyperref[st:S132]{S132} and \hyperref[st:S134]{S134}. With Propositions \hyperref[st:S121
+S135	S78	s ratios lie in the boxes of \hyperref[st:S125]{Lemma S125}, and the \(K\) and \(P\) ratios of \(v\) lie in the box of \hyperref[st:S78]{Lemma S78}. (5) Each core tail is nonnegati
+S135	S99	e rise letter and \(r\) the level-2 right vector. (1) \(r\) is a nonnegative combination of the generators (a)--(e) of \hyperref[st:S99]{Lemma S99}. (2) Alternating carrier words g
 S136	S112	item \(W + 1 ≥ n_{L} X_{L−1} + 2\), and for even \(T\) moreover \(W + 1 > n_{L}(X_{L−1} + 1) + G\), with \(G\) as in \hyperref[st:S112]{Lemma S112}. \item If a single-variable 
 S136	S64	\label{pf:S136}\emph{Proof.} (\(a\)) Write \(p_{t} = h_{t}(e_{1})\) and \(q_{t} = h_{t}(−e_{1})\). \hyperref[st:S64]{Lemma S64} gives \(p_{t} = \max(np_{t−1} + 
 S136	S68	up to the cut \(L − 1\)). Take the closed start, \(W ≥ W^{*}\) and \(t ≤ L − 1\), and write \(X_{t}\) for the chain of \hyperref[st:S68]{Lemma S68}. (\(a\)) The larger of \(h_{t}(
@@ -199,7 +203,7 @@ S138	S136	ak{} L − 1) + Σ_{\mathrm{even}\,j\,∈\,[2,\,L−2]} n_{j} \operato
 S138	S64	n the two support values, and the bounds satisfy the hypotheses \(a ≥ 0, b ≥ \max\vert{}u_{i}\vert{}\) of \hyperref[st:S64]{Lemma S64}, so the two-term recursion of \h
 S138	S92	nq\)) \(≤ B_{t} − (p − q)\), since \(B ≥ 2p\) and \(q ≤ p\); even \(t\) is the same with \(q\). The same-sign bound is \hyperref[st:S92]{Proposition S92}, Step 2. (c) For odd \(T\)
 S138	S93	\label{pf:S138}\emph{Proof.} (\(a\)) \hyperref[st:S93]{Lemma S93} fixes \(Y_{0}\) by \(κ^⊥·Y_{0} =
-S139	S104	row and \(τ ≥ 0\) otherwise. The Bellman reduction of \hyperref[st:S92]{Proposition S92} (same-sign directions) and of \hyperref[st:S104]{Lemma S104} (mixed directions), with the s
+S139	S104	043). For them the independent verification uses a bound of the dead support that holds in every direction in place of \hyperref[st:S104]{Lemma S104}; the offset of \(a C_{1}\) or 
 S139	S137	= A_{τ}q + (K_{τ} + S'_{τ})p\) for a small part \(p\) of the other sign. Here \(A_{τ}, S'_{τ}\) are as in \hyperref[st:S137]{Proposition S137}, \(K_{τ} = n_{τ}c_{τ}M_{
 S139	S138	} ≠ 0\) and each parity of \(T\), the sign pattern of \(−t_{U}\) and the order of its parts are fixed on the domain of \hyperref[st:S138]{Lemma S138}(c). The bound of \hyperref[st:
 S139	S92	is \(X\) at a tier \(τ\), with \(τ ≥ 1\) when the start has a KP row and \(τ ≥ 0\) otherwise. The Bellman reduction of \hyperref[st:S92]{Proposition S92} (same-sign directions) and
@@ -214,7 +218,7 @@ S14	S23	e side then needs a competitor test for the mechanisms of \hyperref[st:S
 S14	S4	n − 1\) in hull form (16 universal formulas, 17 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5} and \hyperref[st:S
 S14	S5	16 universal formulas, 17 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5} and \hyperref[st:S6]{S6}, and all 155 su
 S14	S6	 vertex values), longer sub-paths by Theorems 18, \hyperref[st:S1]{S1}, \hyperref[st:S4]{S4}, \hyperref[st:S5]{S5} and \hyperref[st:S6]{S6}, and all 155 sub-path forms lie below se
-S140	S58	), so with \hyperref[st:S98]{Theorem S98} and \hyperref[st:S60]{Proposition S60} these words satisfy the hypothesis of \hyperref[st:S58]{Proposition S58}. \phantomsecti
+S140	S58	), so with \hyperref[st:S98]{Theorem S98} and \hyperref[st:S60]{Proposition S60} these words satisfy the hypothesis of \hyperref[st:S58]{Proposition S58}. \emph{Remark.} With the 
 S140	S60	{} n_{0}, \dots{}, n_{L})\) for every \(n' ≥ 1\), so with \hyperref[st:S98]{Theorem S98} and \hyperref[st:S60]{Proposition S60} these words satisfy the hy
 S140	S93	k_{2}\vert{} ≤ k_{1}\); the PU row is the mirror; the KP row has \(kp ≥\) \textbar kt\textbar, \textbar pt\textbar. By \hyperref[st:S93]{Lemma S93} the leads stay, and \(z = kp/k_{
 S140	S96	\(n_{0} M(3n_{L} + 4)\), and \(W^{*}(n', n_{0}, \dots{}, n_{L}) > β − 2\) as in \hyperref[st:S96]{Proposition S96}. ∎ \phantomsec
@@ -236,6 +240,8 @@ S147	S145	\label{pf:S147}\emph{Proof.} (\(a\)) Dead prefixes are \hyperref[st:S1
 S147	S146	el{pf:S147}\emph{Proof.} (\(a\)) Dead prefixes are \hyperref[st:S145]{Proposition S145}. A live prefix is described by \hyperref[st:S146]{Lemma S146}: \(y ∈ O_{j−1}, c
 S148	S142	th the bounds \(B_{1}\) and \(B_{2}\) of \hyperref[st:S144]{Proposition S144}. Part (b) closes the case \(T = 2\) that \hyperref[st:S142]{Proposition S142} leaves to numerics. \le
 S148	S144	).} (\(a\)) Let the open-start path have \(T = 3\) tiers, and consider the words that rise at \(j = 1 = L − 1\), which \hyperref[st:S144]{Proposition S144} leaves out. Each of thei
+S148	S150	es not decrease in \(n'\). Thus the bound holds for every \(n' ≥ 1\). \emph{Remark.} This is the case \(T = 2\), 3 of \hyperref[st:S150]{Proposition S150} for open starts; the \hy
+S148	S151	 This is the case \(T = 2\), 3 of \hyperref[st:S150]{Proposition S150} for open starts; the \hyperref[pf:S151]{proof of Theorem S151} uses \hyperref[st:S150]{Proposition S150}. \e
 S149	S139	 at least \(‖\mathrm{lead}‖(q_{k} − ‖q_{l}‖_{1}) ≥ 0\) by \hyperref[st:S147]{Proposition S147}(b, \(c\)) and Step 3 of \hyperref[st:S139]{Proposition S139}. Words with a bounce are
 S149	S142	\label{pf:S149}\emph{Proof.} Words that stay at level 1 are \hyperref[st:S142]{Proposition S142} for \(T ≥ 3\) and \hyper
 S149	S144	) for \(T = 2\). Words that rise once at tier \(j\): for \(T ≥ 4\) the KU and PU parts are nonnegative by Propositions \hyperref[st:S144]{S144}, \hyperref[st:S145]{S145} and \hyper
@@ -247,20 +253,9 @@ S149	S98	erref[st:S147]{Proposition S147}(b, \(c\)) and Step 3 of \hyperref[st:S
 S15	S13	_{0}\), 0, 0{]}, the \(+\)form with \(v = n_{0} − 1\). The four rules above are one-line products with the matrices of \hyperref[st:S13]{Theorem S13}. The \(−\)form {[}\(1,\allowbr
 S15	S23	changes sign exactly at \(K_{w}\) (or at \(R_{T}\)). For \(T ≤ 10\) the competitor test was first done by computation; \hyperref[st:S23]{Theorem S23} turns these monomials into wro
 S150	S47	a_{t}\) and \(W = B + w\), for one of the following lower bounds \(B\) of \(W^{*}\). For a closed path with \(T = 2\) (\hyperref[st:S47]{Theorem S47}), \(B\) is \(a = n_{1}(n_{0} +
+S150	S55	er database give 27,914 and 206,266 (and the same 778 and 4,567 at \(T = 2\)); both alphabets generate every letter by \hyperref[st:S55]{Lemma S55}, and the independent verificatio
 S150	S58	\label{st:S150}\textbf{Proposition S150 (the short paths of \hyperref[st:S58]{Proposition S58}).} Every connected word of
-S151	S100	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
-S151	S101	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
-S151	S102	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
-S151	S103	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
-S151	S104	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
-S151	S112	ref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperref[st:S112]{S112}, with \hyperref[st:S88]{Theorem S88}
-S151	S121	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
-S151	S122	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
-S151	S123	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
-S151	S124	e \hyperref[pf:S151]{proof of Theorem S151} as a whole. The computer steps differ in one respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the e
-S151	S134	 respect: those of Propositions \hyperref[st:S121]{S121}--\hyperref[st:S124]{S124} and the exit letters of kind (d) in \hyperref[st:S134]{Proposition S134} were run once, when the 
 S151	S135	8]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤ j ≤ L − 3\) (\hyperref[st:S135]{Corollary S135}). Words with a bounce are 
-S151	S136	S104} and \hyperref[st:S112]{S112}, with \hyperref[st:S88]{Theorem S88} and the results between, and the hand steps of \hyperref[st:S136]{Lemma S136} to \hyperref[st:S151]{Theorem 
 S151	S137	 is \hyperref[st:S150]{Proposition S150}. For \(T ≥ 4\) a closed connected word without a bounce either does not rise (\hyperref[st:S137]{Proposition S137}) or rises once: at tier 
 S151	S139	 connected word without a bounce either does not rise (\hyperref[st:S137]{Proposition S137}) or rises once: at tier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperre
 S151	S140	 and lengths 2 and 3 are \hyperref[st:S150]{Proposition S150}. For length at least 4, a three-variable first letter is \hyperref[st:S140]{Proposition S140} and a two-variable first
@@ -268,47 +263,14 @@ S151	S149	h at least 4, a three-variable first letter is \hyperref[st:S140]{Prop
 S151	S150	are positive for \(W ≥ 2n − 1\) for all 17 such letters (same script). For (H2), take closed paths first. \(T ≤ 3\) is \hyperref[st:S150]{Proposition S150}. For \(T ≥ 4\) a closed 
 S151	S47	wo-tier sub-paths, so \(W^{*}(n_{0}, n_{1}, n_{2})\) is at least both two-tier thresholds of \hyperref[st:S47]{Theorem S47}; and \(\max(a, r)
 S151	S54	f a \(T\)-tier path. For every \(T ≥ 3\), all sizes and \(W ≥ W^{*}\), the Jacobian has the stable sign. Together with \hyperref[st:S54]{Theorem S54}, the two-enzyme law holds for 
-S151	S55	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
-S151	S56	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
-S151	S57	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
-S151	S58	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
-S151	S59	de archive gives one command for each of them, with the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st
+S151	S58	\label{pf:S151}\emph{Proof.} The hypothesis (H1) of \hyperref[st:S58]{Proposition S58} is \hyperref[st:S59]{Propo
+S151	S59	\label{pf:S151}\emph{Proof.} The hypothesis (H1) of \hyperref[st:S58]{Proposition S58} is \hyperref[st:S59]{Proposition S59} for \(T ≥ 4\). The remaini
 S151	S60	ef[st:S135]{Corollary S135}). Words with a bounce are \hyperref[st:S98]{Theorem S98}. Open-start paths are weakened by \hyperref[st:S60]{Proposition S60}. Length 1 and lengths 2 an
-S151	S61	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S62	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S63	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S64	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S65	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S66	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S67	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S68	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S69	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S70	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S71	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S72	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S73	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S74	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S75	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S76	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S77	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S78	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S79	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S80	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S81	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S82	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S83	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S84	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S85	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S86	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S87	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S88	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
-S151	S89	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
+S151	S88	 (\hyperref[st:S137]{Proposition S137}) or rises once: at tier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperref[st:S88]{Theorem S88}), at \(L − 2\) (Propositions \
 S151	S90	ier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperref[st:S88]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤
 S151	S91	ier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperref[st:S88]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤
 S151	S92	ier 0 (\hyperref[st:S139]{Proposition S139}), at \(L − 1\) (\hyperref[st:S88]{Theorem S88}), at \(L − 2\) (Propositions \hyperref[st:S90]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤
-S151	S93	ith the expected output (Section 8). The inputs proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st
 S151	S98	]{S90}--\hyperref[st:S92]{S92}), or at \(1 ≤ j ≤ L − 3\) (\hyperref[st:S135]{Corollary S135}). Words with a bounce are \hyperref[st:S98]{Theorem S98}. Open-start paths are weakened
-S151	S99	proved by hand (results \hyperref[st:S55]{S55}--\hyperref[st:S59]{S59}, \hyperref[st:S61]{S61}--\hyperref[st:S93]{S93}, \hyperref[st:S99]{S99}--\hyperref[st:S104]{S104} and \hyperr
 S16	S12	} + t)\) has nonnegative coefficients in the \(m_{t}\) and \(t\), so \(R_{L} ≤ K_{w}\). Hence the second hypothesis of \hyperref[st:S12]{Theorem S12} holds for every \(T\), and the
 S16	S21	of the sub-path forms. What remained of the safe side of the one-phosphatase law for every \(T\) was the tight chains; \hyperref[st:S21]{Theorem S21} settles them. \pha
 S18	S17	 n_{0}\){]} reduces to \(x_{0} = 1 ± n_{0}\). \end{enumerate} If a middle tier is \(X\) or PX, split at the last one (\hyperref[st:S17]{Lemma S17}). An \(X\) start at \(±N\) is a 
@@ -464,7 +426,25 @@ S64	S63	 reduced alphabet of the remark, except for the bound of two on the lett
 S65	S61	\label{pf:S65}\emph{Proof.} Read the columns of the blocks of \hyperref[st:S61]{Lemma S61}. ∎ 
 S66	S53	}: a two-variable generator letter on tier \(L − 1\) followed by a last generator into level 1. The canonical words of \hyperref[st:S53]{Theorem S53} that rise at tier \(L − 1\) ha
 S66	S55	\label{pf:S66}\emph{Proof.} As for \hyperref[st:S55]{Lemma S55}. The generators are extreme at 2
+S66	S64	_{0}\): \emph{Route of the proof.} The \hyperref[pf:S88]{proof of Theorem S88} at the end of this section uses Lemmas \hyperref[st:S64]{S64} and \hyperref[st:S68]{S68}, the decoup
+S66	S68	 proof.} The \hyperref[pf:S88]{proof of Theorem S88} at the end of this section uses Lemmas \hyperref[st:S64]{S64} and \hyperref[st:S68]{S68}, the decoupled criterion, \hyperref[st
+S66	S71	erref[st:S82]{S82} and \hyperref[st:S83]{S83} and \hyperref[st:S84]{Theorem S84}, with the proofs given here. Theorems \hyperref[st:S71]{S71}, \hyperref[st:S73]{S73}, \hyperref[st:
 S66	S72	f[st:S53]{Theorem S53} that rise at tier \(L − 1\) have tails in three families, each closed under the mirror \(S\) of \hyperref[st:S72]{Lemma S72}, and each with \(C_{0}\) at the 
+S66	S73	hyperref[st:S83]{S83} and \hyperref[st:S84]{Theorem S84}, with the proofs given here. Theorems \hyperref[st:S71]{S71}, \hyperref[st:S73]{S73}, \hyperref[st:S74]{S74} and \hyperref[
+S66	S74	d \hyperref[st:S84]{Theorem S84}, with the proofs given here. Theorems \hyperref[st:S71]{S71}, \hyperref[st:S73]{S73}, \hyperref[st:S74]{S74} and \hyperref[st:S76]{S76}, \hyperref[
+S66	S75	iven here. Theorems \hyperref[st:S71]{S71}, \hyperref[st:S73]{S73}, \hyperref[st:S74]{S74} and \hyperref[st:S76]{S76}, \hyperref[st:S75]{Lemma S75}, Propositions \hyperref[st:S77]{
+S66	S76	 S84}, with the proofs given here. Theorems \hyperref[st:S71]{S71}, \hyperref[st:S73]{S73}, \hyperref[st:S74]{S74} and \hyperref[st:S76]{S76}, \hyperref[st:S75]{Lemma S75}, Proposi
+S66	S77	 \hyperref[st:S73]{S73}, \hyperref[st:S74]{S74} and \hyperref[st:S76]{S76}, \hyperref[st:S75]{Lemma S75}, Propositions \hyperref[st:S77]{S77}, \hyperref[st:S80]{S80} and \hyperref[
+S66	S78	88} at the end of this section uses Lemmas \hyperref[st:S64]{S64} and \hyperref[st:S68]{S68}, the decoupled criterion, \hyperref[st:S78]{Lemma S78}, Propositions \hyperref[st:S82]{
+S66	S80	 \hyperref[st:S74]{S74} and \hyperref[st:S76]{S76}, \hyperref[st:S75]{Lemma S75}, Propositions \hyperref[st:S77]{S77}, \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, \hyperref[
+S66	S81	 \hyperref[st:S76]{S76}, \hyperref[st:S75]{Lemma S75}, Propositions \hyperref[st:S77]{S77}, \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, \hyperref[st:S85]{Theorem S85} and Pr
+S66	S82	\hyperref[st:S64]{S64} and \hyperref[st:S68]{S68}, the decoupled criterion, \hyperref[st:S78]{Lemma S78}, Propositions \hyperref[st:S82]{S82} and \hyperref[st:S83]{S83} and \hyperr
+S66	S83	\hyperref[st:S68]{S68}, the decoupled criterion, \hyperref[st:S78]{Lemma S78}, Propositions \hyperref[st:S82]{S82} and \hyperref[st:S83]{S83} and \hyperref[st:S84]{Theorem S84}, wi
+S66	S84	 decoupled criterion, \hyperref[st:S78]{Lemma S78}, Propositions \hyperref[st:S82]{S82} and \hyperref[st:S83]{S83} and \hyperref[st:S84]{Theorem S84}, with the proofs given here. T
+S66	S85	 \hyperref[st:S75]{Lemma S75}, Propositions \hyperref[st:S77]{S77}, \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, \hyperref[st:S85]{Theorem S85} and Propositions \hyperref[st:
+S66	S86	erref[st:S77]{S77}, \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, \hyperref[st:S85]{Theorem S85} and Propositions \hyperref[st:S86]{S86} and \hyperref[st:S87]{S87} describe th
+S66	S87	ef[st:S80]{S80} and \hyperref[st:S81]{S81}, \hyperref[st:S85]{Theorem S85} and Propositions \hyperref[st:S86]{S86} and \hyperref[st:S87]{S87} describe the canonical words of the th
+S66	S88	ref[st:S86]{S86} and \hyperref[st:S87]{S87} describe the canonical words of the three families and an earlier route to \hyperref[st:S88]{Theorem S88}; they are not used in its proo
 S67	S61	s a right vector with a \(U\) row only, because \(X, C_{1}\) and FC have no \(K → K\) or \(P → P\) block (\hyperref[st:S61]{Lemma S61}). Its value against a prefix is 
 S67	S64	ough the carriers with \hyperref[st:S65]{Lemma S65} and then through \(E\), and \(h_{t−1}\) is the support function of \hyperref[st:S64]{Lemma S64}. \item For every word of carri
 S67	S65	−a) ≥ 0\). Here (\(a_{0}, a\)) is the \(U\) row obtained by carrying \(r\) back through the carriers with \hyperref[st:S65]{Lemma S65} and then through \(E\), and \(h_
@@ -508,8 +488,8 @@ S76	S73	ried with \(T = 4\), \ldots, 7. The proofs of Lemmas \hyperref[st:S72]{S
 S76	S74	 are nonnegative, and \(s_{f} ≥ 0\) at every cut. For an FC letter on a tier \(t ≥ 1\) after carriers, the estimate of \hyperref[st:S74]{Theorem S74}(c) applies with the bounds \(2
 S76	S75	\label{pf:S76}\emph{Proof.} By \hyperref[st:S75]{Lemma S75} the free words are nonnegative i
 S77	S71	\label{pf:S77}\emph{Proof.} Write the cost of \hyperref[st:S71]{Theorem S71}(a) as \(C_{τ} = X_{τ}x + Z_{τ}
+S78	S151	1}(z + 1) + δ_{L−1}\), which is at least \(β_{L−1}\) since \(δ_{L−1} = 2bΠ ≤ β_{L−1}\); and the form of \(β_{L−1}\) in \hyperref[st:S151]{Theorem S151} gives \(β_{L−1} ≥ b(c + 2)Π\
 S78	S69	 0)\), where \(y\) is the \(U\) ratio after that tier; its sup-norm is at most \(2Π − 2\) by bound (i) of \hyperref[st:S69]{Lemma S69}. Hence \(D_{1} ≥ W − 2Π + 2\) an
-S78	S73	s add up to at most \(Π\), which gives the bound. ∎ The inequality \(W + 1 ≥ 3Π\) follows from \(Q_{L−1}(W) ≥ 0\) and \hyperref[st:S73]{Theorem S73}, since \(β_{L−2} ≥ z((c + 2)Π 
 S79	S64	d off the nine points of \(H_{0}\). For \(u = (p, q)\), write \(a = h_{t−1}(u)\) and \(d = h_{t−1}(−u)\). \hyperref[st:S64]{Lemma S64} gives \(h_{t}(u) = \max(na + (n 
 S79	S68	and therefore \(s_{t} + 2M ≤ (n + 1)(s_{t−1} + 2M)\) because \(n ≥ 1\). (b) The claim in the \hyperref[pf:S68]{proof of Lemma S68} extends to \(x ≥ z ≥ 0\) by continuity of the sup
 S8	18	 \(λ^{*} = 1/\max(W^{*}_{\mathrm{span}}, n_{j} − 1)\), where \(W^{*}_{\mathrm{span}}\) is the threshold of Theorem 18, 19 or 20 for the sub-path spanned by \(S\) and \
@@ -523,12 +503,15 @@ S80	S79	Theorem S76}, because \(nX_{τ−1}z ≥ z\), so that proof applies unch
 S81	S68	 odd. For V8, \(−s_{U} = (x_{8}, −z_{8})\) with \(x_{8} = c(b + 1)z + c\) and \(z_{8} = z − bc > 0\), and \hyperref[st:S68]{Lemma S68} applies directly: \(h ≤ Xx_{8} +
 S81	S79	\label{pf:S81}\emph{Proof.} We use two bounds for \(h = h_{L−2}\). First, for \(M ≥ m ≥ 0\) the recursion of \hyperref[st:S79]{Lemma S79} is monotone and its terms \(−nm\
 S81	S80	\(Q_{L}(W) ≥ 0\) with \(W > 0\). Then (C1) holds for V1, V5, V8, V9 and V10 and for their mirror images. Together with \hyperref[st:S80]{Proposition S80}, all ten vertices satisfy 
-S82	S78	\label{pf:S82}\emph{Proof.} By \hyperref[st:S78]{Lemma S78} and \(Π ≥ 4, W ≥ 4b
-S82	S80	 \hyperref[st:S78]{Lemma S78} and \(Π ≥ 4, W ≥ 4b(c + 2) − 1\). The vertices satisfy (C1) by Propositions \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, the set of
-S82	S81	8} and \(Π ≥ 4, W ≥ 4b(c + 2) − 1\). The vertices satisfy (C1) by Propositions \hyperref[st:S80]{S80} and \hyperref[st:S81]{S81}, the set of (\(s_{f}, s_{
-S83	S78	\label{pf:S83}\emph{Proof.} Put \(κ = b(c + 2)\). By the remark after \hyperref[st:S78]{Lemma S78}, \(Π ≤ (W + 1)/κ\), and \(Π ≥ 4\
+S81	S82	[st:S80]{S80} and \hyperref[st:S81]{S81} and the cone certificates below are not used in the \hyperref[pf:S82]{proof of Proposition S82}. The vertices V1, V4, V5, V7, V8, V9 and V1
+S82	S151	_{f}\) minus the bound is a polynomial in \(b, c, W\) and the path variables of the forms of \hyperref[st:S151]{Theorem S151} (the prefix sums \(S_{0},\al
+S82	S64	m h_{L−2}(±(1, 1))\), with \(h_{L−2}(±e) ≤ X\) and \(h_{L−2}(±(1, 1)) ≤ Π − 1\) (the last by \hyperref[st:S64]{Lemma S64} and induction). In each piece, \
+S82	S68	ails. By \hyperref[st:S78]{Lemma S78} and \(Π ≥ 4, W ≥ 4b(c + 2) − 1\). Write \(β_{L−2} = Xx + Zz\) as in \hyperref[st:S68]{Lemma S68}, so that \(X + Z = 2Π − 1\). Fo
+S82	S78	,716 distinct values, of which 240 belong to tails with the kinds of the first family and 1,476 to the other tails. By \hyperref[st:S78]{Lemma S78} and \(Π ≥ 4, W ≥ 4b
+S82	S83	{Proposition S82} gives nonnegativity against the \(U\) parts of the prefixes. The \(K\) and \(P\) rows are handled by \hyperref[st:S83]{Proposition S83}. \phantomsecti
+S83	S78	 nonzero \(K\) or \(P\) parts, the \(P\) parts being read as (\(s_{p}, s_{P2}, s_{P1}\)). By \hyperref[st:S78]{Lemma S78} a \(K\) part (\(c, 
 S83	S82	, which need no knowledge of the signs of \(s_{K2}\) and \(s_{c}\). Each is certified by the coefficient test used for \hyperref[st:S82]{Proposition S82}, on the same domain. The 4
-S84	S78	the prefix. They are nonnegative by \hyperref[st:S82]{Proposition S82}, and by \hyperref[st:S83]{Proposition S83} with \hyperref[st:S78]{Lemma S78}. ∎ 
+S84	S78	the prefix. They are nonnegative by \hyperref[st:S82]{Proposition S82}, and by \hyperref[st:S83]{Proposition S83} with \hyperref[st:S78]{Lemma S78}. ∎ \emph{Not used in the verifi
 S84	S82	e sum of the contributions of the \(U\) part, the \(K\) part and the \(P\) part of the prefix. They are nonnegative by \hyperref[st:S82]{Proposition S82}, and by \hyperref[st:S83]{
 S84	S83	t, the \(K\) part and the \(P\) part of the prefix. They are nonnegative by \hyperref[st:S82]{Proposition S82}, and by \hyperref[st:S83]{Proposition S83} with \hyperref[st:S78]{Lem
 S85	S68	ak{} 0))\), where \(Λ = ∏(W − g_{j}) ≥ 1, s_{c'}\) is the carried entry and \(Y\) lies in \(H_{L−2}\). By \hyperref[st:S68]{Lemma S68}, \(s_{U}·Y ≥ −(XA + ZB)\) with t
@@ -544,13 +527,15 @@ S87	S68	}u_{1}\vert{}, \vert{}u_{2}\vert{}) ≤ X\vert{}u\vert{}_{1}\). For \(u_
 S87	S81	}\vert{}\). For \(u_{1}u_{2} ≥ 0\) it is the bound \(h(±(M, m)) ≤ XM\) from the \hyperref[pf:S81]{proof of Proposition S81}. And \(Z < X\) because \(X ≥ Π + 1\). Since
 S87	S82	C1) follows from \(s_{f} bx ≥ z(z − b)(−u_{1} ± u_{2})\). Both inequalities pass the coefficient test on the domain of \hyperref[st:S82]{Proposition S82} (\texttt{ksp\_lastpair.py}
 S87	S83	 on the domain of \hyperref[st:S82]{Proposition S82} (\texttt{ksp\_lastpair.py}). Conditions (C2) and (C3) are part of \hyperref[st:S83]{Proposition S83}. ∎ \phantomsec
-S88	S71	\item ten are a nonnegative multiple of the canonical tail or its mirror plus a vector that satisfies the criterion (\hyperref[st:S71]{Theorem S71} and \hyperref[st:S72]{Lemma S7
-S88	S72	ple of the canonical tail or its mirror plus a vector that satisfies the criterion (\hyperref[st:S71]{Theorem S71} and \hyperref[st:S72]{Lemma S72}); \item 18 satisfy the hypothe
-S88	S77	theses of \hyperref[st:S85]{Theorem S85}; \item the second essential tail and its mirror are settled by Propositions \hyperref[st:S77]{S77} and \hyperref[st:S86]{S86}, and four m
-S88	S84	\label{pf:S88}\emph{Proof.} The tails outside the first family are covered by \hyperref[st:S84]{Theorem S84}. There are 240 distinct nonzer
-S88	S85	 the criterion (\hyperref[st:S71]{Theorem S71} and \hyperref[st:S72]{Lemma S72}); \item 18 satisfy the hypotheses of \hyperref[st:S85]{Theorem S85}; \item the second essential 
-S88	S86	{Theorem S85}; \item the second essential tail and its mirror are settled by Propositions \hyperref[st:S77]{S77} and \hyperref[st:S86]{S86}, and four more tails are a nonnegative
-S88	S87	ultiple of one of them plus a vector that satisfies the criterion; \item the last tail and its mirror are settled by \hyperref[st:S87]{Proposition S87}. \end{itemize} The value 
+S88	S151	}(W) ≥ 0\), with \(δ_{0} = (2n_{0} + 1)Π(a + 1)(b + 1) − 1\) and \(δ_{L−2} = (2aΠ' + 1)(b + 1) − 1\) from the forms of \hyperref[st:S151]{Theorem S151}. \end{itemize} All the ineq
+S88	S55	\label{pf:S88}\emph{Proof.} By \hyperref[st:S55]{Lemma S55} and linearity it suffices to tre
+S88	S77	 240 tails (204 direct, ten multiples of the canonical tail, 18 by \hyperref[st:S85]{Theorem S85}, six by Propositions \hyperref[st:S77]{S77} and \hyperref[st:S86]{S86}, two by \hy
+S88	S82	tinct \(U\) parts. For 216 of them the \(U\) part satisfies (C1), by the certificates of the \hyperref[pf:S82]{proof of Proposition S82}, and the \(K\) and \(P\) rows satisfy (C2) 
+S88	S83	certificates of the \hyperref[pf:S82]{proof of Proposition S82}, and the \(K\) and \(P\) rows satisfy (C2) and (C3) by \hyperref[st:S83]{Proposition S83}, so they are settled direc
+S88	S84	s to treat the distinct nonzero tails of the products of generators. The tails outside the first family are covered by \hyperref[st:S84]{Theorem S84}. The tails with the kinds of t
+S88	S85	enerators and their status. The earlier split of the 240 tails (204 direct, ten multiples of the canonical tail, 18 by \hyperref[st:S85]{Theorem S85}, six by Propositions \hyperref
+S88	S86	 multiples of the canonical tail, 18 by \hyperref[st:S85]{Theorem S85}, six by Propositions \hyperref[st:S77]{S77} and \hyperref[st:S86]{S86}, two by \hyperref[st:S87]{Proposition 
+S88	S87	l, 18 by \hyperref[st:S85]{Theorem S85}, six by Propositions \hyperref[st:S77]{S77} and \hyperref[st:S86]{S86}, two by \hyperref[st:S87]{Proposition S87}) corresponds to the split 
 S89	S71	\label{pf:S89}\emph{Proof.} The first form is the case \(τ = L − 2\) of the costs \(C_{τ}\) in \hyperref[st:S71]{Theorem S71}(a). The second is the identity
 S89	S73	he case \(τ = L − 2\) of the costs \(C_{τ}\) in \hyperref[st:S71]{Theorem S71}(a). The second is the identity used for \hyperref[st:S73]{Theorem S73} and \hyperref[st:S80]{Proposit
 S89	S80	\(C_{τ}\) in \hyperref[st:S71]{Theorem S71}(a). The second is the identity used for \hyperref[st:S73]{Theorem S73} and \hyperref[st:S80]{Proposition S80}. The third is the closed f
@@ -584,6 +569,7 @@ S96	S55	\(δ_{j} < 2β_{j} − 1\) gives \(Q_{j}(β_{j} − 2) < 0\). Further \(
 S96	S61	ter or by \(C_{1}\) on a tier \(s ≤ j − 1, D = y' + (W, 0)\) with \(‖y'‖_∞ ≤ 2Π_{s+1} − 1\) (\hyperref[st:S61]{Lemma S61} and bound (i) of \hyperref[st:S6
 S96	S64	 largest support value \(m_{t}\) in the four diagonal directions starts at \(m_{0} ≤ 2n_{0} + 1\). In these directions \hyperref[st:S64]{Lemma S64} reads \(h_{t}(1, −1
 S96	S69	owbreak{} D = y' + (W, 0)\) with \(‖y'‖_∞ ≤ 2Π_{s+1} − 1\) (\hyperref[st:S61]{Lemma S61} and bound (i) of \hyperref[st:S69]{Lemma S69}, with \(2n_{0} + 1\) at tier 0).
+S96	S95	tter database counts 28 distinct single-variable letters (37 names with the aliases 01/01 and 10/10 of 00/00), not 24; \hyperref[st:S95]{Lemma S95} (b) and (c) hold for all of them
 S97	S93	a kp coordinate of at least \(A'\) (for \(W ≥ 3n_{j}\)). The \(P\) inequalities are the mirror. \emph{The KU row.} By \hyperref[st:S93]{Lemma S93} a level-2 letter keeps the leads
 S97	S96	}\) and \(W\) with nonnegative coefficients once \(W ≥ n_{j}M_{j}(4n_{L} + 5) − 2\). \emph{The bound on \(W\).} As in \hyperref[st:S96]{Proposition S96}, \(W ≥ W_{j} > β_{j} − 2\)
 S98	S55	. ∎ The proof uses no search: it consists of exact identities and polynomial inequalities in the letters, with Lemmas \hyperref[st:S55]{S55}, \hyperref[st:S61]{S61}, \hyperref[st:
