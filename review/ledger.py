@@ -168,6 +168,8 @@ _RISE = ['S141-WBOUND', 'EXT-BOUND', 'S146-OCT', 'S146-ROWS', 'S146-E', 'S143-CH
 COVER.update({'P167': ['S145-DEAD'] + _RISE, 'P169a_0': ['S147-LIVE'] + _RISE, 'P169a_1': ['S147-LIVE'] + _RISE,
               'P169b_0': ['S147-KP'] + _RISE, 'P169b_1': ['S147-KP'] + _RISE,
               'P166': ['S144-FINAL', 'S144-B0', 'S145-DEAD', 'S147-LIVE'] + _RISE})
+# v2.29 (FINAL_AUDIT, Priority G): main-text obligations outside Theorem S151 with an existing independent check
+COVER.update({'L6_split': ['COMP-L8', 'MOD-CLAMP'], 'S5_switch': ['MAPK-1']})
 # v2.28 (notes/VERTEX.md, notes/FIRSTFAM.md): Theorem S88 completed by verify_vertex.py and verify_firstfam.py
 _S88NEW = ['S88-UCERT', 'VX-TABLE', 'VX-CHAIN', 'VX-SLICES', 'VX-CERT']
 COVER.update({'P103_verify': _S88NEW, 'P103_sym': ['VX-S81', 'S88-UCERT'], 'P103_sym2': ['VX-S81', 'S88-UCERT'],

@@ -6,7 +6,7 @@ Proposition 4	Proposition	main text	2	-	-	analytic proof in the paper	no computa
 Theorem 5	Theorem	main text	2	-	T4_kernel,T4_rates,T4_unsafe	analytic proof in the paper	numerical, build or cross-check rows only
 Corollary 6	Corollary	main text	2	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem 7	Theorem	main text	3	T5_mod,T5_conv	T5_num	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
-Lemma 8	Lemma	main text	3	L6_split	T5_num,L6_7	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Lemma 8	Lemma	main text	3	L6_split	T5_num,L6_7	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma 9	Lemma	main text	3	T5_conv	T5_num,L6_7	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Lemma 10	Lemma	main text	3	T5_mod	T5_num	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition 11	Proposition	main text	3	P9,P9_scope	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
@@ -177,4 +177,4 @@ Proposition S148	Proposition	Online Resource 1	S3.10	P170,P170b,P170a	-	analytic
 Theorem S149	Theorem	Online Resource 1	S3.10	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Proposition S150	Proposition	Online Resource 1	S3.11	P172_1,P172_c2,P172_o2,P172_c3,P172_o3	-	analytic proof in the paper	5 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Theorem S151	Theorem	Online Resource 1	S3.11	T173	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
-Section 7	example	main text	7	S5_switch,S5_cert,S5_thermo	S5_table,S5_sens,S5_sens_thermo,S5_sens_box,FIG	analytic proof in the paper	3 obligations; weakest evidence RERUN_VERIFIED
+Section 7	example	main text	7	S5_switch,S5_cert,S5_thermo	S5_table,S5_sens,S5_sens_thermo,S5_sens_box,FIG	analytic proof in the paper	3 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)

@@ -78,6 +78,8 @@ L6_7	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_che
 L6_split	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1130/L6_split.log	command recorded; exit status not recorded
 L6_split	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1201b/main/L6_split.log	command recorded; exit status not recorded
 L6_split	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1201b/smoke/L6_split.log	command recorded; exit status not recorded
+L6_split	independent verifier obligation COMP-L8	INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED	verify_composition.py (2026-12-10T21:22:53)	Lemma 8 as an exact identity of kernel determinants (single and dual upstream), sign +
+L6_split	independent verifier obligation MOD-CLAMP	INDEPENDENT_EXACT_RECOMPUTATION_VERIFIED	verify_modules.py (2026-12-10T21:22:53)	clamped mode = standalone kernel matrix with the clamped law row and kernel column deleted (D_c of Lemma 8)
 DRV_neg	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1130b/DRV_neg.log	command recorded; exit status not recorded
 DRV_neg	rerun of the original programs	RERUN_VERIFIED	reference_logs/release_check_1201/DRV_neg.log	command recorded; exit status recorded 0
 P9	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1127/P9.log	command recorded; exit status not recorded
@@ -133,6 +135,7 @@ L66	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_chec
 S5_switch	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1127/S5_switch.log	command recorded; exit status not recorded
 S5_switch	rerun of the original programs	RERUN_VERIFIED	reference_logs/release_check_1201/S5_switch.log	command recorded; exit status recorded 0
 S5_switch	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1201b/main/S5_switch.log	command recorded; exit status not recorded
+S5_switch	independent verifier obligation MAPK-1	INDEPENDENT_CERTIFICATE_VERIFIED	verify_mapk.py (2026-12-10T21:22:53)	Section 7, Table 4: three steady states (stable, saddle, stable) for both rate-constant sets
 S5_cert	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1127/S5_cert.log	command recorded; exit status not recorded
 S5_cert	rerun of the original programs	RERUN_OUTPUT_ONLY	reference_logs/release_check_1129c/S5_cert.log	command recorded; exit status not recorded
 S5_cert	rerun of the original programs	RERUN_VERIFIED	reference_logs/release_check_1201/S5_cert.log	command recorded; exit status recorded 0

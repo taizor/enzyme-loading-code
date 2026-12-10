@@ -18,7 +18,7 @@ T5_mod	proof	needed	Thm 7, Lemma 10 (module certificates: single, dual and 3-sit
 T5_conv	proof	needed	Thm 7, Lemma 9 (two-kinase and convergence modules, all input modes; exact)	-	INDEPENDENT_VERIFIED
 T5_num	numerical	numerical	Thm 7, Lemmas 8-10 (identities and cascades of 30 and 43 species at 40 digits; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 L6_7	numerical	numerical	Lemmas 8 and 9 (the elimination identity on random matrices, k = 1, 2, 3 inputs; numerical check)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
-L6_split	proof	needed	Lemma 8 (P0 and P1 are the x_y-free part and the x_y part of the upstream polynomial; exact, random points)	-	RERUN_OUTPUT_ONLY
+L6_split	proof	needed	Lemma 8 (P0 and P1 are the x_y-free part and the x_y part of the upstream polynomial; exact, random points)	-	INDEPENDENT_VERIFIED
 DRV_neg	test	test	Driver negative tests (merge refuses empty, short and foreign records; a cascade stops at a failing step; resume skips only clean chunks)	-	RERUN_VERIFIED (not a proof obligation)
 P9	proof	needed	Prop 11 (parallel and sibling sharing of single-site cycles; exact certificates)	-	INDEPENDENT_VERIFIED
 P9_scope	proof	needed	Prop 11 (scope: a 3-site and a single cycle sharing P, wrong sign at loading <= 1; exact)	-	INDEPENDENT_VERIFIED
@@ -35,7 +35,7 @@ T18_states	numerical	numerical	Thm 18 (true Jacobians at 150 digits between 1/W_
 L64	numerical	numerical	Lemma S43 (dominant tier, T = 4-7, and the threshold band; numerical check)	-	RERUN_VERIFIED (not a proof obligation)
 C65	numerical	numerical	Cor S44 (entered part, T = 4-7 and 9; numerical check)	-	RERUN_VERIFIED (not a proof obligation)
 L66	numerical	numerical	Lemma S45 (sub-path monotonicity: 41,107 pairs to T = 24, numerical; forms symbolic for T <= 12)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
-S5_switch	proof	needed	Section 7 (the bistable MAPK switch: eigenvalues, loadings, the two stable states; rebuilds the data file)	-	RERUN_VERIFIED
+S5_switch	proof	needed	Section 7 (the bistable MAPK switch: eigenvalues, loadings, the two stable states; rebuilds the data file)	-	INDEPENDENT_VERIFIED
 S5_cert	proof	needed	Section 7 (exact rational certificate of the three states for the rate constants of the family member, counterexample_mapk_sharedP.json: Krawczyk boxes, Lyapunov inertia 0/1/0, saddle loadings < 1)	-	INDEPENDENT_VERIFIED
 S5_thermo	proof	needed	Section 7 (the example of Table 4: all five cycle affinities exactly equal; exact rational certificate of its three states)	-	INDEPENDENT_VERIFIED
 S5_table	numerical	numerical	Section 7 (Table 4: ERKpp fraction, loading of P and leading eigenvalue of the three states; floating point)	-	RERUN_VERIFIED (not a proof obligation)
