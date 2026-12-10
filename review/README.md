@@ -1,0 +1,64 @@
+# review/: independent verification of the computer-assisted proofs (v2.29)
+
+This folder re-derives every computer-assisted input of the proof of the two-enzyme law (Theorem 25 of the main text,
+Theorem S151 of Online Resource 1) without using the research scripts in `code/`, and checks every certificate exactly.
+`README_REFEREE.md` gives the short path through the main-text checks.
+
+## What is proved, and what is computer-assisted
+
+- **Proved by hand in the paper** (reviewed, not machine-checked): the reductions and the assembly of the induction
+  (Propositions S58-S60, Theorem S151 as an argument), the linear-algebra lemmas of the main text, and the analytic steps
+  named in each proof. The notes in `notes/` give the verified form of every analytic step that the verifiers rely on.
+- **Computer-assisted** (exact): every finite family of polynomial inequalities, every enumeration of letters, tails and
+  generators, and every identity with symbolic sizes. Each is checked by a verifier in `verifiers/` with exact
+  arithmetic (sympy, python-flint): coefficient tests after explicit substitutions, exact linear algebra, and nonnegative
+  rational multipliers of constraints that hold for W >= W* (the forms Q_i of Theorem 25, including the additional last
+  form Q_{L+1} for even T). Linear programming is used only to *search* for multipliers (`explore/`); a multiplier is
+  evidence only after the verifier has checked it exactly.
+- **Numerical checks** (marked NUMERIC_CHECK or "not a proof" in the ledgers) are sanity checks and are never used as
+  proof.
+
+## The ledger
+
+- `OBLIGATIONS.tsv`, `STATEMENTS.tsv`, `EVIDENCE.tsv`: every computational obligation of the paper and its evidence
+  (`python3 review/ledger.py`).
+- `deps/`: the proof-dependency closure. `deps/extract.py` reads the citations of the LaTeX sources (main text and Online
+  Resource 1); `deps/closure.py` follows every result used by Theorem S151 (fail-closed: unregistered identifiers,
+  cycles, stale outputs and replacements without an audited record are refused). Result of v2.29: INDEPENDENT 90,
+  REPLACED 3 (audited, `deps/REPLACEMENTS.tsv`), UNUSED 21 (results no longer used by any proof), OUTSIDE-S151 1
+  (the leading faces of the unsafe sides of Theorems 13, 14 and Proposition 15, archived run), REQUIRED-OPEN 0.
+- `S151_MAP.tsv`: the components of Theorem S151 and their obligations; `REVISION_MAP.tsv`: every correction of the
+  paper found by the independent verification and its state.
+
+## How to verify
+
+```
+pip install -r requirements.txt                          # versions of the release check (Python 3.13.18)
+python3 review/verify.py --smoke                         # minutes: a few fast checks of the main text
+python3 review/verify.py --certificates --mode full      # every verifier from scratch (about 7 h on 2 cores, about 4 GB)
+python3 review/verify.py --certificates --mode incremental   # reuses a verifier's stored result only if the verifier,
+                                                         # its inputs, lib/ and the interpreter are unchanged
+python3 review/ledger.py && python3 review/deps/closure.py && python3 review/s151_map.py
+for t in review/tests/test_*.py; do python3 $t; done     # negative tests: damaged inputs must be rejected (several hours)
+```
+
+Each verifier runs in a subprocess that records every file it opens; a verifier that reads `code/`, an undeclared file,
+or writes outside `review/out/` fails. `VERIFIERS.json` lists the verifiers with the SHA-256 of their inputs.
+Run the full verification alone: two heavy jobs at once can exceed 8 GB (one verifier was killed by the memory limit
+when tests ran beside it; see `release_check_v2.29/`).
+
+## Layout
+
+- `verifiers/` (44 verifiers), `lib/` (shared exact routines), `certificates/` (multiplier certificates, gzip JSON),
+  `notes/` (the mathematics of each verified route), `tests/` (negative tests), `explore/` (certificate search; not
+  evidence), `audit/` (audits of the printed text, e.g. `audit/threshold_forms.py`: the forms of Theorem 25 as printed
+  equal `lib/h1` and the rule forms on 3,000 paths), `benchmarks/`, `out/` (outputs of the last run),
+  `release_check_v2.29/` (the no-cache full run of the publication candidate: logs, times, environment, hashes).
+
+## Known limitations
+
+- The hand-proved steps are reviewed but not formalized (a Lean formalization is planned after publication).
+- The obligation P13_faces (main text, unsafe sides of Theorems 13, 14 and Proposition 15) rests on one run of the
+  archived exact scripts, not on an independent verifier.
+- Theorems S71, S73, S74, S76 and S85-S87 belong to an earlier route of Theorem S88; they are not used by the proof
+  and their finite checks were not repeated (`notes/S88_OBLIGATIONS.md`).

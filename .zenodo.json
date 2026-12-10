@@ -1,25 +1,9 @@
 {
-  "title": "Enzyme loading and phosphatase sharing: code and certificates",
+  "title": "Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades (paper, LaTeX sources, code and certificates)",
   "upload_type": "software",
-  "description": "Scripts, certificates and reference logs for the computer-assisted parts of the paper 'Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades' (S. Kaneko, 2026; https://doi.org/10.5281/zenodo.24453096). One command per result; see README.md.",
-  "creators": [
-    {
-      "name": "Kaneko, Shigeo",
-      "orcid": "0009-0008-3403-3659"
-    }
-  ],
+  "version": "2.29",
+  "creators": [{"name": "Kaneko, Shigeo", "orcid": "0009-0008-3403-3659"}],
   "license": "MIT",
-  "keywords": [
-    "phosphorylation cascade",
-    "Jacobian sign",
-    "computer-assisted proof",
-    "exact arithmetic"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "10.5281/zenodo.24453096",
-      "relation": "isSupplementTo",
-      "scheme": "doi"
-    }
-  ]
+  "keywords": ["enzyme loading", "phosphorylation cascade", "enzyme sharing", "chemical reaction networks", "multistationarity", "Jacobian determinant", "computer-assisted proof", "exact arithmetic"],
+  "description": "Paper (main text and Online Resource 1, PDF and LaTeX sources), research scripts and an independent verification of the computer-assisted proofs. The paper determines, as a function of enzyme loading (bound over free enzyme), which steady states of mass-action phosphorylation cascades must have the sign of the Jacobian determinant required for local exponential stability, for all rate constants and flux directions; the safe side of the two-enzyme law for every number of tiers is a computer-assisted proof. The folder review/ contains 44 verifiers that use none of the research scripts and check every certificate in exact arithmetic, a proof-dependency ledger built from the LaTeX sources, negative tests, and the logs of a no-cache full run. Code: MIT; data files and logs: CC BY 4.0. Prepared with substantial help from an AI system (Claude, Anthropic), as described in the paper."
 }

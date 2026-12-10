@@ -1,1 +1,1 @@
-enzyme-loading-code v2.28 (working version), 2026-12-10 (Theorem S88 completed by an independent route: vertex-type U parts and first-family tails; dependency closure of Theorem S151 with REQUIRED-OPEN 0; 88 of 115 obligations independently verified)
+enzyme-loading-code v2.29 (publication candidate), 2026-12-10: manuscript and Online Resource 1 revised to the verified proof routes (Theorem S88, Propositions S82-S83, S90-S92, S134, S135 remarks, REVISION_MAP closed); dependency closure of Theorem S151 rebuilt from the revised LaTeX sources (REQUIRED-OPEN 0); 44 verifiers

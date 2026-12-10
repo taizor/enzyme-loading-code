@@ -1,4 +1,4 @@
-# sources: manuscript.tex sha256 8ffe63f1bc0a106e9b5948fa635030fb0bd23200b9ae8dcfdbd441a5144c779f, supplement.tex sha256 918a5a4ff942819caa10fb07d2b9de2054f37a7abab648c4cd77edfe2302c526
+# sources: manuscript.tex sha256 6e2bc2e68f7f0c0d07f7458bee31af91a7596c58922e4fa91bee1a41e3a63ed8, supplement.tex sha256 918a5a4ff942819caa10fb07d2b9de2054f37a7abab648c4cd77edfe2302c526
 source	target	snippet
 1	2	ds for every network of this paper and all positive one-way fluxes, zero net fluxes included (the paragraph Rank after \hyperref[st:2]{Lemma 2}). The proof uses that the \(r\)-th c
 10	12	branches) all satisfy (I), with the overall sign fixed by \hyperref[st:2]{Lemma 2}. For modules with internal sharing (\hyperref[st:12]{Theorem 12}) the same holds once their certi
