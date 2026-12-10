@@ -1095,9 +1095,9 @@
     "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
-    "lib/vertex.py": "0378390da86108d414d8cb774a80ec1aac84d5d0640984276821db8f62f8b56d",
+    "lib/vertex.py": "eee30a97f4f673a74ac005f36840d68e3ca864f175c7fa896d93431666ee2c57",
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
-    "verifiers/verify_vertex.py": "8dd1b25893b990e3ce0068b8a0b9a28e7196af9ddfdaf3e7b3fbae73daea390f"
+    "verifiers/verify_vertex.py": "dd16bbb0a30329c1060c3618ec7fc5dd85f9a0d94ee9097c951aa8d852cba96c"
    }
   },
   {
@@ -1133,7 +1133,7 @@
     "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
     "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
     "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
-    "lib/vertex.py": "0378390da86108d414d8cb774a80ec1aac84d5d0640984276821db8f62f8b56d",
+    "lib/vertex.py": "eee30a97f4f673a74ac005f36840d68e3ca864f175c7fa896d93431666ee2c57",
     "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
     "verifiers/verify_firstfam.py": "951e9810f16442ba915e0b78c1fda9c9416b56b20031c98c574c16918b2c2f8e"
    }

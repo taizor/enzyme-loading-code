@@ -6,9 +6,6 @@ h_t(d) = max over the letters l of tier t of d.v_l + |g_l| h_{t-1}(sign(g_l) d) 
 Take the first letter from the top that is not a chain carrier (ratio -(n + 1)); with the chain carriers above it,
     h_{L-2}(d) <= max over the stop tier tau of  C_tau = (value of the stop letter at tau) carried up the chain,
 the stop letter bounded by PREM-SIDED (h at the larger side = X M + Z m exactly, smaller side <= (X - 1) M + (Z + 1) m).
-At tau = L - 2 an option on the smaller side of h_{L-3} with ratio |g| <= n may instead be dropped: if
-(n + 1 - |g|) Lc >= d.v - d.v_flip, with Lc <= h_{L-3} at the smaller side (a constant letter of tier L - 3), it is at most
-the chain carrier on the same or on the larger side, i.e. covered by the stops tau < L - 2.
 
 Regions: stop on L - 2 at odd T and stop on 0: lib/uparts (cut L - 3); stop on L - 2 at even T: the tau = 1 slice of
 lib/deadparts (n_1 explicit) with the extra last form 'L+1'; stops 1 <= tau <= T: lib/deadparts, with the slices tau = 1
@@ -82,6 +79,7 @@ def subst(e, nv, one):
     return r
 
 
+T4 = (10, 5, 16)      # T >= 4: S0 >= 10, S1 >= 5, Pi = pr(1, T) >= 16 (checked in verify_vertex.py SLICES)
 TAU1 = None
 
 
@@ -119,13 +117,11 @@ def _signs(d1, d2, test=lambda p: p):
     return None if 0 in sg or sg[0] == sg[1] else sg
 
 
-def _l2_items(T, sg, absd, fa, one, X, Z, prev_even, letters=None, dom=True):
-    """terms of the stop on L - 2: ('t', bound) or ('alt', sided bound, dominance polynomial); each with its piece pc"""
-    CHAIN, OTHER = T[0], T[1]
-    chv = chain_value(CHAIN, sg[0], sg[1])
-    lin_f = subst(chv[0], fa, one) * absd[0] + subst(chv[1], fa, one) * absd[1]
+def _l2_items(T, sg, absd, fa, one, X, Z, prev_even, letters=None, dom=None):
+    """terms of the stop on L - 2: ('t', bound, piece); every option bounded by PREM-SIDED (v2.29: the flip comparison of
+    v2.28 was never used by a certificate and is removed; `dom` is ignored)"""
     out = []
-    for g, a_, b_ in prune(OTHER if letters is None else letters, sg[0], sg[1]):
+    for g, a_, b_ in prune(T[1] if letters is None else letters, sg[0], sg[1]):
         lin = subst(a_, fa, one) * sg[0] * absd[0] + subst(b_, fa, one) * sg[1] * absd[1]
         gg = sp.expand(g)
         if gg == 0:
@@ -134,16 +130,10 @@ def _l2_items(T, sg, absd, fa, one, X, Z, prev_even, letters=None, dom=True):
         sgn = 1 if ge(gg, 0) else -1
         gabs = subst(sgn * gg, fa, one)
         fs = (sgn * sg[0], sgn * sg[1])
-        Lc = 2 * absd[0] + absd[1] if fs[0] > 0 else absd[0] + 2 * absd[1]
         for big in (0, 1):
             Mx, mn = (absd[0], absd[1]) if big == 0 else (absd[1], absd[0])
             larger = (fs[big] > 0) if prev_even else (fs[big] < 0)
-            if larger:
-                out.append(('t', lin + gabs * sided(Mx, mn, X, Z, True), Mx - mn))
-            elif not dom:
-                out.append(('t', lin + gabs * sided(Mx, mn, X, Z, False), Mx - mn))
-            else:
-                out.append(('alt', lin + gabs * sided(Mx, mn, X, Z, False), (fa + 1 - gabs) * Lc - (lin - lin_f), Mx - mn))
+            out.append(('t', lin + gabs * sided(Mx, mn, X, Z, larger), Mx - mn))
     return out
 
 
@@ -183,12 +173,12 @@ def _stop_h0(T, nv, s_e, absd, n0p, letters=None):
 def inequalities(T, u, sub_u, sub_d, letters=None, h0=None, dom=True, qx=False):
     """every inequality F >= 0 (with its generator list) whose truth gives (C1) for the U part u = (s_f, s_U1, s_U2) on the
     subdomain (sub_u: lib/uparts (fa, fb, fc); sub_d: the same subdomain in lib/deadparts). Yields
-    (key, kind, polys, G, pcs, region): kind 'one' (polys = [F]) or 'alt' (polys = [F_sided, F_dom]: one of them suffices)."""
+    (key, kind, polys, G, pcs, region): kind 'one', polys = [F] (v2.29: the alternative 'alt' of v2.28 is removed)."""
     fa, fb, fc = sub_u
     fa2, fb2, fc2 = sub_d
     for todd in (0, 1):
         f = U.forms(fa, fb, fc, todd)
-        G = f['G'] + [U.S0 - 10, U.S1 - 5]                       # T >= 4 (U-T4)
+        G = f['G'] + [U.S0 - T4[0], U.S1 - T4[1]]                 # T >= 4
         if qx:
             G = G + qforms(f, fa, fb, 1 + U.N0, 1 + U.S0 + U.S1)
         sf, s1, s2 = (U.tofl(x, fa, fb, fc, f['fW']) for x in u)
@@ -201,13 +191,10 @@ def inequalities(T, u, sub_u, sub_d, letters=None, h0=None, dom=True, qx=False):
             Pp, Xp = f['Pp'], f['Xp']
             Zp = 2 * Pp - 1 - Xp
             for k, it in enumerate(_l2_items(T, sg, absd, fa, U.one, Xp, Zp, False, letters, dom)):
-                if it[0] == 't':
-                    yield (('L-2', todd, k), 'one', [sf - it[1]], G, [] if it[2] is None else [it[2]], 'U')
-                else:
-                    yield (('L-2', todd, k), 'alt', [sf - it[1], it[2]], G, [it[3]], 'U')
+                yield (('L-2', todd, k), 'one', [sf - it[1]], G, [] if it[2] is None else [it[2]], 'U')
         else:
             g1 = D.tau_forms(fa2, fb2, fc2, 0, 1)
-            G1 = g1['G'] + [g1['S0'] - 10, g1['S1'] - 5, g1['Pi'] - 16]
+            G1 = g1['G'] + [g1['S0'] - T4[0], g1['S1'] - T4[1], g1['Pi'] - T4[2]]
             if qx:
                 G1 = G1 + qforms(g1, fa2, fb2, g1['n0'], g1['Pi'])
             bx, dx = extra_even(g1, fa2, fb2, fc2)
@@ -225,10 +212,7 @@ def inequalities(T, u, sub_u, sub_d, letters=None, h0=None, dom=True, qx=False):
             Zp2 = 2 * Pp2 - 1 - Xp2
             for k, it in enumerate(_l2_items(T, sg, absd2, fa2, D.one2, Xp2, Zp2, True, letters, dom)):
                 pcs = [] if it[-1] is None else [comp(it[-1])]
-                if it[0] == 't':
-                    yield (('L-2', todd, k), 'one', [comp(sf2 - it[1])], G1c, pcs, 'D')
-                else:
-                    yield (('L-2', todd, k), 'alt', [comp(sf2 - it[1]), comp(it[2])], G1c, pcs, 'D')
+                yield (('L-2', todd, k), 'one', [comp(sf2 - it[1])], G1c, pcs, 'D')
         # stop on tier 0
         Pneg = absd[0] if sg[0] < 0 else absd[1]
         Ppos = absd[0] if sg[0] > 0 else absd[1]
@@ -243,7 +227,7 @@ def inequalities(T, u, sub_u, sub_d, letters=None, h0=None, dom=True, qx=False):
             cases = [('gen', None)] if (todd, tauodd) != (0, 1) else [('tau1', TAU1), ('tau3', TAU3)]
             for cname, cmap in cases:
                 g2 = D.tau_forms(fa2, fb2, fc2, todd, tauodd)
-                G2 = g2['G'] + [g2['S0'] - 10, g2['S1'] - 5, g2['Pi'] - 16]
+                G2 = g2['G'] + [g2['S0'] - T4[0], g2['S1'] - T4[1], g2['Pi'] - T4[2]]
                 if qx:
                     G2 = G2 + qforms(g2, fa2, fb2, g2['n0'], g2['Pi'])
                 if cname == 'tau1':

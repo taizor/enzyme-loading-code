@@ -20,11 +20,8 @@ points can be certified; this was the open subdomain a, b, c >= 3.
    chain carriers above it carry its value up. So h_{L-2}(d) <= max over tau of C_tau, with the stop letter bounded by
    PREM-SIDED (larger side exact, smaller side <= (X - 1) M + (Z + 1) m), or by the exact h_0 at tau = 1, or by the
    first-letter points at tau = 0. Pruning drops only letters dominated by a letter of the same ratio.
-3. At tau = L - 2, an option on the smaller side with ratio |g| <= n is at most the chain carrier on the same side (g < 0)
-   or on the larger side (g > 0) as soon as (n + 1 - |g|) S >= d.v - d.v_flip; the smaller side S of h_{L-3} is at least
-   the value of the constant letters C1:01/00 or FC:00/01 of tier L - 3, (n + 1) M + n m >= 2 M + m. Words of that kind
-   are covered by the stops tau < L - 2. Each such option may be certified either with its sided bound or by this comparison; in the final certificates all
-   2,976 inequalities use the sided bound, so the comparison is not needed (the decisive change is point 4).
+3. (v2.28 also prepared a comparison of the smaller-side options at tau = L - 2 with the chain carrier; no certificate used
+   it, and v2.29 removed it from lib/vertex.py. Every stop letter is bounded by PREM-SIDED.)
 4. At even T the stop on L - 2 is evaluated in the slice tau = 1 of lib/deadparts (n_1 explicit), where the extra last
    form 'L+1' is available; the slice bounds E_even(2..T) >= 5, E_odd(2..T) >= 2 and the form itself are verified
    (symbolic derivation from the concatenation rule of lib/h1, and 60 explicit paths).

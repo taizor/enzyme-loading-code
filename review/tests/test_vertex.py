@@ -21,6 +21,16 @@ def drop_part(d):
     d.pop(sorted(d)[0])
 
 
+def bad_index(d):
+    k = sorted(d)[2]
+    cl = d[k]['certs']['base']
+    for x in cl:
+        if isinstance(x[2], list) and x[2] and x[2][0] != 'split':
+            x[2][0][0] = 10 ** 6
+            return
+    raise AssertionError('no multiplier certificate to damage')
+
+
 def drop_cert(d):
     k = sorted(d)[3]
     d[k]['certs']['base'] = d[k]['certs']['base'][:-1]
@@ -39,6 +49,11 @@ CASES = [
     ('chain carrier with ratio -n', [], ver(V, "check(set(CHAIN) == {(-n - 1, -n, 0), (-n - 1, 0, -n)}", "check(set(CHAIN) == {(-n, -n, 0), (-n - 1, 0, -n)}"), 'TABLE'),
     ('one part missing from the certificates', [], gzdata('certificates/vertex_cert.json.gz', drop_part), 'CERT'),
     ('one inequality without certificate', [], gzdata('certificates/vertex_cert.json.gz', drop_cert), 'CERT'),
+    # v2.29: effective replacements of the two removed damages; the second is the permanent regression test of the
+    # out-of-range certificate index (verifier defect of v2.28).
+    ('T >= 4 constant S0 >= 11 (false: S0 = 10 at T = 4, all sizes 1)', [], lib('vertex.py', "T4 = (10, 5, 16)", "T4 = (11, 5, 16)"), 'SLICES'),
+    ('certificate with an out-of-range generator index', [], gzdata('certificates/vertex_cert.json.gz', bad_index), 'CERT'),
+    ('a first-letter point dropped from H_0', [], lib('vertex.py', "        if v[0] == 1:\n            H0.append((0, v[1], v[2]))", "        if v[0] == 1 and len(H0) < 8:\n            H0.append((0, v[1], v[2]))"), 'TABLE'),
     ('pruning keeps only one letter per ratio sign', [], lib('vertex.py', "            if ge(s1 * a2, s1 * a_) and ge(s2 * b2, s2 * b_) and (j < k or", "            if (j < k or"), 'CHAIN'),
     # v2.28 log: 'T >= 4 bound S0 >= 11' was not rejected: no certificate uses the constraint S0 >= 10, so a false
     # stronger version changes nothing that is checked (inappropriate test; the bound itself is U-T4 of verify_s88.py). Removed.

@@ -8,11 +8,9 @@ TABLE    the single-variable letters of the database act on the U ratio by y -> 
 CHAIN    h_t(d) = max over the letters of tier t of d.v + |g| h_{t-1}(sign(g) d) (Lemma S64). Take the top letter that is
          not a chain carrier, on tier tau: h_{L-2}(d) <= max_tau C_tau, C_tau the stop value (that letter on h_{tau-1},
          PREM-SIDED) carried up the chain. Pruning drops a letter only if another of the same ratio has offsets at least as
-         large for the sign pattern (checked for every n >= 1). At tau = L - 2 an option on the smaller side with ratio
-         |g| <= n may instead be compared with the chain carrier: (n + 1 - |g|) Lc >= d.v - d.v_flip, where Lc <= the
-         smaller side (the constant letters C1:01/00, FC:00/01 of tier L - 3 give (n + 1) M + n m >= 2 M + m), and the
-         larger side is >= the smaller (PREM-SIDED); such words are covered by the stops tau < L - 2.
-SLICES   tau = 1 at even T >= 4: E_even(2..T) >= 5, E_odd(2..T) >= 2; tau odd >= 3 at even T: R0 >= 2, R1 >= 1,
+         large for the sign pattern (checked for every n >= 1). (v2.29: the flip comparison of v2.28 at tau = L - 2 is
+         removed; no certificate used it.)
+SLICES   T >= 4: S0 >= 10, S1 >= 5, Pi >= 16 (the constants lib/vertex.T4 used in every region); tau = 1 at even T >= 4: E_even(2..T) >= 5, E_odd(2..T) >= 2; tau odd >= 3 at even T: R0 >= 2, R1 >= 1,
          E_even(tau + 1..T) >= 1 (minimal paths and the concatenation rule). The extra last form 'L+1' of even T in the
          slice tau = 1 equals lib/h1 (concatenation of the parity sums, symbolically).
 CERT     certificates/vertex_cert.json.gz: every inequality of lib/vertex.inequalities for the 32 parts (base domain or the
@@ -52,10 +50,9 @@ for nm, (g, a_, b_, M1, M2, rid) in SL.items():
     check(sp.expand(Uv[0] - f_) == 0 and sp.expand(Uv[1] - g * y1 - a_ * f_) == 0 and sp.expand(Uv[2] - g * y2 - b_ * f_) == 0, f'TABLE: U map of {nm}')
 check(set(CHAIN) == {(-n - 1, -n, 0), (-n - 1, 0, -n)}, 'TABLE: the chain carriers')
 check(len(H0) == 9, 'TABLE: nine points of H_0')
-check((0, n + 1, -n) in OTHER and (0, -n, n + 1) in OTHER, 'TABLE: the constant letters C1:01/00, FC:00/01')
 led.append(dict(id='VX-TABLE', status='ANALYTIC_PROOF', what=f'{len(CHAIN)} chain carriers, {len(OTHER)} other letter actions, 9 points of H_0 (database)'))
 
-# ---------------------------------------------------------------- CHAIN (pruning, Lc, larger >= smaller)
+# ---------------------------------------------------------------- CHAIN (pruning)
 for s1, s2 in ((1, -1), (-1, 1), (1, 1), (-1, -1)):
     kept = VX.prune(OTHER, s1, s2)
     for g, a_, b_ in OTHER:
@@ -65,9 +62,7 @@ for s1, s2 in ((1, -1), (-1, 1), (1, 1), (-1, -1)):
     if s1 * s2 < 0:
         check(VX.chain_value(CHAIN, s1, s2) is not None, 'CHAIN: one chain carrier dominates')
 Mq, mq, Xq, Zq, pq = sp.symbols('Mq mq Xq Zq pq', nonnegative=True)
-check(sp.expand((2 + pq) * Mq + (1 + pq) * mq - (2 * Mq + mq) - pq * (Mq + mq)) == 0, 'CHAIN: (n + 1) M + n m >= 2 M + m')
-check(sp.expand(VX.sided(Mq + mq, mq, Xq, Zq, True) - VX.sided(Mq + mq, mq, Xq, Zq, False)) == Mq, 'CHAIN: larger side - smaller side bound = M - m >= 0')
-led.append(dict(id='VX-CHAIN', status='ANALYTIC_PROOF', what='chain decomposition of h_{L-2} by the top non-chain letter; pruning, the flip comparison at tau = L - 2 (Lc), PREM-SIDED'))
+led.append(dict(id='VX-CHAIN', status='ANALYTIC_PROOF', what='chain decomposition of h_{L-2} by the top non-chain letter; pruning; stop letters bounded by PREM-SIDED'))
 
 # ---------------------------------------------------------------- SLICES
 m = sp.symbols('m2:9', nonnegative=True)
@@ -75,6 +70,10 @@ nn_ = lambda e, vs: sp.expand(e) == 0 or all(x >= 0 for x in sp.Poly(sp.expand(e
 nv = {j: 1 + m[j - 2] for j in range(2, 9)}
 pr = lambda i, j: sp.Mul(*[nv[k] + 1 for k in range(i, j + 1)])
 Eseg = lambda p, i, j: sum(nv[k] * pr(k + 1, j) for k in range(i, j + 1) if k % 2 == p)
+# T >= 4 (tiers 1..T relabelled 2..T+1 here, so odd tiers have even index): S0, S1, Pi = pr(1, T); minimal at T = 4, and T -> T + 2 does not decrease them
+check(nn_(Eseg(0, 2, 5) - VX.T4[0], m) and nn_(Eseg(1, 2, 5) - VX.T4[1], m) and nn_(pr(2, 5) - VX.T4[2], m), 'SLICES: T >= 4 constants of lib/vertex.T4')
+for p in (0, 1):
+    check(nn_(Eseg(p, 2, 7) - Eseg(p, 2, 5), m), 'SLICES: T -> T + 2 does not decrease S0, S1')
 check(nn_(Eseg(0, 2, 4) - 5, m) and nn_(Eseg(1, 2, 4) - 2, m), 'SLICES: tau = 1, T = 4: E_even >= 5, E_odd >= 2')
 for p in (0, 1):
     check(nn_(Eseg(p, 2, 6) - Eseg(p, 2, 4), m), 'SLICES: T -> T + 2 does not decrease the parity sums')
