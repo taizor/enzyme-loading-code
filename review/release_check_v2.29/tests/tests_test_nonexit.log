@@ -1,0 +1,15 @@
+REJECTED (ok)  G without the Y w term
+REJECTED (ok)  search G2 without the K X_j term
+REJECTED (ok)  one-tier numerator 1 + u (bound + 1)
+REJECTED (ok)  homogenization without q(0) u
+REJECTED (ok)  branching on the barycentric parameter of n_s
+REJECTED (ok)  Y with n_j instead of n_j + 1
+REJECTED (ok)  last form for even T raised by 2 (not a lower bound)
+REJECTED (ok)  Delta with c + 1 instead of c + tau
+REJECTED (ok)  search without the factor tau
+REJECTED (ok)  region B without case H for n_h >= 3
+REJECTED (ok)  kappa bound 2 (P - 1) rho halved in the model
+REJECTED (ok)  case S with n_s >= n_h + 2
+REJECTED (ok)  region B only up to c = n_x - 2
+
+13 of 13 damaged inputs rejected (every source damage exercised)

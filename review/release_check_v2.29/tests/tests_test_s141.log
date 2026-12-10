@@ -1,0 +1,9 @@
+REJECTED (ok)  a triangle point outside H'_1
+REJECTED (ok)  a start missing
+REJECTED (ok)  octagon small sides without e
+REJECTED (ok)  e recursion (n + 1) e - n on odd tiers
+REJECTED (ok)  row claim D_1 - |D_2| >= 2c
+REJECTED (ok)  chain step of g without the 4n
+REJECTED (ok)  W >= 2 n_0 - 2 for the hull
+
+7 of 7 damaged inputs rejected (every source damage exercised)

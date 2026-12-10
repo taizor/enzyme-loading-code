@@ -1,0 +1,12 @@
+REJECTED (ok)  no Q_0, Q_{L-2} constraints
+REJECTED (ok)  delta_0 + 1
+REJECTED (ok)  delta_0 rule claim off by one
+REJECTED (ok)  dead stop letters without the X letters of ratio n
+REJECTED (ok)  ratio -1 carrier dominated with G >= 0 only
+REJECTED (ok)  C1 kills K
+REJECTED (ok)  23 open tails
+REJECTED (ok)  one tail missing from the certificates
+REJECTED (ok)  one dead inequality without certificate
+REJECTED (ok)  alive compensation reduced by |s_c| + 10^6
+
+10 of 10 damaged inputs rejected (every source damage exercised)

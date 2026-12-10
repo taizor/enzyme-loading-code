@@ -1,0 +1,1113 @@
+{
+ "started": "2026-12-11T03:15:08",
+ "python": "3.13.18",
+ "mode": "incremental",
+ "verifiers": [
+  {
+   "script": "regress_theorem18_small.py",
+   "sha256": "61f30932a0329d74c94efbabfc162ea23721081a95947d0b00e77f0b233b6e8a",
+   "kind": "regression (not a proof)",
+   "verdict": "PASS",
+   "last_line": "REGRESSION PASSED: 3200 monomial coefficients of full determinants equal the universal formulas at the positions of Section 2",
+   "outputs": {},
+   "reads": {
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
+    "verifiers/regress_theorem18_small.py": "61f30932a0329d74c94efbabfc162ea23721081a95947d0b00e77f0b233b6e8a"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_boxes.py",
+   "sha256": "9e8982797e4be4c8f722e61b67ecf5846605103c6da144e9b4ec85cbbe9c5bb5",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_boxes.json": "b24583b1f70b1f309b151c16ba4264a39c07fb32d1265351a32949bff9ae6fde"
+   },
+   "reads": {
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_boxes.py": "9e8982797e4be4c8f722e61b67ecf5846605103c6da144e9b4ec85cbbe9c5bb5"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_charts.py",
+   "sha256": "ea4720e77a7e59fcb96e553dba2b33984dd52e31320191f42a3f5834407a4e9c",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (3s)",
+   "outputs": {
+    "out/ledger_charts.json": "054ab498a06326e08824980d225d8ef3ace0b0ea9f5a00dc03546e98eab0b29d"
+   },
+   "reads": {
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "verifiers/verify_charts.py": "ea4720e77a7e59fcb96e553dba2b33984dd52e31320191f42a3f5834407a4e9c"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_composition.py",
+   "sha256": "4f9ae7e7436fcb1ffca9701df1286633e6c614d524b3c24a01fd070c329703a6",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: Lemmas 8, 9, 10 and the induction step as exact identities; 5 composed networks certified (71s)",
+   "outputs": {
+    "out/composition_networks.json": "ac08eb32912212622c1cf0cf6dc72020647dd6f3bc72f917b2989b70ac2845f7",
+    "out/ledger_composition.json": "8208a7253182c8ee19027faeafc6b069ca6a4910014bb88ea0aa467eae40d7b4"
+   },
+   "reads": {
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "verifiers/verify_composition.py": "4f9ae7e7436fcb1ffca9701df1286633e6c614d524b3c24a01fd070c329703a6"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ]
+  },
+  {
+   "script": "verify_core_a1.py",
+   "sha256": "49f21bc83be5ffe6a642f654752490c79e4645834118cd9036caccc5bc00bed3",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (758s)",
+   "outputs": {
+    "out/ledger_core_a1.json": "2386ad7e947b43355443029f5035abb092079603214116887eb700510dc47f6c"
+   },
+   "reads": {
+    "certificates/core_a1.json": "ce54bada36241ea02ed1f0e848285e67b82008cda66743f635125a6cff5bce46",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_a1.py": "49f21bc83be5ffe6a642f654752490c79e4645834118cd9036caccc5bc00bed3"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_core_b23.py",
+   "sha256": "840f51c87b24e9f196a34655abe9350fcb435f67eac89c92c0915a155fafb4ae",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (525s)",
+   "outputs": {
+    "out/ledger_core_b23.json": "544ba420f96f369436b8a44175328d2551a93416df30c15bfd93983b951e042e"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_b23.py": "840f51c87b24e9f196a34655abe9350fcb435f67eac89c92c0915a155fafb4ae"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_core_bj1.py",
+   "sha256": "0b5f8fa7eb1bf20cec931b111dbd471a909affe836fc1ed21ba8a672a1cb0425",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (919s)",
+   "outputs": {
+    "out/ledger_core_bj1.json": "c836c3730f191f46a90237dc63e2b352b83c1904a58bb72f8727a7df41c94c15"
+   },
+   "reads": {
+    "certificates/core_bj1.json": "81b0689c804d2937a738fa6558217f059c2cc2bac5bb4958c263050d8a8d0577",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_bj1.py": "0b5f8fa7eb1bf20cec931b111dbd471a909affe836fc1ed21ba8a672a1cb0425"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_core_bt1.py",
+   "sha256": "e1f8c2076ec426e2d3b56e061260109e3ea2d8e63c032f0ae013afeaadbd2eea",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (180s)",
+   "outputs": {
+    "out/ledger_core_bt1.json": "33f44832422ed8d2c6071180e56c7f3f13ecea59c1969e2bb2a5b1e13ef081e0"
+   },
+   "reads": {
+    "certificates/core_bt1.json": "7eca753e3a5233659e7607f5d71b56ec4814d1e861a76475786ccd733be30fa3",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1run.py": "ab92a33cb4c2595e30e82af5df8e8276a59c6d74c8660692aa77b9c25a2b992e",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_bt1.py": "e1f8c2076ec426e2d3b56e061260109e3ea2d8e63c032f0ae013afeaadbd2eea"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_core_d1.py",
+   "sha256": "c7c0b516300adf6e1e4f6d28fa9b9551d03206c246ae980c6d59f64c852ff85b",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (1550s)",
+   "outputs": {
+    "out/ledger_core_d1.json": "4e4c893641e4560094919d84c5ebceca0c0323fdf42d93f37d83ccd353d0400c"
+   },
+   "reads": {
+    "certificates/core_d1.json": "513a1799726c2d2d7b3b527af413967df69355f28af92046cbd35dfd4a7a18c5",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_d1.py": "c7c0b516300adf6e1e4f6d28fa9b9551d03206c246ae980c6d59f64c852ff85b"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_core_d23.py",
+   "sha256": "e447f3a75d309deb9ddb7fef63f39b73c2258fd31728548f732fcfc5f7960f58",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (1505s)",
+   "outputs": {
+    "out/ledger_core_d23.json": "14eeadf190a6c6aac9cbc29a9544af9f43d663ff5b1ccfddcb49a3d3b7e36ebc"
+   },
+   "reads": {
+    "certificates/core_d23.json": "eb2d44a945011781ba960fd5a88cab86ae9fb8a4836809b57c92a084e1d00c76",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c23.py": "19286cd7dfd10cb61abec094fe4d9804947747ddbff25392bc231027a30e0b78",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_d23.py": "e447f3a75d309deb9ddb7fef63f39b73c2258fd31728548f732fcfc5f7960f58",
+    "lib/bilinear.py": "779a4057e36a1f58e04773c90346b90258855a6341fbb8562c4dad9996aabbbd"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_core_t1.py",
+   "sha256": "e757f1eec9dc913625015d884653a9bff0f56d0238265a762e7cbfb15db94b73",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (3150s)",
+   "outputs": {
+    "out/ledger_core_t1.json": "90d4e923b00574e59b5c59a38b4ab1da6eff6af9983910d848a6dd377d4ed960"
+   },
+   "reads": {
+    "certificates/core_t1.json": "154afcb83b8d7186824190dee2cf49e81c001439b701136fc533be178f423802",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_t1.py": "e757f1eec9dc913625015d884653a9bff0f56d0238265a762e7cbfb15db94b73"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_core_t23.py",
+   "sha256": "1f0e835e771d1ebe1d99d908ae6b15994f4dd3c39f3cbdbb84693e64945e69cc",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (4053s)",
+   "outputs": {
+    "out/ledger_core_t23.json": "7b6bf358706e9f60c00cc8bdba9ad9f27b9379c9a44bfe10a983d421c962436c"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c23.py": "19286cd7dfd10cb61abec094fe4d9804947747ddbff25392bc231027a30e0b78",
+    "lib/c23t.py": "5d501e7083cadcbe8bd15af0e009c63c5420dc8b32172bf10a0db34ec9f7abb6",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_core_t23.py": "1f0e835e771d1ebe1d99d908ae6b15994f4dd3c39f3cbdbb84693e64945e69cc"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_exit.py",
+   "sha256": "bf2e12064c028a04aacab23ec94c9b36666e6852efb4a052f61ac2bd86df4781",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (248s)",
+   "outputs": {
+    "out/ledger_exit.json": "79fb6055b1cf29b37e19dc8fad5804882dd6573867b8aff523506df98cbbd485"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/transport.py": "e6ec05363b7c14895d9174484a09005a5fc752442417da87628765bf00151011",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_exit.py": "bf2e12064c028a04aacab23ec94c9b36666e6852efb4a052f61ac2bd86df4781"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_generator_cones.py",
+   "sha256": "66cd98c4f46a17d2b9359e59a6c2a42695844de18807f46e1b0536988fb3f697",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_cones.json": "1f4c4d8884d8152133fe26cc6effdf48a140536f47a3a50fdc2807004d9420fd"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_generator_cones.py": "66cd98c4f46a17d2b9359e59a6c2a42695844de18807f46e1b0536988fb3f697"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_h1.py",
+   "sha256": "304c932240c1e81ea98f0d7013512ae4ec251801f03cf17cc3e4ddba209c9a52",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (997s)",
+   "outputs": {
+    "out/ledger_h1.json": "ad843fc70f7f0712f024ff356727e88cca98636c026c3c859662fa35a755e6a4"
+   },
+   "reads": {
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_h1.py": "304c932240c1e81ea98f0d7013512ae4ec251801f03cf17cc3e4ddba209c9a52"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_kindbc.py",
+   "sha256": "d8669b5d336fd5cc09815b4bfc416ccb699913bfdf536a91966be39f16bdc754",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (2072s)",
+   "outputs": {
+    "out/kindbc_ckpt_m1.jsonl": "2ebe9d3c7b1cd19a68f02402e62f7061483ad8fa5841e6cfc174dd86e6ab06a7",
+    "out/kindbc_ckpt_m2.jsonl": "0fa1474cf045a5ef47bec1f5053bf16f7860ec84fc2ce9bdb1f7ed2264d99708",
+    "out/kindbc_ckpt_m3.jsonl": "c3660fc2afa7aed90b1eca8131413c07cd53ac85df87a5606659829552517400",
+    "out/ledger_kindbc.json": "4e5b4e0aec48f8132198daaa0742caa40e1ad3edf9d3a8730472fa023aa4b9b8"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
+    "lib/kindbc.py": "8dba0016cc0bfd0b7e4aef2c02db8fc7f50a1638304122f284c5f04c1d8699b3",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_kindbc.py": "d8669b5d336fd5cc09815b4bfc416ccb699913bfdf536a91966be39f16bdc754"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_letter_algebra.py",
+   "sha256": "7a34ac0c5d642f9c0de368955250857017058434858eebfdda60ae647f69b143",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (52s)",
+   "outputs": {
+    "out/ledger_letters.json": "f7c93abbfe2082d8a19f3b2b443ad5d2202cd52dbaadfdbb07ca8e5fc79d2885"
+   },
+   "reads": {
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "lib/rootpoly.py": "e470fa205780765872442d6edd0573c735f2a5e29164e061efe259f0f02426ae",
+    "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_letter_algebra.py": "7a34ac0c5d642f9c0de368955250857017058434858eebfdda60ae647f69b143"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_levels.py",
+   "sha256": "6fbe11356e3ab8bf3109012a0bd57f1cfacafc81f21d505ab3a4d00df918e25a",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_levels.json": "f38460777b77a46cd0e0885606c1082d94572ff9ea2af6e6886f8f244e19ccdb"
+   },
+   "reads": {
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_levels.py": "6fbe11356e3ab8bf3109012a0bd57f1cfacafc81f21d505ab3a4d00df918e25a"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_mapk.py",
+   "sha256": "bcbaa2a8f7ac04c5a9dcbc63725c103117ce40166e71d02aa4b4cfa1e7925fd5",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: MAPK switch (Table 4): three steady states certified independently of code/",
+   "outputs": {
+    "out/ledger_mapk.json": "a003d502821bedddeb7ab39f0e76685018fc3c0b3438c3847321599734bd8985"
+   },
+   "reads": {
+    "certificates/mapk_sharedP_states.json": "4700cbddcf81b8f7aa81081bccac8ca9c27d2ec0fec0269f96a2cd3dcfb56e4e",
+    "certificates/mapk_thermo_states.json": "0ecbd0999e41a213fed7463395156443a6f8854a04d46bb4d4770c12103d000a",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "verifiers/verify_mapk.py": "bcbaa2a8f7ac04c5a9dcbc63725c103117ce40166e71d02aa4b4cfa1e7925fd5",
+    "../data/counterexample_mapk_thermo.json": "94f971ca7da7769ddeed71106308ce12e42aeb22224dad0feac8fbaa9c72e955",
+    "../data/counterexample_mapk_sharedP.json": "8d931420c856c3919bd0ceea770e05d2eb44dccddedc082bac58f6d1eaa0ee18"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_modules.py",
+   "sha256": "3d503bd7d9ab80f2e1e064a9fa346728e2b545e0780c4ebbb64c1265804bc957",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: 18 module modes, 936 coefficients, 10832 vertex evaluations per coefficient set (177s)",
+   "outputs": {
+    "out/ledger_modules.json": "1a3c4656a59c5f85ddc2930b80b5c68a31f2ebd888f12e0c85565586de2bca60"
+   },
+   "reads": {
+    "certificates/modules.json": "edcc82167f2e6a610fcba2f436444d9b51c3d697692251c210516f57efcafa72",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "verifiers/verify_modules.py": "3d503bd7d9ab80f2e1e064a9fa346728e2b545e0780c4ebbb64c1265804bc957"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_nonexit.py",
+   "sha256": "fbfd61848bde4aa836540e7ce06fb63493937b11e28c055bd34751fd6bd12805",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (1662s)",
+   "outputs": {
+    "out/ledger_nonexit.json": "7cddf766856348a6bc14f43ed86fdb66cf2c9553198bad61232c822e3acd5a4d",
+    "out/nonexit_ckpt_m1.jsonl": "7b5f17b397b5f8ccc7d95911c85b4850034dd83f9bff7f64dcf24470b7ea1a5b",
+    "out/nonexit_ckpt_m2.jsonl": "15cc6f9421e68084f2a07eeab967acf8df33c8cb86f842819e64a3cc6ce36e7e",
+    "out/nonexit_ckpt_m3.jsonl": "abc3d9a18aaee8ae64ac480c55db2a4538d6a8c94c5d19737aa8b79645699198"
+   },
+   "reads": {
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/d1g.py": "3b7386ead73a03cb4ea8fcf0cb65c41a07527c4451382dbe0b06a25d0e5855c1",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/exitd.py": "678d1e54b9579f8f6078b9424c0437dfd70daaac2eb2352b01f8e6949e5b0669",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "verifiers/verify_nonexit.py": "fbfd61848bde4aa836540e7ce06fb63493937b11e28c055bd34751fd6bd12805",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_phaseC.py",
+   "sha256": "72b00d74334bf1783d38b01e7b392bf805ec4a488325b45b6247f91d19030fea",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: root polytope, domain lemma, Corollary 26 composition and unsafe side, tier transfer (81s)",
+   "outputs": {
+    "out/ledger_phaseC.json": "7f28cec653fd9ce4d9114e25e1a145dc6bbde7cbf8466fd93065a980da2ae49b"
+   },
+   "reads": {
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/mapkcomp.py": "b966d3767e9df12221bf663ce60470ef5acf9b998ab9b4ad1ac57a1299a206d8",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "lib/qsqrt.py": "7cf32a3ed2f82d702f1f434f7d6ea61799627540f89344b739d5df50efdeb12a",
+    "lib/rootpoly.py": "e470fa205780765872442d6edd0573c735f2a5e29164e061efe259f0f02426ae",
+    "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
+    "lib/transfer.py": "613f8a4e653d74e2a9f9ce94fd08b457b8c270338a0731efe78eb584e5f38785",
+    "verifiers/verify_phaseC.py": "72b00d74334bf1783d38b01e7b392bf805ec4a488325b45b6247f91d19030fea"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_prefix_end.py",
+   "sha256": "abbea6b5644717baae35dd4607f8acf14c9accc0cf182a91fc20cf167eddde93",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_prefix.json": "507b76977acf64113169721856f5b948009743c27f6a0dad9789cb966e856c99"
+   },
+   "reads": {
+    "certificates/prefix_end.json": "3a5008c13bc43a775dddfd2694aa8eef5a4f104c263c71a717d45675896dcf3e",
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_prefix_end.py": "abbea6b5644717baae35dd4607f8acf14c9accc0cf182a91fc20cf167eddde93"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_premises.py",
+   "sha256": "4f634921d13b7031ce7d093e91f01fda4070f924ae3aa9478549dfde9e78da18",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_premises.json": "4733ee2a614660833f7ebf1057f075f78357b5fe9c0771fffb23b5e8a58c4f2f"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/c1.py": "7c05074c4e3b601cd4c40734210b9f17eb860abfe74f7fcbd1cb39194605aca1",
+    "lib/c1t.py": "f568eb87d31c715d2b0c402a32ca03ca19472de0a87c50fe7b9f777f4baf7c64",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/core_t.py": "08cbbfd1c5af3d9b8f0065c026e0b8e80bca3236e8f8c7d2b8318d3f08793dff",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/short.py": "8c086cb154d5ddba935f34d19d408ed826393a41c87ddd9d0f087f16a41ff982",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_premises.py": "4f634921d13b7031ce7d093e91f01fda4070f924ae3aa9478549dfde9e78da18"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_rise2.py",
+   "sha256": "d22affc3a774e744923525c79f867d0aee43710f97e1a2f250eff34951735bea",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (142s)",
+   "outputs": {
+    "out/ledger_rise2.json": "375abceba83c37155d420ed5809cbbd71ec312d6d59901893e008ab626670e5f"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_rise2.py": "d22affc3a774e744923525c79f867d0aee43710f97e1a2f250eff34951735bea"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_uparts.py",
+   "sha256": "8f49280fc7a9de82de8899d9de8dd9b209d11f626ab1d676870a369ccdb4d33b",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (283s)",
+   "outputs": {
+    "out/ledger_uparts.json": "183c6065da1ee04ecb3f43290a4f12bd29edfc983caa06b4cd8fd59b9485ac6f"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/u_parts_cert.json.gz": "60b29b43fd1acead9935db464ce72b896e80f7906eaa63d355d9965ef8da00be",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_uparts.py": "8f49280fc7a9de82de8899d9de8dd9b209d11f626ab1d676870a369ccdb4d33b"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_coupled.py",
+   "sha256": "c25c0d54b4b70a2f73dcbd4339c56b3c65a357f0ead203622a79a731c4e8c342",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (161s)",
+   "outputs": {
+    "out/ledger_coupled.json": "e53f384a19f86cd6475a93e5c01ee2d2c9a17c25503b9175399f739891da7961"
+   },
+   "reads": {
+    "certificates/coupled_cert.json.gz": "6909f68a0b39641a0a3900ad94e1fa0c20bdc279081723dc3524ba771a1d5a07",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/u_parts_cert.json.gz": "60b29b43fd1acead9935db464ce72b896e80f7906eaa63d355d9965ef8da00be",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_coupled.py": "c25c0d54b4b70a2f73dcbd4339c56b3c65a357f0ead203622a79a731c4e8c342"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_s88.py",
+   "sha256": "e251219830d82b03b34720ebbac24f8e55dace3a470f2ca11ec54779bab5cdaf",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (37s)",
+   "outputs": {
+    "out/ledger_s88.json": "19a679dedf9191899b7110b30f7ab5fe61bd84bf2050de7e9caf26531de82ed5"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s88_cert.json.gz": "c60fb86c303be0e4ecec4c5529d4e46b98f27c256cb3f1b5616e93a113fc99d4",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s88.py": "e251219830d82b03b34720ebbac24f8e55dace3a470f2ca11ec54779bab5cdaf"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_short.py",
+   "sha256": "efc685173f87b24c8d81f1baa5081e896c98451c854edabe1ec11c6ef554e76f",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (22s)",
+   "outputs": {
+    "out/ledger_short.json": "3aadcb2ad62922317cdb6978e18e0aa182aebe70827adde610b8fbc0392b3b01"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_short.py": "efc685173f87b24c8d81f1baa5081e896c98451c854edabe1ec11c6ef554e76f"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_shared.py",
+   "sha256": "d3b99784776fd08958fee83a6e496c6ba73ea7f31f25bd2c8b727dcd6be731f3",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: 5 shared-enzyme cases, the pattern rule, the scope counterexample (117s)",
+   "outputs": {
+    "out/ledger_shared.json": "11911cac4cc0b7966359ee858b7e5146ca4ad75929351fbfefacb4d9f2fb9ecb"
+   },
+   "reads": {
+    "certificates/shared.json": "8db588500df660f92c83b399fbe42035be9489903b27cd4cbe85a4d60422bc21",
+    "lib/compose.py": "ddfdaa8fb342e4b23fc1d7ddbee337b6d3782b57be03b2ac8c4b38da10bbc921",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/modkernel.py": "0a6a6d49b367305db613b308e1d519f6f0520ab87eb1063cdb8484fa8be94e5e",
+    "lib/qsqrt.py": "7cf32a3ed2f82d702f1f434f7d6ea61799627540f89344b739d5df50efdeb12a",
+    "lib/shared.py": "2a17d9dbe92aca169c8b5ce24e5673692aee56fba971eef1b52d524f53e88451",
+    "verifiers/verify_shared.py": "d3b99784776fd08958fee83a6e496c6ba73ea7f31f25bd2c8b727dcd6be731f3"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_theorem18.py",
+   "sha256": "93ca9c6d41aa90b53cb97070c8d98c6ebc37800ce8323a41839efa37a9c4e26c",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED: Theorem 18: formulas recomputed (846/120), tables S1 and S2 matched one to one, 179 sign certificates checked, unsafe-side targets and weights checked",
+   "outputs": {
+    "out/ledger_theorem18.json": "ce212d5973bf6dd570f218231b3c6dac86aac04c9d38244581031b80ca39bd26"
+   },
+   "reads": {
+    "certificates/theorem18.json": "e1db37a4d87f8206255877778bc129ef430d6db2830c975014f59844bd80a834",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/motif18.py": "a18a149cc92cf7ad175cfcff911474c70fe183bb01c31628f082dc32158d5d16",
+    "verifiers/verify_theorem18.py": "93ca9c6d41aa90b53cb97070c8d98c6ebc37800ce8323a41839efa37a9c4e26c",
+    "../data/supp_S1_universal_formulas.csv": "84e6f305e233022d68cf702ccbf6c17ba3dec663298c2572406f681a9cc312b0",
+    "../data/supp_S2_hull_vertex_values.csv": "62fe65005df293fd0766e2b2ca1f90b2b778322f52cfd0b7c6899574b008c1e1"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_transport.py",
+   "sha256": "b9001d0bca9296ee3cdbace8506a3c9c951bd7e3321cc6d27a9a9ece9d3855e9",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (163s)",
+   "outputs": {
+    "out/ledger_transport.json": "ad628aca965d12c936f34f7e189ef19a5ad315af9880148c062f04f906d4d7e5"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/transport.py": "e6ec05363b7c14895d9174484a09005a5fc752442417da87628765bf00151011",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_transport.py": "b9001d0bca9296ee3cdbace8506a3c9c951bd7e3321cc6d27a9a9ece9d3855e9"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_wlemma.py",
+   "sha256": "cc98eecd7df86a0b1943c2aad36e8f2dfa388932737a587e8362027ce4469fc6",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (4s)",
+   "outputs": {
+    "out/ledger_wlemma.json": "f4a4c26f56f9c91076d1e4156ee7a13935a96157cc3ab97f95bf55d6dc25c690"
+   },
+   "reads": {
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/wlemma.py": "07c540c6c56189811b532852811c867f3d10ed4117204ba0c347c0831334e3df",
+    "verifiers/verify_wlemma.py": "cc98eecd7df86a0b1943c2aad36e8f2dfa388932737a587e8362027ce4469fc6"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_word_grammar.py",
+   "sha256": "7074f2f4229446f5544320a188c0914ebafa59c10975daf9e0636e55fe6ba942",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_grammar.json": "970b202286d5debd757760e019ab888b86de4d5bc59baf7bae98ddec81acc55b",
+    "out/word_grammar.json": "194a59ff22c0d418f07d101eab0a7143e3906a6f202e1368e9006629345e19ea"
+   },
+   "reads": {
+    "lib/cones.py": "2331ae3a82a3c9d041c0e60e0fc355485ee9cb8a86dedb3c677dc3330009e57c",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_word_grammar.py": "7074f2f4229446f5544320a188c0914ebafa59c10975daf9e0636e55fe6ba942"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_s137.py",
+   "sha256": "1c00c8204d51f7ae1a285353ab718376e9d91aa8aa7318f7597010d218f66757",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (3s)",
+   "outputs": {
+    "out/ledger_s137.json": "799d63b219a1d349ac93c160e40e6016373c6ad9f36aa1be7f4ef6b7288e2544"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s137_cert.json.gz": "69ce284cc950c5bb0f00edd704405ba0e604a8871905b783f8f7255fb1c22be4",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/cut1.py": "0a0e5fc2fbaea31010f8ab6a3f7313479d22e6a2a3b71c906f06d5351979c43a",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s137.py": "1c00c8204d51f7ae1a285353ab718376e9d91aa8aa7318f7597010d218f66757",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_s139.py",
+   "sha256": "0d203a837b69b9ab6f88524928b08c57ee1c70cd5f1f0011016be38e8e5ee104",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (75s)",
+   "outputs": {
+    "out/ledger_s139.json": "1abc555cdb5956e04247df320886fdee0e613b44ffc0ed4874379f354f38fec6"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s139_cert.json.gz": "a4abc4327f9bdd387bcf21d1dcd377cd4e70db2e6c93c3e881d66f138fbf6ff6",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/cut1.py": "0a0e5fc2fbaea31010f8ab6a3f7313479d22e6a2a3b71c906f06d5351979c43a",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/lev2.py": "be33207469ea922937cb2c69adc72d49adbbe930399c48a83c763e9814838a5a",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s139.py": "0d203a837b69b9ab6f88524928b08c57ee1c70cd5f1f0011016be38e8e5ee104",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_s140.py",
+   "sha256": "36890dc7a0a15a57347de484208b4520a943417e3aba26ae153e626e45562376",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (57s)",
+   "outputs": {
+    "out/ledger_s140.json": "1a92b91a75470a64563ff3590df848987e29aa125a8cc44ec777a67c5b1fc4dd"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s140.py": "36890dc7a0a15a57347de484208b4520a943417e3aba26ae153e626e45562376"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_letters.py",
+   "sha256": "fc5d866692bcb576d6ab7fc32eafef12c687352ade1f5aae0fa20c74d00503a7",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_s61.json": "9333a94d4a4a32cabb75a9a66221904e733426de366da76401095362db2ba10b"
+   },
+   "reads": {
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_letters.py": "fc5d866692bcb576d6ab7fc32eafef12c687352ade1f5aae0fa20c74d00503a7"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_s141.py",
+   "sha256": "e2ac4bbc848df572052b39a50edc2cca408085c2fb1f94f2d1dcafc57da00f22",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (6s)",
+   "outputs": {
+    "out/ledger_s141.json": "f49c56003f1f4a848e320be6a0c0ab4eb0632a4dc50cb1f4200b9b705105be65"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s141_triangles.json": "48af446c50057259b886dfbcaf0516ce805b5d3dba3b3d5a597e6c2c480b9c28",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s141.py": "e2ac4bbc848df572052b39a50edc2cca408085c2fb1f94f2d1dcafc57da00f22"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_extbound.py",
+   "sha256": "df5528e5b274be97b2cb2dca72b658a9b121055e3a10ae6a4b34486299b0f05a",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (0s)",
+   "outputs": {
+    "out/ledger_extbound.json": "144c489f0f6460aae1c2d60b866eaf5c9fa52b92f4d1a79ab210ac9e78a142c2"
+   },
+   "reads": {
+    "lib/cut1.py": "0a0e5fc2fbaea31010f8ab6a3f7313479d22e6a2a3b71c906f06d5351979c43a",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "verifiers/verify_extbound.py": "df5528e5b274be97b2cb2dca72b658a9b121055e3a10ae6a4b34486299b0f05a"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_s145.py",
+   "sha256": "99c4ecaf10196d33d46e35eaf7ee675c39a1f56c6b7c84ef80ebf447a6477738",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (32s)",
+   "outputs": {
+    "out/ledger_s145.json": "5f5e1c2dfc18d2c93983b4184411b2b1cfd2f5d5e52d9eba4e036e182f0eb80b"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/lev2.py": "be33207469ea922937cb2c69adc72d49adbbe930399c48a83c763e9814838a5a",
+    "lib/rise.py": "3672095a277a07329ae01c2b938c3d18c2db96f53fc1221f9b46e385a7dc673c",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_s145.py": "99c4ecaf10196d33d46e35eaf7ee675c39a1f56c6b7c84ef80ebf447a6477738"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_bounce.py",
+   "sha256": "0565fe6c869b6464f1eb9518c4912f91d27607a8baa021fbe44aae52d5c6f7fc",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (1s)",
+   "outputs": {
+    "out/ledger_bounce.json": "d875410bd4423478c3fb69af8c22662123a1ae771eba9eec19dc85ddc0b4ec7c"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_bounce.py": "0565fe6c869b6464f1eb9518c4912f91d27607a8baa021fbe44aae52d5c6f7fc"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_vertex.py",
+   "sha256": "dd16bbb0a30329c1060c3618ec7fc5dd85f9a0d94ee9097c951aa8d852cba96c",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (101s)",
+   "outputs": {
+    "out/ledger_vertex.json": "d7361e38b08ec75ef6d9e13a158b272a99106d0d12a44c7a771999862b0cbd65"
+   },
+   "reads": {
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s88_cert.json.gz": "c60fb86c303be0e4ecec4c5529d4e46b98f27c256cb3f1b5616e93a113fc99d4",
+    "certificates/vertex_cert.json.gz": "b23bd321861c934c91e1333b3ded58ef6fef7c026aa113421cc2476aa0e06ad9",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "lib/vertex.py": "eee30a97f4f673a74ac005f36840d68e3ca864f175c7fa896d93431666ee2c57",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_vertex.py": "dd16bbb0a30329c1060c3618ec7fc5dd85f9a0d94ee9097c951aa8d852cba96c"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  },
+  {
+   "script": "verify_firstfam.py",
+   "sha256": "951e9810f16442ba915e0b78c1fda9c9416b56b20031c98c574c16918b2c2f8e",
+   "kind": "proof",
+   "verdict": "PASS",
+   "last_line": "VERIFIED (25s)",
+   "outputs": {
+    "out/ledger_firstfam.json": "2f538b7e54decef46637aee8a27ca6c5a3de7c44d402a8241cc96cc9e3feb27b",
+    "out/t106_map.json": "33c5a5489c760621ea98d93e3cddd8174a4f6c10860e67421c39f058a30ef827"
+   },
+   "reads": {
+    "certificates/firstfam_cert.json.gz": "c70ad7fe0f52e2acb4259676dcb1c0030409efae6d40ef85b329bad55c0273c6",
+    "certificates/generator_cones.json": "9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd",
+    "certificates/s88_cert.json.gz": "c60fb86c303be0e4ecec4c5529d4e46b98f27c256cb3f1b5616e93a113fc99d4",
+    "lib/core_d.py": "96c347de806ff0e1e8722ff5cf0ee8d51da86dae6f2c7f5bef296dedbd7a18c3",
+    "lib/deadparts.py": "797772a2c96ab7a82833ee7c8329209455d4168c2261031eb6197f2dbace4cf5",
+    "lib/domains.py": "dfe485d7b5650269b81fe12146e3159f87f4fab664da9b5c278a18a19676cbd9",
+    "lib/exact.py": "e8bea9f6a950df480a7eac8c80d107bcbeaa1089ff19baba0ec0b32168ac7c06",
+    "lib/firstfam.py": "cbdeb6396af4d8d840b6e156a4bedb162f8e7e76167710c770bc7452e58379a5",
+    "lib/letters.py": "7a62f535678061c3af6a2048a9805ce245262be8d9895bc1bf0f86581cac2e2b",
+    "lib/uparts.py": "53111b2ddd2f49af05e7dafc526776209eeaf958310056030e9a3ef5adbdbe68",
+    "lib/vertex.py": "eee30a97f4f673a74ac005f36840d68e3ca864f175c7fa896d93431666ee2c57",
+    "research/TIER_LETTER_DATABASE.json": "02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca",
+    "verifiers/verify_firstfam.py": "951e9810f16442ba915e0b78c1fda9c9416b56b20031c98c574c16918b2c2f8e",
+    "lib/h1.py": "751817d3703c52c0433eb2a39e1a415d7cab52e992e84102abf6c1a187058f98"
+   },
+   "identity": [
+    "3.13.18",
+    "0.9.0"
+   ],
+   "reused": true
+  }
+ ],
+ "complete": true
+}

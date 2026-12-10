@@ -1,0 +1,10 @@
+REJECTED (ok)  a kind (b) column dropped
+REJECTED (ok)  interval ends exchanged
+REJECTED (ok)  kind (b) without the shrink of Lemma S128
+REJECTED (ok)  kind (c) shrink 2 D (X - 1) also for n_f = 1
+REJECTED (ok)  kind (c) charts without the doubling for n_f >= 2
+REJECTED (ok)  kind (c) charts with Delta of kind (d)
+REJECTED (ok)  case H without the range 2 <= n_f <= n_h
+REJECTED (ok)  configurations without S2 empty for T even
+
+8 of 8 damaged inputs rejected (every source damage exercised)

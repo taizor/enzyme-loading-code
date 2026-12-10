@@ -1,0 +1,6 @@
+REJECTED (ok)  cone bound 2m e - g >= 1 claimed
+REJECTED (ok)  cone with 2m - 1 in place of 2m + 1
+REJECTED (ok)  appending a tier with the parity reversed
+REJECTED (ok)  prefix D >= 3 claimed
+
+4 of 4 damaged inputs rejected (every source damage exercised)

@@ -1,0 +1,18 @@
+REJECTED (ok)  generator missing from the certificate file
+REJECTED (ok)  a last generator missing from the list
+REJECTED (ok)  (C1) multiplier negative
+REJECTED (ok)  (C1) multiplier denominator 0
+REJECTED (ok)  dead multiplier negative
+REJECTED (ok)  P row read unmirrored
+REJECTED (ok)  alive words without the K compensation
+REJECTED (ok)  cut pieces of the other parity
+REJECTED (ok)  dead chain tau = 0 with one more M
+REJECTED (ok)  dead chain tau = 0 with initial value n_0 + 1
+REJECTED (ok)  dead chain stop on L - 1 one tier too long
+REJECTED (ok)  dead chains of the tau region with + m
+REJECTED (ok)  X at the cut without the L - 1 letter
+REJECTED (ok)  carrier step with W >= 2n
+REJECTED (ok)  d recursion with the opposite sign
+REJECTED (ok)  entry bound W >= n (2 Pi + 1) claimed from 2 n Pi M
+
+16 of 16 damaged inputs rejected (every source damage exercised)

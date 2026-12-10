@@ -1,0 +1,21 @@
+REJECTED (ok)  lower word of two tiers admitted (e1 = E, so e1 = 0 allowed)
+REJECTED (ok)  j = L - 4 (S1 of two tiers) is outside the family
+REJECTED (ok)  BL1x without the even-T correction
+REJECTED (ok)  whole word p with the parity of L - 1 - j reversed
+REJECTED (ok)  prefix region narrowed (Z' >= 2)
+REJECTED (ok)  K3 (even T) above beta - 1
+REJECTED (ok)  S1 sign rule reversed (sg)
+REJECTED (ok)  S112: delta with (2 n_L + 3) G
+REJECTED (ok)  S126: a letter database with a larger offset (X:00/10 offset 2n)
+REJECTED (ok)  S126: a non-carrier counted as a carrier
+REJECTED (ok)  S99: a C0 letter with g = n (step bound g <= n - 1 violated)
+REJECTED (ok)  S99: a last column with a larger KP ratio (2 n_L + 2)
+REJECTED (ok)  S64: a ratio +n letter with offset (n + 2, 0)
+REJECTED (ok)  SHORT: Bj1x without the suffix sum S_{j+1}
+REJECTED (ok)  TOP2: the (C2) family of P145_c2 without the sign sigma = +1
+REJECTED (ok)  S64 base: H_0 without (n0 + 1, -n0) and its mirror
+REJECTED (ok)  SIDED: Z_0 = n_0 - 1 (base below the points of H_0)
+REJECTED (ok)  SIDED: the larger side on the wrong parity
+REJECTED (ok)  S99: x_8 = W - n_L + 2 (c_kp >= x_8 claim)
+
+19 of 19 damaged inputs rejected (every source damage exercised)

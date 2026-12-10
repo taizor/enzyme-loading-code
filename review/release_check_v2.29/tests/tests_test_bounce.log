@@ -1,0 +1,19 @@
+REJECTED (ok)  empty letter weight 2
+REJECTED (ok)  s values without W - n + 1
+REJECTED (ok)  U terms at W >= 2 n Pi - 2
+REJECTED (ok)  diagonal support 4 Pi - 1
+REJECTED (ok)  alpha at W >= n
+REJECTED (ok)  |g| <= n
+REJECTED (ok)  starts ||y||_1 <= 2 n_0 - 1
+REJECTED (ok)  carriers at W >= n
+REJECTED (ok)  open starts e >= f at W >= n_0
+REJECTED (ok)  first letters at W >= 0
+REJECTED (ok)  beta_j >= 7 n_j Pi M
+REJECTED (ok)  |z_0| <= 2n
+REJECTED (ok)  chain |g| + |c_0| <= 2n
+REJECTED (ok)  KP carrier at W >= n
+REJECTED (ok)  pairing at W >= n_j M (n_L + 1) - 2
+REJECTED (ok)  chain bound (4 n_j + 4) M
+REJECTED (ok)  level-1 last generators at W >= n_L
+
+17 of 17 damaged inputs rejected (every source damage exercised)

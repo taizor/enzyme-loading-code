@@ -1,0 +1,13 @@
+REJECTED (ok)  internal form with n_L + 1 in place of n_L + 2
+REJECTED (ok)  even last form: f' over one tier too many
+REJECTED (ok)  block with c - d >= 0 only (pr = 2 + 2D + H)
+REJECTED (ok)  block offsets of the wrong parity
+REJECTED (ok)  Fact 2 claimed with c - d >= 3 for blocks
+REJECTED (ok)  comparison direction reversed (sub - full)
+REJECTED (ok)  first tier dropped compared with form k (not k + 1)
+REJECTED (ok)  layouts without the one-tier middle option
+REJECTED (ok)  T173: closed one-tier letters read from the wrong entry
+REJECTED (ok)  T173: the two-tier linear threshold tripled
+REJECTED (ok)  S112W: X_{L-1} with E_0 in place of E_1
+
+11 of 11 damaged inputs rejected (every source damage exercised)

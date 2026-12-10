@@ -1,0 +1,15 @@
+REJECTED (ok)  K/P multiplier negative
+REJECTED (ok)  K/P multiplier denominator 0
+REJECTED (ok)  U multiplier negative
+REJECTED (ok)  open U part marked base
+REJECTED (ok)  certified U part marked open
+REJECTED (ok)  K/P row missing
+REJECTED (ok)  P row not mirrored
+REJECTED (ok)  level-2 X without a [T even]
+REJECTED (ok)  level-2 parity of the sides exchanged
+REJECTED (ok)  T >= 4 bound S0 >= 11
+REJECTED (ok)  box bound m = Pi - 2
+REJECTED (ok)  carrier bound |a| <= n - 1
+REJECTED (ok)  witness with W rounded below W*
+
+13 of 13 damaged inputs rejected (every source damage exercised)

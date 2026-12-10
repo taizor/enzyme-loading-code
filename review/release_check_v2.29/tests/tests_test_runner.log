@@ -1,0 +1,14 @@
+unchanged archive passes                     PASS
+incremental reuses unchanged results         PASS
+incremental reruns a changed verifier        PASS
+a verifier missing is rejected               PASS
+an unlisted verifier is rejected             PASS
+a certificate changed is rejected            PASS
+a verifier reads code/ is rejected           PASS
+no verifier listed is rejected               PASS
+python -O is rejected                        PASS
+a verifier exits with an error is rejected   PASS
+last line is not the success marker is rejected PASS
+a verifier writes outside review/out is rejected PASS
+
+0 failures

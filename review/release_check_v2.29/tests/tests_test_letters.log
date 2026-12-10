@@ -1,0 +1,9 @@
+REJECTED (ok)  C0 carrier with W + g
+REJECTED (ok)  C1 entry in the (f, d_2) position
+REJECTED (ok)  mirror without the U exchange
+REJECTED (ok)  mirror with d_1 <-> q_1
+REJECTED (ok)  level-2 carrier KP block with +a
+REJECTED (ok)  C1 counted as X
+REJECTED (ok)  background letter (-(n+1), -n, -n)
+
+7 of 7 damaged inputs rejected (every source damage exercised)

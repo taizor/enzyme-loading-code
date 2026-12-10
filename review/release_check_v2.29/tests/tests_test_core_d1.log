@@ -1,0 +1,13 @@
+REJECTED (ok)  mirror without the exchange V1 <-> V2
+REJECTED (ok)  representatives of other U parts
+REJECTED (ok)  certificate digest of other U parts
+REJECTED (ok)  similarities not exchanged by the mirror
+REJECTED (ok)  Mix not a convex combination
+REJECTED (ok)  a failing case listed
+REJECTED (ok)  case count changed
+REJECTED (ok)  an unknown region listed
+REJECTED (ok)  sided bounds with X' multiplied by 100
+REJECTED (ok)  region lower bound dropped (W + 1 = 2 + w)
+REJECTED (ok)  the U part negated (f -> -f)
+
+11 of 11 damaged inputs rejected

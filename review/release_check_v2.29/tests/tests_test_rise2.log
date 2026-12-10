@@ -1,0 +1,10 @@
+REJECTED (ok)  S89 with d_{L-1} >= 0
+REJECTED (ok)  KP domain without the b c refinement
+REJECTED (ok)  theta with W^2 in place of W^3
+REJECTED (ok)  beta_L with an extra 1
+REJECTED (ok)  tail V with C0:10/00
+REJECTED (ok)  support claim with p >= x
+REJECTED (ok)  a last column dropped
+REJECTED (ok)  K box at W + 1 >= 2 Pi
+
+8 of 8 damaged inputs rejected (every source damage exercised)

@@ -1,0 +1,18 @@
+REJECTED (ok)  special pair missing
+REJECTED (ok)  a special generator missing from the list
+REJECTED (ok)  dead multiplier negative
+REJECTED (ok)  Step 1 multiplier denominator 0
+REJECTED (ok)  C0 keeps KP with W + g
+REJECTED (ok)  sided step with Z_t one smaller
+REJECTED (ok)  start ratio off its line
+REJECTED (ok)  start ratio outside F_0
+REJECTED (ok)  no split for first-017
+REJECTED (ok)  dead stop on L - 1 one tier too long
+REJECTED (ok)  C1/FC offset dropped from the stops
+REJECTED (ok)  ratio -1 carrier compared with the chain only
+REJECTED (ok)  KP source bound twice the lead
+REJECTED (ok)  carrier bound W >= 2n - 1
+REJECTED (ok)  entry bound at s = L - 1 from Pi >= 2
+REJECTED (ok)  a KP generator lost
+
+16 of 16 damaged inputs rejected (every source damage exercised)

@@ -1,0 +1,8 @@
+REJECTED (ok)  threshold n_0 M (3 n_L + 3) - 2
+REJECTED (ok)  letter bound |g| <= n
+REJECTED (ok)  rule form with d = 0
+REJECTED (ok)  KP start rows: kp >= ||lead|| against kp >= 2 ||lead||
+REJECTED (ok)  the 106 starts
+REJECTED (ok)  entry bound W lead >= ... + 2 lead
+
+6 of 6 damaged inputs rejected (every source damage exercised)

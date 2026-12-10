@@ -1,0 +1,9 @@
+REJECTED (ok)  a middle generator missing
+REJECTED (ok)  the zero-variable letter missing
+REJECTED (ok)  values with the opposite sign
+REJECTED (ok)  S47 with b + 1
+REJECTED (ok)  cones claimed for W >= 2n
+REJECTED (ok)  one-tier bound W >= 0
+REJECTED (ok)  no threshold multiplier
+
+7 of 7 damaged inputs rejected (every source damage exercised)

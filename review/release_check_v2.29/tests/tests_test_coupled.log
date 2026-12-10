@@ -1,0 +1,19 @@
+REJECTED (ok)  tail missing from the certificate file
+REJECTED (ok)  dead multiplier negative
+REJECTED (ok)  dead multiplier denominator 0
+REJECTED (ok)  dead multiplier index out of range
+REJECTED (ok)  K compensation with the wrong sign
+REJECTED (ok)  P row with the lead q_1 in place of q_2
+REJECTED (ok)  coupling component |k_2| dropped
+REJECTED (ok)  box bound m = Pi' - 2
+REJECTED (ok)  a K-alive first letter classified dead
+REJECTED (ok)  Bellman initial condition n_0 - 1
+REJECTED (ok)  chain with + M on the wrong parity
+REJECTED (ok)  stop bounds with the sides exchanged
+REJECTED (ok)  d_tau without the parity term
+REJECTED (ok)  Q_tau missing
+REJECTED (ok)  threshold z >= beta_(L-1) dropped
+REJECTED (ok)  segment parity sums exchanged
+REJECTED (ok)  generation path lost
+
+17 of 17 damaged inputs rejected (every source damage exercised)

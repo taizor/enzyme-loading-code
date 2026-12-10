@@ -273,3 +273,18 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
 - Ledger 88 of 115 independent; 44 of 44 verifiers (incremental).
 - Next: manuscript revision (REVISION_MAP rows of v2.27-v2.28, in particular the new proof of Theorem S88 and the status of
   S71-S87), then the full no-cache verification in a fresh environment before publication. Commit messages: /tmp/cmsg53.txt next.
+
+## v2.29 (2026-12-10/11): manuscript revised to the verified routes; no-cache full verification; publication candidate
+
+- 報告言語：途中経過・最終報告・引継ぎを含め、利用者への報告はすべて日本語（v2.27 以来の規則を継承）。原稿・コード・ログ・README は英語。
+- Sources: master `preprint_main.md` + pipeline `journal/` (r8, r9, r10 edits); the v2.16 LaTeX recompiles to the v2.16 PDFs;
+  a clean rebuild from the source archive gives identical LaTeX. Source archive: enzyme-loading-source-v2.29.zip.
+- Manuscript: new proofs of Proposition S82 and Theorem S88; the 11 results of the earlier route marked "Not used in the
+  verified proof"; every REVISION_MAP row closed (r9, r10); Methods and statements updated. Theorem 25 forms audited against
+  lib/h1 and the rule (audit/threshold_forms.py).
+- Ledger from the revised LaTeX: INDEPENDENT 90 (L6_split, S5_switch covered by COMP-L8, MOD-CLAMP, MAPK-1), REPLACED 3,
+  UNUSED 21, OUTSIDE-S151 1 (P13_faces, archived run), REQUIRED-OPEN 0.
+- No-cache full run (release_check_v2.29/): 44 of 44 after the rerun of verify_composition.py (OOM kill beside stale
+  processes); negative tests rerun except the five long test_core_* (not rerun: about 40 h; unchanged since 2-4 Dec).
+- Next: the author's final check; then GitHub Release, Zenodo publication (reserved DOI in CITATION.cff and the paper to be
+  confirmed), JMB submission. Commit messages: /tmp/cmsg55.txt next.

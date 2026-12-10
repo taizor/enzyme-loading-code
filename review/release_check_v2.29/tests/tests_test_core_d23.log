@@ -1,0 +1,5 @@
+REJECTED (ok)  mirror without the exchange V1 <-> V2 (improper symmetric reduction)
+REJECTED (ok)  a letter of the four replaced (C1:10/01 for C1:10/00)
+REJECTED (ok)  similarity map with the wrong sign of V1
+REJECTED (ok)  exit vector of FC without the W term
+REJECTED (ok)  one similarity order dropped (not closed under V1 <-> V2)

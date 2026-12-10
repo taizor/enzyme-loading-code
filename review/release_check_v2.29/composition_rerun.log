@@ -1,0 +1,8 @@
+L8: single -> single               N=11 k=5    160 coefficients >= 0 at 64 vertices (0s)
+L8: dual (top form) -> single      N=14 k=5    528 coefficients >= 0 at 512 vertices (1s)
+L10: single -> two singles         N=16 k=7   1536 coefficients >= 0 at 512 vertices (4s)
+L9: two singles -> conv1           N=18 k=8   4000 coefficients >= 0 at 3072 vertices (48s)
+induction: single -> single -> single N=16 k=7   1600 coefficients >= 0 at 512 vertices (53s)
+second implementation: 18 module modes agree (66s)
+VERIFIED: Lemmas 8, 9, 10 and the induction step as exact identities; 5 composed networks certified (66s)
+EXIT 0 SECONDS 67

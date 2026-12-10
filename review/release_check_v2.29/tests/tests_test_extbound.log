@@ -1,0 +1,7 @@
+REJECTED (ok)  bound n_L X + 4
+REJECTED (ok)  chain of the other parity
+REJECTED (ok)  tight case with + 3
+REJECTED (ok)  minimum 2 for even T
+REJECTED (ok)  cross-check with (n_L + 1) X
+
+5 of 5 damaged inputs rejected (every source damage exercised)

@@ -1,0 +1,19 @@
+REJECTED (ok)  negative multiplier
+REJECTED (ok)  zero denominator
+REJECTED (ok)  multiplier index out of range
+REJECTED (ok)  missing U part
+REJECTED (ok)  coupled part marked crude
+REJECTED (ok)  certified part marked open
+REJECTED (ok)  mixed-sign side with the parity swapped
+REJECTED (ok)  same-sign side always the smaller (false, tighter bound)
+REJECTED (ok)  same-sign bound without the diagonal term
+REJECTED (ok)  statement with the diagonal bound Pi - 2 (cross-check)
+REJECTED (ok)  diagonal bound Pi - 2
+REJECTED (ok)  beta_0 with the parity sums exchanged
+REJECTED (ok)  d_(L-2) without the parity term
+REJECTED (ok)  odd last form with 2 e in place of 2 e + 1
+REJECTED (ok)  a single generator letter dropped
+REJECTED (ok)  coupled witness with W rounded below W*
+REJECTED (ok)  Q_(L-1) without delta
+
+17 of 17 damaged inputs rejected (every source damage exercised)

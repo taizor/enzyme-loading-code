@@ -1,0 +1,10 @@
+REJECTED (ok)  sigma' without W + 1
+REJECTED (ok)  octagon diagonals X + Z + 2X
+REJECTED (ok)  KP rows kp >= W ||lead||
+REJECTED (ok)  B1 without the 3 Pi term
+REJECTED (ok)  no tight variant for j = L - 1 odd
+REJECTED (ok)  no M >= 2 slice
+REJECTED (ok)  B0 with 2 Pi
+REJECTED (ok)  dead rows kt >= W
+
+8 of 8 damaged inputs rejected (every source damage exercised)

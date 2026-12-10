@@ -1,0 +1,11 @@
+REJECTED (ok)  theta <= 2 Pi/W claimed
+REJECTED (ok)  gamma <= 1/W claimed
+REJECTED (ok)  W + 1 >= 4 Pi instead of 8 Pi
+REJECTED (ok)  U ratio bound 2 Pi - 3
+REJECTED (ok)  C0 block with W - g + 1
+REJECTED (ok)  C1 entry without W
+REJECTED (ok)  only P >= 2 (j = L - 2)
+REJECTED (ok)  FC exit without W
+REJECTED (ok)  KP part with W - g + 1
+
+9 of 9 damaged inputs rejected (every source damage exercised)

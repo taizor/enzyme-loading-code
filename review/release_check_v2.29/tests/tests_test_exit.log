@@ -1,0 +1,9 @@
+REJECTED (ok)  every configuration declared feasible
+REJECTED (ok)  one-tier S2 with the offset of the other parity
+REJECTED (ok)  X_j with the parity of j reversed
+REJECTED (ok)  exit lead claimed >= W - n + 2
+REJECTED (ok)  main last form with (2 n_L + 3) G in delta
+REJECTED (ok)  D doubled (transport intervals twice as wide)
+REJECTED (ok)  DOMAIN: beta_s taken as enough (180 replaced by 112)
+
+7 of 7 damaged inputs rejected (every source damage exercised)

@@ -1,0 +1,20 @@
+undamaged copy: STRUCTURE CLOSED
+REJECTED (ok)  self-loop S151 -> S151
+REJECTED (ok)  replacement P103_verify -> S137-RULE without a record
+REJECTED (ok)  replacement with a record pointing to another section
+REJECTED (ok)  USES replacement although S88 has users without a route
+REJECTED (ok)  stale ledger output
+REJECTED (ok)  duplicate ledger id
+REJECTED (ok)  cyclic part-level dependencies
+REJECTED (ok)  ROUTE with an unknown dependency
+REJECTED (ok)  audit note changed after the record
+REJECTED (ok)  edge to an unknown result
+REJECTED (ok)  obligation not registered
+REJECTED (ok)  cycle
+NOT REJECTED  ROUTE over an open obligation  []
+REJECTED (ok)  replacement by a missing id
+REJECTED (ok)  context for a missing edge
+REJECTED (ok)  override without a reason
+REJECTED (ok)  a needed obligation without a statement
+REJECTED (ok)  a ROUTE id that is not proved
+17 of 18 damaged inputs rejected

@@ -35,7 +35,7 @@ Theorem S151 of Online Resource 1) without using the research scripts in `code/`
 ```
 pip install -r requirements.txt                          # versions of the release check (Python 3.13.18)
 python3 review/verify.py --smoke                         # minutes: a few fast checks of the main text
-python3 review/verify.py --certificates --mode full      # every verifier from scratch (about 7 h on 2 cores, about 4 GB)
+python3 review/verify.py --certificates --mode full      # every verifier from scratch (5.4 h on 2 cores in v2.29, up to about 4 GB)
 python3 review/verify.py --certificates --mode incremental   # reuses a verifier's stored result only if the verifier,
                                                          # its inputs, lib/ and the interpreter are unchanged
 python3 review/ledger.py && python3 review/deps/closure.py && python3 review/s151_map.py

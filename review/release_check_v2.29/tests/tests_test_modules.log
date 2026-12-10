@@ -1,0 +1,16 @@
+PASS a mode missing from the certificate | exact.VerificationError: modules and modes of the certificate: 1 expected cases missing, e.g. ['prime/Kb']
+PASS an extra mode in the certificate | exact.VerificationError: modules and modes of the certificate: 1 unexpected cases, e.g. ['conv1/P']
+PASS one coefficient altered | exact.VerificationError: conv1/none: coefficients: 1 cases differ, e.g. ['u_Ka*u_Kb*u_P*x_C']
+PASS one coefficient with its sign flipped | exact.VerificationError: conv1/none: coefficients: 1 cases differ, e.g. ['u_Ka*u_Kb*u_P*x_C']
+PASS the certificates of modes Ka and Kb exchanged | exact.VerificationError: conv1/Ka: header of the certificate
+PASS a stored minimum altered | exact.VerificationError: conv1/none: stored minima
+PASS reactions altered (conv1 without Kb) | exact.VerificationError: conv1/none: header of the certificate
+PASS kernel row of a complex altered (alpha and 1 - alpha exchanged) | exact.VerificationError: S K~ R~ = 0
+PASS denominator D without the phosphatase term | exact.VerificationError: S K~ R~ = 0
+PASS laws in another order (sign normalization) | exact.VerificationError: L[:, free] = I
+PASS a hexagon vertex missing | exact.VerificationError: conv1/none: vertex count
+PASS an extra polytope vertex | exact.VerificationError: conv1/none: vertex count
+PASS wrong loading substitution (one complex left out) | exact.VerificationError: conv1/none: coefficients: 4 unexpected cases, e.g. ['u_Kb*u_P*x_Ka:C^2', 'u_Kb*x_Ka:C^2*x_P:Cp', 'u_P*x_Ka:C^2*x_Kb:C']
+PASS a clamped mode computed as standalone | exact.VerificationError: conv1/Ka: header of the certificate
+PASS control: undamaged copy accepted, partial run gives no verdict | PARTIAL CHECK PASSED for ['conv1/none', 'conv1/Ka'] (not a verification: no ledger written)
+15 of 15 module tests passed

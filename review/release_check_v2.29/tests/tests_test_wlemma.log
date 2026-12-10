@@ -1,0 +1,5 @@
+REJECTED (ok)  even-length free segments without the START bounds
+REJECTED (ok)  region B tested up to n_L = n_x + 3
+REJECTED (ok)  R with 2 (n_j + 2) X_{j-1}
+
+3 of 3 damaged inputs rejected (every source damage exercised)
