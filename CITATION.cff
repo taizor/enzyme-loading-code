@@ -6,10 +6,9 @@ authors:
     given-names: Shigeo
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
-version: "2.30.0"
-date-released: "2026-12-13"
-# DOI: added only after the Zenodo record is published (see DOI_STATUS.md of the release package).
-# Candidate (not yet registered at DataCite on 2026-12-13): version DOI 10.5281/zenodo.24453096.
+version: "2.31.0"
+date-released: "2026-12-14"
+doi: 10.5281/zenodo.24453096
 license: MIT
 keywords:
   - phosphorylation cascade
