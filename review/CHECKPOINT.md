@@ -324,4 +324,4 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   C. Theorem 13: the 27-motif limit is a remark (weight gap from research scripts only; unregistered).
   D. audit/threshold_forms.py and table1_thresholds.py fail closed; tests/test_audit.py 9/9.
 - Verifiers, lib, certificates unchanged (44/44, 351/351 inputs, 52/52 outputs vs RUN_completed.json of v2.29): full run
-  and the 73 core damages inherited, not repeated. Next commit message: /tmp/cmsg58.txt.
+  and the 73 core damages inherited, not repeated. Next commit message: /tmp/cmsg59.txt.
