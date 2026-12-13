@@ -288,3 +288,24 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   processes); negative tests rerun except the five long test_core_* (not rerun: about 40 h; unchanged since 2-4 Dec).
 - Next: the author's final check; then GitHub Release, Zenodo publication (reserved DOI in CITATION.cff and the paper to be
   confirmed), JMB submission. Commit messages: /tmp/cmsg55.txt next.
+
+## v2.30 (2026-12-13): final publication candidate; DOI status; S81; P13_faces; core negative tests
+
+- 報告言語：途中経過（ツール呼び出しの間の説明を含む）、最終報告、引継ぎのすべてで、利用者への報告は日本語（v2.27 以来の規則。v2.29 で英語の途中報告が 2 回あり、利用者から指摘された）。原稿・コード・ログ・README は英語。
+- DOI 10.5281/zenodo.24453096: not registered at DataCite, doi.org "DOI Not Found", Zenodo record and API 404 (2026-12-13).
+  Reserved-in-draft cannot be distinguished from not reserved without the author's account. The paper says "will be
+  archived ... under the DOI reserved for the record"; journal/zenodo_doi.txt (pending/published) switches the wording.
+  CITATION.cff has no DOI until publication; README no longer says "deposited".
+- Proposition S81: stated for W >= W*, proved through the certificates of Proposition S82 (VX-S81); old proof (insufficient
+  at even T) in review/history/EARLIER_ROUTE_S81.md. The other ten earlier-route results kept with their notes.
+- P13_faces: cross-check of T18_unsafe (ledger.py CROSS_CHECKS); Proposition 15 rests on Theorems 13 and 14 (all sizes,
+  through the unsafe side of Theorem 18). audit/P13_FACES_AUDIT.md, audit/table1_thresholds.py.
+- Manuscript audit (r11_edits.py): Section 9 -> 7 in the ledger paragraph, Fig. 3 caption (Theorem 12 -> 14; the wrong edge
+  had been registered as CONTEXT 15 -> 12, removed), two garbled file names, one overfull line, "archived release v1.1"
+  -> tagged release, working version v2.30, verifiers "not a review by third parties".
+- Closure from the v2.30 LaTeX: INDEPENDENT 90, REPLACED 3, UNUSED 21, REQUIRED-OPEN 0. Ledger with the outputs of the v2.29
+  full run (evidence 2026-12-11T03:15:08).
+- Core negative tests (release_check_v2.30/): b23 11/11, s1 18/18, d23 14/14, t1 17/17, t23 13/13 (73/73, about 2.2 h on two
+  runners). Verifiers unchanged (351 input hashes equal to RUN_completed.json of v2.29); full run not repeated.
+- Next: the author's confirmations (AUTHOR_CONFIRMATION_JA.md), Zenodo DOI, then the release checklist. Commit messages:
+  /tmp/cmsg57.txt next.

@@ -1,0 +1,20 @@
+REJECTED (ok)  P146a: a parity class missing from the certificate
+REJECTED (ok)  P146a: lower word of three tiers in place of two
+REJECTED (ok)  P146a: mirror applied twice (representatives halved)
+REJECTED (ok)  P146a: certificate of another row
+REJECTED (ok)  P146a: classes of the wrong parity rule
+REJECTED (ok)  P146a: region lower bound dropped
+REJECTED (ok)  P146b_top: word of two tiers in place of one (similarities)
+REJECTED (ok)  P146b_top: theta_{L-1} numerator changed
+REJECTED (ok)  P146b_top: denominator with the wrong sign
+REJECTED (ok)  P146b_top: an invalid certificate case id
+REJECTED (ok)  P146b_top: a listed case dropped (a chunk missing)
+REJECTED (ok)  P146b_top: a parity class missing
+REJECTED (ok)  P146b_j1: theta_{j+1} changed
+REJECTED (ok)  P146b_j1: rho_bar changed
+REJECTED (ok)  P146b_j1: the region Bj1x replaced by Bj (wrong region formula; representatives 1260-1289 contain a Bj1x case)
+REJECTED (ok)  P146b_j1: wrong cache reuse (compositions keyed by the number of terms)
+REJECTED (ok)  P146b_j1: the U part negated
+REJECTED (ok)  P146b_j1: mirror without the exchange V1 <-> V2
+
+18 of 18 damaged inputs rejected (every source damage exercised)

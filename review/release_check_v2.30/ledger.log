@@ -1,5 +1,5 @@
 STATEMENTS.tsv: 179 results; 75 rest partly on computational obligations, 104 on hand proofs (or numerical rows) only
-OBLIGATIONS.tsv: 169 rows, 114 needed proof obligations (4 cross-checks and 1 diagnostic row not counted); independent evidence: verifier run of 2026-12-10T21:22:53
+OBLIGATIONS.tsv: 169 rows, 114 needed proof obligations (4 cross-checks and 1 diagnostic row not counted); independent evidence: verifier run of 2026-12-11T03:15:08
   INDEPENDENT_VERIFIED   90
   RERUN_VERIFIED         2
   RERUN_OUTPUT_ONLY      22

@@ -1,0 +1,13 @@
+REJECTED (ok)  mirror without the exchange V1 <-> V2 (symmetry applied improperly)
+REJECTED (ok)  word of the wrong length (a two-tier similarity in place of the one-tier one)
+REJECTED (ok)  theta_{j+1} changed (numerator with 2 n_{L-1})
+REJECTED (ok)  rho_bar changed (W - n_{L-1} + 2)
+REJECTED (ok)  denominator of theta_{L-1} with the wrong sign (top family)
+REJECTED (ok)  a g = 0 letter in the tier-(j + 1) family
+REJECTED (ok)  exit of C1 without the W term (tier-(j + 1) family)
+REJECTED (ok)  box corners incomplete (zeta_1 = +theta only, tier-(j + 1) family)
+REJECTED (ok)  region lower bound dropped (W + 1 = 2 + w), top family
+REJECTED (ok)  lead coefficient without the factor W, tier-(j + 1) family
+REJECTED (ok)  wrong cache reuse (compositions keyed by the number of terms)
+
+11 of 11 damaged inputs rejected (every source damage exercised)
