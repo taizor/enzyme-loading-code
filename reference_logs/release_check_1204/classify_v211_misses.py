@@ -1,7 +1,7 @@
 """exact coefficient tests of two damaged statements of P145_c2 (region gen) on all 12,096 K rows: theta sign reversed
 (hd A - hn B) and the box constant of |c| x 100; a failing case is an exact violation of the coefficient test (not a
 counterexample to the statement), a pass for all rows shows that the damaged statement holds (class A)"""
-import sys,pickle,json,time; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys,pickle,json,time; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'review', 'lib'))
 from multiprocessing import Pool
 import core_d as K, c23t
 Kr,Pr,Ul,reps,partner=pickle.load(open('/tmp/w/v29/top.pkl','rb'))

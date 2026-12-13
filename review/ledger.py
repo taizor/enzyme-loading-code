@@ -34,7 +34,10 @@ sys.path.insert(0, HERE)
 import reproduce as RP
 
 # Rows that Section 8 calls an independent route or a direct scan for a statement proved by another row.
-CROSS_CHECKS = {'T18_cfg': 'T18_hull', 'T18_route': 'T18_hull', 'T18_scan': 'T18_hull'}
+CROSS_CHECKS = {'T18_cfg': 'T18_hull', 'T18_route': 'T18_hull', 'T18_scan': 'T18_hull',
+                # v2.30: the unsafe sides of Theorems 13, 14 and Proposition 15 follow from the unsafe side of Theorem 18
+                # (main text, proofs for every size); the leading faces along the families are a cross-check
+                'P13_faces': 'T18_unsafe'}
 # v2.20: rows that the paper itself marks as diagnostic (not used in the proof); listed, not counted as needed.
 DIAGNOSTIC = {'P113_vert': 'checks.tsv: "diagnostic, not used in the proof"; Proposition S91 uses the 44 vertices of P113_cert, '
                             'and the four extra vertices come from the 48 coupled parts treated in P113_bad'}

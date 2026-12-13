@@ -1,0 +1,10 @@
+(1,1) a=2 W_rev=sqrt(2) c=W**2 - 2 lambda*_all=1/2 checks=[True, True, True, True]
+(1,2) a=5 W_rev=sqrt(2) c=W**2 - 2 lambda*_all=1/5 checks=[True, True, True, True]
+(1,3) a=8 W_rev=sqrt(2) c=W**2 - 2 lambda*_all=1/8 checks=[True, True, True, True]
+(2,1) a=3 W_rev=3/2 + sqrt(33)/2 c=W**2 - 3*W - 6 lambda*_all=1/3/2 + sqrt(33)/2 checks=[True, True, True, True, True]
+(2,2) a=7 W_rev=3/2 + sqrt(33)/2 c=W**2 - 3*W - 6 lambda*_all=1/7 checks=[True, True, True, True]
+(3,1) a=4 W_rev=3 + sqrt(19) c=W**2 - 6*W - 10 lambda*_all=1/3 + sqrt(19) checks=[True, True, True, True, True]
+crossover n_up=4, n_down=2: a=11 > W_rev=10.352: True
+crossover n_up=5, n_down=2: a=13 < W_rev=13.348: True
+quoted decimals 10.35 and 13.348: True
+TABLE1-THRESHOLDS: PASS

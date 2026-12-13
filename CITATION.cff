@@ -6,9 +6,10 @@ authors:
     given-names: Shigeo
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
-version: "2.29.0"
-date-released: "2026-12-10"
-doi: 10.5281/zenodo.24453096
+version: "2.30.0"
+date-released: "2026-12-13"
+# DOI: added only after the Zenodo record is published (see DOI_STATUS.md of the release package).
+# Candidate (not yet registered at DataCite on 2026-12-13): version DOI 10.5281/zenodo.24453096.
 license: MIT
 keywords:
   - phosphorylation cascade
@@ -16,12 +17,11 @@ keywords:
   - computer-assisted proof
   - exact arithmetic
 preferred-citation:
-  type: article
+  type: unpublished
   title: "Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades"
   authors:
     - family-names: Kaneko
       given-names: Shigeo
       orcid: "https://orcid.org/0009-0008-3403-3659"
   year: 2026
-  doi: 10.5281/zenodo.24453096
-  notes: "Preprint, version 1"
+  notes: "Manuscript submitted for publication; journal and DOI to be added when known."

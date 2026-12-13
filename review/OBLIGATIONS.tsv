@@ -22,7 +22,7 @@ L6_split	proof	needed	Lemma 8 (P0 and P1 are the x_y-free part and the x_y part 
 DRV_neg	test	test	Driver negative tests (merge refuses empty, short and foreign records; a cascade stops at a failing step; resume skips only clean chunks)	-	RERUN_VERIFIED (not a proof obligation)
 P9	proof	needed	Prop 11 (parallel and sibling sharing of single-site cycles; exact certificates)	-	INDEPENDENT_VERIFIED
 P9_scope	proof	needed	Prop 11 (scope: a 3-site and a single cycle sharing P, wrong sign at loading <= 1; exact)	-	INDEPENDENT_VERIFIED
-P13_faces	proof	needed	Prop 15, Thms 13, 14 (exact leading faces along the families: unsafe sides of four thresholds)	-	RERUN_OUTPUT_ONLY
+P13_faces	proof	cross-check of T18_unsafe	Prop 15, Thms 13, 14 (exact leading faces along the families: unsafe sides of four thresholds)	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 P15_W7	proof	needed	Prop 16 (3-site -> single: the 14 patterns not fully reversed at W = 7, the two fully reversed at W = 3 + sqrt 19 in Z[sqrt 19]; exact)	-	INDEPENDENT_VERIFIED
 T18_univ	proof	needed	Thm 18 (the 120 universal formulas of 846 type patterns)	-	INDEPENDENT_VERIFIED
 T18_hull	proof	needed	Thm 18 (hull lemma: 179 vertex values, all >= 0 at W*)	T18_univ	INDEPENDENT_VERIFIED

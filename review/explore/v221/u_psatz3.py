@@ -1,4 +1,4 @@
-import sys, time, pickle, itertools; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys, time, pickle, itertools; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import sympy as sp, flint, numpy as np, core_d as K
 from scipy.optimize import linprog
 from fractions import Fraction

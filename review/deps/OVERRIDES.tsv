@@ -84,7 +84,6 @@ PARTWISE	S143	S146	-	S143 uses only the recursion of Lemma S146 (a), (b), whose 
 CONTEXT	S52	S46	-	analogy: "As Lemma S34 did for Theorem S46"
 CONTEXT	S46	13	-	remark: the same code reproduces the thresholds of Theorems 13, 14 and 18
 CONTEXT	18	13	-	remark: the forward side (Theorem 13) has the same short proof
-CONTEXT	15	12	-	figure caption comparing the critical constants of Theorems 13 and 12
 REPLACED	P170	-	SHORT-O2,SHORT-O3	Proposition S148 (short open paths, T = 2, 3, two-variable first letter) is a special case of Proposition S150 (every connected open-start word with T = 2 or 3, two- or three-variable first letter, W >= W*(n', ...) for every n'), verified independently (verify_short.py O2, O3)
 REPLACED	P170a	-	SHORT-O3	as P170: T = 3, rise at j = 1 = L - 1 (part (a)) is in the class of SHORT-O3
 REPLACED	P170b	-	SHORT-O2	as P170: T = 2 (part (b)) is the class of SHORT-O2
@@ -109,7 +108,7 @@ CONTEXT	S66	S85	-	v2.29 remark "Route of the proof": lists the results the proof
 CONTEXT	S66	S86	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S87	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S88	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S81	S82	-	v2.29 remark: Propositions S80, S81 are not used by Proposition S82
+CONTEXT	S80	S82	-	v2.30: the note before Proposition S81 lies in the region of S80 (it says that S81 is proved through Proposition S82)
 CONTEXT	S82	S151	-	v2.29: reference to the forms of Theorem S151 (definitions) or a forward pointer to Proposition S83
 CONTEXT	S82	S83	-	v2.29: reference to the forms of Theorem S151 (definitions) or a forward pointer to Proposition S83
 CONTEXT	S88	S151	-	v2.29: reference to the forms of Theorem S151 (definitions)

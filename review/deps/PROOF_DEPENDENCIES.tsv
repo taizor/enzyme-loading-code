@@ -13,7 +13,7 @@ result	in_closure	route	depends_on
 12	main	paper	10,8,9
 13	main	paper	1,15,18,2
 14	main	paper	13,18
-15	main	paper	13,14,16,4
+15	main	paper	13,14,16,18,4
 16	main	paper	13
 17	main	paper	13,14,18
 18	S151/25	paper	
@@ -106,7 +106,7 @@ S77	-	paper	S71
 S78	S151/25	paper	S69
 S79	-	paper	S64,S68
 S80	-	paper	S68,S73,S74,S76,S79
-S81	-	paper	S68,S79,S80
+S81	-	paper	S68,S80,S82
 S82	S151/25	paper	S64,S68,S78
 S83	S151/25	paper	S78,S82
 S84	S151/25	paper	S78,S82,S83

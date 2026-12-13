@@ -1,4 +1,4 @@
-# sources: manuscript.tex sha256 6e2bc2e68f7f0c0d07f7458bee31af91a7596c58922e4fa91bee1a41e3a63ed8, supplement.tex sha256 918a5a4ff942819caa10fb07d2b9de2054f37a7abab648c4cd77edfe2302c526
+# sources: manuscript.tex sha256 7ee999398e36c4b12cdc62cbcb853eb626c30015be31bd2fae362e98a6637a07, supplement.tex sha256 af5ef2eac3eb2294ff798c99ae45833e93a07dc7f937f74029ccbe86b6ecb466
 source	target	snippet
 1	2	ds for every network of this paper and all positive one-way fluxes, zero net fluxes included (the paragraph Rank after \hyperref[st:2]{Lemma 2}). The proof uses that the \(r\)-th c
 10	12	branches) all satisfy (I), with the overall sign fixed by \hyperref[st:2]{Lemma 2}. For modules with internal sharing (\hyperref[st:12]{Theorem 12}) the same holds once their certi
@@ -16,10 +16,10 @@ source	target	snippet
 13	2	rmalized determinant it suffices to show that \((−1)^{r} e_{r} Πx = \tfrac12\) \((W − a) t^{2.90}\) (\(1 + o(1)\)). By \hyperref[st:2]{Lemma 2}, \((−1)^{r} e_{r} Πx = (−1)^{r} \det
 14	13	\emph{Proof for all cycle sizes.} Write \(n = n_{\mathrm{up}}, m = n_{\mathrm{down}}\). The four steps of \hyperref[st:13]{Theorem 13} carry over as follows. \begin{e
 14	18	ame \(Γ\) arises at the top downstream rung. \emph{The regime.} \hyperref[st:14]{Theorem 14} itself also follows from \hyperref[st:18]{Theorem 18}: \(c_{\mathrm{rr}}(W) − c(W) = −
-15	12	}[tbp] \centering \includegraphics{figs/Fig3.pdf} \caption{The critical constants of Theorems~\hyperref[st:13]{13} and~\hyperref[st:12]{12} against the upstream cycle size. The for
 15	13	ition 15}).} a and \(W_{\mathrm{rev}}\) are the critical constants of the forward and the reversed mechanism (Theorems \hyperref[st:13]{13} and \hyperref[st:14]{14}). The last two 
 15	14	mathrm{rev}}\) are the critical constants of the forward and the reversed mechanism (Theorems \hyperref[st:13]{13} and \hyperref[st:14]{14}). The last two columns give the safe loa
 15	16	reversed ones (exact arithmetic in \(ℤ[\sqrt{33}]\)), and \(W = 7\) and \(W = 3 + \sqrt{19}\) for 3-site \(→\) single (\hyperref[st:16]{Proposition 16}). The forward columns use th
+15	18	ws from Theorems \hyperref[st:13]{13} and \hyperref[st:14]{14}, whose proofs for every size rest on the unsafe side of \hyperref[st:18]{Theorem 18}: wrong-sign states with all flux
 15	4	tab:1]{Table 1} the threshold is \(1/\max(a, W_{\mathrm{rev}})\), and the upstream cycle's own threshold (\hyperref[st:4]{Proposition 4}) is never binding. The two me
 16	13	-forward pattern alone is certified at \(W = 4\) (38,473,542 monomials, none wrong-signed). With the forward family of \hyperref[st:13]{Theorem 13}, whose leading face \(2048(W − 4
 17	13	cided in integer or \(ℤ[\sqrt{d}]\) arithmetic. Just below \(W^{*}\) the certificate fails. The unsafe side comes from \hyperref[st:13]{Theorem 13} when \(W^{*} = a\), from \hyperr
@@ -500,10 +500,10 @@ S80	S73	\label{pf:S80}\emph{Proof.} For V2 with even \(T\) and V3 with odd \(T\)
 S80	S74	nd for V3 with even \(T\) it gives \(z^{2} − bx − b(β_{L−2} − (x − z)) = Q_{L−1}(W) ≥ 0\). For V6 with odd \(T\) it is \hyperref[st:S74]{Theorem S74}(a). For V6 with even \(T,\allo
 S80	S76	(n_{0} x' + (n_{0} + 1)z\) on tier 0. Each of these is at most the corresponding cost in the \hyperref[pf:S76]{proof of Theorem S76}, because \(nX_{τ−1}z ≥ z\), so that proof appli
 S80	S79	Theorem S76}, because \(nX_{τ−1}z ≥ z\), so that proof applies unchanged. For V7 we need \(z ≥ b(c + 1)h(−e_{1})\). By \hyperref[st:S79]{Lemma S79}(b), \(h(±e_{1})\) is at most the
-S81	S68	 odd. For V8, \(−s_{U} = (x_{8}, −z_{8})\) with \(x_{8} = c(b + 1)z + c\) and \(z_{8} = z − bc > 0\), and \hyperref[st:S68]{Lemma S68} applies directly: \(h ≤ Xx_{8} +
-S81	S79	\label{pf:S81}\emph{Proof.} We use two bounds for \(h = h_{L−2}\). First, for \(M ≥ m ≥ 0\) the recursion of \hyperref[st:S79]{Lemma S79} is monotone and its terms \(−nm\
-S81	S80	\(Q_{L}(W) ≥ 0\) with \(W > 0\). Then (C1) holds for V1, V5, V8, V9 and V10 and for their mirror images. Together with \hyperref[st:S80]{Proposition S80}, all ten vertices satisfy 
-S81	S82	[st:S80]{S80} and \hyperref[st:S81]{S81} and the cone certificates below are not used in the \hyperref[pf:S82]{proof of Proposition S82}. The vertices V1, V4, V5, V7, V8, V9 and V1
+S80	S82	ed by the proofs of the two-enzyme law. It is stated for \(W ≥ W^{*}\) and proved through the verified certificates of \hyperref[st:S82]{Proposition S82}; an earlier proof for \(Q_
+S81	S68	) parts of a single tail. The bound \((X − 1)M\) for the smaller side, from the claim in the \hyperref[pf:S68]{proof of Lemma S68}, does not suffice for every \(U\) part of the cla
+S81	S80	Let \(T ≥ 4\) and \(W ≥ W^{*}\). Then (C1) holds for V1, V5, V8, V9 and V10 and for their mirror images. Together with \hyperref[st:S80]{Proposition S80}, all ten vertices satisfy 
+S81	S82	e \(U\) parts of tails of the class, and each of them is among the \(U\) parts for which the \hyperref[pf:S82]{proof of Proposition S82} certifies (C1) for \(W ≥ W^{*}\), with the 
 S82	S151	_{f}\) minus the bound is a polynomial in \(b, c, W\) and the path variables of the forms of \hyperref[st:S151]{Theorem S151} (the prefix sums \(S_{0},\al
 S82	S64	m h_{L−2}(±(1, 1))\), with \(h_{L−2}(±e) ≤ X\) and \(h_{L−2}(±(1, 1)) ≤ Π − 1\) (the last by \hyperref[st:S64]{Lemma S64} and induction). In each piece, \
 S82	S68	ails. By \hyperref[st:S78]{Lemma S78} and \(Π ≥ 4, W ≥ 4b(c + 2) − 1\). Write \(β_{L−2} = Xx + Zz\) as in \hyperref[st:S68]{Lemma S68}, so that \(X + Z = 2Π − 1\). Fo

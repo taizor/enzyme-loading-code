@@ -1,4 +1,4 @@
-import sys, time, pickle; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys, time, pickle; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import sympy as sp, flint, core_d as K
 t0=time.time()
 T=pickle.load(open('/tmp/w/rise2_tails.pkl','rb'))

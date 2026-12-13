@@ -1,4 +1,4 @@
-import sys, time, pickle, itertools; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys, time, pickle, itertools; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import sympy as sp, flint, core_d as K
 from fractions import Fraction
 a,b,c=sp.symbols('a b c',positive=True); W=K.W

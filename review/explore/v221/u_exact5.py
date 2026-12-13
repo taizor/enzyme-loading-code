@@ -1,4 +1,4 @@
-import sys, pickle, random; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys, pickle, random; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import sympy as sp, core_d as K
 from fractions import Fraction as Fr
 db=K.load_db(); n=K.n; W=K.W

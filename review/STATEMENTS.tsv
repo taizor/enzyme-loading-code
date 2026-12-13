@@ -11,9 +11,9 @@ Lemma 9	Lemma	main text	3	T5_conv	T5_num,L6_7	analytic proof in the paper	1 obli
 Lemma 10	Lemma	main text	3	T5_mod	T5_num	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition 11	Proposition	main text	3	P9,P9_scope	-	analytic proof in the paper	2 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Theorem 12	Theorem	main text	3	-	-	analytic proof in the paper	no computational obligation (proved by hand)
-Theorem 13	Theorem	main text	4.2	P13_faces	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Theorem 14	Theorem	main text	4.3	P13_faces	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
-Proposition 15	Proposition	main text	4.4	P13_faces	-	analytic proof in the paper	1 obligations; weakest evidence RERUN_OUTPUT_ONLY
+Theorem 13	Theorem	main text	4.2	-	P13_faces	analytic proof in the paper	numerical, build or cross-check rows only
+Theorem 14	Theorem	main text	4.3	-	P13_faces	analytic proof in the paper	numerical, build or cross-check rows only
+Proposition 15	Proposition	main text	4.4	-	P13_faces	analytic proof in the paper	numerical, build or cross-check rows only
 Proposition 16	Proposition	main text	4.5	P15_W7	-	analytic proof in the paper	1 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)
 Proposition 17	Proposition	main text	4.6	-	-	analytic proof in the paper	no computational obligation (proved by hand)
 Theorem 18	Theorem	main text	4.7	T18_univ,T18_hull,T18_tables,T18_unsafe	T18_cfg,T18_scan,T18_route,T18_states	analytic proof in the paper	4 obligations; weakest evidence INDEPENDENT_VERIFIED (all independently verified)

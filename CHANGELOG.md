@@ -3,6 +3,13 @@
 Working versions of the code archive (GitHub taizor/enzyme-loading-code). The paper's numbering is that of the main text
 and Online Resource 1 of the same version. Full details: `review/CHECKPOINT.md`.
 
+- **v2.30 (2026-12-13, final publication candidate).** DOI status checked (10.5281/zenodo.24453096 not registered at
+  DataCite on 2026-12-13): statements, README and CITATION.cff no longer describe the Zenodo record as published.
+  Proposition S81 stated for W >= W* and proved through the certificates of Proposition S82 (VX-S81); the earlier proof
+  moved to `review/history/`. P13_faces reclassified as a cross-check of T18_unsafe (Proposition 15 rests on Theorems 13
+  and 14); closure INDEPENDENT 90, REPLACED 3, UNUSED 21, REQUIRED-OPEN 0. Manuscript audit fixes (cross-references,
+  typesetting, Methods). `review/audit/table1_thresholds.py`; `test_deps` damage renewed; the five core negative tests
+  rerun (`review/release_check_v2.30/`). Verifiers, library and certificates unchanged since v2.29.
 - **v2.29 (2026-12-10, publication candidate).** Manuscript and Online Resource 1 revised to the verified routes: new
   proofs of Proposition S82 and Theorem S88; the results of the earlier route of S88 (S71, S73-S77, S80, S81, S85-S87)
   marked as not used; remarks for S78 (rational box), S99 (completeness of the generator list), S131, S134 (verified

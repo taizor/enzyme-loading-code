@@ -1,5 +1,5 @@
 import pickle, sympy as sp, sys
-sys.path.insert(0,'/home/claude/preprint/repo/review/lib'); import core_d as K
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib')); import core_d as K
 T=pickle.load(open('/tmp/w/rise2_tails.pkl','rb'))
 U={t[0:3] for t in T if any(e!=0 for e in t[0:3])}
 still=pickle.load(open('/tmp/w/u_still2.pkl','rb')); S=set(still)

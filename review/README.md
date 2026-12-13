@@ -24,9 +24,10 @@ Theorem S151 of Online Resource 1) without using the research scripts in `code/`
   (`python3 review/ledger.py`).
 - `deps/`: the proof-dependency closure. `deps/extract.py` reads the citations of the LaTeX sources (main text and Online
   Resource 1); `deps/closure.py` follows every result used by Theorem S151 (fail-closed: unregistered identifiers,
-  cycles, stale outputs and replacements without an audited record are refused). Result of v2.29: INDEPENDENT 90,
-  REPLACED 3 (audited, `deps/REPLACEMENTS.tsv`), UNUSED 21 (results no longer used by any proof), OUTSIDE-S151 1
-  (the leading faces of the unsafe sides of Theorems 13, 14 and Proposition 15, archived run), REQUIRED-OPEN 0.
+  cycles, stale outputs and replacements without an audited record are refused). Result of v2.30: INDEPENDENT 90,
+  REPLACED 3 (audited, `deps/REPLACEMENTS.tsv`), UNUSED 21 (results no longer used by any proof), REQUIRED-OPEN 0.
+  Since v2.30 the leading faces of Theorems 13, 14 and Proposition 15 (P13_faces, archived run) are a cross-check of
+  T18_unsafe (`audit/P13_FACES_AUDIT.md`); in v2.29 they were counted as OUTSIDE-S151 1.
 - `S151_MAP.tsv`: the components of Theorem S151 and their obligations; `REVISION_MAP.tsv`: every correction of the
   paper found by the independent verification and its state.
 
@@ -53,12 +54,17 @@ when tests ran beside it; see `release_check_v2.29/`).
   `notes/` (the mathematics of each verified route), `tests/` (negative tests), `explore/` (certificate search; not
   evidence), `audit/` (audits of the printed text, e.g. `audit/threshold_forms.py`: the forms of Theorem 25 as printed
   equal `lib/h1` and the rule forms on 3,000 paths), `benchmarks/`, `out/` (outputs of the last run),
-  `release_check_v2.29/` (the no-cache full run of the publication candidate: logs, times, environment, hashes).
+  `release_check_v2.29/` (the no-cache full run of the publication candidate: logs, times, environment, hashes),
+  `release_check_v2.30/` (the differential check of v2.30 and the five core negative tests), `history/` (text removed
+  from the paper, kept as research history only).
 
 ## Known limitations
 
 - The hand-proved steps are reviewed but not formalized (a Lean formalization is planned after publication).
-- The obligation P13_faces (main text, unsafe sides of Theorems 13, 14 and Proposition 15) rests on one run of the
-  archived exact scripts, not on an independent verifier.
+- The leading faces P13_faces (main text, Theorems 13, 14 and Proposition 15) rest on one run of the archived exact
+  scripts, not on an independent verifier; since v2.30 they are a cross-check, because the unsafe sides follow from the
+  unsafe side of Theorem 18 (T18_unsafe, independently verified). See `audit/P13_FACES_AUDIT.md`.
+- Proposition S81 is stated for W >= W* and proved through the certificates of Proposition S82 (VX-S81); its earlier
+  proof, insufficient at even T, is kept as history only (`history/EARLIER_ROUTE_S81.md`).
 - Theorems S71, S73, S74, S76 and S85-S87 belong to an earlier route of Theorem S88; they are not used by the proof
   and their finite checks were not repeated (`notes/S88_OBLIGATIONS.md`).

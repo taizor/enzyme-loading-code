@@ -92,7 +92,9 @@ CASES = [
     ('cycle', lambda T: app(T, 'deps/EDGES.tsv', 'S61\tS151\tdamage'), 'cycle'),
     # v2.29 log: the earlier damage 'ROUTE S88 over P103_verify' became inappropriate when P103_verify was proved (v2.28):
     # it was not rejected because the obligation is no longer open. Replaced by a ROUTE over P13_faces (archived run only).
-    ('ROUTE over an open obligation', lambda T: app(T, 'deps/OVERRIDES.tsv', 'ROUTE\t13\t-\t-\tdamage'), 'ROUTE 13: obligation P13_faces'),
+    # v2.30: P13_faces became a cross-check (its unsafe sides follow from T18_unsafe), so ROUTE 13 is now rejected for another
+    # reason; the damage uses a needed obligation that is still not independent (P131, RERUN_VERIFIED; result S109).
+    ('ROUTE over an open obligation', lambda T: app(T, 'deps/OVERRIDES.tsv', 'ROUTE\tS109\t-\t-\tdamage'), 'ROUTE S109: obligation P131 is not independent'),
     ('replacement by a missing id', lambda T: app(T, 'deps/OVERRIDES.tsv', 'REPLACED\tP103_verify\t-\tNO-SUCH-ID\tdamage'), 'NO-SUCH-ID'),
     ('context for a missing edge', lambda T: app(T, 'deps/OVERRIDES.tsv', 'CONTEXT\tS151\tS1\t-\tdamage'), 'no such edge'),
     ('override without a reason', lambda T: app(T, 'deps/OVERRIDES.tsv', 'CONTEXT\tS151\tS88\t-\t '), 'without a reason'),

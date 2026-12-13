@@ -1,4 +1,4 @@
-import sys, time, pickle, random; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys, time, pickle, random; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import sympy as sp, numpy as np, core_d as K
 from scipy.optimize import linprog
 from scipy.sparse import lil_matrix, csc_matrix

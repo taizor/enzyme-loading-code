@@ -1,4 +1,4 @@
-import sys, pickle, random, math; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys, pickle, random, math; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import sympy as sp, domains, h1
 from fractions import Fraction as Fr
 exec(open('/tmp/w22/dead_explore.py').read().split('rnd=random.Random(1)')[0])

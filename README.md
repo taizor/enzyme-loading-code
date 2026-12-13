@@ -2,9 +2,9 @@
 
 This archive accompanies the paper
 
-> Shigeo Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades*, preprint, version 1 (November 2026). https://doi.org/10.5281/zenodo.24453096
+> Shigeo Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades*, manuscript (2026).
 
-The paper (PDF and LaTeX source) and this code archive are deposited together in that Zenodo record. The DOI 10.5281/zenodo.24453096 refers to version 1; 10.5281/zenodo.24453095 refers to all versions.
+The paper (PDF and LaTeX sources) and this code archive are prepared for deposit together in one Zenodo record. The record is not yet published: on 2026-12-13 the intended version DOI 10.5281/zenodo.24453096 was not registered at DataCite and did not resolve. Once the record is published, its version DOI identifies this version of the archive and its concept DOI all versions; both will be stated here and in CITATION.cff.
 
 It contains the scripts behind the computer-assisted steps of Section S3 of the paper (kinase and phosphatase together), whose main result is the safe side of the two-enzyme law for every number of tiers (Theorem S151 [main text: Theorem 25]), together with a driver that reruns every step from scratch and compares its output with the expected one.
 

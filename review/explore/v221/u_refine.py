@@ -1,4 +1,4 @@
-import sys, time, pickle; sys.path.insert(0,'/home/claude/preprint/repo/review/lib')
+import sys, time, pickle; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib'))
 import sympy as sp, flint, core_d as K
 exec(open('/tmp/w/u_pilot.py').read().split("fails=[]")[0].split("T=pickle.load")[0])
 a,b,c=sp.symbols('a b c',positive=True); W=K.W

@@ -1,7 +1,7 @@
 {
   "title": "Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades (paper, LaTeX sources, code and certificates)",
   "upload_type": "software",
-  "version": "2.29",
+  "version": "2.30",
   "creators": [{"name": "Kaneko, Shigeo", "orcid": "0009-0008-3403-3659"}],
   "license": "MIT",
   "keywords": ["enzyme loading", "phosphorylation cascade", "enzyme sharing", "chemical reaction networks", "multistationarity", "Jacobian determinant", "computer-assisted proof", "exact arithmetic"],
