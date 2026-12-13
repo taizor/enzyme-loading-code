@@ -68,9 +68,9 @@ H2: S140, S149	Proposition S147	P169a_0	INDEPENDENT_VERIFIED	analytic proof in t
 H2: S140, S149	Proposition S147	P169a_1	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Proposition S147	P169b_0	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S140, S149	Proposition S147	P169b_1	INDEPENDENT_VERIFIED	analytic proof in the paper
-H2: S140, S149	Proposition S148	P170	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S140, S149	Proposition S148	P170b	RERUN_OUTPUT_ONLY	analytic proof in the paper
-H2: S140, S149	Proposition S148	P170a	RERUN_OUTPUT_ONLY	analytic proof in the paper
+H2: S140, S149	Proposition S148	P170	RERUN_OUTPUT_ONLY; closed by audited replacement (SHORT-O2,SHORT-O3)	analytic proof in the paper
+H2: S140, S149	Proposition S148	P170b	RERUN_OUTPUT_ONLY; closed by audited replacement (SHORT-O2)	analytic proof in the paper
+H2: S140, S149	Proposition S148	P170a	RERUN_OUTPUT_ONLY; closed by audited replacement (SHORT-O3)	analytic proof in the paper
 H2: S140, S149	Theorem S149	-	no computational obligation	analytic proof in the paper
 H2: S150	Proposition S150	P172_1	INDEPENDENT_VERIFIED	analytic proof in the paper
 H2: S150	Proposition S150	P172_c2	INDEPENDENT_VERIFIED	analytic proof in the paper

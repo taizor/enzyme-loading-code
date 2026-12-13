@@ -39,6 +39,11 @@ CROSS_CHECKS = {'T18_cfg': 'T18_hull', 'T18_route': 'T18_hull', 'T18_scan': 'T18
                 # (main text, proofs for every size); the leading faces along the families are a cross-check
                 'P13_faces': 'T18_unsafe'}
 # v2.20: rows that the paper itself marks as diagnostic (not used in the proof); listed, not counted as needed.
+# v2.31: rows whose results (Theorems S71, S73, S74, S76, S85, Propositions S81, S86, S87) were removed from Online Resource 1
+# with the earlier route of Sections S3.5-S3.6 (review/history/EARLIER_ROUTE_S3_5_S3_6.md); they are not proof obligations
+REMOVED_RESULTS = {'Theorem S71', 'Theorem S73', 'Theorem S74', 'Lemma S75', 'Theorem S76', 'Proposition S77', 'Proposition S80',
+                   'Proposition S81', 'Theorem S85', 'Proposition S86', 'Proposition S87'}
+HISTORY = {'T93', 'T95', 'T96', 'T98', 'T107', 'P108', 'P109', 'P103_sym', 'P103_sym2'}
 DIAGNOSTIC = {'P113_vert': 'checks.tsv: "diagnostic, not used in the proof"; Proposition S91 uses the 44 vertices of P113_cert, '
                             'and the four extra vertices come from the 48 coupled parts treated in P113_bad'}
 # Verifier obligations that together cover a row completely (all must be verified).
@@ -519,7 +524,8 @@ def build(parts_file=os.path.join(R_, 'RUN_PARTS.tsv'), rdir=R_):
             cands.append('INDEPENDENT_VERIFIED')
         best = max(cands, key=RANK.index) if cands else 'NO_ACCEPTED_LOG'
         role = ('cross-check of ' + CROSS_CHECKS[i]) if i in CROSS_CHECKS else (
-            'diagnostic (not used in the proof)' if i in DIAGNOSTIC else ('needed' if kind == 'proof' else kind))
+            'diagnostic (not used in the proof)' if i in DIAGNOSTIC else (
+            'history (its results were removed from the paper)' if i in HISTORY else ('needed' if kind == 'proof' else kind)))
         obl.append([i, kind, role, r['results'], ','.join(r['needs']) or '-', best if role == 'needed' else best + ' (not a proof obligation)'])
     for i, what, cover in ANALYTIC:
         for o in cover:
@@ -582,7 +588,7 @@ def statements(obl):
         out.append([r['statement'], r['type'], r['part'], r['section'], ','.join(o[0] for o in proof) or '-',
                     ','.join(o[0] for o in os_ if o[2] != 'needed') or '-', 'analytic proof in the paper', comp])
     known = {r['statement'] for r in res}
-    unknown = sorted({st for st in by if st not in known})
+    unknown = sorted({st for st in by if st not in known and st not in REMOVED_RESULTS})   # v2.31
     return out, unknown
 
 

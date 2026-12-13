@@ -1,0 +1,26 @@
+undamaged copy: STRUCTURE CLOSED
+REJECTED (ok)  self-loop S151 -> S151
+REJECTED (ok)  replacement P103_verify -> S137-RULE without a record
+REJECTED (ok)  replacement with a record pointing to another section
+REJECTED (ok)  USES replacement although S88 has users without a route
+REJECTED (ok)  stale ledger output
+REJECTED (ok)  duplicate ledger id
+REJECTED (ok)  cyclic part-level dependencies
+REJECTED (ok)  ROUTE with an unknown dependency
+REJECTED (ok)  audit note changed after the record
+REJECTED (ok)  edge to an unknown result
+NOT REJECTED  obligation not registered  ["KeyError('P999')"]
+REJECTED (ok)  cycle
+REJECTED (ok)  ROUTE over an open obligation
+REJECTED (ok)  replacement by a missing id
+REJECTED (ok)  context for a missing edge
+REJECTED (ok)  override without a reason
+NOT REJECTED  a needed obligation without a statement  ["KeyError('P15x')"]
+REJECTED (ok)  a ROUTE id that is not proved
+NOT REJECTED  ROUTE direct self-cycle S88 -> ..., S88  []
+REJECTED (ok)  ROUTE indirect cycle S88 -> S135 -> S88
+NOT REJECTED  cycle through a replacement: S148 (P170 replaced by S150) and ROUTE S150 -> S148  []
+NOT REJECTED  PARTWISE self-dependency S143 -> S143  ['PARTWISE S143 -> S143: no such edge', 'PARTWISE S143 -> S143: no part-level row a -> b in deps/PARTS.tsv']
+NOT REJECTED  ROUTE given twice  []
+NOT REJECTED  cycle in the main-text closure (CONTEXT 13 -> 15 removed)  []
+17 of 24 damaged inputs rejected

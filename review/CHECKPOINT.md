@@ -309,3 +309,19 @@ then the coverage of the kind (d) splits, kinds (b) and (c) with lib/transport.p
   runners). Verifiers unchanged (351 input hashes equal to RUN_completed.json of v2.29); full run not repeated.
 - Next: the author's confirmations (AUTHOR_CONFIRMATION_JA.md), Zenodo DOI, then the release checklist. Commit messages:
   /tmp/cmsg57.txt next.
+
+## v2.31 (2026-12-13): external audit response; final publication candidate
+
+- 報告言語：途中経過（ツール呼び出しの間の説明を含む）、数学的説明、障害報告、検証結果、最終報告、引継ぎのすべてで、利用者への報告は日本語。英文原稿、補遺、カバーレター、コード、識別子、README、ログは英語でよい。
+- External audit (v2.30): PRIORITY7-MATHEMATICAL COMPLETE; four items fixed in v2.31:
+  A. closure.py: ROUTE self-reference refused (was dropped by G[a] = new - {a}); replacement edges (owner -> replacing
+     results); cycles searched in the S151 and main-text closures (5 CONTEXT rows for remarks found); test_deps 24/24
+     (7 new; the v2.30 closure rejects 17/24).
+  B. Online Resource S3.5-S3.6: earlier route removed (history/EARLIER_ROUTE_S3_5_S3_6.md; numbers S71, S73-S77, S80, S81,
+     S85-S87 left unused via journal/numbering_pinned.json); S89-S92 proved as in the verified route; S3.8 route paragraph;
+     ledger HISTORY rows (T93, T95, T96, T98, T107, P108, P109, P103_sym, P103_sym2). Closure INDEPENDENT 88, REPLACED 3,
+     UNUSED 14, REQUIRED-OPEN 0. Online Resource 79 pages, 140 numbered results.
+  C. Theorem 13: the 27-motif limit is a remark (weight gap from research scripts only; unregistered).
+  D. audit/threshold_forms.py and table1_thresholds.py fail closed; tests/test_audit.py 9/9.
+- Verifiers, lib, certificates unchanged (44/44, 351/351 inputs, 52/52 outputs vs RUN_completed.json of v2.29): full run
+  and the 73 core damages inherited, not repeated. Next commit message: /tmp/cmsg58.txt.

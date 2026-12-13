@@ -57,9 +57,9 @@ L86	numerical	numerical	Lemma S64 check (the support recursion against all 28 ma
 L88	proof	needed	Lemma S66 (the two last-cone columns closed by hand) [draft 79]	B_lastcone	RERUN_OUTPUT_ONLY
 L90	numerical	numerical	Lemma S68 (the identity with Q_t symbolically for T = 4..10, and 8,400 numerical threshold comparisons) [draft 82]	-	RERUN_VERIFIED (not a proof obligation)
 L91	numerical	numerical	Lemma S69 checks (11,945 pairs; entering letters at 2,550 pairs; numerical) [draft 84]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
-T93	proof	needed	Thm S71 checks (3,000 sizes; 20,000 carrier words; the identity for Q_0 symbolically) [draft 86]	-	RERUN_OUTPUT_ONLY
+T93	proof	history (its results were removed from the paper)	Thm S71 checks (3,000 sizes; 20,000 carrier words; the identity for Q_0 symbolically) [draft 86]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 L94	proof	needed	Lemma S72 (mirror symmetry of the single-variable letters) [draft 87]	B_vletters	INDEPENDENT_VERIFIED
-T95	proof	needed	Thms S73 and S76 (the identities with Q_(L-1), Q_L, Q_(L+1), symbolically for T = 4..9) [draft 88; 91]	-	RERUN_OUTPUT_ONLY
+T95	proof	history (its results were removed from the paper)	Thms S73 and S76 (the identities with Q_(L-1), Q_L, Q_(L+1), symbolically for T = 4..9) [draft 88; 91]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 P113_num	numerical	numerical	Prop S91 (ingredients: tails at 8 sizes, region facts at 60 sizes, K box at 50 sizes; numerical) [draft 106]	B_rise2sym	RERUN_OUTPUT_ONLY (not a proof obligation)
 L115	proof	needed	Lemma S93 (level-2 single-variable letters as projected level-1 maps; symbolic) [draft 110]	B_vletters	INDEPENDENT_VERIFIED
 L117	proof	needed	Lemma S95 (bounces factor out; symbolic) [draft 153]	B_vletters	INDEPENDENT_VERIFIED
@@ -75,15 +75,15 @@ P164	numerical	numerical	Prop S142 checks (inclusions at 96 points; class minimu
 L165_oct	numerical	numerical	Lemma S143 remark (open prefixes inside the octagon; numerical) [draft 164]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 P166_num	numerical	numerical	Prop S144 checks (sharpness on a grid; 423,549 random cases; numerical) [draft 165]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 P170	proof	needed	Prop S148, the case T = 3 (exact, python-flint) [draft 169]	B_tgens	RERUN_OUTPUT_ONLY
-P103_sym	proof	needed	Prop S81 (U hull certificates, pass 1) [draft 96]	B_alltails	INDEPENDENT_VERIFIED
-P103_sym2	proof	needed	Prop S81 (U hull certificates, pass 2) [draft 96]	P103_sym	INDEPENDENT_VERIFIED
+P103_sym	proof	history (its results were removed from the paper)	Prop S81 (U hull certificates, pass 1) [draft 96]	B_alltails	INDEPENDENT_VERIFIED (not a proof obligation)
+P103_sym2	proof	history (its results were removed from the paper)	Prop S81 (U hull certificates, pass 2) [draft 96]	P103_sym	INDEPENDENT_VERIFIED (not a proof obligation)
 P103_verify	proof	needed	Prop S81, Thm S88 (independent re-check of the 1,310 certificates) [draft 96; 103]	P103_sym2	INDEPENDENT_VERIFIED
 P103_uvert2	numerical	numerical	Prop S81 (identities and bounds, 3,000 sizes; numerical check) [draft 96]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 P105	proof	needed	Prop S83, Thm S88 (1,178 K/P parts) [draft 98; 103]	B_alltails	INDEPENDENT_VERIFIED
 T106	proof	needed	Thm S84 (first-family tails: 204 direct, 16 by a generator, 20 open) [draft 99]	B_alltails,B_tails,B_tailIIp	INDEPENDENT_VERIFIED
-T107	proof	needed	Thm S85 (18 of the 20 open tails) [draft 100]	T106	RERUN_OUTPUT_ONLY
-P108	proof	needed	Prop S86 (second essential tail, 23 conditions) [draft 101]	B_tailIIp	RERUN_OUTPUT_ONLY
-P109	proof	needed	Prop S87 (the last pair of tails) [draft 102]	B_alltails	RERUN_OUTPUT_ONLY
+T107	proof	history (its results were removed from the paper)	Thm S85 (18 of the 20 open tails) [draft 100]	T106	RERUN_OUTPUT_ONLY (not a proof obligation)
+P108	proof	history (its results were removed from the paper)	Prop S86 (second essential tail, 23 conditions) [draft 101]	B_tailIIp	RERUN_OUTPUT_ONLY (not a proof obligation)
+P109	proof	history (its results were removed from the paper)	Prop S87 (the last pair of tails) [draft 102]	B_alltails	RERUN_OUTPUT_ONLY (not a proof obligation)
 L111	numerical	numerical	Lemma S89 (three vertex formulas, 300 sizes; numerical check) [draft 104]	B_rise2sym	RERUN_OUTPUT_ONLY (not a proof obligation)
 P112_sym	proof	needed	Prop S90 (identity, T = 4, 6, 8, 10) [draft 105]	B_tailV	INDEPENDENT_VERIFIED
 P112_num	numerical	numerical	Prop S90 (300 sizes; numerical check) [draft 105]	B_tailV	RERUN_OUTPUT_ONLY (not a proof obligation)
@@ -117,8 +117,8 @@ P172_o2	proof	needed	Prop S150 (open T = 2) [draft 171]	B_tgens	INDEPENDENT_VERI
 P172_c3	proof	needed	Prop S150 (closed T = 3) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
 P172_o3	proof	needed	Prop S150 (open T = 3) [draft 171]	B_tgens	INDEPENDENT_VERIFIED
 T173	proof	needed	Thm S151 [main text: Theorem 25] (3 -> 2 tier monotonicity; closed one-tier problems) [draft 172]	-	INDEPENDENT_VERIFIED
-T96	proof	needed	Thm S74(a) (steps of the every-odd-T proof, T = 5..13) [draft 89]	-	RERUN_OUTPUT_ONLY
-T98	proof	needed	Thm S76, tau = 1 (P_1 = Q_{L+1}, T = 4..12) [draft 91]	-	RERUN_OUTPUT_ONLY
+T96	proof	history (its results were removed from the paper)	Thm S74(a) (steps of the every-odd-T proof, T = 5..13) [draft 89]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
+T98	proof	history (its results were removed from the paper)	Thm S76, tau = 1 (P_1 = Q_{L+1}, T = 4..12) [draft 91]	-	RERUN_OUTPUT_ONLY (not a proof obligation)
 C157_b4	proof	needed	Cor S129, Prop S131: kind (b), j <= L-4 (four parities) [draft 144; 146]	-	INDEPENDENT_VERIFIED
 C157_btop	proof	needed	Prop S131: kind (b), j = L-3 (6 configurations) [draft 146]	-	INDEPENDENT_VERIFIED
 C157_cb3	proof	needed	Prop S131: kind (c), largest suffix size >= 3 (18 configurations) [draft 146]	-	INDEPENDENT_VERIFIED

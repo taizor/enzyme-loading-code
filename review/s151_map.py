@@ -22,9 +22,16 @@ COMP = [   # (component of Theorem S151, statements)
                         'Lemma S146', 'Proposition S147', 'Proposition S148', 'Theorem S149']),
     ('H2: S150', ['Proposition S150']),
 ]
+# v2.31: the classes of the fail-closed closure are read first, so that an obligation that is not independently verified but
+# closed by an audited replacement is shown as such and not counted with the truly open ones
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('closure', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deps', 'closure.py'))
+_cl = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cl)
+_errs, _cls, _C = _cl.run(quiet=True)
 rows = []
 openc = 0
 openu = set()
+replu = set()
 for comp, sts in COMP:
     for s in sts:
         r = st.get(s)
@@ -36,8 +43,12 @@ for comp, sts in COMP:
         for o in obs:
             stt = ob[o]['status'].split()[0] if o in ob else 'not in OBLIGATIONS'
             if stt != 'INDEPENDENT_VERIFIED' and o in ob and ob[o]['role'] == 'needed':
-                openc += 1
-                openu.add(o)
+                if _cls.get(o, ('',))[0] == 'REPLACED':
+                    replu.add(o)
+                    stt += '; closed by audited replacement (' + _cls[o][1] + ')'
+                else:
+                    openc += 1
+                    openu.add(o)
             rows.append((comp, s, o, stt, r['proof']))
 
 with open(os.path.join(R_, 'S151_MAP.tsv'), 'w') as f:
@@ -46,13 +57,9 @@ with open(os.path.join(R_, 'S151_MAP.tsv'), 'w') as f:
         f.write('\t'.join(r) + '\n')
 pre = list(csv.DictReader(open(os.path.join(R_, 'PREMISE_IDS.tsv')), delimiter='\t'))
 openp = sorted({p['premise_id'] for p in pre if 'HAND PROOF' in p['status'] and 'PROVED' not in p['status'].split(';')[0]})
-print(f'S151 map: {len(rows)} lines; open computational obligations: {openc} dependency lines, {len(openu)} unique obligation ids; premise ids still hand proofs: {openp}')
+print(f'S151 map: {len(rows)} lines; not independently verified but closed by audited replacement: {sorted(replu)}; truly open computational obligations: {openc} dependency lines, {len(openu)} unique ids; premise ids still hand proofs: {openp}')
 # v2.26 (Priority A): the authoritative open set comes from the fail-closed dependency closure (deps/closure.py) of Theorem
 # S151 and Theorem 25, not from the fixed component list above; the list above is kept as a reading aid.
-import importlib.util as _ilu
-_spec = _ilu.spec_from_file_location('closure', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deps', 'closure.py'))
-_cl = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cl)
-_errs, _cls, _C = _cl.run(quiet=True)
 _req = sorted(o for o, v in _cls.items() if v[0] == 'REQUIRED-OPEN')
 _miss = sorted(set(_req) - set(openu))
 print(f'dependency closure: {"STRUCTURE CLOSED" if not _errs else "NOT CLOSED (" + str(len(_errs)) + " errors)"}; REQUIRED-OPEN {len(_req)}: {", ".join(_req)}')

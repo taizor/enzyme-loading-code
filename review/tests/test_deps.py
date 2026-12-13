@@ -1,4 +1,5 @@
-"""Negative tests of the fail-closed dependency closure deps/closure.py (v2.26, Priority A): an unknown result, an unregistered
+"""Negative tests of the fail-closed dependency closure deps/closure.py (v2.26, Priority A; v2.31: self-cycles of ROUTE and
+PARTWISE, cycles through ROUTE and through replacements, cycles in the main-text closure, a crash is never a rejection): an unknown result, an unregistered
 obligation, a cycle, a ROUTE over a non-independent obligation, a replacement by a missing id, a context override for a missing
 edge, an override without a reason, a missing statement owner. Each damage must be refused (NOT CLOSED); the undamaged copy must
 be STRUCTURE CLOSED.
@@ -37,6 +38,13 @@ def edit(T, rel, old, new, count=1):
     s = open(p).read()
     assert old in s, (rel, old)
     open(p, 'w').write(s.replace(old, new, count))
+
+
+def drop_line(T, rel, prefix):
+    p = os.path.join(T, rel)
+    L = open(p).read().split('\n')
+    assert sum(l.startswith(prefix) for l in L) == 1, (rel, prefix)
+    open(p, 'w').write('\n'.join(l for l in L if not l.startswith(prefix)))
 
 
 def app(T, rel, line):
@@ -100,6 +108,18 @@ CASES = [
     ('override without a reason', lambda T: app(T, 'deps/OVERRIDES.tsv', 'CONTEXT\tS151\tS88\t-\t '), 'without a reason'),
     ('a needed obligation without a statement', lambda T: edit(T, 'STATEMENTS.tsv', 'P159', 'P15x'), 'P15x'),
     ('a ROUTE id that is not proved', lambda T: app(T, 'deps/OVERRIDES.tsv', 'ROUTE\tS136\t-\tS88-OPEN\tdamage'), 'S88-OPEN'),
+    # v2.31 (external audit): closure.py dropped a self-reference of a ROUTE silently (G[a] = new - {a}); now refused
+    ('ROUTE direct self-cycle S88 -> ..., S88', lambda T: edit(T, 'deps/OVERRIDES.tsv', 'ROUTE\tS88\tS55,S82,S83,S84\t', 'ROUTE\tS88\tS55,S82,S83,S84,S88\t'),
+     ['ROUTE S88: self-dependency']),
+    ('ROUTE indirect cycle S88 -> S135 -> S88', lambda T: (edit(T, 'deps/OVERRIDES.tsv', 'ROUTE\tS88\tS55,S82,S83,S84\t', 'ROUTE\tS88\tS55,S82,S83,S84,S135\t'),
+                                                          edit(T, 'deps/OVERRIDES.tsv', 'ROUTE\tS135\t-\t', 'ROUTE\tS135\tS88\t')),
+     ['cycle among', "'S135'", "'S88'"]),
+    ('cycle through a replacement: S148 (P170 replaced by S150) and ROUTE S150 -> S148', lambda T: edit(T, 'deps/OVERRIDES.tsv', 'ROUTE\tS150\t-\t-\t', 'ROUTE\tS150\tS148\t-\t'),
+     ['cycle among', "'S148'", "'S150'"]),
+    ('PARTWISE self-dependency S143 -> S143', lambda T: app(T, 'deps/OVERRIDES.tsv', 'PARTWISE\tS143\tS143\t-\tdamage'), ['PARTWISE S143 -> S143: self-dependency']),
+    ('ROUTE given twice', lambda T: app(T, 'deps/OVERRIDES.tsv', 'ROUTE\tS88\tS55\tS88_route\tdamage'), ['ROUTE S88: given twice']),
+    ('cycle in the main-text closure (CONTEXT 13 -> 15 removed)', lambda T: drop_line(T, 'deps/OVERRIDES.tsv', 'CONTEXT\t13\t15\t'),
+     ['cycle among', "'13'", "'15'"]),
 ]
 
 if __name__ == '__main__':
@@ -114,9 +134,10 @@ if __name__ == '__main__':
         dmg(T)
         try:
             errs, _, _ = load(T).run(quiet=True)
-            hit = any(msg in e for e in errs)
-        except Exception as e:                     # a crash counts as refusal only if it names the damage
-            errs, hit = [repr(e)], msg in repr(e)
+            need = msg if isinstance(msg, list) else [msg]        # v2.31: every part must occur in one error
+            hit = any(all(m in e for m in need) for e in errs)
+        except Exception as e:                     # a crash is never a rejection (v2.31)
+            errs, hit = [repr(e)], False
         print(('REJECTED (ok)  ' if hit else 'NOT REJECTED  ') + name + ('' if hit else f'  {errs[:2]}'))
         nrej += hit
         shutil.rmtree(T)

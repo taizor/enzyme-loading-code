@@ -1,0 +1,12 @@
+PASS (undamaged)  threshold_forms.py
+PASS (undamaged)  table1_thresholds.py
+REJECTED (ok)  threshold_forms.py: the rule delta_i without the term -1
+REJECTED (ok)  threshold_forms.py: a wrong linear coefficient of the first form
+REJECTED (ok)  threshold_forms.py: a last form missing from the printed set
+REJECTED (ok)  threshold_forms.py: an empty comparison
+REJECTED (ok)  threshold_forms.py: one path missing
+REJECTED (ok)  table1_thresholds.py: a wrong lambda* (dual -> single, all directions)
+REJECTED (ok)  table1_thresholds.py: a wrong critical constant a
+REJECTED (ok)  table1_thresholds.py: a missing row
+REJECTED (ok)  table1_thresholds.py: an empty table
+9 of 9 damaged audits rejected

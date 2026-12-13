@@ -24,7 +24,6 @@ CONTEXT	S54	S149	-	the paragraph "Structure of the proof" after Theorem S54 outl
 CONTEXT	S54	S150	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
 CONTEXT	S54	S151	-	the paragraph "Structure of the proof" after Theorem S54 outlines the proof of Theorem S151 (not part of the proof of S54)
 CONTEXT	S66	S72	-	description of the tail families (Lemma S72 is proved separately; S66 is replaced below)
-CONTEXT	S67	S74	-	remark: "The same remark applies to Theorem S74(a)"
 CONTEXT	S125	S126	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
 CONTEXT	S125	S127	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
 CONTEXT	S125	S128	-	outlook after Lemma S125: how the following results use it (not part of the proof of S125)
@@ -87,29 +86,22 @@ CONTEXT	18	13	-	remark: the forward side (Theorem 13) has the same short proof
 REPLACED	P170	-	SHORT-O2,SHORT-O3	Proposition S148 (short open paths, T = 2, 3, two-variable first letter) is a special case of Proposition S150 (every connected open-start word with T = 2 or 3, two- or three-variable first letter, W >= W*(n', ...) for every n'), verified independently (verify_short.py O2, O3)
 REPLACED	P170a	-	SHORT-O3	as P170: T = 3, rise at j = 1 = L - 1 (part (a)) is in the class of SHORT-O3
 REPLACED	P170b	-	SHORT-O2	as P170: T = 2 (part (b)) is the class of SHORT-O2
-ROUTE	S88	S55,S82,S83,S84	S88_route	v2.28 independent route (verify_s88, verify_vertex, verify_firstfam); the paper route through S71, S72, S77, S84-S87 is no longer used (notes/S88_OBLIGATIONS.md)
+ROUTE	S88	S55,S82,S83,S84	S88_route	v2.28 independent route (verify_s88, verify_vertex, verify_firstfam); the earlier paper route (S71, S77, S85-S87) was removed from the paper in v2.31 (notes/S88_OBLIGATIONS.md, history/EARLIER_ROUTE_S3_5_S3_6.md)
 CONTEXT	S148	S150	-	v2.29 remark: Proposition S148 is the case T = 2, 3 of Proposition S150
 CONTEXT	S148	S151	-	v2.29 remark: Proposition S148 is the case T = 2, 3 of Proposition S150
 CONTEXT	S66	S64	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S68	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S71	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S73	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S74	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S75	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S76	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S77	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S78	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S80	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S81	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S82	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S83	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S84	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S85	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S86	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S66	S87	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
 CONTEXT	S66	S88	-	v2.29 remark "Route of the proof": lists the results the proof of Theorem S88 uses and those it does not use
-CONTEXT	S80	S82	-	v2.30: the note before Proposition S81 lies in the region of S80 (it says that S81 is proved through Proposition S82)
 CONTEXT	S82	S151	-	v2.29: reference to the forms of Theorem S151 (definitions) or a forward pointer to Proposition S83
 CONTEXT	S82	S83	-	v2.29: reference to the forms of Theorem S151 (definitions) or a forward pointer to Proposition S83
 CONTEXT	S88	S151	-	v2.29: reference to the forms of Theorem S151 (definitions)
 CONTEXT	S78	S151	-	v2.29: reference to the forms of Theorem S151 (definitions of beta_{L-1}, delta_{L-1})
+CONTEXT	2	1	-	v2.31: the paragraph Rank after Lemma 2 names the rank condition of Theorem 1 (it proves that hypothesis; Theorem 1 uses it)
+CONTEXT	10	12	-	v2.31: remark that modules with internal sharing (Theorem 12) satisfy the same once certified; not used by Lemma 10
+CONTEXT	13	15	-	v2.31: Theorem 13 states its consequence for Proposition 15 (forward thresholds); Proposition 15 uses Theorem 13
+CONTEXT	S43	S45	-	v2.31: the statement of Lemma S43 remarks that the dead words through cut letters, in the proof of Theorem 23, also need Lemma S45; the proof of S43 does not use S45
+CONTEXT	7	12	-	v2.31: pointer in the scope remark of Theorem 7 (sharing inside one module is Theorem 12); the proof of Theorem 7 does not use Theorem 12

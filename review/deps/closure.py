@@ -126,6 +126,8 @@ def run(edges_p=None, over_p=None, quiet=False):
                 errors.append(f'CONTEXT {a} -> {b}: no such edge')
             G[a].discard(b)
         elif k == 'PARTWISE':                       # an edge that is acyclic at the level of parts (deps/PARTS.tsv)
+            if a == b:
+                errors.append(f'PARTWISE {a} -> {b}: self-dependency')
             if b not in G.get(a, set()):
                 errors.append(f'PARTWISE {a} -> {b}: no such edge')
             G[a].discard(b)
@@ -133,8 +135,12 @@ def run(edges_p=None, over_p=None, quiet=False):
         elif k == 'ROUTE':
             if a not in results:
                 errors.append(f'ROUTE: unknown result {a}')
+            if a in route:
+                errors.append(f'ROUTE {a}: given twice')
             route[a] = idl
             rdeps[a] = [x for x in b.split(',') if x and x != '-']
+            if a in rdeps[a]:                      # v2.31: refused, never dropped silently
+                errors.append(f'ROUTE {a}: self-dependency ({a} is among its own route dependencies)')
             for x in rdeps[a]:
                 if x not in results:
                     errors.append(f'ROUTE {a}: unknown dependency {x}')
@@ -174,6 +180,7 @@ def run(edges_p=None, over_p=None, quiet=False):
     # bound by its hash, states the implication) or USES (every result of the closure that uses the replaced result is
     # established by a route that does not use it; checked here)
     aud = {}
+    rep_edges = []
     rp_ = os.path.join(D, 'REPLACEMENTS.tsv')
     for r in (tsv(rp_) if os.path.isfile(rp_) else []):
         aud[r['obligation']] = r
@@ -215,6 +222,10 @@ def run(edges_p=None, over_p=None, quiet=False):
             if not tgt <= set(route):
                 errors.append(f'REPLACED {o}: replacing results {sorted(tgt - set(route))} have no independent route')
             r['_tgt'] = tgt
+            for X_ in X:                        # v2.31: the owner depends on the replacing results
+                if X_ in tgt:
+                    errors.append(f'REPLACED {o}: the replacing results include its own statement {X_}')
+                rep_edges.append((X_, tgt))
         elif r['kind'] == 'USES':
             r['_tgt'] = set()
             for X_ in X:                        # every paper user of X_ must have a route that does not use X_
@@ -229,6 +240,8 @@ def run(edges_p=None, over_p=None, quiet=False):
             errors.append(f'audited replacement {o} without a REPLACED override')
     for a, idl in route.items():
         for o in obs.get(a, []):
+            if o not in OB:                         # already reported as unregistered (v2.31: no crash)
+                continue
             if OB[o]['role'] == 'needed' and not ind(o) and o not in repl:
                 errors.append(f'ROUTE {a}: obligation {o} is not independent')
             for p in prem.get(o, []):
@@ -243,7 +256,10 @@ def run(edges_p=None, over_p=None, quiet=False):
             for p in prem.get(o, []):
                 new.add('PID:' + p['premise_id'])
         new |= {'ID:' + x for x in idl}
-        G[a] = new - {a}
+        G[a] = new                             # v2.31: a self-reference stays in the graph and is reported as a cycle
+
+    for X_, tgt in rep_edges:
+        G[X_] = set(G.get(X_, set())) | set(tgt)
 
     def closure(roots):
         seen, stk = set(), list(roots)
@@ -259,10 +275,11 @@ def run(edges_p=None, over_p=None, quiet=False):
     CM = closure(mains) - C
     # cycles in the closure (Tarjan, iterative)
     index, low, onst, stack, comps, cnt = {}, {}, set(), [], [], [0]
-    for v0 in sorted(C):
+    CC = C | CM                                 # v2.31: cycles are searched in both closures
+    for v0 in sorted(CC):
         if v0 in index:
             continue
-        work = [(v0, iter(sorted(set(G.get(v0, ())) & C)))]
+        work = [(v0, iter(sorted(set(G.get(v0, ())) & CC)))]
         index[v0] = low[v0] = cnt[0]; cnt[0] += 1; stack.append(v0); onst.add(v0)
         while work:
             v, it = work[-1]
@@ -277,11 +294,11 @@ def run(edges_p=None, over_p=None, quiet=False):
                         w = stack.pop(); onst.discard(w); comp.append(w)
                         if w == v:
                             break
-                    if len(comp) > 1:
+                    if len(comp) > 1 or v in G.get(v, ()):   # v2.31: a self-loop is a cycle
                         comps.append(sorted(comp))
             elif nxt not in index:
                 index[nxt] = low[nxt] = cnt[0]; cnt[0] += 1; stack.append(nxt); onst.add(nxt)
-                work.append((nxt, iter(sorted(set(G.get(nxt, ())) & C))))
+                work.append((nxt, iter(sorted(set(G.get(nxt, ())) & CC))))
             elif nxt in onst:
                 low[v] = min(low[v], index[nxt])
     for c in comps:
