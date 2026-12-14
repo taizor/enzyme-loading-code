@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fail-closed test runner (Phase 03; Phase 04 adds refute4 and positive4; Phase 05 adds refute5, positive5, F3, F4).  Every test has an expected outcome:
+# Fail-closed test runner (Phase 03; Phase 04 adds refute4 and positive4; Phase 05 adds refute5, positive5, F3, F4; Phase 06 adds refute6, positive6, F5, F6).  Every test has an expected outcome:
 #   decide-false : Lean rejects because `decide` evaluates the proposition to false (the intended mathematical reason)
 #   type-error   : Lean rejects the input at elaboration (N1: a negative natural-number multiplier)
 #   accept       : Lean accepts the file without errors
@@ -38,9 +38,9 @@ run() {  # name file expected [label]
 }
 for f in tests/negative/*.lean tests/negative2/*.lean tests/negative3/*.lean; do
   [ -e "$f" ] || continue; run "$(basename "$f" .lean)" "$f" decide-false; done
-for f in tests/positive/*.lean tests/consistency/*.lean tests/positive3/*.lean tests/positive4/*.lean tests/positive5/*.lean; do
+for f in tests/positive/*.lean tests/consistency/*.lean tests/positive3/*.lean tests/positive4/*.lean tests/positive5/*.lean tests/positive6/*.lean; do
   [ -e "$f" ] || continue; run "$(basename "$f" .lean)" "$f" accepted; done
-for f in tests/refute4/*.lean tests/refute5/*.lean; do
+for f in tests/refute4/*.lean tests/refute5/*.lean tests/refute6/*.lean; do
   [ -e "$f" ] || continue
   if grep -q '^theorem refute : ¬' "$f"; then run "$(basename "$f" .lean)" "$f" accepted refuted
   else printf '%s\taccepted\t-\tmissing-refute\tFAIL\t-\t-\n' "$(basename "$f" .lean)" >> "$TSV"; FAIL=1; fi; done
@@ -62,6 +62,13 @@ printf 'F3_letter_alignment\taccepted\t%s\t%s\t%s\t-\t-\n' $ex "$([ $ex -eq 0 ] 
 sed '0,/⟨-1, -1, 0, 0, 0, -1⟩/s//⟨-1, -1, 0, 0, 0, 0⟩/' EnzymeLoadingLean/LetterData.lean > $OUT/LetterData_damaged.lean
 python3 -I converter/letters_to_lean.py "$ZIPV" check $OUT/LetterData_damaged.lean > $OUT/letters_bad.log 2>&1; ex=$?
 printf 'F4_letter_damaged_carrier\trejected\t%s\t%s\t%s\t-\t-\n' $ex "$([ $ex -eq 1 ] && echo rejected || echo accepted)" "$([ $ex -eq 1 ] && echo PASS || echo FAIL)" >> "$TSV"; [ $ex -eq 1 ] || FAIL=1
+# Phase 06: the stored 20-state letters and the certificates against the frozen ZIP (true data accepted, damaged rejected)
+python3 -I converter/tierdb_to_lean.py "$ZIPV" check EnzymeLoadingLean > $OUT/tierdb_ok.log 2>&1; ex=$?
+printf 'F5_tierdb_alignment\taccepted\t%s\t%s\t%s\t-\t-\n' $ex "$([ $ex -eq 0 ] && echo accepted || echo rejected)" "$([ $ex -eq 0 ] && echo PASS || echo FAIL)" >> "$TSV"; [ $ex -eq 0 ] || FAIL=1
+mkdir -p $OUT/damaged && cp EnzymeLoadingLean/TierDBData.lean EnzymeLoadingLean/ConeCertData.lean EnzymeLoadingLean/ConeCertAll.lean $OUT/damaged/
+sed -i '0,/144115188075855872/s//144115188075855873/' $OUT/damaged/TierDBData.lean
+python3 -I converter/tierdb_to_lean.py "$ZIPV" check $OUT/damaged > $OUT/tierdb_bad.log 2>&1; ex=$?
+printf 'F6_tierdb_damaged_term\trejected\t%s\t%s\t%s\t-\t-\n' $ex "$([ $ex -eq 1 ] && echo rejected || echo accepted)" "$([ $ex -eq 1 ] && echo PASS || echo FAIL)" >> "$TSV"; [ $ex -eq 1 ] || FAIL=1
 cat "$TSV"
 echo "overall: $([ $FAIL -eq 0 ] && echo PASS || echo FAIL)"
 exit $FAIL

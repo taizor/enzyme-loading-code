@@ -1,4 +1,4 @@
-# 支持関数・Lemma S64/S68/DIAG と実経路 (C1) の監査（Phase 05 で更新）
+# 支持関数・Lemma S64/S68/DIAG と実経路 (C1) の監査（Phase 06 で更新）
 
 ## 1. 証明の鎖（Phase 05 で閉じた）
 
@@ -45,9 +45,17 @@
 |---|---|---|
 | 1 | 証明書の不等式 s_f − bnd ≥ 0 | 継承 PASS（44 件） |
 | 2 | 転記した 37 文字による到達集合に対する (C1) | **PASS（U001 と 44 件、両偶奇、任意長）** |
-| 3 | 元の行列式転送まで接続した (C1) | 未証明（文字集合と H₀ の完全性、生成元の縮約） |
+| 3a | 元の局所 20 状態転送との対応 | **PASS（Phase 06）**：`EL.Deriv.Horig_eq`、`EL.S64.U001_level3a`、`batch44_level3a`（TRANSFER_COMPLETENESS_AUDIT.md） |
+| 3b | 全文字と hull vertex の被覆 | 一部：生成錐による 1,078 文字の被覆は完了（`EL.Cone.letter_inCone`）。位置領域の hull は未着手 |
+| 3c | 元の行列式展開との接続 | 未着手（DB の導出、クラス分解、一般カーネル還元） |
 | 4 | Theorem S88 全体 | 未証明（他の 1,606 件、vertex 32 件、first-family 24 件、K/P 1,178 行、S55） |
 | 5 | Theorem S151 全体 | 未証明 |
+
+## 3'. sided 族補題（Phase 06）
+
+- `uniform_sided`：h_t(d) ≤ X_t·M(d) + Z_t·m(d)（M、m は大きい方と小さい方の絶対値）。PREM-SIDED から導いた。
+- `sided_family`：s_f ≥ X_{L−2}·M(s_U) + Z_{L−2}·m(s_U) を領域点で満たす U 部分は、証明書なしで実経路の (C1) を満たす。
+- `sided_le_crude`：sided 族の条件は crude 族（X·(|s_1| + |s_2|)）より弱い。
 
 ## 4. 反証テスト（tests/refute5）
 

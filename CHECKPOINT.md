@@ -1,4 +1,4 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 05（2026-12-14）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 06（2026-12-15）
 
 ## 報告言語（必ず引き継ぐこと）
 
@@ -12,7 +12,8 @@
   - lean-phase02 は 63a3d0a。
   - lean-phase03 は b3bdb3d。
   - lean-phase04 は f2a1da3。
-  - lean-phase05 は f2a1da3 から派生したブランチ（commit は報告に記載）。
+  - lean-phase05 は 30deda3ac74ecff0e7c0ee706281f159ee6f06c5。
+  - lean-phase06 は 30deda3 から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -25,6 +26,12 @@
   - 具体的 Lemma S64（`S64_eq`、基底段を含む）、PREM-SIDED、DIAG、S68 の大きい側の等式、8 ピースの上界を証明した。
   - **U001 と 44 件の実経路 (C1)**（`U001_actual_C1`、`batch44_actual_C1`）を、両偶奇・任意長で到達水準 2 で証明した。
   - 文字集合と H₀ の元の転送に対する完全性（水準 3）、S88、S151、Theorem 25 は未証明。
+- **Phase 06:** ブランチ lean-phase06（FEASIBILITY_REPORT_PHASE06_JA.md）。
+  - 20 状態の転送、局所外積の符号、符号ゲージを定義した（`EL.Transfer`）。
+  - 凍結 DB の全 1,078 文字から H₀ と 37 文字を導き、`Horig = Ht` を示した。U001 と 44 件の (C1) は水準 3a に到達した（`U001_level3a`, `batch44_level3a`）。
+  - 生成錐の健全性を示し、686 件の証明書を全数カーネル検査した。1,078 文字が 392 生成元の錐に入る（`letter_inCone`）。
+  - 語への移送、U-CONE-LEMMA、適用領域（W ≥ W* ⇒ 全段で W ≥ 2n_t − 1）、sided 族補題、WBOUND（t ≤ L−2）を証明した。
+  - 位置領域の hull、クラス分解、DB の導出（水準 3b・3c）、S55 全体、S88、S151、Theorem 25 は未証明。
 - S88、S151、Theorem 25 の形式証明は、まだない。
 
 ## 固定したバージョン
@@ -70,9 +77,19 @@ bash tests/run_phase05.sh     # ビルド、公理監査（AxiomAudit3〜5）、
 cat tests/phase05_progress.log
 ```
 
+Phase 06 の再現（約 35 分。重い処理は 1 つずつ実行する。686 件の錐証明書は import の鎖で順に検査される）:
+
+```
+lake exe cache get
+python3 -I converter/tierdb_to_lean.py <path>/enzyme-loading-code-v2.31.zip check EnzymeLoadingLean
+bash tests/run_phase06.sh     # ビルド、公理監査（AxiomAudit3〜6）、テスト 65 件（fail-closed）
+cat tests/phase06_progress.log
+```
+
 ### テスト件数の区別
 
-- 現在（Phase 05）: 49 件。内訳は decide-false 20、type-error 1、refuted 15（偽の主張の否定をカーネルで証明。Phase 04 の 5 件と Phase 05 の 10 件）、accepted 9、Python 照合 4（凍結証明書 2、文字データ 2）。
+- 現在（Phase 06）: 65 件。内訳は decide-false 20、type-error 1、refuted 28（Phase 04 の 5、Phase 05 の 10、Phase 06 の 13）、Lean の accepted 10、Python 照合 6（凍結証明書 2、37 文字 2、DB と錐証明書 2）。
+- Phase 05: 49 件。内訳は decide-false 20、type-error 1、refuted 15（偽の主張の否定をカーネルで証明。Phase 04 の 5 件と Phase 05 の 10 件）、accepted 9、Python 照合 4（凍結証明書 2、文字データ 2）。
 - Phase 04: 36 件（上の 49 件から refuted 10、accepted 1、Python 照合 2 を除いたもの）。
 - Phase 03: 28 件（上の 36 件から refuted 5 と accepted 3 を除いたもの）。
 - Phase 02: 23 件（負例 21、受理 2）。最初の再現手順（Phase 02 時点）の「負例 21 件、受理例 2 件」は、この時点の件数。
@@ -102,6 +119,12 @@ cat tests/phase05_progress.log
   - `EL.S64.prem_sided`、`axis_bound`、`diag`、`mixed_rec`、`mixed_init`、`S68_sided`、`piece_bound`。
   - `EL.S64.actual_C1`、`U001_actual_C1`、`batch44_actual_C1`：実経路の (C1)。
   - `EL.Path.Wstar_mono`：H1 用の最大根の単調性。
+- Phase 06:
+  - `EL.Transfer.*`：20 状態、局所外積の符号（`wedge_assoc` など）、符号ゲージ（`conj_word`, `full_word`, `prefix_word`）。
+  - `EL.TierDB.firstL/midL/lastL`：凍結 DB の全 1,078 文字（converter/tierdb_to_lean.py）。
+  - `EL.Deriv.first_ok`, `mid_ok`, `Horig_eq`, `word_ratio`：H₀ と 37 文字の導出、到達集合の一致。
+  - `EL.Cone.cert_inCone`, `certs_ok`, `coverage`, `letter_inCone`, `stored_word_entry_nonneg`, `ucone`, `generator_domain`：生成錐。
+  - `EL.S64.U001_level3a`, `batch44_level3a`, `sided_family`, `WBOUND_L2`。
 
 ## 守っていること
 
@@ -116,7 +139,7 @@ cat tests/phase05_progress.log
 - U036〜U040、U049 は、メモリ不足で認証できていない。
 - 偶数 T の解析的前提は、Phase 04 で形式化した（解決済み）。
 - Lemma S64 の具体形、DIAG、8 ピースの上界、U001 と 44 件の実経路 (C1) は、Phase 05 で形式化した（解決済み）。
-- 37 文字と H₀ が元の行列式転送の写像の全体であること（完全性の水準 3・4、S55）は、まだ証明していない。
+- 37 文字と H₀ の導出（水準 3a）は Phase 06 で証明した。残るのは、位置領域の hull（3b）、DB のネットワークからの導出とクラス分解（3c）、S55 全体。
 - Lemma S68 の canonical word などの他の内容は、形式化していない。
-- WBOUND は t = L−3 だけ。原稿は t ≤ L−2（S141）と、拡張経路での t ≤ L−1（EXT-BOUND）を使う。
+- WBOUND は Phase 06 で t ≤ L−2 まで証明した（`WBOUND_L2`）。拡張経路での t ≤ L−1（EXT-BOUND）は未証明。
 - トークン数は測定できていない。

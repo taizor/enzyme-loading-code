@@ -1,14 +1,15 @@
-# Kernel verification summary, Phase 05 (Mathlib from the official cache; one heavy Lean process at a time)
-2026-12-14T08:12:28Z
-new modules (lake env lean, exit 0): LetterData, Cones, Letters (19.4 s, decide on 296 letter-ray inequalities), S64, Sided (34.8 s), ActualC1 (28.4 s), H1Mono; peak about 5.2 GB
-first full lake build after the Phase 05 changes: exit 0, wall 67.5 s, peak 5001 MB, 18348 jobs
-rebuild in tests/run_phase05.sh:
-build: [memtime] exit=0 wall=55.0s user=16.8s sys=23.2s maxrss=4902MB 0 errors
+# Kernel verification summary, Phase 06 (Mathlib from the official cache; one heavy Lean process at a time)
+2026-12-14T23:27:43Z
+new modules (exit 0): TierDBData 77.3 s / 1.06 GB (no Mathlib); Transfer20 37.4 s; Derivation 24.2 s (decide +kernel over 79 + 728 stored letters); ConeCert 28.7 s (8 pilot certificates); Cones686 chain 305.4 s in total (First 22 s, Last 39 s, Mid0..Mid7 23-35 s; peak 5.15 GB); Cones686/Cover 46.7 s; Level3a 27.3 s
+one-shot kernel check of the 446 middle certificates in one process: killed for lack of memory (exit 137); not counted as a rejection; replaced by 8 chunks of 56
+rebuild in tests/run_phase06.sh:
+build: [memtime] exit=0 wall=11.1s user=8.8s sys=5.0s maxrss=924MB 0 errors
 error lines: 0
-modules unchanged since Phase 02-04 were not rebuilt (cached oleans; their logs: earlier KERNEL_VERIFICATION_LOG)
-build: [memtime] exit=0 wall=55.0s user=16.8s sys=23.2s maxrss=4902MB 0 errors
-axioms: 101 std, 2 none, 0 bad
+build: [memtime] exit=0 wall=11.1s user=8.8s sys=5.0s maxrss=924MB 0 errors
+axioms: 153 std, 3 none, 0 bad
 tests: overall: PASS
-phase05 overall: PASS
-axiom audit: AxiomAudit3 (28, Phase 03) + AxiomAudit4 (38, Phase 04) + AxiomAudit5 (37, Phase 05, new) = 103 declarations
-letter alignment (Python, frozen ZIP f971dd7f...): letters: 37 in Lean, 37 in the frozen DB; DB SHA-256 02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca; OK
+phase06 overall: PASS
+axiom audit: AxiomAudit3 (28) + AxiomAudit4 (38) + AxiomAudit5 (37) + AxiomAudit6 (57, new) = 160 declarations: 153 [propext, Classical.choice, Quot.sound], 4 [propext] (Transfer20 decide lemmas), 3 none, 0 sorryAx / ofReduceBool / custom axioms
+letter data (Python, frozen ZIP f971dd7f...): letters: 37 in Lean, 37 in the frozen DB; DB SHA-256 02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca; OK
+stored letters and certificates (Python): TierDBData.lean and ConeCertData.lean vs the frozen ZIP: OK (DB 02911ba3e2ad..., certificates 9a507aef890d...)
+test results: 65 tests PASS (20 decide-false, 1 type-error, 28 refuted, 10 Lean accepted, 6 Python alignment checks)

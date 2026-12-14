@@ -40,3 +40,9 @@ phase05_actual_C1_cost_per_U_part	Phase05	0	s	actual_C1 is general; U001 and the
 phase05_letter_alignment_python	Phase05	about 3	s	converter/letters_to_lean.py check against the frozen ZIP (37/37)
 axiom_audit_phase03_to_05	Phase05	about 60	s	AxiomAudit3 (28) + AxiomAudit4 (38) + AxiomAudit5 (37): 101 standard, 2 none, 0 bad
 tests_phase05	Phase05	49	tests	fail-closed: 20 decide-false, 1 type-error, 15 refuted, 9 accepted, 4 Python alignment checks; about 20 min in total
+phase06_tierdb_data	Phase06	77	s	TierDBData.lean (1,078 letters, 480 KB, no Mathlib): elaboration 77 s, 1.06 GB
+phase06_transfer20	Phase06	37	s	Transfer20.lean incl. decide on all triples of subsets of the 4-element basis (wedge_assoc)
+phase06_derivation	Phase06	24	s	Derivation.lean incl. decide +kernel over 79 + 728 stored letters (first_ok, mid_ok)
+phase06_cone_pilot	Phase06	29	s	ConeCert.lean incl. 8 pilot certificates
+phase06_cone_686	Phase06	305	s	686 certificates in 10 chained modules (First 22 s, Last 39 s, Mid0-7 23-35 s each); one-shot mid (446) ran out of memory (exit 137, not counted as a rejection)
+phase06_cover_level3a	Phase06	47 + 27	s	Cones686/Cover.lean and Level3a.lean
