@@ -210,6 +210,8 @@ inductive Expr where
   | add : Expr → Expr → Expr
   | mul : Expr → Expr → Expr
   | neg : Expr → Expr
+  /-- a polynomial already expanded (Phase 02: cached expansions, each proved equal to its expression) -/
+  | atom : Poly → Expr
   deriving Inhabited
 
 instance : Add Expr := ⟨Expr.add⟩
@@ -230,12 +232,18 @@ def Expr.eval (x : Nat → ℝ) : Expr → ℝ
   | add a b => a.eval x + b.eval x
   | mul a b => a.eval x * b.eval x
   | neg a => -a.eval x
+  | atom p => Poly.eval x p
 
 @[simp] theorem Expr.eval_add' (x : Nat → ℝ) (a b : Expr) : (a + b).eval x = a.eval x + b.eval x := rfl
 @[simp] theorem Expr.eval_mul' (x : Nat → ℝ) (a b : Expr) : (a * b).eval x = a.eval x * b.eval x := rfl
 @[simp] theorem Expr.eval_sub' (x : Nat → ℝ) (a b : Expr) : (a - b).eval x = a.eval x - b.eval x := by
   show a.eval x + -b.eval x = _; ring
-@[simp] theorem Expr.eval_ofNat (x : Nat → ℝ) (n : Nat) : (OfNat.ofNat n : Expr).eval x = n := by
+@[simp] theorem Expr.eval_neg' (x : Nat → ℝ) (a : Expr) : (-a).eval x = -a.eval x := rfl
+@[simp] theorem Expr.eval_atom (x : Nat → ℝ) (p : Poly) : (Expr.atom p).eval x = Poly.eval x p := rfl
+@[simp] theorem Expr.eval_var (x : Nat → ℝ) (i : Nat) : (Expr.var i).eval x = x i := rfl
+@[simp] theorem Expr.eval_const (x : Nat → ℝ) (c : Int) : (Expr.const c).eval x = c := rfl
+
+@[simp] theorem Expr.eval_ofNat (x : Nat → ℝ) (n : Nat) : (no_index (OfNat.ofNat n : Expr)).eval x = n := by
   show ((n : Int) : ℝ) = _; simp
 @[simp] theorem Expr.eval_pow (x : Nat → ℝ) (a : Expr) (k : Nat) : (a ^ k).eval x = a.eval x ^ k := by
   show (Expr.pow a k).eval x = _
@@ -249,6 +257,7 @@ def Expr.toPoly : Expr → Poly
   | add a b => merge a.toPoly b.toPoly
   | mul a b => Poly.mul a.toPoly b.toPoly
   | neg a => mulTerm (-1) [] a.toPoly
+  | atom p => p
 
 theorem Expr.eval_toPoly (x : Nat → ℝ) (e : Expr) : Poly.eval x e.toPoly = e.eval x := by
   induction e with
@@ -257,6 +266,11 @@ theorem Expr.eval_toPoly (x : Nat → ℝ) (e : Expr) : Poly.eval x e.toPoly = e
   | add a b iha ihb => simp [Expr.toPoly, Poly.eval_merge, iha, ihb, Expr.eval]
   | mul a b iha ihb => simp [Expr.toPoly, Poly.eval_mul, iha, ihb, Expr.eval]
   | neg a ih => simp [Expr.toPoly, Poly.eval_mulTerm, ih, monoEval, Expr.eval]
+  | atom p => rfl
+
+/-- An expression and its expansion evaluate alike, so a proved expansion `e.toPoly = p` lets `atom p` replace `e`. -/
+theorem Expr.eval_of_toPoly_eq (x : Nat → ℝ) (e : Expr) (p : Poly) (h : e.toPoly = p) :
+    (Expr.atom p).eval x = e.eval x := by rw [Expr.eval_atom, ← h, Expr.eval_toPoly]
 
 /-! ## Certificates -/
 
@@ -323,5 +337,37 @@ theorem sameExpr_sound (a b : Expr) (h : sameExpr a b = true) (x : Nat → ℝ) 
   have := Poly.eval_zero_of_allZero x _ h
   rw [Expr.eval_toPoly, Expr.eval_sub'] at this
   linarith
+
+/-! ## Phase 02: absolute values and the strict certificate format -/
+
+def absPoly (p : Poly) : Poly := p.map (fun t => ((t.1.natAbs : Int), t.2))
+
+theorem Poly.abs_eval_le (x : Nat → ℝ) (hx : ∀ i, 0 ≤ x i) (p : Poly) :
+    |Poly.eval x p| ≤ Poly.eval x (absPoly p) := by
+  induction p with
+  | nil => simp [Poly.eval, absPoly]
+  | cons t p ih =>
+    obtain ⟨c, e⟩ := t
+    simp only [absPoly, List.map_cons] at ih ⊢
+    simp only [Poly.eval]
+    have hm := monoEval_nonneg e x hx
+    have hc : |(c : ℝ)| = ((c.natAbs : Int) : ℝ) := by rw [Int.natCast_natAbs, Int.cast_abs]
+    calc |(c : ℝ) * monoEval x e + Poly.eval x p| ≤ |(c : ℝ) * monoEval x e| + |Poly.eval x p| := abs_add_le _ _
+      _ ≤ ((c.natAbs : Int) : ℝ) * monoEval x e + Poly.eval x (List.map (fun t => ((t.1.natAbs : Int), t.2)) p) := by
+        rw [abs_mul, abs_of_nonneg hm, hc]; linarith
+
+/-- canonical exponent vector over `n` variables: at most `n` entries and no trailing zero -/
+def canonMono (n : Nat) (e : Mono) : Bool := Nat.ble e.length n && (e.getLast? != some 0)
+
+/-- Strict check (Phase 02): the Phase 01 check, plus every multiplier index inside the base list and every
+multiplier monomial canonical over `n` variables.  Natural-number numerators make negative multipliers
+unrepresentable. -/
+def Cert.checkStrict (n : Nat) (c : Cert) : Bool :=
+  c.check && c.mult.all (fun t => Nat.blt t.1 c.base.length && canonMono n t.2.2)
+
+theorem Cert.sound_strict (n : Nat) (c : Cert) (h : c.checkStrict n = true) (x : Nat → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hB : ∀ g ∈ c.base, 0 ≤ g.eval x) : 0 ≤ c.target.eval x := by
+  simp only [Cert.checkStrict, Bool.and_eq_true] at h
+  exact Cert.sound c h.1 x hx hB
 
 end EL
