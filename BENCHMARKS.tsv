@@ -27,4 +27,9 @@ phase03_full_build_new_modules	Phase03	315	s	lake build after Phase 03 changes (
 phase03_path_lemmas_elaboration	Phase03	about 22	s	Path, Theorem25Forms, RegionLink, GLink each about 21-24 s wall (Mathlib import dominates; peak about 5.2 GB)
 S88PyPolys_import_without_maxHeartbeats	Phase03	15	s	Nat-encoded data (was 337-343 s with maxHeartbeats 0)
 analytic_connection_cost_per_U_part	Phase03	0	s	the region/G theorems are general (no per-U-part computation); the 44 entries reuse batch_C1
-tests_phase03	Phase03	29	tests	fail-closed runner: 21 decide-false, 1 type-error, 5 accepted, 2 Python alignment checks
+tests_phase03	Phase03	28	tests	fail-closed runner: 20 decide-false, 1 type-error, 5 accepted, 2 Python alignment checks (corrected in Phase 04: was written as 29 / 21; Phase 02 had 23 = 21 negative + 2 accepted)
+phase04_full_build_new_modules	Phase04	86	s	lake build after EvenForms, BothParities, BothG, SupportFn, Network changes; peak 5.19 GB
+phase04_module_elaboration	Phase04	about 22-24	s	EvenForms 24.4 s, BothParities 21.5 s, BothG 24.5 s, SupportFn 23.2 s (Mathlib import dominates; peak about 5.1-5.3 GB)
+phase04_even_extension_cost_per_U_part	Phase04	0	s	region_and_G_all is general; the 44 entries reuse batch_C1 (no re-run of certificates)
+axiom_audit_phase03_plus_04	Phase04	about 20 + 20	s	AxiomAudit3 (28 declarations) + AxiomAudit4 (38 declarations)
+tests_phase04	Phase04	36	tests	fail-closed: 20 decide-false, 1 type-error, 5 refuted (kernel proof of the negation of a false claim), 8 accepted, 2 Python alignment checks; about 13 min in total

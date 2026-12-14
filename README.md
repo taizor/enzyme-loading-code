@@ -1,4 +1,4 @@
-# enzyme-loading-code — Lean formalization, Phases 01-03 (limited trials)
+# enzyme-loading-code — Lean formalization, Phases 01-04 (limited trials)
 
 Research branch, separate from the published v2.31 (Zenodo 10.5281/zenodo.24453096; tag v2.31 = 3e68c6e), which is not changed.
 Lean 4.36.0, Mathlib v4.36.0 (pinned in `lean-toolchain`, `lake-manifest.json`).
@@ -20,7 +20,15 @@ for every tier, and, for odd T and paths of any length, the region point and the
 function basics (`EL.Support`); network definitions and the statements of S151 / S54 / Theorem 25 as Prop definitions
 (`EL.Network`, not proved).  Report: FEASIBILITY_REPORT_PHASE03_JA.md; premises: ANALYTIC_PREMISES.tsv.
 
+Phase 04 (branch lean-phase04): the even-T main and additional last forms, delta <= beta for both, the unified
+threshold `EL.Path.WstarT`, the region point and G >= 0 for both parities (`EL.Path.region_and_G_all`), connected to
+U001 and the 44 certified U parts (`EL.Path.batch_all_parities_path`; this is s_f - bnd >= 0, not the actual (C1)),
+Lemma S89 with the even-T identity (`EL.Path.S89_all`, `EL.Path.S89_even_identity`), X_t, Z_t, Pi_t; the abstract
+affine Bellman lemma, the base set H0 and DIAG at tier 0 (`EL.Support`); the loading condition now covers every
+catalytic enzyme (`EL.Network.LoadingLE`).  Lemma S64 (concrete), S68 and the actual (C1) are NOT formalized.
+Report: FEASIBILITY_REPORT_PHASE04_JA.md; audit: SUPPORT_FUNCTION_AUDIT.md.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh`.
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 04: `bash tests/run_phase04.sh`, 36 tests).
 Code: MIT. Documents: CC BY 4.0.

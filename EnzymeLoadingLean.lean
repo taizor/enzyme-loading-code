@@ -14,4 +14,7 @@ import EnzymeLoadingLean.Theorem25Forms
 import EnzymeLoadingLean.RegionLink
 import EnzymeLoadingLean.GLink
 import EnzymeLoadingLean.SupportFn
+import EnzymeLoadingLean.EvenForms
+import EnzymeLoadingLean.BothParities
+import EnzymeLoadingLean.BothG
 import EnzymeLoadingLean.Network

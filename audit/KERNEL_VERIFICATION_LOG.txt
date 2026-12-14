@@ -1,16 +1,13 @@
-# Kernel verification summary, Phase 03 (Mathlib from the official cache; one heavy Lean process at a time)
-2026-12-14T05:33:42Z
-Built EnzymeLoadingLean.S88PyPolys (15s)
-Built EnzymeLoadingLean.SupportFn (39s)
-Built EnzymeLoadingLean.Network (32s)
-Built EnzymeLoadingLean.GLink (33s)
-Built EnzymeLoadingLean.S88Align (274s)
-Built EnzymeLoadingLean (21s)
-Build completed successfully (18330 jobs).
-[memtime] exit=0 wall=315.3s user=281.4s sys=85.3s maxrss=5032MB
+# Kernel verification summary, Phase 04 (Mathlib from the official cache; one heavy Lean process at a time)
+2026-12-14T06:33:23Z
+new modules (elaboration, lake env lean, exit 0): EvenForms 24.4 s, BothParities 21.5 s, BothG 24.5 s, SupportFn 23.2 s; peak about 5.3 GB
+full lake build after the Phase 04 changes (first time): exit 0, wall 86.0 s, peak 5185 MB, 18336 jobs
+rebuild after WBOUND_L3 (tests/run_phase04.sh):
+build: [memtime] exit=0 wall=73.1s user=22.3s sys=29.9s maxrss=5076MB 0 errors
 error lines: 0
-modules unchanged since Phase 02 were not rebuilt (cached oleans; their logs: Phase 02 KERNEL_VERIFICATION_LOG)
-build: [memtime] exit=0 wall=315.3s user=281.4s sys=85.3s maxrss=5032MB 0 errors
-axioms: 27 std, 1 none, 0 bad
+modules unchanged since Phase 02/03 were not rebuilt (cached oleans; their logs: Phase 02/03 KERNEL_VERIFICATION_LOG)
+build: [memtime] exit=0 wall=73.1s user=22.3s sys=29.9s maxrss=5076MB 0 errors
+axioms: 64 std, 2 none, 0 bad
 tests: overall: PASS
-phase03 overall: PASS
+phase04 overall: PASS
+axiom audit: AxiomAudit3 (28 declarations, Phase 03, re-run) + AxiomAudit4 (38 declarations, Phase 04, new)
