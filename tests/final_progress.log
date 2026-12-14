@@ -1,0 +1,7 @@
+EnzymeLoadingLean.Batch.Coverage: [memtime] exit=1 wall=151.3s user=127.0s sys=24.1s maxrss=4672MB 25 errors
+EnzymeLoadingLean.S88Cover: [memtime] exit=0 wall=4.6s user=3.6s sys=1.3s maxrss=3327MB 0 errors
+EnzymeLoadingLean.Batch.Family: [memtime] exit=0 wall=64.0s user=56.3s sys=7.6s maxrss=4176MB 0 errors
+EnzymeLoadingLean.S88UPart: [memtime] exit=0 wall=213.1s user=176.5s sys=35.1s maxrss=5118MB 0 errors
+EnzymeLoadingLean.S88Align: [memtime] exit=0 wall=648.6s user=599.0s sys=50.0s maxrss=4905MB 0 errors
+axioms done
+tests done

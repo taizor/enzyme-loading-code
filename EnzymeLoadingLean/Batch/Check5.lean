@@ -1,4 +1,4 @@
--- generated: kernel checks of block 5
+-- generated: kernel checks of block 5 (14 entries; the 6 heavy entries are not checked)
 import EnzymeLoadingLean.Batch.SfProof5
 
 namespace EL.S88.Batch
@@ -101,101 +101,6 @@ theorem p_U035_15 : (certOf U035 15).checkStrict 7 = true := by decide +kernel
 theorem ok_U035 : entryOK U035 = true := entryOK_of U035 (by decide +kernel) (fun i hi => by
   interval_cases i
   exacts [p_U035_0, p_U035_1, p_U035_2, p_U035_3, p_U035_4, p_U035_5, p_U035_6, p_U035_7, p_U035_8, p_U035_9, p_U035_10, p_U035_11, p_U035_12, p_U035_13, p_U035_14, p_U035_15])
-theorem p_U036_0 : (certOf U036 0).checkStrict 7 = true := by decide +kernel
-theorem p_U036_1 : (certOf U036 1).checkStrict 7 = true := by decide +kernel
-theorem p_U036_2 : (certOf U036 2).checkStrict 7 = true := by decide +kernel
-theorem p_U036_3 : (certOf U036 3).checkStrict 7 = true := by decide +kernel
-theorem p_U036_4 : (certOf U036 4).checkStrict 7 = true := by decide +kernel
-theorem p_U036_5 : (certOf U036 5).checkStrict 7 = true := by decide +kernel
-theorem p_U036_6 : (certOf U036 6).checkStrict 7 = true := by decide +kernel
-theorem p_U036_7 : (certOf U036 7).checkStrict 7 = true := by decide +kernel
-theorem p_U036_8 : (certOf U036 8).checkStrict 7 = true := by decide +kernel
-theorem p_U036_9 : (certOf U036 9).checkStrict 7 = true := by decide +kernel
-theorem p_U036_10 : (certOf U036 10).checkStrict 7 = true := by decide +kernel
-theorem p_U036_11 : (certOf U036 11).checkStrict 7 = true := by decide +kernel
-theorem p_U036_12 : (certOf U036 12).checkStrict 7 = true := by decide +kernel
-theorem p_U036_13 : (certOf U036 13).checkStrict 7 = true := by decide +kernel
-theorem p_U036_14 : (certOf U036 14).checkStrict 7 = true := by decide +kernel
-theorem p_U036_15 : (certOf U036 15).checkStrict 7 = true := by decide +kernel
-theorem ok_U036 : entryOK U036 = true := entryOK_of U036 (by decide +kernel) (fun i hi => by
-  interval_cases i
-  exacts [p_U036_0, p_U036_1, p_U036_2, p_U036_3, p_U036_4, p_U036_5, p_U036_6, p_U036_7, p_U036_8, p_U036_9, p_U036_10, p_U036_11, p_U036_12, p_U036_13, p_U036_14, p_U036_15])
-theorem p_U037_0 : (certOf U037 0).checkStrict 7 = true := by decide +kernel
-theorem p_U037_1 : (certOf U037 1).checkStrict 7 = true := by decide +kernel
-theorem p_U037_2 : (certOf U037 2).checkStrict 7 = true := by decide +kernel
-theorem p_U037_3 : (certOf U037 3).checkStrict 7 = true := by decide +kernel
-theorem p_U037_4 : (certOf U037 4).checkStrict 7 = true := by decide +kernel
-theorem p_U037_5 : (certOf U037 5).checkStrict 7 = true := by decide +kernel
-theorem p_U037_6 : (certOf U037 6).checkStrict 7 = true := by decide +kernel
-theorem p_U037_7 : (certOf U037 7).checkStrict 7 = true := by decide +kernel
-theorem p_U037_8 : (certOf U037 8).checkStrict 7 = true := by decide +kernel
-theorem p_U037_9 : (certOf U037 9).checkStrict 7 = true := by decide +kernel
-theorem p_U037_10 : (certOf U037 10).checkStrict 7 = true := by decide +kernel
-theorem p_U037_11 : (certOf U037 11).checkStrict 7 = true := by decide +kernel
-theorem p_U037_12 : (certOf U037 12).checkStrict 7 = true := by decide +kernel
-theorem p_U037_13 : (certOf U037 13).checkStrict 7 = true := by decide +kernel
-theorem p_U037_14 : (certOf U037 14).checkStrict 7 = true := by decide +kernel
-theorem p_U037_15 : (certOf U037 15).checkStrict 7 = true := by decide +kernel
-theorem ok_U037 : entryOK U037 = true := entryOK_of U037 (by decide +kernel) (fun i hi => by
-  interval_cases i
-  exacts [p_U037_0, p_U037_1, p_U037_2, p_U037_3, p_U037_4, p_U037_5, p_U037_6, p_U037_7, p_U037_8, p_U037_9, p_U037_10, p_U037_11, p_U037_12, p_U037_13, p_U037_14, p_U037_15])
-theorem p_U038_0 : (certOf U038 0).checkStrict 7 = true := by decide +kernel
-theorem p_U038_1 : (certOf U038 1).checkStrict 7 = true := by decide +kernel
-theorem p_U038_2 : (certOf U038 2).checkStrict 7 = true := by decide +kernel
-theorem p_U038_3 : (certOf U038 3).checkStrict 7 = true := by decide +kernel
-theorem p_U038_4 : (certOf U038 4).checkStrict 7 = true := by decide +kernel
-theorem p_U038_5 : (certOf U038 5).checkStrict 7 = true := by decide +kernel
-theorem p_U038_6 : (certOf U038 6).checkStrict 7 = true := by decide +kernel
-theorem p_U038_7 : (certOf U038 7).checkStrict 7 = true := by decide +kernel
-theorem p_U038_8 : (certOf U038 8).checkStrict 7 = true := by decide +kernel
-theorem p_U038_9 : (certOf U038 9).checkStrict 7 = true := by decide +kernel
-theorem p_U038_10 : (certOf U038 10).checkStrict 7 = true := by decide +kernel
-theorem p_U038_11 : (certOf U038 11).checkStrict 7 = true := by decide +kernel
-theorem p_U038_12 : (certOf U038 12).checkStrict 7 = true := by decide +kernel
-theorem p_U038_13 : (certOf U038 13).checkStrict 7 = true := by decide +kernel
-theorem p_U038_14 : (certOf U038 14).checkStrict 7 = true := by decide +kernel
-theorem p_U038_15 : (certOf U038 15).checkStrict 7 = true := by decide +kernel
-theorem ok_U038 : entryOK U038 = true := entryOK_of U038 (by decide +kernel) (fun i hi => by
-  interval_cases i
-  exacts [p_U038_0, p_U038_1, p_U038_2, p_U038_3, p_U038_4, p_U038_5, p_U038_6, p_U038_7, p_U038_8, p_U038_9, p_U038_10, p_U038_11, p_U038_12, p_U038_13, p_U038_14, p_U038_15])
-theorem p_U039_0 : (certOf U039 0).checkStrict 7 = true := by decide +kernel
-theorem p_U039_1 : (certOf U039 1).checkStrict 7 = true := by decide +kernel
-theorem p_U039_2 : (certOf U039 2).checkStrict 7 = true := by decide +kernel
-theorem p_U039_3 : (certOf U039 3).checkStrict 7 = true := by decide +kernel
-theorem p_U039_4 : (certOf U039 4).checkStrict 7 = true := by decide +kernel
-theorem p_U039_5 : (certOf U039 5).checkStrict 7 = true := by decide +kernel
-theorem p_U039_6 : (certOf U039 6).checkStrict 7 = true := by decide +kernel
-theorem p_U039_7 : (certOf U039 7).checkStrict 7 = true := by decide +kernel
-theorem p_U039_8 : (certOf U039 8).checkStrict 7 = true := by decide +kernel
-theorem p_U039_9 : (certOf U039 9).checkStrict 7 = true := by decide +kernel
-theorem p_U039_10 : (certOf U039 10).checkStrict 7 = true := by decide +kernel
-theorem p_U039_11 : (certOf U039 11).checkStrict 7 = true := by decide +kernel
-theorem p_U039_12 : (certOf U039 12).checkStrict 7 = true := by decide +kernel
-theorem p_U039_13 : (certOf U039 13).checkStrict 7 = true := by decide +kernel
-theorem p_U039_14 : (certOf U039 14).checkStrict 7 = true := by decide +kernel
-theorem p_U039_15 : (certOf U039 15).checkStrict 7 = true := by decide +kernel
-theorem ok_U039 : entryOK U039 = true := entryOK_of U039 (by decide +kernel) (fun i hi => by
-  interval_cases i
-  exacts [p_U039_0, p_U039_1, p_U039_2, p_U039_3, p_U039_4, p_U039_5, p_U039_6, p_U039_7, p_U039_8, p_U039_9, p_U039_10, p_U039_11, p_U039_12, p_U039_13, p_U039_14, p_U039_15])
-theorem p_U040_0 : (certOf U040 0).checkStrict 7 = true := by decide +kernel
-theorem p_U040_1 : (certOf U040 1).checkStrict 7 = true := by decide +kernel
-theorem p_U040_2 : (certOf U040 2).checkStrict 7 = true := by decide +kernel
-theorem p_U040_3 : (certOf U040 3).checkStrict 7 = true := by decide +kernel
-theorem p_U040_4 : (certOf U040 4).checkStrict 7 = true := by decide +kernel
-theorem p_U040_5 : (certOf U040 5).checkStrict 7 = true := by decide +kernel
-theorem p_U040_6 : (certOf U040 6).checkStrict 7 = true := by decide +kernel
-theorem p_U040_7 : (certOf U040 7).checkStrict 7 = true := by decide +kernel
-theorem p_U040_8 : (certOf U040 8).checkStrict 7 = true := by decide +kernel
-theorem p_U040_9 : (certOf U040 9).checkStrict 7 = true := by decide +kernel
-theorem p_U040_10 : (certOf U040 10).checkStrict 7 = true := by decide +kernel
-theorem p_U040_11 : (certOf U040 11).checkStrict 7 = true := by decide +kernel
-theorem p_U040_12 : (certOf U040 12).checkStrict 7 = true := by decide +kernel
-theorem p_U040_13 : (certOf U040 13).checkStrict 7 = true := by decide +kernel
-theorem p_U040_14 : (certOf U040 14).checkStrict 7 = true := by decide +kernel
-theorem p_U040_15 : (certOf U040 15).checkStrict 7 = true := by decide +kernel
-theorem ok_U040 : entryOK U040 = true := entryOK_of U040 (by decide +kernel) (fun i hi => by
-  interval_cases i
-  exacts [p_U040_0, p_U040_1, p_U040_2, p_U040_3, p_U040_4, p_U040_5, p_U040_6, p_U040_7, p_U040_8, p_U040_9, p_U040_10, p_U040_11, p_U040_12, p_U040_13, p_U040_14, p_U040_15])
 theorem p_U041_0 : (certOf U041 0).checkStrict 7 = true := by decide +kernel
 theorem p_U041_1 : (certOf U041 1).checkStrict 7 = true := by decide +kernel
 theorem p_U041_2 : (certOf U041 2).checkStrict 7 = true := by decide +kernel
@@ -348,25 +253,6 @@ theorem p_U048_15 : (certOf U048 15).checkStrict 7 = true := by decide +kernel
 theorem ok_U048 : entryOK U048 = true := entryOK_of U048 (by decide +kernel) (fun i hi => by
   interval_cases i
   exacts [p_U048_0, p_U048_1, p_U048_2, p_U048_3, p_U048_4, p_U048_5, p_U048_6, p_U048_7, p_U048_8, p_U048_9, p_U048_10, p_U048_11, p_U048_12, p_U048_13, p_U048_14, p_U048_15])
-theorem p_U049_0 : (certOf U049 0).checkStrict 7 = true := by decide +kernel
-theorem p_U049_1 : (certOf U049 1).checkStrict 7 = true := by decide +kernel
-theorem p_U049_2 : (certOf U049 2).checkStrict 7 = true := by decide +kernel
-theorem p_U049_3 : (certOf U049 3).checkStrict 7 = true := by decide +kernel
-theorem p_U049_4 : (certOf U049 4).checkStrict 7 = true := by decide +kernel
-theorem p_U049_5 : (certOf U049 5).checkStrict 7 = true := by decide +kernel
-theorem p_U049_6 : (certOf U049 6).checkStrict 7 = true := by decide +kernel
-theorem p_U049_7 : (certOf U049 7).checkStrict 7 = true := by decide +kernel
-theorem p_U049_8 : (certOf U049 8).checkStrict 7 = true := by decide +kernel
-theorem p_U049_9 : (certOf U049 9).checkStrict 7 = true := by decide +kernel
-theorem p_U049_10 : (certOf U049 10).checkStrict 7 = true := by decide +kernel
-theorem p_U049_11 : (certOf U049 11).checkStrict 7 = true := by decide +kernel
-theorem p_U049_12 : (certOf U049 12).checkStrict 7 = true := by decide +kernel
-theorem p_U049_13 : (certOf U049 13).checkStrict 7 = true := by decide +kernel
-theorem p_U049_14 : (certOf U049 14).checkStrict 7 = true := by decide +kernel
-theorem p_U049_15 : (certOf U049 15).checkStrict 7 = true := by decide +kernel
-theorem ok_U049 : entryOK U049 = true := entryOK_of U049 (by decide +kernel) (fun i hi => by
-  interval_cases i
-  exacts [p_U049_0, p_U049_1, p_U049_2, p_U049_3, p_U049_4, p_U049_5, p_U049_6, p_U049_7, p_U049_8, p_U049_9, p_U049_10, p_U049_11, p_U049_12, p_U049_13, p_U049_14, p_U049_15])
 theorem p_U050_0 : (certOf U050 0).checkStrict 7 = true := by decide +kernel
 theorem p_U050_1 : (certOf U050 1).checkStrict 7 = true := by decide +kernel
 theorem p_U050_2 : (certOf U050 2).checkStrict 7 = true := by decide +kernel
@@ -387,9 +273,14 @@ theorem ok_U050 : entryOK U050 = true := entryOK_of U050 (by decide +kernel) (fu
   interval_cases i
   exacts [p_U050_0, p_U050_1, p_U050_2, p_U050_3, p_U050_4, p_U050_5, p_U050_6, p_U050_7, p_U050_8, p_U050_9, p_U050_10, p_U050_11, p_U050_12, p_U050_13, p_U050_14, p_U050_15])
 
-theorem block5_ok : ∀ e ∈ block5, entryOK e = true := by
-  intro e he; simp only [block5, List.mem_cons, List.not_mem_nil, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  exacts [ok_U031, ok_U032, ok_U033, ok_U034, ok_U035, ok_U036, ok_U037, ok_U038, ok_U039, ok_U040, ok_U041, ok_U042, ok_U043, ok_U044, ok_U045, ok_U046, ok_U047, ok_U048, ok_U049, ok_U050]
+def block5c : List UEntry := [U031, U032, U033, U034, U035, U041, U042, U043, U044, U045, U046, U047, U048, U050]
+
+theorem block5c_ok : ∀ e ∈ block5c, entryOK e = true := by
+  intro e he; simp only [block5c, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  exacts [ok_U031, ok_U032, ok_U033, ok_U034, ok_U035, ok_U041, ok_U042, ok_U043, ok_U044, ok_U045, ok_U046, ok_U047, ok_U048, ok_U050]
+
+/-- the entries of the selection that were not checked (resource limit), kept for the coverage statement -/
+def heavyIds : List String := ["U036", "U037", "U038", "U039", "U040", "U049"]
 
 end EL.S88.Batch

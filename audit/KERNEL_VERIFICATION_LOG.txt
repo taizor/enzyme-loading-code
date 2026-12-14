@@ -1,13 +1,59 @@
-# Kernel verification summary (clean build of the project modules; Mathlib from the official cache)
-2026-12-14T01:07:30Z
-⚠ [6370/6384] Built EnzymeLoadingLean.PolyCert (5.2s)
-✔ [6372/6384] Built EnzymeLoadingLean.S88Forms (1.8s)
-⚠ [6374/6384] Built EnzymeLoadingLean.S88UPartData (1.8s)
-✔ [6376/6384] Built EnzymeLoadingLean.S88UPart (175s)
-✔ [6378/6384] Built EnzymeLoadingLean.S88PyPolys (343s)
-✔ [6380/6384] Built EnzymeLoadingLean.S88Align (229s)
-✔ [6382/6384] Built EnzymeLoadingLean (1.8s)
-Build completed successfully (6384 jobs).
-[memtime] exit=0 wall=581.7s user=727.0s sys=29.9s maxrss=4973MB
+# Kernel verification summary, Phase 02 (Mathlib from the official cache; one heavy Lean process at a time)
+2026-12-14T04:33:28Z
+## tests/build_S88Cache.log
+Built EnzymeLoadingLean.S88CacheData (4.1s)
+Built EnzymeLoadingLean.S88Cache (58s)
+[memtime] exit=0 wall=65.1s user=56.1s sys=9.7s maxrss=5401MB
 error lines: 0
-axiom audit: 74 declarations with [propext, Classical.choice, Quot.sound], 2 with none, 0 with sorryAx/ofReduceBool
+## tests/build_Check1.log
+Built EnzymeLoadingLean.Batch.Sf1 (2.3s)
+Built EnzymeLoadingLean.Batch.Check1 (131s)
+[memtime] exit=0 wall=136.1s user=118.5s sys=17.1s maxrss=4747MB
+error lines: 0
+## tests/build_Check2.log
+Built EnzymeLoadingLean.Batch.Sf2 (4.1s)
+Built EnzymeLoadingLean.Batch.SfProof2 (95s)
+Built EnzymeLoadingLean.Batch.Check2 (358s)
+[memtime] exit=0 wall=461.0s user=397.4s sys=62.2s maxrss=5173MB
+error lines: 0
+## tests/build_Check3.log
+Built EnzymeLoadingLean.Batch.Sf3 (4.9s)
+Built EnzymeLoadingLean.Batch.SfProof3 (108s)
+Built EnzymeLoadingLean.Batch.Check3 (518s)
+[memtime] exit=0 wall=634.0s user=553.4s sys=79.0s maxrss=5252MB
+error lines: 0
+## tests/build_Check4.log
+Built EnzymeLoadingLean.Batch.Sf4 (10s)
+Built EnzymeLoadingLean.Batch.SfProof4 (393s)
+Built EnzymeLoadingLean.Batch.Check4 (2043s)
+[memtime] exit=0 wall=2450.5s user=2174.4s sys=271.7s maxrss=5294MB
+error lines: 0
+## tests/build_Check5.log
+Built EnzymeLoadingLean.Batch.SfProof5 (312s)
+Built EnzymeLoadingLean.Batch.Check5 (1823s)
+[memtime] exit=0 wall=2140.1s user=1855.1s sys=265.0s maxrss=5416MB
+error lines: 0
+## tests/build_final_EnzymeLoadingLean.Batch.Coverage.log
+Built EnzymeLoadingLean.Batch.Coverage (3.6s)
+[memtime] exit=0 wall=5.9s user=5.4s sys=1.3s maxrss=3528MB
+error lines: 0
+## tests/build_final_EnzymeLoadingLean.Batch.Family.log
+Built EnzymeLoadingLean.Batch.Family (61s)
+[memtime] exit=0 wall=64.0s user=56.3s sys=7.6s maxrss=4176MB
+error lines: 0
+## tests/build_final_EnzymeLoadingLean.S88Align.log
+Built EnzymeLoadingLean.S88PyPolys (362s)
+Built EnzymeLoadingLean.S88Align (283s)
+[memtime] exit=0 wall=648.6s user=599.0s sys=50.0s maxrss=4905MB
+error lines: 0
+## tests/build_final_EnzymeLoadingLean.S88Cover.log
+Built EnzymeLoadingLean.S88Cover (2.3s)
+[memtime] exit=0 wall=4.6s user=3.6s sys=1.3s maxrss=3327MB
+error lines: 0
+## tests/build_final_EnzymeLoadingLean.S88UPart.log
+Built EnzymeLoadingLean.S88UPart (210s)
+[memtime] exit=0 wall=213.1s user=176.5s sys=35.1s maxrss=5118MB
+error lines: 0
+## note: Check5 = 14 entries (U036-U040, U049 not checked: out of memory, see FEASIBILITY_REPORT_PHASE02_JA.md)
+## axiom audit (Phase 02): 24 with the 3 standard axioms, 2 with none, 0 with sorryAx/ofReduceBool
+## axiom audit (Phase 01 regression): 74 / 2 none

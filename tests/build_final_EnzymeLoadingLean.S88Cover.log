@@ -1,0 +1,22 @@
+⚠ [6370/6377] Replayed EnzymeLoadingLean.PolyCert
+warning: EnzymeLoadingLean/PolyCert.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EnzymeLoadingLean/PolyCert.lean:251:28: This simp argument is unused:
+  Expr.eval
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Expr.pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6371/6377] Ran EnzymeLoadingLean.PolyCert:irArts
+warning: EnzymeLoadingLean/PolyCert.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6374/6377] Replayed EnzymeLoadingLean.S88Fast
+warning: EnzymeLoadingLean/S88Fast.lean:117:42: This simp argument is unused:
+  EqAt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [piece, sgn, h1, h2, hX, hZ, hP]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6376/6377] Built EnzymeLoadingLean.S88Cover (2.3s)
+Build completed successfully (6377 jobs).
+[memtime] exit=0 wall=4.6s user=3.6s sys=1.3s maxrss=3327MB

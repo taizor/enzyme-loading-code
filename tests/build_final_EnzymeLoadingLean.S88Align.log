@@ -1,0 +1,22 @@
+⚠ [6370/6379] Replayed EnzymeLoadingLean.PolyCert
+warning: EnzymeLoadingLean/PolyCert.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EnzymeLoadingLean/PolyCert.lean:251:28: This simp argument is unused:
+  Expr.eval
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Expr.pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6371/6379] Ran EnzymeLoadingLean.PolyCert:irArts
+warning: EnzymeLoadingLean/PolyCert.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6374/6379] Replayed EnzymeLoadingLean.S88UPartData
+warning: EnzymeLoadingLean/S88UPartData.lean:8:10: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6376/6379] Built EnzymeLoadingLean.S88PyPolys (362s)
+✔ [6378/6379] Built EnzymeLoadingLean.S88Align (283s)
+Build completed successfully (6379 jobs).
+[memtime] exit=0 wall=648.6s user=599.0s sys=50.0s maxrss=4905MB

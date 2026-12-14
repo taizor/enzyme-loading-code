@@ -1,0 +1,5 @@
+false
+tests/negative2/Q07_missing_parity.lean:8:34: error: Tactic `decide` proved that the proposition
+  bad = true
+is false
+[memtime] exit=1 wall=2.9s user=2.1s sys=0.9s maxrss=3304MB

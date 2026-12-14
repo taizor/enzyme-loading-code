@@ -1,1 +1,24 @@
-tests/run_tests.sh: line 36: column: command not found
+test	expect	exit	verdict	evidence	wall_s	maxrss_MB
+N2_multipliers_times_1e6	reject	1	PASS	tests/negative/N2_multipliers_times_1e6.lean:7:40: error: Tactic `decide` proved that the proposition	4.4	3405
+N3_den_zero	reject	1	PASS	tests/negative/N3_den_zero.lean:7:40: error: Tactic `decide` proved that the proposition	2.7	3298
+N4_wrong_identity_target	reject	1	PASS	tests/negative/N4_wrong_identity_target.lean:7:40: error: Tactic `decide` proved that the proposition	4.6	3411
+N5_hypothesis_dropped	reject	1	PASS	tests/negative/N5_hypothesis_dropped.lean:7:40: error: Tactic `decide` proved that the proposition	4.9	3411
+N6_all_hypotheses_dropped	reject	1	PASS	tests/negative/N6_all_hypotheses_dropped.lean:7:40: error: Tactic `decide` proved that the proposition	5.3	3403
+N7_false_toy	reject	1	PASS	tests/negative/N7_false_toy.lean:7:40: error: Tactic `decide` proved that the proposition	3.0	3298
+N8_negative_coefficient_hidden	reject	1	PASS	tests/negative/N8_negative_coefficient_hidden.lean:7:40: error: Tactic `decide` proved that the proposition	3.1	3298
+N9_multipliers_removed	reject	1	PASS	tests/negative/N9_multipliers_removed.lean:7:40: error: Tactic `decide` proved that the proposition	4.6	3402
+Q01_invalid_base_index	reject	1	PASS	tests/negative2/Q01_invalid_base_index.lean:8:34: error: Tactic `decide` proved that the proposition	23.0	4333
+Q02_noncanonical_monomial	reject	1	PASS	tests/negative2/Q02_noncanonical_monomial.lean:8:34: error: Tactic `decide` proved that the proposition	4.4	3388
+Q03_too_many_variables	reject	1	PASS	tests/negative2/Q03_too_many_variables.lean:8:34: error: Tactic `decide` proved that the proposition	23.0	4401
+Q04_wrong_cached_expansion	reject	1	PASS	tests/negative2/Q04_wrong_cached_expansion.lean:9:34: error: Tactic `decide` proved that the proposition	3.0	3305
+Q05_wrong_sf_literal	reject	1	PASS	tests/negative2/Q05_wrong_sf_literal.lean:8:34: error: Tactic `decide` proved that the proposition	22.4	4441
+Q06_missing_piece	reject	1	PASS	tests/negative2/Q06_missing_piece.lean:8:34: error: Tactic `decide` proved that the proposition	3.0	3304
+Q07_missing_parity	reject	1	PASS	tests/negative2/Q07_missing_parity.lean:8:34: error: Tactic `decide` proved that the proposition	2.9	3304
+Q08_duplicate_id	reject	1	PASS	tests/negative2/Q08_duplicate_id.lean:8:34: error: Tactic `decide` proved that the proposition	2.8	3303
+Q09_missing_batch_entry	reject	1	PASS	tests/negative2/Q09_missing_batch_entry.lean:8:34: error: Tactic `decide` proved that the proposition	2.9	3302
+Q10_wrong_family_inclusion	reject	1	PASS	tests/negative2/Q10_wrong_family_inclusion.lean:8:34: error: Tactic `decide` proved that the proposition	3.3	3335
+Q11_wrong_target	reject	1	PASS	tests/negative2/Q11_wrong_target.lean:8:34: error: Tactic `decide` proved that the proposition	4.1	3385
+Q12_zero_denominator	reject	1	PASS	tests/negative2/Q12_zero_denominator.lean:8:34: error: Tactic `decide` proved that the proposition	3.4	3302
+P1_true_toy	accept	0	PASS	ok	3.1	3303
+C1_multiplier_plus_one_still_valid	accept	0	PASS	ok	20.1	5089
+N1_negative_multiplier	reject	1	PASS	tests/negative_generated_N1.lean:13:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class	2.8	3296

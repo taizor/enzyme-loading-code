@@ -1,4 +1,5 @@
--- generated: kernel proofs that the stored s_f expansions of block 5 are right
+-- generated: kernel proofs of the stored s_f expansions of block 5 (the 14 entries that fit in memory;
+-- U036-U040 and U049 exceed the memory of the 8 GB machine, see FEASIBILITY_REPORT_PHASE02_JA.md)
 import EnzymeLoadingLean.Batch.Sf5
 
 namespace EL.S88.Batch
@@ -16,16 +17,6 @@ theorem sfF_U034 : sfExp cacheF U034.d = U034.sfF := by decide +kernel
 theorem sfT_U034 : sfExp cacheT U034.d = U034.sfT := by decide +kernel
 theorem sfF_U035 : sfExp cacheF U035.d = U035.sfF := by decide +kernel
 theorem sfT_U035 : sfExp cacheT U035.d = U035.sfT := by decide +kernel
-theorem sfF_U036 : sfExp cacheF U036.d = U036.sfF := by decide +kernel
-theorem sfT_U036 : sfExp cacheT U036.d = U036.sfT := by decide +kernel
-theorem sfF_U037 : sfExp cacheF U037.d = U037.sfF := by decide +kernel
-theorem sfT_U037 : sfExp cacheT U037.d = U037.sfT := by decide +kernel
-theorem sfF_U038 : sfExp cacheF U038.d = U038.sfF := by decide +kernel
-theorem sfT_U038 : sfExp cacheT U038.d = U038.sfT := by decide +kernel
-theorem sfF_U039 : sfExp cacheF U039.d = U039.sfF := by decide +kernel
-theorem sfT_U039 : sfExp cacheT U039.d = U039.sfT := by decide +kernel
-theorem sfF_U040 : sfExp cacheF U040.d = U040.sfF := by decide +kernel
-theorem sfT_U040 : sfExp cacheT U040.d = U040.sfT := by decide +kernel
 theorem sfF_U041 : sfExp cacheF U041.d = U041.sfF := by decide +kernel
 theorem sfT_U041 : sfExp cacheT U041.d = U041.sfT := by decide +kernel
 theorem sfF_U042 : sfExp cacheF U042.d = U042.sfF := by decide +kernel
@@ -42,8 +33,6 @@ theorem sfF_U047 : sfExp cacheF U047.d = U047.sfF := by decide +kernel
 theorem sfT_U047 : sfExp cacheT U047.d = U047.sfT := by decide +kernel
 theorem sfF_U048 : sfExp cacheF U048.d = U048.sfF := by decide +kernel
 theorem sfT_U048 : sfExp cacheT U048.d = U048.sfT := by decide +kernel
-theorem sfF_U049 : sfExp cacheF U049.d = U049.sfF := by decide +kernel
-theorem sfT_U049 : sfExp cacheT U049.d = U049.sfT := by decide +kernel
 theorem sfF_U050 : sfExp cacheF U050.d = U050.sfF := by decide +kernel
 theorem sfT_U050 : sfExp cacheT U050.d = U050.sfT := by decide +kernel
 

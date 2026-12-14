@@ -1,4 +1,4 @@
-# enzyme-loading-code — Lean formalization, Phase 01 (limited trial)
+# enzyme-loading-code — Lean formalization, Phases 01-02 (limited trials)
 
 Research branch, separate from the published v2.31 (Zenodo 10.5281/zenodo.24453096; tag v2.31 = 3e68c6e), which is not changed.
 Lean 4.36.0, Mathlib v4.36.0 (pinned in `lean-toolchain`, `lake-manifest.json`).
@@ -8,6 +8,11 @@ What is proved in Lean (kernel-checked, no `sorry`, no `native_decide`; axioms: 
 - `EL.S88.upart_C1`: condition (C1) of Theorem S88 / Proposition S82 for ONE U part (16 pieces), with the analytic
   facts it relies on (G >= 0 for W >= W*, piece bounds, coverage) stated as hypotheses;
 - `EL.S88.align*`: the hand-written statement equals the polynomials of the v2.31 verifier library.
+
+Phase 02 (branch lean-phase02): shared expansions with kernel-proved caches (`EL.S88.stmt_fast`, `EL.S88.fast_C1S`),
+a strict certificate check (`EL.Cert.sound_strict`), (C1) for 44 of 50 selected U parts = 704 pieces (`EL.S88.Batch.batch_C1`;
+6 very large U parts exceed 8 GB), the crude family lemma for any U part (`EL.S88.crude_family`) and the piece cover
+(`EL.S88.piece_cover`).  Report: FEASIBILITY_REPORT_PHASE02_JA.md; design of the final theorem: DESIGN_S151_JA.md.
 
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 

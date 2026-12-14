@@ -1,0 +1,25 @@
+measurement	phase	value	unit	notes
+per_U_part_16_pieces_kernel	Phase01	172.6	s	S88UPart, U001, expansion recomputed per piece; peak 5.13 GB
+alignment_data_import	Phase01	337	s	S88PyPolys (305 KB list literals, maxHeartbeats 0)
+profile_U001_target_expansion_one_piece	Phase02	14.2	s	before reuse: target of one piece (profiler)
+profile_U001_sf_expansion	Phase02	4.9	s	before reuse: s_f alone (profiler)
+common_cache_data_import	Phase02	4.1	s	S88CacheData (89 KB, Nat-encoded terms)
+common_cache_kernel_proofs	Phase02	58	s	Cache.ok for both parities + auxOK (once); peak 5.40 GB
+first_redesign_U001_atoms_only	Phase02	263	s	G, W, X2, Z2, P2 cached, s_f still expanded per piece (one theorem per piece); slower than Phase01
+U001_with_sf_cache	Phase02	131	s	block 1: 2 s_f proofs (11.8 + 10.6 s) + 16 pieces (4.3-10.0 s each); peak 4.75 GB; speed-up vs Phase01 1.32x
+block2_4_U_parts	Phase02	461	s	SfProof 95 s + Check 358 s; peak 5.17 GB
+block3_5_U_parts	Phase02	634	s	SfProof 108 s + Check 518 s; peak 5.25 GB
+block4_20_U_parts	Phase02	2450	s	SfProof 393 s + Check 2043 s; peak 5.29 GB
+block5c_14_U_parts	Phase02	2140	s	SfProof 312 s + Check 1823 s; peak 5.42 GB
+batch_44_total	Phase02	5815	s	about 1.6 h; mean 132 s per U part (s_f proofs about 21 s, pieces about 6.9 s each)
+heavy_U_part_sf_proof	Phase02	OOM	-	U036 (9,078 terms), one parity alone: killed at 5.88 GB (exit 137); U036-U040, U049 not certified
+s_f_data_import_per_block	Phase02	2.3-29	s	Sf1..Sf5 (Nat-encoded); block 5 needed maxRecDepth 20000 for elaboration
+family_membership_44	Phase02	64	s	Family.lean: crudeEntry decided for 44 entries (both parities) + family_C1; about 1.4 s per U part given its s_f
+family_route_per_U_part	Phase02	about 22	s	s_f proofs (about 21 s) + crude test (about 1.4 s), instead of about 132 s
+regression_S88UPart	Phase02	213	s	Phase01 certificate rebuilt with the Phase02 PolyCert; peak 5.12 GB
+regression_S88Align	Phase02	649	s	S88PyPolys + S88Align rebuilt; peak 4.91 GB
+negative_tests	Phase02	2.7-23	s	each test file
+tokens	Phase02	not measured	-	no counter available in this environment
+extrapolation_1650_base_certificates	Phase02	about 60	h	132 s x 1,650 (heavy U parts would fail on 8 GB)
+extrapolation_family_1236	Phase02	about 7.6	h	22 s x 1,236 (if no member is heavy; at least U049 is heavy)
+target_below_1s_per_U_part	Phase02	not achieved	-	best measured: about 22 s (family route), 132 s (certificate route)

@@ -1,0 +1,6 @@
+block 2: [memtime] exit=0 wall=461.0s user=397.4s sys=62.2s maxrss=5173MB 0 errors
+block 3: [memtime] exit=0 wall=634.0s user=553.4s sys=79.0s maxrss=5252MB 0 errors
+block 4: [memtime] exit=0 wall=2450.5s user=2174.4s sys=271.7s maxrss=5294MB 0 errors
+block 5: [memtime] exit=1 wall=28.9s user=29.4s sys=2.7s maxrss=4122MB 8 errors
+block 5: [memtime] exit=1 wall=169.6s user=154.0s sys=23.8s maxrss=5735MB 2 errors
+block 5: [memtime] exit=0 wall=2140.1s user=1855.1s sys=265.0s maxrss=5416MB 0 errors

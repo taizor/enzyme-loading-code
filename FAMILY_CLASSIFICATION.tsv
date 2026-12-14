@@ -1,0 +1,6 @@
+family	definition	size_in_s88_base(python_exploration)	in_batch_50	lean_status	closed_by_family_lemma_in_lean	remaining_individual
+CRUDE	s_f - X2 (abs s_1 + abs s_2) has nonnegative coefficients, both parities (crudeOKS)	1236 (multiplier-free 1236, with multipliers 0)	17	lemma EL.S88.crude_family proved (any U part); membership decided by the kernel for the batch (Batch/Family.lean)	batch: 11 members, 33 non-members of the 44 certified entries decided by the kernel (agrees with the Python exploration); U049 (member by Python) not decided (out of memory)	-
+FREE-NONCRUDE	multiplier-free (residual of each piece = D (s_f - bnd)) but not crude	198	5	no family lemma yet; individual piece certificates (16 per U part)	0	198
+WITH-MULTIPLIERS	certificates with multipliers on G or piece constraints	216	28	no family lemma; individual piece certificates	0	216
+OPEN-VERTEX	vertex-type U parts (exact chain decomposition)	32 (outside base)	0	not started	0	32
+OPEN-FIRSTFAM	first-family U parts closed by alive/dead compensation	24 (outside base)	0	not started	0	24
