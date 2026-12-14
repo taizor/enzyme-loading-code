@@ -1,4 +1,4 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 02（2026-12-14）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 03（2026-12-14）
 
 ## 報告言語（必ず引き継ぐこと）
 
@@ -9,8 +9,12 @@
 - **公開版:** v2.31 は凍結済み。main とタグ v2.31 は 3e68c6e、Zenodo は 10.5281/zenodo.24453096。どれも変更していない。
 - **Lean の作業:**
   - lean-phase01 は d7d1245。
-  - lean-phase02 はそこから派生したブランチ（commit は SHA256SUMS と報告に記載）。
-- **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。S88、S151、Theorem 25 の形式証明は、まだない。
+  - lean-phase02 は 63a3d0a。
+  - lean-phase03 はそこから派生したブランチ（commit は報告に記載）。
+- **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
+- **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
+  - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
+- S88、S151、Theorem 25 の形式証明は、まだない。
 
 ## 固定したバージョン
 
@@ -30,7 +34,13 @@ bash tests/run_tests.sh                             # 負例 21 件、受理例 
 lake env lean audit/AxiomAudit2.lean
 ```
 
-注意: block 5 の SfProof と Check は、重い 6 件を除いた版を手で生成している（FEASIBILITY_REPORT の §4）。converter をそのまま再実行すると、20 件版に戻る。
+Phase 03 の再現（重い処理は 1 つずつ実行する）:
+
+```
+python3 converter/batch_to_lean.py <review> selection/SELECTION.tsv 1,4,5,20,20   # selection/HEAVY.txt の 6 件を除外。既存ファイルと完全に一致する
+python3 converter/check_frozen.py <path>/enzyme-loading-code-v2.31.zip           # 凍結データとの照合（50/50）
+bash tests/run_phase03.sh                                                         # ビルド、公理監査、テスト（fail-closed。28 件）
+```
 
 ## 主な宣言
 
@@ -39,6 +49,10 @@ lake env lean audit/AxiomAudit2.lean
 - `EL.S88.crude_family`: 族補題。
 - `EL.S88.piece_cover`、`EL.S88.C1_covered`: 8 ピースによる完全被覆。
 - `EL.S88.Batch.batch_C1`: 44 件の (C1)。
+- Phase 03:
+  - `EL.Path.*`: 経路の積と和、Theorem 25 の形式、W*、S113-WSTAR、region_and_G、S89_odd。
+  - `EL.Support.*`: 支持関数。
+  - `EL.Network.*`: 定義と、Prop として記録した命題。
 - `coverage_*`、`selection_split`、`U001_is_phase01`、`family_C1`: 網羅性、選定の分割、Phase 01 との一致、族補題による閉鎖。
 
 ## 守っていること
@@ -52,5 +66,6 @@ lake env lean audit/AxiomAudit2.lean
 ## 既知の課題
 
 - U036〜U040、U049 は、メモリ不足で認証できていない。
-- S88PyPolys.lean（Phase 01 の照合用データ）は `maxHeartbeats 0` を使っている。
+- 偶数 T（todd = false）の解析的前提は、まだ形式化していない。
+- Lemma S64、S68、DIAG は、まだ形式化していない。
 - トークン数は測定できていない。

@@ -23,3 +23,8 @@ tokens	Phase02	not measured	-	no counter available in this environment
 extrapolation_1650_base_certificates	Phase02	about 60	h	132 s x 1,650 (heavy U parts would fail on 8 GB)
 extrapolation_family_1236	Phase02	about 7.6	h	22 s x 1,236 (if no member is heavy; at least U049 is heavy)
 target_below_1s_per_U_part	Phase02	not achieved	-	best measured: about 22 s (family route), 132 s (certificate route)
+phase03_full_build_new_modules	Phase03	315	s	lake build after Phase 03 changes (S88PyPolys 15 s, S88Align 274 s, SupportFn 39 s, Network 32 s, GLink 33 s, others cached); peak 5.03 GB
+phase03_path_lemmas_elaboration	Phase03	about 22	s	Path, Theorem25Forms, RegionLink, GLink each about 21-24 s wall (Mathlib import dominates; peak about 5.2 GB)
+S88PyPolys_import_without_maxHeartbeats	Phase03	15	s	Nat-encoded data (was 337-343 s with maxHeartbeats 0)
+analytic_connection_cost_per_U_part	Phase03	0	s	the region/G theorems are general (no per-U-part computation); the 44 entries reuse batch_C1
+tests_phase03	Phase03	29	tests	fail-closed runner: 21 decide-false, 1 type-error, 5 accepted, 2 Python alignment checks

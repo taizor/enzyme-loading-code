@@ -1,32 +1,33 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 03）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 04）
 
-あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、タグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
+あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
 ## 必ず守ること
 
-1. **報告はすべて日本語で書く。** 途中の進捗メッセージ、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトが対象。コード、識別子、ログ、国際公開用の README は英語でよい。
-2. **公開版を変更しない。** v2.31、main、タグ、Zenodo には触れない。作業はブランチ `lean-phase02` から派生させる。
-3. **禁止事項。** sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。Python の PASS やログを Lean 側の仮定にしない。ハートビートの制限を外すことに頼らない。
-4. **4 つを区別して報告する。** 証明書の認証、命題の対応、対象補題の形式証明、S151 全体の形式証明。
-5. **資源の制約。** 2 CPU、8 GB。Mathlib を読み込むだけで約 3.3 GB 使う。カーネルの宣言 1 つが 5.9 GB を超えると強制終了される。重い処理は 1 つずつ実行し、lake clean は使わない。
-6. **JMB 投稿を Lean 研究に依存させない。**
+1. **報告はすべて日本語で書く。** 研究中の進捗メッセージ、作業内容の説明、数学的成果の説明、障害・失敗・未解決課題、最終報告、引継ぎプロンプトが対象。コード、識別子、検証ログ、国際公開用の README は英語でよい。
+2. **公開版を変更しない。** v2.31、main、タグ、Zenodo には触れない。作業はブランチ lean-phase03 から派生させる。
+3. **禁止事項。** sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。ハートビートの制限を外さない。Python の PASS を Lean 側の仮定にしない。
+4. **区別して報告する。** 証明書の認証、命題の対応、対象補題の形式証明、S151 全体の形式証明を分ける。
+5. **資源の制約。** 2 CPU、8 GB。Mathlib を読み込むだけで約 5 GB 使う。重い処理は 1 つずつ実行し、lake clean は使わない。
+6. **大量の個別証明書の翻訳には戻らない。** 一般の数学補題を優先する。
+7. **JMB 投稿を Lean 研究に依存させない。**
 
-## Phase 02 の結果（詳しくは FEASIBILITY_REPORT_PHASE02_JA.md）
+## Phase 03 の結果（詳しくは FEASIBILITY_REPORT_PHASE03_JA.md、ANALYTIC_PREMISES.tsv）
 
-- 共通展開の使い回しを証明済み（`stmt_fast`、`fast_C1S`）。改善は 172.6 秒から 131 秒で、1.32 倍にとどまった。
-- 50 件中 44 件（704 ピース）を認証した（`batch_C1`）。重い 6 件はメモリ不足。
-- 族補題 `crude_family` を証明済み。U 部分 1 件あたり約 22 秒（個別証明書の経路は約 132 秒）。
-- 完全被覆の補題（`piece_cover`）を証明済み。
-- 負例 21 件はすべて拒否、受理例 2 件はすべて受理。公理は標準の 3 つ（propext、Classical.choice、Quot.sound）だけ。
+- 奇数 T では、任意の長さの経路と W ≥ W* から、次を Lean で証明した（`EL.Path.region_and_G`）。
+  - 領域変数がすべて 0 以上であること。
+  - 11 個の制約 G がすべて 0 以上であること。
+  - 手で書き写した forms の式が、Theorem 25 の閾値形式と一致すること。
+- これを U001 と 44 件の証明書定理につないだ（`U001_odd_path`、`batch_odd_path`）。
+- δ_i ≤ β_i（すべての段）、W* の定義、Lemma S89 の前半（奇数 T）を証明した。
+- 支持関数の定義と、その一般的な性質を証明した。
+- ネットワークと stable sign などの定義を作り、S151、S54、Theorem 25 の命題を Prop として記録した（証明はしていない）。
+- maxHeartbeats 0 を除去した。テストは fail-closed で 28 件 PASS。公理は標準の 3 つ（propext、Classical.choice、Quot.sound）だけ。
 
-## Phase 03 の課題（限定試験として行う）
+## Phase 04 の課題（限定試験として行う）
 
-1. **解析的前提の形式化。** DESIGN_S151_JA.md の §2 に沿って進める。
-   - まず、領域変数が 0 以上であることを証明する。
-   - 次に、Lemma S89 と S113-WSTAR（W ≥ W* のとき G ≥ 0）を証明する。
-   - 余力があれば、Lemma S64 と S68（ピースでの上界）の定式化と、その一部の証明に取り組む。
-2. **族補題を広げる。**
-   - 乗数不要で crude 族に入らない 198 件のための、符号をそろえた（sided）族補題。
-   - s_f をカーネルで展開しない、記号的な判定条件の試作。
-3. **最終定理の定義の試作。** 化学量論、e_r(J)、stable sign（必要条件として定義する）、loading、W*。
-4. **既知の課題の整理。** S88PyPolys の `maxHeartbeats 0` を自然数による保存に置き換える。重い 6 件の扱いを決める。
+1. **偶数 T の閾値形式を形式化する。** 主形式と追加形式 Q_{L+1} を定義し、δ ≤ β を示し、forms（todd = false）との一致を証明して、region_and_G を偶数 T に広げる。
+2. **Lemma S64、S68、DIAG を形式化する。** これで U001 について s_f − h_{L−2}(−s_U) ≥ 0 に到達することを目標とする。
+3. **sided 族の補題と、s_f を展開しない判定条件。**
+4. **X_t、Z_t と WBOUND を形式化する（H1 の準備）。**
+5. **CascadeModel を具体的に構成する方針を立てる。**

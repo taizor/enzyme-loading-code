@@ -1,4 +1,4 @@
-# enzyme-loading-code — Lean formalization, Phases 01-02 (limited trials)
+# enzyme-loading-code — Lean formalization, Phases 01-03 (limited trials)
 
 Research branch, separate from the published v2.31 (Zenodo 10.5281/zenodo.24453096; tag v2.31 = 3e68c6e), which is not changed.
 Lean 4.36.0, Mathlib v4.36.0 (pinned in `lean-toolchain`, `lake-manifest.json`).
@@ -13,6 +13,12 @@ Phase 02 (branch lean-phase02): shared expansions with kernel-proved caches (`EL
 a strict certificate check (`EL.Cert.sound_strict`), (C1) for 44 of 50 selected U parts = 704 pieces (`EL.S88.Batch.batch_C1`;
 6 very large U parts exceed 8 GB), the crude family lemma for any U part (`EL.S88.crude_family`) and the piece cover
 (`EL.S88.piece_cover`).  Report: FEASIBILITY_REPORT_PHASE02_JA.md; design of the final theorem: DESIGN_S151_JA.md.
+
+Phase 03 (branch lean-phase03): path products and sums, the threshold forms of Theorem 25 and W*, delta_i <= beta_i
+for every tier, and, for odd T and paths of any length, the region point and the 11 constraints G >= 0 from W >= W*
+(`EL.Path.region_and_G`), connected to the certificates (`EL.Path.U001_odd_path`, `EL.Path.batch_odd_path`); support
+function basics (`EL.Support`); network definitions and the statements of S151 / S54 / Theorem 25 as Prop definitions
+(`EL.Network`, not proved).  Report: FEASIBILITY_REPORT_PHASE03_JA.md; premises: ANALYTIC_PREMISES.tsv.
 
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
