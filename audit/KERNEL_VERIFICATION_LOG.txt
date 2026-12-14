@@ -1,13 +1,14 @@
-# Kernel verification summary, Phase 04 (Mathlib from the official cache; one heavy Lean process at a time)
-2026-12-14T06:33:23Z
-new modules (elaboration, lake env lean, exit 0): EvenForms 24.4 s, BothParities 21.5 s, BothG 24.5 s, SupportFn 23.2 s; peak about 5.3 GB
-full lake build after the Phase 04 changes (first time): exit 0, wall 86.0 s, peak 5185 MB, 18336 jobs
-rebuild after WBOUND_L3 (tests/run_phase04.sh):
-build: [memtime] exit=0 wall=73.1s user=22.3s sys=29.9s maxrss=5076MB 0 errors
+# Kernel verification summary, Phase 05 (Mathlib from the official cache; one heavy Lean process at a time)
+2026-12-14T08:12:28Z
+new modules (lake env lean, exit 0): LetterData, Cones, Letters (19.4 s, decide on 296 letter-ray inequalities), S64, Sided (34.8 s), ActualC1 (28.4 s), H1Mono; peak about 5.2 GB
+first full lake build after the Phase 05 changes: exit 0, wall 67.5 s, peak 5001 MB, 18348 jobs
+rebuild in tests/run_phase05.sh:
+build: [memtime] exit=0 wall=55.0s user=16.8s sys=23.2s maxrss=4902MB 0 errors
 error lines: 0
-modules unchanged since Phase 02/03 were not rebuilt (cached oleans; their logs: Phase 02/03 KERNEL_VERIFICATION_LOG)
-build: [memtime] exit=0 wall=73.1s user=22.3s sys=29.9s maxrss=5076MB 0 errors
-axioms: 64 std, 2 none, 0 bad
+modules unchanged since Phase 02-04 were not rebuilt (cached oleans; their logs: earlier KERNEL_VERIFICATION_LOG)
+build: [memtime] exit=0 wall=55.0s user=16.8s sys=23.2s maxrss=4902MB 0 errors
+axioms: 101 std, 2 none, 0 bad
 tests: overall: PASS
-phase04 overall: PASS
-axiom audit: AxiomAudit3 (28 declarations, Phase 03, re-run) + AxiomAudit4 (38 declarations, Phase 04, new)
+phase05 overall: PASS
+axiom audit: AxiomAudit3 (28, Phase 03) + AxiomAudit4 (38, Phase 04) + AxiomAudit5 (37, Phase 05, new) = 103 declarations
+letter alignment (Python, frozen ZIP f971dd7f...): letters: 37 in Lean, 37 in the frozen DB; DB SHA-256 02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca; OK

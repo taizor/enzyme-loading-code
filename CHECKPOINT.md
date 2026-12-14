@@ -1,4 +1,4 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 04（2026-12-14）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 05（2026-12-14）
 
 ## 報告言語（必ず引き継ぐこと）
 
@@ -11,7 +11,8 @@
   - lean-phase01 は d7d1245。
   - lean-phase02 は 63a3d0a。
   - lean-phase03 は b3bdb3d。
-  - lean-phase04 は b3bdb3d から派生したブランチ（commit は報告に記載）。
+  - lean-phase04 は f2a1da3。
+  - lean-phase05 は f2a1da3 から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -19,6 +20,11 @@
   - 偶数 T の主形式・追加形式、統一 W*（`EL.Path.WstarT`）、両偶奇の領域と G（`region_and_G_all`）、U001 と 44 件への接続（`batch_all_parities_path`）、Lemma S89（`S89_all`、`S89_even_identity`）、X_t・Z_t・Π_t を証明した。
   - 抽象 Bellman 補題、H₀、DIAG の基底段を証明した。具体的な S64、S68、8 ピースの上界、実経路の (C1) は未着手（SUPPORT_FUNCTION_AUDIT.md）。
   - CascadeModel の loading を全酵素に修正し、命題を両偶奇で定義し直した（証明はない）。
+- **Phase 05:** ブランチ lean-phase05。中核条件を達成した（FEASIBILITY_REPORT_PHASE05_JA.md）。
+  - 37 文字を転記し、凍結 DB と照合した。段ごとの到達集合（`EL.S64.Ht`）を定義した。8 方向への帰着補題（`EL.Cones.ray_reduce`）と 296 個の不等式（`EL.Letters.letters_ok`）をカーネルで検査した。
+  - 具体的 Lemma S64（`S64_eq`、基底段を含む）、PREM-SIDED、DIAG、S68 の大きい側の等式、8 ピースの上界を証明した。
+  - **U001 と 44 件の実経路 (C1)**（`U001_actual_C1`、`batch44_actual_C1`）を、両偶奇・任意長で到達水準 2 で証明した。
+  - 文字集合と H₀ の元の転送に対する完全性（水準 3）、S88、S151、Theorem 25 は未証明。
 - S88、S151、Theorem 25 の形式証明は、まだない。
 
 ## 固定したバージョン
@@ -55,9 +61,19 @@ bash tests/run_phase04.sh     # ビルド、公理監査（AxiomAudit3 + AxiomAu
 cat tests/phase04_progress.log
 ```
 
+Phase 05 の再現（約 25 分。重い処理は 1 つずつ実行する）:
+
+```
+lake exe cache get
+python3 -I converter/letters_to_lean.py <path>/enzyme-loading-code-v2.31.zip check EnzymeLoadingLean/LetterData.lean
+bash tests/run_phase05.sh     # ビルド、公理監査（AxiomAudit3〜5）、テスト 49 件（fail-closed）
+cat tests/phase05_progress.log
+```
+
 ### テスト件数の区別
 
-- 現在（Phase 04）: 36 件。内訳は decide-false 20、type-error 1、refuted 5（偽の主張の否定をカーネルで証明）、accepted 8、Python 照合 2。
+- 現在（Phase 05）: 49 件。内訳は decide-false 20、type-error 1、refuted 15（偽の主張の否定をカーネルで証明。Phase 04 の 5 件と Phase 05 の 10 件）、accepted 9、Python 照合 4（凍結証明書 2、文字データ 2）。
+- Phase 04: 36 件（上の 49 件から refuted 10、accepted 1、Python 照合 2 を除いたもの）。
 - Phase 03: 28 件（上の 36 件から refuted 5 と accepted 3 を除いたもの）。
 - Phase 02: 23 件（負例 21、受理 2）。最初の再現手順（Phase 02 時点）の「負例 21 件、受理例 2 件」は、この時点の件数。
 
@@ -79,6 +95,13 @@ cat tests/phase04_progress.log
   - `EL.Path.PiT`、`XT`、`ZT` とその性質、`cut_m`、`cut_lvl2`。
   - `EL.Support.bellman`、`S64_step_abstract`、`H0`、`DIAG_base`。
   - `EL.Network.CascadeModel`（全酵素）、`LoadingLE`、`S151Statement`、`S54Statement`、`Theorem25Statement`。
+- Phase 05:
+  - `EL.Cones.cone_decomp`、`ray_reduce`、`ConeLin`：8 方向への帰着。
+  - `EL.Letters.letterData`、`letters_ok`、`posOK_sound`、`negOK_sound`：37 文字と 296 不等式。
+  - `EL.S64.Ht`、`hT`、`S64_eq`、`hT_ge_M`、`Ht_mirror`：段ごとの到達集合と具体的 S64。
+  - `EL.S64.prem_sided`、`axis_bound`、`diag`、`mixed_rec`、`mixed_init`、`S68_sided`、`piece_bound`。
+  - `EL.S64.actual_C1`、`U001_actual_C1`、`batch44_actual_C1`：実経路の (C1)。
+  - `EL.Path.Wstar_mono`：H1 用の最大根の単調性。
 
 ## 守っていること
 
@@ -92,5 +115,8 @@ cat tests/phase04_progress.log
 
 - U036〜U040、U049 は、メモリ不足で認証できていない。
 - 偶数 T の解析的前提は、Phase 04 で形式化した（解決済み）。
-- Lemma S64 の具体形、S68、DIAG の帰納段、8 ピースの上界、実経路の (C1) は、まだ形式化していない。
+- Lemma S64 の具体形、DIAG、8 ピースの上界、U001 と 44 件の実経路 (C1) は、Phase 05 で形式化した（解決済み）。
+- 37 文字と H₀ が元の行列式転送の写像の全体であること（完全性の水準 3・4、S55）は、まだ証明していない。
+- Lemma S68 の canonical word などの他の内容は、形式化していない。
+- WBOUND は t = L−3 だけ。原稿は t ≤ L−2（S141）と、拡張経路での t ≤ L−1（EXT-BOUND）を使う。
 - トークン数は測定できていない。

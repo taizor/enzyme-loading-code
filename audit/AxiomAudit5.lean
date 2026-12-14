@@ -1,0 +1,40 @@
+import EnzymeLoadingLean
+open EL EL.S64 EL.Letters EL.Cones EL.Support
+-- Phase 05 declarations
+#print axioms EL.Cones.cone_decomp
+#print axioms EL.Cones.ray_reduce
+#print axioms EL.Cones.ConeLin.comp_neg
+#print axioms EL.Cones.Mx_coneLin
+#print axioms EL.Cones.mn_coneLin
+#print axioms EL.Cones.c1t_coneLin
+#print axioms EL.Letters.letters_ok
+#print axioms EL.Letters.posOK_sound
+#print axioms EL.Letters.negOK_sound
+#print axioms EL.S64.Ht_congr
+#print axioms EL.S64.hT_succ
+#print axioms EL.S64.K_le_step
+#print axioms EL.S64.K_le_base
+#print axioms EL.S64.c1_le
+#print axioms EL.S64.c2_le
+#print axioms EL.S64.hT0_neg_ge
+#print axioms EL.S64.hT0_pos_ge
+#print axioms EL.S64.S64_and_ge
+#print axioms EL.S64.S64_eq
+#print axioms EL.S64.hT_ge_M
+#print axioms EL.S64.mirror_ok
+#print axioms EL.S64.Ht_mirror
+#print axioms EL.S64.FsE_coneLin
+#print axioms EL.S64.XZ_inv
+#print axioms EL.S64.prem_sided
+#print axioms EL.S64.axis_bound
+#print axioms EL.S64.diag
+#print axioms EL.S64.mixed_rec
+#print axioms EL.S64.mixed_init
+#print axioms EL.S64.S68_sided
+#print axioms EL.S64.piece_eval
+#print axioms EL.S64.piece_bound
+#print axioms EL.S64.actual_C1
+#print axioms EL.S64.U001_actual_C1
+#print axioms EL.S64.batch44_actual_C1
+#print axioms EL.Path.zstar_root
+#print axioms EL.Path.Wstar_mono

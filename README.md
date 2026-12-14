@@ -1,4 +1,4 @@
-# enzyme-loading-code — Lean formalization, Phases 01-04 (limited trials)
+# enzyme-loading-code — Lean formalization, Phases 01-05 (limited trials)
 
 Research branch, separate from the published v2.31 (Zenodo 10.5281/zenodo.24453096; tag v2.31 = 3e68c6e), which is not changed.
 Lean 4.36.0, Mathlib v4.36.0 (pinned in `lean-toolchain`, `lake-manifest.json`).
@@ -28,7 +28,16 @@ affine Bellman lemma, the base set H0 and DIAG at tier 0 (`EL.Support`); the loa
 catalytic enzyme (`EL.Network.LoadingLE`).  Lemma S64 (concrete), S68 and the actual (C1) are NOT formalized.
 Report: FEASIBILITY_REPORT_PHASE04_JA.md; audit: SUPPORT_FUNCTION_AUDIT.md.
 
+Phase 05 (branch lean-phase05): the 37 letter maps of Lemma S64 transcribed from the frozen database
+(`EL.Letters.letterData`, `converter/letters_to_lean.py`), the tier-dependent reachable sets (`EL.S64.Ht`), the reduction
+to 8 rays (`EL.Cones.ray_reduce`) with the 296 letter-ray inequalities checked by the kernel (`EL.Letters.letters_ok`),
+the concrete Lemma S64 for every t (`EL.S64.S64_eq`, base step separate), the sided bounds (`EL.S64.prem_sided`), DIAG
+(`EL.S64.diag`), the 8-piece bound (`EL.S64.piece_bound`) and the actual condition (C1), s_f - h_{L-2}(-s_U) >= 0, for U001
+and the 44 certified U parts on every actual path, both parities (`EL.S64.U001_actual_C1`, `EL.S64.batch44_actual_C1`).
+Not proved: that the 37 letters and H0 are complete for the original determinant transfer (Lemma S55), Theorem S88,
+Theorem S151, Theorem 25.  Report: FEASIBILITY_REPORT_PHASE05_JA.md; audits: S64_PROOF_AUDIT.md, SUPPORT_FUNCTION_AUDIT.md.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 04: `bash tests/run_phase04.sh`, 36 tests).
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 05: `bash tests/run_phase05.sh`, 49 tests).
 Code: MIT. Documents: CC BY 4.0.

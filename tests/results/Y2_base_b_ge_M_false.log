@@ -1,0 +1,10 @@
+tests/refute5/Y2_base_b_ge_M_false.lean:29:93: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+tests/refute5/Y2_base_b_ge_M_false.lean:29:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+tests/refute5/Y2_base_b_ge_M_false.lean:29:93: warning: Unused tactic linter: `norm_num` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[memtime] exit=0 wall=25.8s user=4.2s sys=11.3s maxrss=5169MB

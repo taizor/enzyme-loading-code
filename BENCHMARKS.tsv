@@ -33,3 +33,10 @@ phase04_module_elaboration	Phase04	about 22-24	s	EvenForms 24.4 s, BothParities 
 phase04_even_extension_cost_per_U_part	Phase04	0	s	region_and_G_all is general; the 44 entries reuse batch_C1 (no re-run of certificates)
 axiom_audit_phase03_plus_04	Phase04	about 20 + 20	s	AxiomAudit3 (28 declarations) + AxiomAudit4 (38 declarations)
 tests_phase04	Phase04	36	tests	fail-closed: 20 decide-false, 1 type-error, 5 refuted (kernel proof of the negation of a false claim), 8 accepted, 2 Python alignment checks; about 13 min in total
+phase05_full_build_new_modules	Phase05	55-68	s	lake build after LetterData, Cones, Letters, S64, Sided, ActualC1, H1Mono; peak about 5.0 GB
+phase05_letter_ray_296_kernel	Phase05	under 20	s	Letters.lean in total (19.4 s wall incl. Mathlib import): decide on 37 letters x 8 rays + base condition
+phase05_module_elaboration	Phase05	about 20-48	s	Letters 19 s, S64 about 26 s, Sided 35 s, ActualC1 28 s, Cones about 30 s (Mathlib import about 15-18 s of each)
+phase05_actual_C1_cost_per_U_part	Phase05	0	s	actual_C1 is general; U001 and the 44 entries reuse upart_C1 / batch_C1 (no certificate re-run)
+phase05_letter_alignment_python	Phase05	about 3	s	converter/letters_to_lean.py check against the frozen ZIP (37/37)
+axiom_audit_phase03_to_05	Phase05	about 60	s	AxiomAudit3 (28) + AxiomAudit4 (38) + AxiomAudit5 (37): 101 standard, 2 none, 0 bad
+tests_phase05	Phase05	49	tests	fail-closed: 20 decide-false, 1 type-error, 15 refuted, 9 accepted, 4 Python alignment checks; about 20 min in total
