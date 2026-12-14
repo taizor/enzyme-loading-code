@@ -1,0 +1,13 @@
+# Kernel verification summary (clean build of the project modules; Mathlib from the official cache)
+2026-12-14T01:07:30Z
+⚠ [6370/6384] Built EnzymeLoadingLean.PolyCert (5.2s)
+✔ [6372/6384] Built EnzymeLoadingLean.S88Forms (1.8s)
+⚠ [6374/6384] Built EnzymeLoadingLean.S88UPartData (1.8s)
+✔ [6376/6384] Built EnzymeLoadingLean.S88UPart (175s)
+✔ [6378/6384] Built EnzymeLoadingLean.S88PyPolys (343s)
+✔ [6380/6384] Built EnzymeLoadingLean.S88Align (229s)
+✔ [6382/6384] Built EnzymeLoadingLean (1.8s)
+Build completed successfully (6384 jobs).
+[memtime] exit=0 wall=581.7s user=727.0s sys=29.9s maxrss=4973MB
+error lines: 0
+axiom audit: 74 declarations with [propext, Classical.choice, Quot.sound], 2 with none, 0 with sorryAx/ofReduceBool

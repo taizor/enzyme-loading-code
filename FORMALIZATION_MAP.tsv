@@ -1,0 +1,14 @@
+item	paper_statement	lean_declaration	lean_file	status	trusted_hypotheses_or_gaps
+CERT-SOUND	(general) nonnegative-coefficient certificate with nonnegative rational multipliers m/D on base inequalities times monomials	EL.Cert.sound	EnzymeLoadingLean/PolyCert.lean	PROVED_IN_LEAN	none (statement is general: all x_i >= 0 and all base expressions >= 0 imply target >= 0)
+POLY-EVAL	evaluation of sparse integer polynomials; merge, product, insertion, Expr -> Poly	EL.Poly.eval_merge, EL.Poly.eval_mul, EL.Poly.eval_mulTerm, EL.Expr.eval_toPoly, EL.Poly.eval_nonneg	EnzymeLoadingLean/PolyCert.lean	PROVED_IN_LEAN	none
+SAME-POLY	equality of two polynomials by normalization	EL.sameExpr_sound, EL.S88.samePoly_sound	PolyCert.lean, S88Align.lean	PROVED_IN_LEAN	none
+S88-UCERT-ONE	Proposition S82 proof / Theorem S88 (obligations P103_verify, P103_sym, P103_sym2; verifier S88-UCERT): (C1) s_f - bound >= 0 in each of the 8 pieces, both parities of T, for ONE U part (key in converter/SELECTED_KEY.txt; mode base; 16 piece certificates, 8 with multipliers (14 multipliers in all), common denominators up to 12)	EL.S88.upart_C1 (from EL.S88.chk_f0 .. chk_t7)	EnzymeLoadingLean/S88UPart.lean	CERTIFICATE_VERIFIED_BY_LEAN_KERNEL (decide +kernel; no native_decide)	hypotheses of the Lean statement, not proved here: G >= 0 for W >= W* (Theorem 25 forms, S113-WSTAR, Lemma S89 domain); piece constraints; the piece bound h_{L-2} <= bnd (Lemma S68 claim, Lemma S64, DIAG); coverage of the 8 pieces; region variables >= 0
+S88-ALIGN	hand transcription of forms / lvl2 / pieces / U part (S88Forms.lean) equals the polynomials of the v2.31 verifier library review/lib/uparts.py	EL.S88.alignG_f0..alignG_t10, alignG_len, stmt_base_take, alignT_*, alignP_*	EnzymeLoadingLean/S88Align.lean	CROSS_CHECKED_BY_LEAN_KERNEL	the correspondence uparts.py <-> Online Resource 1 (proof of Proposition S82, Lemma S89, S113-WSTAR) is by reading, as in the v2.31 audit; it is not a formal statement
+S88-UCERT-REST	the other 1,659 U parts with certificates (1,650 base, 8 split, 2 base4 minus the selected one) and the 1,178 K/P rows (P105)	-	-	NOT_STARTED	-
+S88-OPEN56	the 56 U parts closed by compensation (Theorems S84-S87 route, S150 replacement)	-	-	NOT_STARTED	-
+THEOREM-S88	Theorem S88	-	-	NOT_FORMALIZED	analytic parts (Lemma S55 linearity, tail classification, compensation) not formalized
+H1	Propositions S58, S59, S60 (sub-path monotonicity), T173	-	-	NOT_STARTED	-
+H2	S88, S90-S92, S98, S121-S135, S136-S139, S140-S149, S150	-	-	NOT_STARTED (one U-part certificate of S88 only)	-
+EXTERIOR-TRANSFER	exterior transfer theorem (notes/EXTERIOR_TRANSFER_THEOREM.md)	-	-	NOT_STARTED	-
+S151	Theorem S151 (Online Resource 1)	-	-	NOT_FORMALIZED	-
+THEOREM-25	Theorem 25 (main text)	-	-	NOT_FORMALIZED	the cascade model, the Jacobian determinant and its sign are not yet defined in Lean

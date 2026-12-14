@@ -1,0 +1,15 @@
+# enzyme-loading-code — Lean formalization, Phase 01 (limited trial)
+
+Research branch, separate from the published v2.31 (Zenodo 10.5281/zenodo.24453096; tag v2.31 = 3e68c6e), which is not changed.
+Lean 4.36.0, Mathlib v4.36.0 (pinned in `lean-toolchain`, `lake-manifest.json`).
+
+What is proved in Lean (kernel-checked, no `sorry`, no `native_decide`; axioms: propext, Classical.choice, Quot.sound):
+- `EL.Cert.sound`: soundness of a checker for nonnegative-coefficient certificates with nonnegative rational multipliers;
+- `EL.S88.upart_C1`: condition (C1) of Theorem S88 / Proposition S82 for ONE U part (16 pieces), with the analytic
+  facts it relies on (G >= 0 for W >= W*, piece bounds, coverage) stated as hypotheses;
+- `EL.S88.align*`: the hand-written statement equals the polynomials of the v2.31 verifier library.
+
+NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh`.
+Code: MIT. Documents: CC BY 4.0.
