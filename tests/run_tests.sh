@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fail-closed test runner (Phase 03; Phase 04 adds refute4 and positive4; Phase 05 adds refute5, positive5, F3, F4; Phase 06 adds refute6, positive6, F5, F6).  Every test has an expected outcome:
+# Fail-closed test runner (Phase 03; Phase 04 adds refute4 and positive4; Phase 05 adds refute5, positive5, F3, F4; Phase 06 adds refute6, positive6, F5, F6; Phase 07 adds refute7, positive7, F7, F8).  Every test has an expected outcome:
 #   decide-false : Lean rejects because `decide` evaluates the proposition to false (the intended mathematical reason)
 #   type-error   : Lean rejects the input at elaboration (N1: a negative natural-number multiplier)
 #   accept       : Lean accepts the file without errors
@@ -38,9 +38,9 @@ run() {  # name file expected [label]
 }
 for f in tests/negative/*.lean tests/negative2/*.lean tests/negative3/*.lean; do
   [ -e "$f" ] || continue; run "$(basename "$f" .lean)" "$f" decide-false; done
-for f in tests/positive/*.lean tests/consistency/*.lean tests/positive3/*.lean tests/positive4/*.lean tests/positive5/*.lean tests/positive6/*.lean; do
+for f in tests/positive/*.lean tests/consistency/*.lean tests/positive3/*.lean tests/positive4/*.lean tests/positive5/*.lean tests/positive6/*.lean tests/positive7/*.lean; do
   [ -e "$f" ] || continue; run "$(basename "$f" .lean)" "$f" accepted; done
-for f in tests/refute4/*.lean tests/refute5/*.lean tests/refute6/*.lean; do
+for f in tests/refute4/*.lean tests/refute5/*.lean tests/refute6/*.lean tests/refute7/*.lean; do
   [ -e "$f" ] || continue
   if grep -q '^theorem refute : ¬' "$f"; then run "$(basename "$f" .lean)" "$f" accepted refuted
   else printf '%s\taccepted\t-\tmissing-refute\tFAIL\t-\t-\n' "$(basename "$f" .lean)" >> "$TSV"; FAIL=1; fi; done
@@ -69,6 +69,12 @@ mkdir -p $OUT/damaged && cp EnzymeLoadingLean/TierDBData.lean EnzymeLoadingLean/
 sed -i '0,/144115188075855872/s//144115188075855873/' $OUT/damaged/TierDBData.lean
 python3 -I converter/tierdb_to_lean.py "$ZIPV" check $OUT/damaged > $OUT/tierdb_bad.log 2>&1; ex=$?
 printf 'F6_tierdb_damaged_term\trejected\t%s\t%s\t%s\t-\t-\n' $ex "$([ $ex -eq 1 ] && echo rejected || echo accepted)" "$([ $ex -eq 1 ] && echo PASS || echo FAIL)" >> "$TSV"; [ $ex -eq 1 ] || FAIL=1
+# Phase 07: the generator hints against the frozen code (true hints regenerate identically; a damaged hint file differs)
+python3 -I converter/lettergen_hints.py "${REVIEWDIR:-/tmp/v231/x/enzyme-loading-code-v2.31/review}" $OUT/LetterGenData_regen.lean > $OUT/hints_ok.log 2>&1 && cmp -s $OUT/LetterGenData_regen.lean EnzymeLoadingLean/LetterGenData.lean; ex=$?
+printf 'F7_hints_regeneration\taccepted\t%s\t%s\t%s\t-\t-\n' $ex "$([ $ex -eq 0 ] && echo accepted || echo rejected)" "$([ $ex -eq 0 ] && echo PASS || echo FAIL)" >> "$TSV"; [ $ex -eq 0 ] || FAIL=1
+sed '0,/\[2, 9, 7, 2\]/s//[2, 9, 7, 3]/' EnzymeLoadingLean/LetterGenData.lean > $OUT/LetterGenData_damaged.lean
+cmp -s $OUT/LetterGenData_regen.lean $OUT/LetterGenData_damaged.lean; ex=$?
+printf 'F8_hints_damaged\trejected\t%s\t%s\t%s\t-\t-\n' $ex "$([ $ex -ne 0 ] && echo rejected || echo accepted)" "$([ $ex -ne 0 ] && echo PASS || echo FAIL)" >> "$TSV"; [ $ex -ne 0 ] || FAIL=1
 cat "$TSV"
 echo "overall: $([ $FAIL -eq 0 ] && echo PASS || echo FAIL)"
 exit $FAIL

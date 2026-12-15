@@ -46,3 +46,9 @@ phase06_derivation	Phase06	24	s	Derivation.lean incl. decide +kernel over 79 + 7
 phase06_cone_pilot	Phase06	29	s	ConeCert.lean incl. 8 pilot certificates
 phase06_cone_686	Phase06	305	s	686 certificates in 10 chained modules (First 22 s, Last 39 s, Mid0-7 23-35 s each); one-shot mid (446) ran out of memory (exit 137, not counted as a rejection)
 phase06_cover_level3a	Phase06	47 + 27	s	Cones686/Cover.lean and Level3a.lean
+phase07_hull	Phase07	~30	s	Hull.lean (general position hull, multiaffine reduction)
+phase07_letter_generation	Phase07	629	s	LGChunks F 95 s (153 monomials), M0 241 s (73), M1 114 s (72), L 179 s (100), one kernel theorem per monomial; peak RSS 5.2 GB; one declaration per 10 or 50 monomials ran out of memory (exit 137, not counted)
+phase07_lettergen_pilot	Phase07	25 / 10	s	pilot: whole first tier in one declaration (unpacked Poly), last 10 middle monomials
+phase07_words	Phase07	58	s	Words.lean incl. S56 checks over 1,078 letters and the 2,470 provenance pairs
+phase07_tails	Phase07	57	s	Tails.lean: rise / last counts, U001 and 44 U-part products
+phase07_python_tail_counts	Phase07	~60	s	sympy recomputation of 3,792 / 2,907 / 1,717 / 1,178 from the DB (outside Lean)

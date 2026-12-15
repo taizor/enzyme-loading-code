@@ -1,15 +1,21 @@
-# Kernel verification summary, Phase 06 (Mathlib from the official cache; one heavy Lean process at a time)
-2026-12-14T23:27:43Z
-new modules (exit 0): TierDBData 77.3 s / 1.06 GB (no Mathlib); Transfer20 37.4 s; Derivation 24.2 s (decide +kernel over 79 + 728 stored letters); ConeCert 28.7 s (8 pilot certificates); Cones686 chain 305.4 s in total (First 22 s, Last 39 s, Mid0..Mid7 23-35 s; peak 5.15 GB); Cones686/Cover 46.7 s; Level3a 27.3 s
-one-shot kernel check of the 446 middle certificates in one process: killed for lack of memory (exit 137); not counted as a rejection; replaced by 8 chunks of 56
-rebuild in tests/run_phase06.sh:
-build: [memtime] exit=0 wall=11.1s user=8.8s sys=5.0s maxrss=924MB 0 errors
-error lines: 0
-build: [memtime] exit=0 wall=11.1s user=8.8s sys=5.0s maxrss=924MB 0 errors
-axioms: 153 std, 3 none, 0 bad
+# Kernel verification summary, Phase 07 (Mathlib from the official cache; one heavy Lean process at a time)
+2026-12-15T01:23:15Z
+new modules (exit 0): Hull ~30 s; LetterGen 34 s; LetterGenData (hints, untrusted); LGChunks chain 629 s in total
+(Defs, F 95 s / 153 monomials, M0 241 s / 73, M1 114 s / 72, L 179 s / 100, Collect; one kernel theorem per local
+monomial; peak RSS 5.2 GB); LetterGenCheck 40 s; Words 58 s (S56 over 1,078 letters and 2,470 provenance pairs);
+Tails 57 s (U001 and 44 U-part products)
+kernel checks of 10 or 50 monomials in one declaration: killed for lack of memory (exit 137); not counted as a rejection;
+replaced by one theorem per monomial with packed monomials
+rebuild in tests/run_phase07.sh:
+build: [memtime] exit=0 wall=31.0s user=10.8s sys=13.3s maxrss=4828MB 0 errors
+axioms: 194 std, 5 none, 0 bad
 tests: overall: PASS
-phase06 overall: PASS
-axiom audit: AxiomAudit3 (28) + AxiomAudit4 (38) + AxiomAudit5 (37) + AxiomAudit6 (57, new) = 160 declarations: 153 [propext, Classical.choice, Quot.sound], 4 [propext] (Transfer20 decide lemmas), 3 none, 0 sorryAx / ofReduceBool / custom axioms
-letter data (Python, frozen ZIP f971dd7f...): letters: 37 in Lean, 37 in the frozen DB; DB SHA-256 02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca; OK
-stored letters and certificates (Python): TierDBData.lean and ConeCertData.lean vs the frozen ZIP: OK (DB 02911ba3e2ad..., certificates 9a507aef890d...)
-test results: 65 tests PASS (20 decide-false, 1 type-error, 28 refuted, 10 Lean accepted, 6 Python alignment checks)
+phase07 overall: PASS
+axiom audit: AxiomAudit3 (28) + AxiomAudit4 (38) + AxiomAudit5 (37) + AxiomAudit6 (57) + AxiomAudit7 (50, new) = 210 declarations:
+194 [propext, Classical.choice, Quot.sound], 7 [propext], 4 [propext, Quot.sound], 5 none; 0 sorryAx / ofReduceBool / custom axioms
+letter generator vs stored letters: 398 monomials (153 / 145 / 100), 2,470 nonzero (monomial, corner) pairs (163 / 1,568 / 739),
+0 zero corners, 79 / 728 / 271 stored letters, both directions (EL.LGen.forward_coverage, reverse_coverage)
+hints (Python, frozen review/lib/letters.py and TIER_LETTER_DATABASE.json 02911ba3...): regenerated identically (F7)
+tail counts (Python only, sympy, DB): 144 rise generators x 33 last columns, 3,792 nonzero products, 2,907 distinct tails,
+1,717 distinct U parts (1,716 nonzero), 1,178 K rows = 1,178 P rows (mirror); Lean: 144 and 33 (EL.Tails.rise_count, lastcol_count)
+test results: 81 tests PASS (20 decide-false, 1 type-error, 41 refuted, 11 Lean accepted, 8 Python alignment checks)

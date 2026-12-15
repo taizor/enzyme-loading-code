@@ -1,4 +1,4 @@
-# Theorem S151 / Theorem 25 の形式化設計（Phase 06 時点）
+# Theorem S151 / Theorem 25 の形式化設計（Phase 07 時点）
 
 この文書は 2 部に分かれます。
 
@@ -9,7 +9,7 @@
 
 ---
 
-## 第 I 部　現在の状態（Phase 06、ブランチ lean-phase06）
+## 第 I 部　現在の状態（Phase 07、ブランチ lean-phase07）
 
 ### 1. 最終命題までの依存構造
 
@@ -25,7 +25,7 @@
 | 8 | 閾値形式と W*（両偶奇。偶数 T は主形式と追加形式の両方を含む） | `EL.Path.Q`, `Wstar`, `WstarL`, `WstarOdd`, `WstarEven`, `WstarT`, `EL.Network.Wst` | ■ |
 | 9 | Theorem 1 と Cauchy–Binet による展開 | — | □ |
 | 9' | 外積転送の局所部分（20 状態、局所外積の符号、符号ゲージ） | `EL.Transfer.*` | ◧（局所のみ） |
-| 10 | カーネルの縮約と外積の転送 | 格納された 20 状態文字（`EL.TierDB`）。ネットワークからの導出は □ | ◧ |
+| 10 | カーネルの縮約と外積の転送 | 格納された 20 状態文字（`EL.TierDB`）。列テンプレートからの局所文字の生成と DB との双方向一致（`EL.LGen`、Phase 07）。ネットワークのカーネルからテンプレートを導く部分と、行列式との一致は □ | ◧ |
 | 11 | H1（S58〜S60、T173） | X_t, Z_t, Π_t の理論（`XT`, `ZT`, `PiT`, `XZ_*`）、最大根の単調性の一般補題（`Wstar_mono`） | ◧（準備のみ） |
 | 12 | H2：S88 とその他 | 下の §2 | ◧ |
 | 13 | Theorem S151 | `S151Statement`（両偶奇、Prop） | ◇ |
@@ -51,15 +51,28 @@
 | H₀ と 37 文字を、格納された 20 状態文字から導出し、到達集合が一致すること（水準 3a） | `EL.Deriv.first_ok`, `mid_ok`, `Horig_eq`, `word_ratio`; `EL.S64.U001_level3a`, `batch44_level3a` | ■ |
 | Lemma S55 の錐の部分（686 件の証明書、1,078 = 392 + 686、語への移送、適用領域） | `EL.Cone.certs_ok`, `letter_inCone`, `stored_word_entry_nonneg`, `generator_domain` | ■ |
 | U-CONE-LEMMA、sided 族補題、WBOUND（t ≤ L−2） | `EL.Cone.ucone`, `EL.S64.sided_family`, `WBOUND_L2` | ■ |
-| 位置領域の hull vertex、クラス分解、DB の導出（水準 3b・3c） | — | □ |
+| 位置の hull（H = Δ₁ − Δ₁、任意長の平行移動、A → B ⊆ C、多重アフィン頂点還元） | `EL.Hull.*` | ■（評価写像の接着補題は □） |
+| 局所文字の導出と DB との双方向一致、ブロックアフィン性、最終段の平行移動不変性 | `EL.LGen.forward_coverage`, `reverse_coverage`, `block_affine`, `last_translation`, `gen_inCone` | ■ |
+| Lemma S56 と語の分類（任意長、R0/R3/S98/S137/S139/S135/S91-92/S88/S140/S149/S150） | `EL.Words.*` | ■（被覆のみ。各クラスの値は別） |
+| U001 と 44 件の U 部分 = 生成元テールの U 部分 | `EL.Tails.U001_tail_eval`, `batch44_tail` | ■ |
+| 個数 3,792 / 2,907 / 1,716 / 1,178 の Lean での検査、水準 3c（行列式との一致） | — | □ |
 | 他の U 部分（1,606 件、vertex 32 件、first-family 24 件）、K/P 行 | — | □ |
 
-### 3. 次に必要なもの（Phase 05 の候補）
+### 3. 次に必要なもの（Phase 08 の候補）
 
-1. （Phase 05・06 で完了）文字データ、具体的 S64、PREM-SIDED、DIAG、8 ピースの上界、U001 と 44 件の実経路 (C1)（水準 3a）、S55 の錐の部分。
-2. 文字集合の完全性（転送行列からの導出）、生成元の網羅（Lemma S55）、1,650 件全体の扱い（sided 族補題を主にする）。
-3. K/P の補償（S83）、H1（S58〜S60）、外積の転送。
-4. CascadeModel の具体的な構成。
+1. （Phase 05〜07 で完了）文字データ、具体的 S64、PREM-SIDED、DIAG、8 ピースの上界、U001 と 44 件の実経路 (C1)（水準 3a）、S55 の錐の部分、局所文字の導出、位置の hull の一般部分、語の分類、U001 と 44 件のテール接続。
+2. S55 の接着補題（記号文字の評価が BlockAffine、頂点代入の健全性）。
+3. 1,716 個の U 部分の分類と、sided 族補題の実適用（U049 を含む）。K/P 行の一般補題（S83）。
+4. 水準 3c: 20 状態転送の積と元の行列式（Cauchy–Binet）の一致。
+5. H1（S58〜S60）を `Wstar_mono` から。S55 の中で H1 を循環して使わないこと。
+6. CascadeModel の具体的な構成（G 節）。
+
+### 3'. CascadeModel と大域転送の設計（Phase 07、G）
+
+- **区別:** S151 は安全側（λ ≤ 1/W* ⇒ stable sign）だけで、Theorem 25 はこれに S54（unsafe 側の鋭さ）と Lemma 3 を合わせたもの。S151 ≠ Theorem 25。
+- **CascadeModel の構成案:** 段 t ごとに形式 T_t,0..T_t,n_t、経路酵素（上流の最上位形式と K）と P、複合体（経路 r の複合体と P の複合体、パラメータ α）を持つ `RNetwork` を作る。各種の法則ベクトルと行ベクトルが列テンプレート（`EL.LGen.cols`）になることを、原典 `check_templates` と同じ形で示す（位置 y(T_i) = Σ_{l<i} v_l、κ = y(T_n)、複合体の位置 y(T_i) + (1−α)v_i / y(T_i) + αv_i）。
+- **大域転送:** e_r(J) を Cauchy–Binet で段ごとに分け、段 t の寄与が「局所単項式の文字の、位置の値での評価」の和になることを示す。値は `EL.Hull` の領域 A に入り、頂点還元で生成元の錐に入る（S55）。語の分類（`EL.Words`）でクラスごとの命題（S88 など）に振り分ける。
+- **順序:** (i) 接着補題、(ii) 単一段の CascadeModel とテンプレートの一致、(iii) 多段の Cauchy–Binet 分解、(iv) クラスごとの命題の接続。
 
 ### 4. 原則
 

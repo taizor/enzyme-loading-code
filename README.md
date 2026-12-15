@@ -1,4 +1,4 @@
-# enzyme-loading-code — Lean formalization, Phases 01-06 (limited trials)
+# enzyme-loading-code — Lean formalization, Phases 01-07 (limited trials)
 
 Research branch, separate from the published v2.31 (Zenodo 10.5281/zenodo.24453096; tag v2.31 = 3e68c6e), which is not changed.
 Lean 4.36.0, Mathlib v4.36.0 (pinned in `lean-toolchain`, `lake-manifest.json`).
@@ -49,7 +49,19 @@ lemma, the derivation of the stored letters from the network, the class decompos
 Theorem S88, Theorem S151, Theorem 25.  Report: FEASIBILITY_REPORT_PHASE06_JA.md; audits: TRANSFER_COMPLETENESS_AUDIT.md,
 GENERATOR_CONE_AUDIT.md.
 
+Phase 07 (branch lean-phase07): the general position hull (`EL.Hull`: H = Δ₁ - Δ₁ and [-1, 1] = [0, 1] - [0, 1]
+constructively, the translation by Σ q_i for any length, realizable -> correlated ⊆ independent hull, multi-affine vertex
+reduction for any finite number of blocks); an independent generator of the local tier letters from the column templates
+(`EL.LGen`), whose vertex letters agree with all 1,078 stored letters in both directions for all 398 local monomials (one
+kernel theorem per monomial, `EL.LGen.forward_coverage`, `reverse_coverage`, `letEq_sound`), with block affinity (κ
+included) and last-tier translation invariance checked on all monomials, and the generated letters in the generator cones
+(`gen_inCone`); Lemma S56 and the classification of closed and open-start words of every length (`EL.Words`); U001 and the
+44 certified U parts as U parts of explicit generator tails (`EL.Tails`).  Not proved: the glue lemma of Lemma S55 (the
+evaluation of the symbolic letters), the identification with the exterior algebra, the determinant link (level 3c),
+Theorem S88, Theorem S151, Theorem 25.  Report: FEASIBILITY_REPORT_PHASE07_JA.md; audits: POSITION_HULL_AUDIT.md,
+LOCAL_LETTER_DERIVATION_AUDIT.md, WORD_CLASSIFICATION_AUDIT.md.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 06: `bash tests/run_phase06.sh`, 65 tests).
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests).
 Code: MIT. Documents: CC BY 4.0.

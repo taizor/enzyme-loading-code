@@ -1,0 +1,158 @@
+/-
+  Phase 07 (B5, B6, A4, A5): the generated letters (EL.LGen) against the stored letter database (EL.TierDB).
+
+  * hints (EL.LGenData, untrusted) give, for each local monomial and each corner choice of its used position blocks,
+    the index of the stored letter (or 0 for a zero vertex letter); the kernel regenerates every letter and checks
+    `letEq` (entrywise polynomial identity in n, W, in both directions) — one kernel theorem per monomial (LGChunks);
+  * DB-FORWARD-COVERAGE `forward_coverage`: every generated vertex letter is zero or equal to a stored letter;
+  * DB-REVERSE-COVERAGE `reverse_coverage`: every stored letter is generated (by some monomial and corner);
+  * DB-SYMBOLIC-EQUALITY `letEq_sound`: equal letters have equal matrices for every n, W;
+  * HULL-TO-GENERATOR (vertex part) `gen_inCone`: every generated vertex letter is in the generator cone of its tier
+    type on n ≥ 1, W ≥ 2n - 1 (via Phase 06 `letter_inCone`, the 686 certificates are not re-checked);
+  * BLOCK-AFFINITY `block_affine`: every symbolic letter has degree ≤ 1 in every position block, κ included (κ enters
+    every form row, so this is the multilinearity/alternation statement, checked on all 398 monomials);
+  * TRANSLATION-INVARIANCE (last tier) `last_translation`: translating all last-tier positions by t changes no letter
+    (the first and middle tiers depend on y - κ only, by the templates).
+-/
+import EnzymeLoadingLean.LGChunks.Collect
+import EnzymeLoadingLean.Cones686.Cover
+
+namespace EL.LGen
+open EL EL.S88 EL.Deriv EL.Cone
+
+theorem cnt_eq (t : Nat) : cntOf t = countOf t := by rcases t with _ | _ | t <;> rfl
+
+/-! ### list bookkeeping -/
+
+theorem exists_zip_left {α β : Type*} (l1 : List α) (l2 : List β) (h : l1.length = l2.length) (x : α) (hx : x ∈ l1) :
+    ∃ y, (x, y) ∈ l1.zip l2 := by
+  obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 hx
+  exact ⟨l2[i]'(h ▸ hi), List.mem_iff_getElem.2 ⟨i, by simp [hi, ← h], by simp⟩⟩
+
+theorem exists_zip_right {α β : Type*} (l1 : List α) (l2 : List β) (h : l1.length = l2.length) (y : β) (hy : y ∈ l2) :
+    ∃ x, (x, y) ∈ l1.zip l2 := by
+  obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 hy
+  exact ⟨l1[i]'(h ▸ hi), List.mem_iff_getElem.2 ⟨i, by simp [hi, h], by simp⟩⟩
+
+theorem len_pairs : ∀ t < 3, (monomials t).length = (hintsOf t).length := by
+  intro t ht; have := lens; interval_cases t <;> omega
+
+theorem fullOK_all (t : Nat) (ht : t < 3) : (pairs t).all (fullOK t) = true := by
+  rw [List.all_eq_true]
+  intro q hq
+  obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.1 hq
+  have hlen := lens
+  have hp : (pairs t).length = (monomials t).length := by
+    simp only [pairs, List.length_zip]; interval_cases t <;> omega
+  have e : (pairs t)[j] = (pairs t).getD j ([], []) := by rw [List.getD_eq_getElem]
+  rw [e]
+  interval_cases t
+  · exact all_f j (by omega)
+  · exact all_m j (by omega)
+  · exact all_l j (by omega)
+
+theorem gen_all : ∀ t < 3, (pairs t).all (checkMon t) = true := by
+  intro t ht
+  rw [List.all_eq_true]; intro q hq
+  have := List.all_eq_true.1 (fullOK_all t ht) q hq
+  simp only [fullOK, Bool.and_eq_true] at this; exact this.1.1
+
+/-- **BLOCK-AFFINITY**: every symbolic letter has degree ≤ 1 in every position block, κ included -/
+theorem block_affine : ∀ t < 3, (monomials t).all (affOK t) = true := by
+  intro t ht
+  rw [List.all_eq_true]; intro vl hvl
+  obtain ⟨h, hh⟩ := exists_zip_left _ _ (len_pairs t ht) vl hvl
+  have := List.all_eq_true.1 (fullOK_all t ht) _ hh
+  simp only [fullOK, Bool.and_eq_true] at this; exact this.1.2
+
+/-- **TRANSLATION-INVARIANCE (last tier)**: translating all last-tier positions by t leaves every letter unchanged -/
+theorem last_translation : (monomials 2).all transOK = true := by
+  rw [List.all_eq_true]; intro vl hvl
+  obtain ⟨h, hh⟩ := exists_zip_left _ _ (len_pairs 2 (by omega)) vl hvl
+  have := List.all_eq_true.1 (fullOK_all 2 (by omega)) _ hh
+  simp only [fullOK, Bool.and_eq_true, bne_self_eq_false, Bool.false_or] at this; exact this.2
+
+/-! ### coverage -/
+
+/-- **DB-FORWARD-COVERAGE**: every generated vertex letter is zero or a stored letter -/
+theorem forward_coverage (t : Nat) (ht : t < 3) (vl : List (Nat × Nat)) (hvl : vl ∈ monomials t)
+    (V : List (Nat × Nat × Poly)) (hV : V ∈ vertexLetters t vl) :
+    V = [] ∨ ∃ i < countOf t, letEq V (letterOf t i) = true := by
+  obtain ⟨h, hh⟩ := exists_zip_left _ _ (len_pairs t ht) vl hvl
+  have hc := List.all_eq_true.1 (gen_all t ht) _ hh
+  simp only [checkMon, Bool.and_eq_true, beq_iff_eq, List.all_eq_true] at hc
+  obtain ⟨k, hk⟩ := exists_zip_left _ _ hc.1 V hV
+  have := hc.2 _ hk
+  by_cases h0 : k = 0
+  · subst h0; left; simpa using this
+  · right
+    have h' : (decide (k ≤ cntOf t) && letEq V (letterOf t (k - 1))) = true := by simpa [h0] using this
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at h'
+    exact ⟨k - 1, by rw [← cnt_eq]; omega, h'.2⟩
+
+/-- **DB-REVERSE-COVERAGE**: every stored letter is generated by a local monomial at a corner choice -/
+theorem reverse_coverage (t : Nat) (ht : t < 3) (i : Nat) (hi : i < countOf t) :
+    ∃ vl ∈ monomials t, ∃ V ∈ vertexLetters t vl, letEq V (letterOf t i) = true := by
+  have hcov := List.all_eq_true.1 (hints_cover t ht) i (List.mem_range.2 (by rw [cnt_eq]; exact hi))
+  obtain ⟨h, hh, hih⟩ := List.any_eq_true.1 hcov
+  obtain ⟨vl, hvh⟩ := exists_zip_right _ _ (len_pairs t ht) h hh
+  have hc := List.all_eq_true.1 (gen_all t ht) _ hvh
+  simp only [checkMon, Bool.and_eq_true, beq_iff_eq, List.all_eq_true] at hc
+  obtain ⟨V, hV⟩ := exists_zip_right _ _ hc.1 (i + 1) (by simpa using hih)
+  have := hc.2 _ hV
+  have h' : (decide (i + 1 ≤ cntOf t) && letEq V (letterOf t i)) = true := by simpa using this
+  simp only [Bool.and_eq_true] at h'
+  exact ⟨vl, (List.of_mem_zip hvh).1, V, (List.of_mem_zip hV).1, h'.2⟩
+
+/-! ### the generated letter as a matrix -/
+
+noncomputable def genMat (V : List (Nat × Nat × Poly)) (n W : ℝ) : Matrix (Fin 20) (Fin 20) ℝ :=
+  fun a b => Poly.eval (xs n W) (gEntry V a.val b.val)
+
+theorem eval_gEntry_zero (V : List (Nat × Nat × Poly)) (x y : Nat) (v : Nat → ℝ)
+    (h : ∀ e ∈ V, e.1 = x → e.2.1 = y → Poly.eval v e.2.2 = 0) : Poly.eval v (gEntry V x y) = 0 := by
+  induction V with
+  | nil => simp [gEntry, Poly.eval]
+  | cons e V ih =>
+    simp only [gEntry, List.foldr] at ih ⊢
+    split_ifs with he
+    · simp only [Bool.and_eq_true, beq_iff_eq] at he
+      rw [Poly.eval_append, h e List.mem_cons_self he.1 he.2, ih (fun e' he' => h e' (List.mem_cons_of_mem _ he'))]; ring
+    · exact ih (fun e' he' => h e' (List.mem_cons_of_mem _ he'))
+
+/-- **DB-SYMBOLIC-EQUALITY**: `letEq` gives the same matrix for every n, W -/
+theorem letEq_sound (V : List (Nat × Nat × Poly)) (D : Ent) (h : letEq V D = true) (n W : ℝ) :
+    genMat V n W = mat D n W := by
+  funext a b
+  simp only [letEq, Bool.and_eq_true, List.all_eq_true] at h
+  obtain ⟨hV, hD⟩ := h
+  simp only [genMat, mat, ev]
+  by_cases hk : ∃ e ∈ D, e.1 = a.val ∧ e.2.1 = b.val
+  · obtain ⟨e, he, h1, h2⟩ := hk
+    have := hD e he; rw [h1, h2] at this; exact same_sound _ _ _ this
+  · push_neg at hk
+    have hz : entryP D a.val b.val = [] := by
+      clear hV hD
+      induction D with
+      | nil => rfl
+      | cons e D ih =>
+        simp only [entryP, List.foldr] at ih ⊢
+        have : ¬ (e.1 = a.val ∧ e.2.1 = b.val) := fun h' => hk e List.mem_cons_self h'.1 h'.2
+        have hb : (e.1 == a.val && e.2.1 == b.val) = false := by
+          simp only [Bool.and_eq_false_iff, beq_eq_false_iff_ne]; tauto
+        rw [hb]; exact ih (fun e' he' => hk e' (List.mem_cons_of_mem _ he'))
+    rw [hz, eval_gEntry_zero]
+    · rfl
+    intro e he h1 h2
+    have := same_sound (xs n W) _ _ (hV e he); rw [h1, h2, hz] at this; simpa [Poly.eval] using this
+
+/-- **generated vertex letters are in the generator cone** (n ≥ 1, W ≥ 2n - 1) -/
+theorem gen_inCone (t : Nat) (ht : t < 3) (vl : List (Nat × Nat)) (hvl : vl ∈ monomials t)
+    (V : List (Nat × Nat × Poly)) (hV : V ∈ vertexLetters t vl) (n W : ℝ) (hn : 1 ≤ n) (hW : 2 * n - 1 ≤ W) :
+    InCone {G | ∃ g ∈ gensOf t, G = mat (letterOf t g) n W} (genMat V n W) := by
+  rcases forward_coverage t ht vl hvl V hV with rfl | ⟨i, hi, he⟩
+  · refine ⟨[], by simp, ?_⟩
+    funext a b; simp [genMat, gEntry, Poly.eval]
+  · rw [letEq_sound V _ he n W]; exact letter_inCone t ht i hi n W hn hW
+
+end EL.LGen

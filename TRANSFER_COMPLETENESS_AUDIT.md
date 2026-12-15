@@ -61,3 +61,11 @@ DB の全 1,078 文字（20 状態の成分、(n, W) の整数係数多項式）
 1. **DB の導出**：DB の文字がネットワークの局所単項式から外積転送で得られること（lib/letters.py、verify_letter_algebra.py）は、Lean では形式化していない。水準 3c の一部である。
 2. **クラスの分解**：語の全体が、単一変数クラスと他のクラス（rise、dead、K/P、vertex）に分かれること（Lemma S61/S62 の分類、S82 の分解）。今回示したのは、単一変数クラスの U 比が Horig であることまでで、他のクラスの寄与は含まれていない（反証 Z07 のとおり、一般の語では U 比は自律しない）。
 3. **位置領域の hull vertex**（POSITION_HULL_LEMMA）と、一般カーネル還元・行列式展開との接続（水準 3b・3c）。
+
+## Phase 07 の追加（2026-12-15）
+
+- **局所文字の独立導出:** 列テンプレートから Lean で文字を生成し（`EL.LGen`）、全 398 局所単項式について保存文字 1,078 個と双方向に一致することをカーネルで確認した（`forward_coverage`, `reverse_coverage`, `letEq_sound`）。Phase 06 で PARTIAL だった「DB の導出（水準 3b）」の文字の部分はこれで閉じた（LOCAL_LETTER_DERIVATION_AUDIT.md）。
+- **符号:** 生成器の楔の符号は `wedgeSign` と全場合で一致（`sgn_eq_wedgeSign`, `msgn_eq_wedgeSign`）。
+- **LOCAL-EXTERIOR-SOUNDNESS:** なお PARTIAL。Mathlib の ExteriorAlgebra との同型、または小行列式との一般的な一致は未証明。
+- **水準と語:** Lemma S56 の (1)〜(3) と語の分類を任意長で証明した（WORD_CLASSIFICATION_AUDIT.md）。
+- **未了:** 転送の積と元の行列式の一致（水準 3c）、ORIGINAL-TRANSFER-COMPLETENESS の行列式側。

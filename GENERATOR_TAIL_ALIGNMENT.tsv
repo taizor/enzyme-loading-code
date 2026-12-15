@@ -1,0 +1,47 @@
+upart	rise_index	rise_letter	last_index	last_letter	U_part_equal(kernel)	lean
+U001	28	mid-028	168	last-168	PASS	EL.Tails.U001_tail / U001_tail_eval
+U002	70	mid-070	247	last-247	PASS	EL.Tails.batch44_tail
+U003	552	mid-552	252	last-252	PASS	EL.Tails.batch44_tail
+U004	565	mid-565	180	last-180	PASS	EL.Tails.batch44_tail
+U005	630	mid-630	180	last-180	PASS	EL.Tails.batch44_tail
+U006	19	mid-019	256	last-256	PASS	EL.Tails.batch44_tail
+U007	33	mid-033	249	last-249	PASS	EL.Tails.batch44_tail
+U008	591	mid-591	171	last-171	PASS	EL.Tails.batch44_tail
+U009	632	mid-632	250	last-250	PASS	EL.Tails.batch44_tail
+U010	43	mid-043	176	last-176	PASS	EL.Tails.batch44_tail
+U011	11	mid-011	176	last-176	PASS	EL.Tails.batch44_tail
+U012	593	mid-593	181	last-181	PASS	EL.Tails.batch44_tail
+U013	66	mid-066	255	last-255	PASS	EL.Tails.batch44_tail
+U014	574	mid-574	256	last-256	PASS	EL.Tails.batch44_tail
+U015	35	mid-035	248	last-248	PASS	EL.Tails.batch44_tail
+U016	27	mid-027	171	last-171	PASS	EL.Tails.batch44_tail
+U017	31	mid-031	246	last-246	PASS	EL.Tails.batch44_tail
+U018	29	mid-029	174	last-174	PASS	EL.Tails.batch44_tail
+U019	37	mid-037	250	last-250	PASS	EL.Tails.batch44_tail
+U020	29	mid-029	168	last-168	PASS	EL.Tails.batch44_tail
+U021	33	mid-033	250	last-250	PASS	EL.Tails.batch44_tail
+U022	33	mid-033	246	last-246	PASS	EL.Tails.batch44_tail
+U023	26	mid-026	174	last-174	PASS	EL.Tails.batch44_tail
+U024	73	mid-073	247	last-247	PASS	EL.Tails.batch44_tail
+U025	51	mid-051	181	last-181	PASS	EL.Tails.batch44_tail
+U026	30	mid-030	168	last-168	PASS	EL.Tails.batch44_tail
+U027	35	mid-035	246	last-246	PASS	EL.Tails.batch44_tail
+U028	56	mid-056	246	last-246	PASS	EL.Tails.batch44_tail
+U029	47	mid-047	168	last-168	PASS	EL.Tails.batch44_tail
+U030	51	mid-051	175	last-175	PASS	EL.Tails.batch44_tail
+U031	46	mid-046	165	last-165	PASS	EL.Tails.batch44_tail
+U032	52	mid-052	165	last-165	PASS	EL.Tails.batch44_tail
+U033	66	mid-066	179	last-179	PASS	EL.Tails.batch44_tail
+U034	571	mid-571	181	last-181	PASS	EL.Tails.batch44_tail
+U035	49	mid-049	181	last-181	PASS	EL.Tails.batch44_tail
+U041	632	mid-632	247	last-247	PASS	EL.Tails.batch44_tail
+U042	636	mid-636	247	last-247	PASS	EL.Tails.batch44_tail
+U043	560	mid-560	181	last-181	PASS	EL.Tails.batch44_tail
+U044	590	mid-590	181	last-181	PASS	EL.Tails.batch44_tail
+U045	56	mid-056	248	last-248	PASS	EL.Tails.batch44_tail
+U046	47	mid-047	182	last-182	PASS	EL.Tails.batch44_tail
+U047	45	mid-045	170	last-170	PASS	EL.Tails.batch44_tail
+U048	567	mid-567	254	last-254	PASS	EL.Tails.batch44_tail
+U050	73	mid-073	254	last-254	PASS	EL.Tails.batch44_tail
+# counts: rise generators 144 (EL.Tails.rise_count), last columns 33 (EL.Tails.lastcol_count): kernel PASS;
+# nonzero products 3792, distinct tails 2907, distinct nonzero U parts 1716 (+ the zero U part), distinct K rows 1178 = P rows (mirror): Python recomputation in Phase 07 (sympy, DB only), not in Lean
