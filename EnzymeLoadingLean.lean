@@ -52,3 +52,12 @@ import EnzymeLoadingLean.TailClasses
 import EnzymeLoadingLean.TailMisc
 import EnzymeLoadingLean.TailSem
 import EnzymeLoadingLean.TailPart
+import EnzymeLoadingLean.TierLink
+import EnzymeLoadingLean.TailKP
+import EnzymeLoadingLean.KPCov
+import EnzymeLoadingLean.KPCovA
+import EnzymeLoadingLean.KPCovB
+import EnzymeLoadingLean.KPCovC
+import EnzymeLoadingLean.KPStep
+import EnzymeLoadingLean.PrefixKP
+import EnzymeLoadingLean.S82
