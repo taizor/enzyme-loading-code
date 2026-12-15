@@ -1,0 +1,70 @@
+TierLink.S55_translated_word : ∀ (W : ℝ) (items : List TierLink.LetterAt),
+  (∀ q ∈ items, q.t < 3 ∧ q.vl ∈ LGen.monomials q.t ∧ 1 ≤ ↑q.n ∧ 2 * ↑q.n - 1 ≤ W ∧ Hull.Realizable q.n q.P) →
+    Cone.InCone
+      (Cone.wordSetL
+        (List.map (fun q => {G | ∃ g ∈ Cone.gensOf q.t, G = Deriv.mat (Cone.letterOf q.t g) (↑q.n) W}) items))
+      (List.map (fun q => q.realMat W) items).prod
+TailCov.K_eq_iff : ∀ (k k' : ℕ),
+  k < 2907 →
+    k' < 2907 →
+      ((∀ x < 3,
+          ∀ (b c W : ℝ),
+            LGen.kEval (TailCov.tv b c W) ((TailCov.ct k).getD (3 + x) []) =
+              LGen.kEval (TailCov.tv b c W) ((TailCov.ct k').getD (3 + x) [])) ↔
+        TailCov.gd TailData.kOfC k 0 = TailCov.gd TailData.kOfC k' 0)
+PrefixKP.prefix_K : ∀ (n : ℕ → ℝ),
+  (∀ (t : ℕ), 1 ≤ n t) →
+    ∀ (W : ℝ),
+      ∀ F ∈ TierDB.firstL,
+        ∀ (ws : List Deriv.Ent),
+          (∀ M ∈ ws, M ∈ TierDB.midL) →
+            2 * Path.PiT n ws.length - 3 ≤ W →
+              ∀ (sc k1 k2 : ℝ),
+                0 ≤ k1 →
+                  |sc| + |k2| * (2 * Path.PiT n ws.length - 2 + 1) ≤ k1 * (W - (2 * Path.PiT n ws.length - 2) - 1) →
+                    0 ≤ sc * PrefixKP.pre n W F ws 4 + k1 * PrefixKP.pre n W F ws 5 + k2 * PrefixKP.pre n W F ws 6
+S82.KP_nonneg_wstar : ∀ (n : ℕ → ℝ),
+  (∀ (t : ℕ), 1 ≤ n t) →
+    ∀ (m : ℕ) (W : ℝ),
+      Path.WstarT n (m + 4) ≤ W →
+        ∀ F ∈ TierDB.firstL,
+          ∀ (ws : List Deriv.Ent),
+            (∀ M ∈ ws, M ∈ TierDB.midL) →
+              ws.length = m + 1 →
+                ∀ (r e : ℕ),
+                  r < 144 →
+                    e < 33 →
+                      have t := fun x =>
+                        TailCov.realTail (TailCov.riseL.getD r 0) (TailCov.lastL.getD e 0) x (n (ws.length + 1))
+                          (n (ws.length + 2)) W;
+                      0 ≤ S82.Kt (PrefixKP.pre n W F ws) t ∧ 0 ≤ S82.Pt (PrefixKP.pre n W F ws) t
+U44.C1U_44 : ∀ (n : ℕ → ℝ),
+  (∀ (s : ℕ), 1 ≤ n s) →
+    ∀ (m : ℕ) (W : ℝ),
+      Path.WstarT n (m + 4) ≤ W →
+        ∀ k < 44,
+          ∀ y ∈ Deriv.Horig n W (m + 1),
+            have cls := TailCov.gd TailData.uRepC ((U44.hint44.getD k default).2 - 1) 0;
+            have b := n (m + 2);
+            have c := n (m + 3);
+            0 ≤
+              LGen.kEval (TailCov.tv b c W) ((TailCov.ct cls).getD 0 []) +
+                  y.1 * LGen.kEval (TailCov.tv b c W) ((TailCov.ct cls).getD 1 []) +
+                y.2 * LGen.kEval (TailCov.tv b c W) ((TailCov.ct cls).getD 2 [])
+S88Asm.S88_assembly : ∀ (n : ℕ → ℝ),
+  (∀ (t : ℕ), 1 ≤ n t) →
+    ∀ (m : ℕ) (W : ℝ),
+      Path.WstarT n (m + 4) ≤ W →
+        ∀ F ∈ TierDB.firstL,
+          ∀ (ws : List Deriv.Ent),
+            (∀ M ∈ ws, M ∈ TierDB.midL) →
+              ws.length = m + 1 →
+                (∀ u < 1716, TailCov.gd TailPart.uModeC u 9 ≠ 4 → S88Asm.C1U n W m u) →
+                  (∀ r < 144,
+                      ∀ e < 33,
+                        TailCov.pc r e ≠ 0 →
+                          TailCov.gd TailData.uOfC (TailCov.pc r e - 1) 0 ≠ 0 →
+                            TailCov.gd TailPart.uModeC (TailCov.gd TailData.uOfC (TailCov.pc r e - 1) 0 - 1) 9 = 4 →
+                              0 ≤ S82.classVal n W F ws (TailCov.riseL.getD r 0) (TailCov.lastL.getD e 0)) →
+                    ∀ r < 144, ∀ e < 33, 0 ≤ S82.classVal n W F ws (TailCov.riseL.getD r 0) (TailCov.lastL.getD e 0)
+[memtime] exit=0 wall=21.1s user=4.0s sys=9.5s maxrss=5135MB

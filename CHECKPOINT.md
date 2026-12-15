@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 08（2026-12-15）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 09（2026-12-15）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08 の指示でも再度指摘された）。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09 の指示でも再度指摘された）。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -15,7 +15,8 @@
   - lean-phase05 は 30deda3ac74ecff0e7c0ee706281f159ee6f06c5。
   - lean-phase06 は 783d32af924d06b082482b9d9bd8e43ffaa2b781。
   - lean-phase07 は ea04d76f4cebaafc741a9a8c96c12ad4b4ad8d0f。
-  - lean-phase08 は ea04d76 から派生したブランチ（commit は報告に記載）。
+  - lean-phase08 は 5dec31aee2e6aa11273d83b369c0c37e48fa08df。
+  - lean-phase09 は 5dec31a から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -44,6 +45,16 @@
   - 局所単項式の網羅性（`monomials_complete`）と、反復・5 列で外積が 0 になること。
   - S88 テール: 全 4,752 対の写像、3,792 非零、2,907 テール、1,716 U、1,178 K = P 鏡像をカーネルで検査し、テールと U の意味論の同値を証明した。族分割の個数 1,650/8/2/32/24 をラベル付きで検査した（TAIL_COVERAGE_AUDIT.md）。
   - 未了: TierPos からの合成とネットワーク行列（水準 3c）、小行列式との同型、族ラベルの意味、S82 の命題、E〜H の本体（S88_REMAINING_OBLIGATIONS.tsv）。
+- **Phase 09:** ブランチ lean-phase09（FEASIBILITY_REPORT_PHASE09_JA.md）。
+  - TierPos から S55 への接続と、語の版（`EL.TierLink`）。
+  - K 行の ↔ と P 行の鏡映（`EL.TailCov.K_eq_iff`, `P_mirror`）。
+  - 保存文字の水準 1 での分類と、prefix の不変条件（`EL.PrefixKP.mid_all`, `first_all`, `prefix_inv`）。
+  - K/P の一般下界（`EL.KPStep`, `prefix_K`, `prefix_P`）。
+  - 1,178 個の K 類の係数検査（`EL.KPCov.kcls_0..58`）。
+  - S82 の分解と、全経路での K/P 寄与 ≥ 0（`EL.S82`）。
+  - 44 件の U 類での (C1)（`EL.U44.C1U_44`）。
+  - S88 の条件付き統合（`EL.S88Asm.S88_assembly`）。仮定 (hU) U 類 1,648 個と (hFF) 第 1 族 24 個は未証明。
+  - C〜F は NOT-RUN（S88_REMAINING_OBLIGATIONS.tsv）。
 - S88、S151、Theorem 25 の形式証明は、まだない。
 
 ## 固定したバージョン
@@ -107,7 +118,19 @@ cat tests/phase08_progress.log
 # ヒントの再生成（任意）: converter/tail_hints.py → converter/gen_taildata.py → converter/upart_modes.py、表は converter/phase08_tables.py
 ```
 
+### Phase 09 の再現
+
+```
+lake exe cache get
+bash tests/run_phase09.sh     # ビルド、公理監査（AxiomAudit3〜9）、テスト（fail-closed）
+cat tests/phase09_progress.log
+# K/P の緩和の探索（任意）: python3 -I converter/kp_relax_search.py
+# ヒント生成（任意）: lake env lean converter/lean_hints/Phase09_LetterHints.lean（Phase09_Hint44.lean も同様）
+```
+
 ### テスト件数の区別
+
+- Phase 09: 106 件（Phase 08 までの 93 件 + refute9 の 10 件 + positive9 の 3 件）。
 
 - Phase 08: 93 件（Phase 07 までの 81 件 + refute8 の 9 件 + positive8 の 3 件）。
 
@@ -156,6 +179,16 @@ cat tests/phase08_progress.log
   - `EL.TailCov.rows_*`, `classes_*`, `nonzero_count`, `uses_u/k/p`, `tail_sem`, `tail_zero_iff`, `tail_eq_iff`, `U_eq_iff`：テール被覆。
   - `EL.TailPart.partition`, `firstfam_tails`, `vertex_tails`：族分割（ラベルは信用しない）。
 
+- Phase 09:
+  - `EL.TierLink.S55_tier`, `S55_tier_last`, `S55_translated_word`
+  - `EL.TailCov.K_eq_iff`, `P_mirror`
+  - `EL.PrefixKP.prefix_inv`, `prefix_K`, `prefix_P`
+  - `EL.KPStep.kp_value`
+  - `EL.KPCov.kp_row_sound`, `kcls_0..58`
+  - `EL.S82.S82_split`, `S82_U`, `KP_nonneg_wstar`
+  - `EL.U44.C1U_44`
+  - `EL.S88Asm.S88_assembly`, `remaining_hU`
+
 ## 守っていること
 
 - sorry、admit、独自の公理、native_decide を使わない。
@@ -175,6 +208,8 @@ cat tests/phase08_progress.log
 - トークン数は測定できていない。
 - Phase 08 の残り（S88_REMAINING_OBLIGATIONS.tsv）: K/P 行の ↔ 定理、族ラベルの意味（各族の領域）、base 1,606 件・split 8・base4 2・vertex 32・第 1 族 24 の非負性、K/P 一般下界、S82 の命題、水準 3c。
 - 大きいデータは 100 要素のチャンクに分け、`gd` で参照する（連結リストへの添字アクセスや全体の `contains` はメモリ不足になった）。
+- K 行の係数検査は、1 宣言 20 行にする（100 行ではメモリ不足になった）。
+- Phase 09 の残り: (hU) U 類 1,648 個（base 1,606、split 8、base4 2、vertex 32）、(hFF) 第 1 族 24 個、240 テールの種類写像、一般の文字への多重線形帰着、水準 3c、H1。
 
 Phase 07 の再現（約 50 分。重い処理は 1 つずつ実行する。文字の照合は単項式ごとに 1 定理で、import の鎖で順に検査される）:
 

@@ -1,15 +1,18 @@
-id	obligation	lean_status_phase08	evidence	next_step
-COV-PAIRS	4,752 rise x last products, tail map	PROVED (kernel + semantics)	EL.TailCov.rows_*, tail_sem, tail_zero_iff	-
-COV-TAILS	2,907 distinct tails, 3,792 nonzero	PROVED	classes_*, sorted_cls, tail_eq_iff, nonzero_count	-
-COV-U	1,716 nonzero U classes	PROVED	uses_u, sorted_u, U_eq_iff	-
-COV-KP	1,178 K rows, P rows = K mirror	PROVED (computational + injective)	uses_k, uses_p, sorted_k	K/P semantic iff (as U_eq_iff)
-U-PART	family partition 1,650/8/2/32/24	PARTIAL (labels untrusted, counts kernel)	EL.TailPart.partition	prove the domain of each family from the tail polynomials
-U-BASE	(C1) for the 1,650 base U parts	PARTIAL: 44 certified (inherited), 1,606 open	CERTIFICATE_COVERAGE.tsv	family lemma (sided / factorized s_f), U049 pilot; no one-by-one certification
-U-SPLIT	(C1) for the 8 split parts (27 subdomains)	NOT-RUN	-	subdomain lemma
-U-BASE4	(C1) for the 2 base4 parts (T >= 4)	NOT-RUN	-	monotonicity in T
-U-VERTEX	32 vertex-type parts	NOT-RUN	-	vertex chain lemma (S80, S81)
-FF-24	24 first-family parts: (C1) false, K/P compensation	NOT-RUN	firstfam_tails (map only)	compensation inequality
-FF-240	240 first-family tails by generator kinds	NOT-RUN in Lean (Python: notes/FIRSTFAM.md)	-	kind labels of rise / last generators
-KP-LOWER	K/P rows nonnegative: E_K = k1(W-m-1) - |k2|(m+1)	NOT-RUN	-	general lemma, then a pilot
-S82	prefix x tail = U + K + P contributions; single-variable prefixes	NOT-RUN / PARTIAL	tail_sem	state S82 in Lean
-S55-NET	letters on realizable positions -> network matrix (level 3c)	NOT-RUN	S55_local (slot form)	TierPos -> slot map, determinant link
+id	obligation	target_set	lean_declarations	proved_property	open_premises	depends_for_S88	proved_count	open_count	axioms	measured_resources
+COV-PAIRS	4,752 rise x last products, tail map	4,752 pairs	EL.TailCov.rows_*, tail_sem, tail_zero_iff	tail of every pair = stored class tail or zero	none	coverage	4752	0	propext, Classical.choice, Quot.sound	TailRows 146 s (Phase 08)
+COV-TAILS	2,907 distinct tails, 3,792 nonzero	2,907 tail classes	classes_*, sorted_cls, tail_eq_iff, nonzero_count	classes distinct, semantic iff	none	coverage	2907	0	same	TailClasses 144 s
+COV-U	1,716 nonzero U classes	1,716 U classes	uses_u, sorted_u, U_eq_iff	semantic iff	none	coverage	1716	0	same	-
+COV-KP	1,178 K rows, P = mirror	1,178 K classes	EL.TailCov.K_eq_iff, P_mirror	K iff; P mirrored = K row of P class representative	none	K/P terms	1178	0	same	TailKP 38 s
+PREFIX	single-variable prefixes, U/K/P flows	728 middle + 79 first letters	EL.PrefixKP.mid_all, first_all, prefix_inv	classification, f in {0,1}, box, Horig, good K/P triples	none	S82	807	0	same	PrefixKP 54 s
+S82	class value = U + K + P	all words of stored letters, 4,752 pairs	EL.S82.S82_split, S82_U, classVal_tail	decomposition and U term form	general letters (cone + multilinearity)	S88	1	0	same	S82 28 s
+KP-TERMS	K and P terms >= 0	1,178 K classes (P by mirror)	EL.KPCov.kcls_0..58, EL.S82.KP_nonneg_wstar	K, P terms >= 0 on every actual path with W >= W*	none	S88	1178 (+1178 P by symmetry)	0	same	KPCov A/B/C 342 + 361 + 189 s, 5.2 GB
+U-44	(C1) of the 44 certified U parts	44 U classes	EL.U44.C1U_44, EL.S88Asm.C1U_of_44	U term >= 0 against every Horig ratio	none	S88 (hU)	44	0	same	U44 25 s
+U-BASE	(C1) for the base U parts	1,606 U classes	EL.S88Asm.C1U (hypothesis hU)	-	family lemma (sided / factorized s_f), U049 pilot	S88 (hU)	0	1606	-	-
+U-SPLIT	(C1) for the split parts (27 subdomains)	8 U classes	C1U (hU)	-	subdomain coverage	S88 (hU)	0	8	-	-
+U-BASE4	(C1) for base4 (T >= 4)	2 U classes	C1U (hU)	-	monotonicity in T	S88 (hU)	0	2	-	-
+U-VERTEX	vertex-type parts	32 U classes	C1U (hU)	-	chain lemma, stop coverage (VERTEX.md)	S88 (hU)	0	32	-	-
+FF-24	first family: compensation by K/P	24 U classes (their tails)	hypothesis hFF of EL.S88Asm.S88_assembly	-	U lower bound + K/P bound combined (s_f - h(-s_U) + E_K - abs(s_c) >= 0)	S88 (hFF)	0	24	-	-
+FF-240	240 first-family tails by generator kinds	240 tails	-	-	kind labels of rise / last generators	FF-24	0	240	-	-
+ASSEMBLY	Theorem S88 on the 20-state transfer	all words of stored letters	EL.S88Asm.S88_assembly	class value >= 0 given hU, hFF	hU (1,648 U classes), hFF (24)	S151 via S88	conditional	-	same	S88Asm 26 s
+GEN-LETTERS	words of arbitrary letters	S55 cone reduction + multilinearity of the class value	EL.TierLink.S55_translated_word (cone part)	letters at actual positions lie in the generator cone	multilinear reduction of the class value not composed	S88	-	1	same	-
+LEVEL3C	20-state transfer -> network determinant	-	-	-	CascadeModel, Cauchy-Binet	S88 (paper form)	0	1	-	-

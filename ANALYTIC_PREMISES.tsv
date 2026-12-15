@@ -28,3 +28,7 @@ Lemma S56 and the word classes of every length	LEVELS_PREFIX_GRAMMAR.md	EL.Words
 packed polynomial evaluation (no carry under total degree <= 15)	(implementation)	EL.LGen.keyEval_add, noCarry_of_tdeg, good_add, PG_kmul	any key with 14 base-16 digits	PROVED	-
 block affinity of the real letter in each position block (κ included)	Lemma S55 (hull step)	EL.LGen.slot_degree, rMat_blockAffine	every local monomial, every slot	PROVED	-
 substitution at a hull vertex	Lemma S55 (vertex step)	EL.LGen.kEval_substPoly, vertexLetter_eval	admissible assignments (AsgOK)	PROVED	-
+K/P carrier recurrence and lower bound (KTERM)	notes/COUPLED.md section 3	EL.KPStep.good_step, kp_value; EL.PrefixKP.prefix_inv	every single-variable prefix of stored letters	PROVED	-
+box bound |y| <= 2 Pi_t - 2 of the U ratios	BOX-UBOUND	EL.PrefixKP.box_sound, prefix_inv	the 37 maps (boxOK, kernel)	PROVED	-
+Sum n_s <= Pi_t - 1 and W >= 2 Pi - 3 from S89	S88-KTERM	EL.PrefixKP.sig_le, EL.S82.KP_nonneg_wstar	every T >= 4	PROVED	-
+region expressions at the region point: formsW = W	-	EL.U44.formsW_eval	both parities	PROVED	-

@@ -2,4 +2,4 @@ false
 tests/negative/N8_negative_coefficient_hidden.lean:7:40: error: Tactic `decide` proved that the proposition
   bad.check = true
 is false
-[memtime] exit=1 wall=3.0s user=1.9s sys=1.0s maxrss=3249MB
+[memtime] exit=1 wall=4.0s user=2.6s sys=1.4s maxrss=3253MB

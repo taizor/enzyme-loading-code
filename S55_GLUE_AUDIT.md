@@ -55,3 +55,22 @@ Y01（繰り上がり）、Y02（重複割当て）、Y03（割当てのない�
 | S55-LOCAL | PASS |
 | S55-NETWORK-LINK | NOT-RUN |
 | S55-FULL | PARTIAL（局所・平行移動・語は PASS。ネットワーク行列への接続が残る） |
+
+## 6. Phase 09 での追加（TierPos からの接続、A1）
+
+対象: `EnzymeLoadingLean/TierLink.lean`
+
+- `Blk`, `blkPos`, `slotVec`: 段の位置ブロック（形 T_k または複合体）を、局所単項式の各スロット（y₀..y₃）に選んで割り当てる。κ は変数 10, 11 に置く。最終段には κ ブロックがないので、変数 10, 11 は 0 とする。
+- `S55_tier`（第 1 段・中間段）: 実現可能な位置 P と任意のスロット選択について、実際の位置での局所文字は生成元の錐に入る。
+  - 平行移動 c は `realizable_to_correlated`、hull は `correlated_in_hull` から得る。
+  - 平行移動は κ を含む全ての位置に掛ける（`S55_translate`）。
+- `S55_tier_last`（最終段）: y₀..y₃ だけを平行移動する（`S55_translate_last`）。
+- `S55_translated_word`: 段ごとに異なる平行移動を使い、任意長の語の積が語の錐に入ることを示した。
+- 負例 Z01: 平行移動しなければ、実現可能な位置でも hull 条件は成り立たない（1 段、v₀ = (−1, 0) で κ = (−1, 0) ∉ Δ₁）。
+- 局所テンプレートを元のネットワーク行列から導く部分は、別の義務として残る（水準 3c）。
+
+| 判定項目 | 判定 |
+|---|---|
+| TIERPOS-SLOT-LINK | PASS |
+| S55-TRANSLATED-WORD | PASS |
+| S55-FULL | PARTIAL（ネットワーク行列への接続が残る） |

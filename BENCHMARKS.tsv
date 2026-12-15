@@ -61,3 +61,15 @@ phase08_tailclasses	Phase08	144	s	TailClasses.lean: 30 theorems x 100 classes
 phase08_tailmisc	Phase08	114	s	TailMisc.lean: sorting, counts, uses_u/k/p
 phase08_full_build_incremental	Phase08	125	s	lake build after the Glue change (Glue, TailPart, MonoComplete, root)
 phase08_tail_python	Phase08	~120	s	tail hints and family labels (sympy, outside Lean)
+phase09_tierlink	Phase09	37	s	TierLink.lean build
+phase09_tailkp	Phase09	38	s	TailKP.lean build (K_eq_iff, P_mirror)
+phase09_kpcov_pilot	Phase09	~10	s	KPCov.lean pilot, 10 K rows (about 0.8 s per row; module 44 s with import)
+phase09_kpcov_100_per_decl	Phase09	OOM	s	100 rows per declaration: out of memory (exit 137, not a rejection)
+phase09_kpcovA	Phase09	342	s	KPCovA: K classes 0..399, 20 theorems of 20 rows, peak 5.2 GB
+phase09_kpcovB	Phase09	361	s	KPCovB: K classes 400..799, peak 5.2 GB
+phase09_kpcovC	Phase09	189	s	KPCovC: K classes 800..1177, peak 5.1 GB
+phase09_prefixkp	Phase09	54	s	PrefixKP.lean (letter classification mid_all/first_all and the invariant), peak 5.3 GB
+phase09_s82	Phase09	28	s	S82.lean
+phase09_u44	Phase09	25	s	U44.lean
+phase09_s88asm	Phase09	26	s	S88Asm.lean
+phase09_kp_python_search	Phase09	278	s	Python search of the 4-variable relaxation over 1,178 rows (sympy, outside Lean)

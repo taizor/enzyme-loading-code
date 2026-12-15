@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 09）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 10）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase08 から派生させた新しいブランチ（lean-phase09）で行います。
+   - 作業は lean-phase09 から派生させた新しいブランチ（lean-phase10）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない。
@@ -38,53 +38,56 @@
 
 ## これまでの結果
 
-- Phase 07 まで: FEASIBILITY_REPORT_PHASE07_JA.md と CHECKPOINT.md を参照してください。
-- Phase 08: FEASIBILITY_REPORT_PHASE08_JA.md、S55_GLUE_AUDIT.md、TAIL_COVERAGE_AUDIT.md、S88_REMAINING_OBLIGATIONS.tsv を参照してください。
+- Phase 08 まで: FEASIBILITY_REPORT_PHASE08_JA.md と CHECKPOINT.md を参照してください。
+- Phase 09:
+  - FEASIBILITY_REPORT_PHASE09_JA.md
+  - KP_LOWER_BOUND_AUDIT.md
+  - S82_DECOMPOSITION_AUDIT.md
+  - S88_ASSEMBLY_AUDIT.md
+  - S88_REMAINING_OBLIGATIONS.tsv
 
-### Phase 08 で証明したこと
+### Phase 09 で証明したこと
 
-標準 3 公理だけを使っています。
+使用した公理は標準 3 公理だけです。
 
-- **S55 の局所部分**
-  - 詰め込み多項式の評価写像と、繰り上がりがないこと。
-  - 記号文字 = 実文字。
-  - ブロックアフィン性、頂点代入、usedGroups の被覆。
-  - 全段の平行移動。
-  - 以上をまとめた `S55_local`、`S55_translate`、`S55_translate_last`、`S55_word`。
-- **局所単項式の網羅性**
-- **S88 テールの被覆**
-  - 4,752 対、3,792 非零、2,907 テール、1,716 U、1,178 K = P 鏡像。
-  - テールと U の意味論の同値。
-  - 族分割の個数（ラベル付き）。
+- TierPos から S55 への接続と、語の版。
+- K 行の ↔ と、P 行の鏡映。
+- 全保存文字の水準 1 での分類と、prefix の不変条件。
+- K/P の一般下界と、1,178 個の K 類の全数検査。W ≥ W* の全経路・全語・全 4,752 対で、K 寄与と P 寄与は ≥ 0。
+- S82 の分解。
+- 44 個の U 類での (C1)。
+- S88 の条件付き統合（20 状態転送、保存文字の語）。
 
-### Phase 08 で残ったこと
+### 残り（Lean の命題として固定済み）
 
-- TierPos からの合成と、ネットワーク行列（水準 3c）。
-- 小行列式・外積代数との同型。
-- K/P の ↔ 定理。
-- 族ラベルの意味。
-- S82 の命題と、接頭辞の網羅。
-- E〜H の本体。
+- (hU): 次の U 類の `EL.S88Asm.C1U`（計 1,648 個）。
+  - base 1,606
+  - split 8
+  - base4 2
+  - vertex 32
+- (hFF): 第 1 族 24 U 類のテールの非負性。U の下界と K/P の下界を組み合わせて補償する。
+- 第 1 族 240 テールの種類写像。
+- 一般の文字への多重線形帰着。
+- 水準 3c と H1。
 
-## Phase 09 の提案（S88 の非負性を先に進める）
+## Phase 10 の提案（S88 の残りを先に閉じる）
 
-1. **K/P 行の一般下界** E_K = k₁(W − m − 1) − |k₂|(m + 1)。1 つの補題で 1,178 行を閉じ、まず数行で試験します。
-2. **base 1,606 件の族補題**（sided／factorized s_f）。U049 で試験してから適用します。個別認証の全数実行はしません。
-3. **split 8 件（27 小領域）、base4 2 件（T ≥ 4 の単調性）。**
-4. **vertex 32 件の鎖補題、第 1 族 24 件の補償。** 種類ラベルによる 240 テールの写像も含みます。
-5. 並行して、または後で、水準 3c と H1 の一般転送に取り組みます（DESIGN_S151_JA.md §3''）。
+1. **U 部分の低次元方式の試行**（U049 を含む約 5 件）。K/P で有効だった、緩和領域の 4 変数への写像を、8 片の支持関数上界と組み合わせて試します。巨大な完全展開は繰り返しません。
+2. 低負荷なら、**base 族への一括適用**。1,606 件を個別に翻訳することはしません。
+3. **split・base4 の領域条件**。
+4. **第 1 族の補償**（U の下界 + K/P の下界）と、**vertex の鎖補題**。
+5. その後に、**水準 3c と H1** に進みます（DESIGN_S151_JA.md の Phase 09 の節）。
 
 ### 資源についての注意
 
-- `decide +kernel` は、1 宣言あたり 100 件程度の塊にします。
-- データは 100 要素のチャンクに分け、`gd` で参照します。
-- 2 CPU・8 GB の環境では、重い Lean プロセスを 1 つずつ実行し、lake clean は使いません。
-- 最大常駐メモリは約 5.2 GB でした。
+- `decide +kernel` は 1 宣言を小さく保ちます。K 行の検査では 20 行が上限の目安でした。
+- 2 CPU・8 GB の環境では、重い Lean 処理を 1 つずつ実行し、lake clean は使いません。
+- 最大常駐メモリは約 5.3 GB でした。
 
 ## 再現
 
 ```
 lake exe cache get
-bash tests/run_phase08.sh
-cat tests/phase08_progress.log
+bash tests/run_phase09.sh
+cat tests/phase09_progress.log
 ```

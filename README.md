@@ -74,7 +74,17 @@ K/P rows, Theorem S88, Theorem S151, Theorem 25.  Report: FEASIBILITY_REPORT_PHA
 PACKED_POLYNOMIAL_SOUNDNESS.md, LOCAL_MONOMIAL_COMPLETENESS.md, LOCAL_EXTERIOR_SEMANTICS.md, TAIL_COVERAGE_AUDIT.md,
 S82_DECOMPOSITION_AUDIT.md, S88_REMAINING_OBLIGATIONS.tsv.
 
+Phase 09 (branch lean-phase09): Lemma S55 at the actual positions of a tier and for words (`EL.TierLink`); the K rows
+and mirrored P rows of the tail classes semantically (`K_eq_iff`, `P_mirror`); every stored letter classified on level 1
+and the single-variable prefix invariant (`EL.PrefixKP.prefix_inv`: f in {0, 1}, box and Horig for the U ratio, K/P
+carrier recurrence with alive / dormant states); the K/P lower bound (`EL.KPStep.kp_value`, `prefix_K`, `prefix_P`);
+the coefficient test of all 1,178 K rows on a relaxed region implied by Lemma S89 (`EL.KPCov.kcls_0..58`); Proposition
+S82 for the class rising at L - 1 (`EL.S82.S82_split`, `S82_U`) and K, P terms >= 0 on every actual path with W >= W*
+(`KP_nonneg_wstar`); the 44 certified U parts as U classes with (C1) on actual paths (`EL.U44.C1U_44`); Theorem S88 on
+the 20-state transfer for words of stored letters, conditional on (C1) for 1,648 U classes and on the first family
+(`EL.S88Asm.S88_assembly`).  Report: FEASIBILITY_REPORT_PHASE09_JA.md.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests).
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests).
 Code: MIT. Documents: CC BY 4.0.

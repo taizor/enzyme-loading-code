@@ -1,3 +1,19 @@
+# Kernel verification summary, Phase 09 (Mathlib from the official cache; one heavy Lean process at a time)
+2026-12-15T12:58:25Z
+new modules (exit 0): TierLink 37 s, TailKP 38 s, KPCov 44 s (pilot 10 rows), KPCovA 342 s, KPCovB 361 s, KPCovC 189 s
+(1,178 K rows, 59 theorems of 20 rows), KPStep, PrefixKP 54 s (classification mid_all / first_all), S82 28 s, U44 25 s,
+S88Asm 26 s; peak RSS about 5.3 GB
+out of memory during development (exit 137, not counted as rejections): 100 K rows per declaration
+rebuild in tests/run_phase09.sh:
+build: [memtime] exit=0 wall=10.4s user=7.7s sys=5.5s maxrss=912MB 0 errors
+axioms: 296 std, 7 none, 0 bad
+tests: overall: PASS
+phase09 overall: PASS
+axiom audit: AxiomAudit3 (28) + 4 (38) + 5 (37) + 6 (57) + 7 (50) + 8 (58) + 9 (55, new) = 323 declarations:
+296 [propext, Classical.choice, Quot.sound], 15 [propext], 5 [propext, Quot.sound], 7 none; 0 sorryAx / ofReduceBool / custom axioms
+K/P: all 1,178 K classes pass the coefficient test on the relaxed region (kcls_0..58); P rows by the mirror (P_mirror)
+test results: 106 tests PASS (20 decide-false, 1 type-error, 60 refuted, 17 Lean accepted, 8 Python alignment checks)
+
 # Kernel verification summary, Phase 08 (Mathlib from the official cache; one heavy Lean process at a time)
 2026-12-15T05:31:10Z
 new modules (exit 0): KPolySem, LetterSem, Glue 46 s, MonoComplete 47 s, TailData 60 s (hints, untrusted), TailData2
