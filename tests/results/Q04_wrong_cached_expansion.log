@@ -2,4 +2,4 @@ false
 tests/negative2/Q04_wrong_cached_expansion.lean:9:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=3.3s user=1.9s sys=1.2s maxrss=3303MB
+[memtime] exit=1 wall=3.2s user=2.1s sys=1.1s maxrss=3266MB

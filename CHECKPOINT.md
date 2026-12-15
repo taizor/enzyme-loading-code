@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 07（2026-12-15）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 08（2026-12-15）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08 の指示でも再度指摘された）。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -14,7 +14,8 @@
   - lean-phase04 は f2a1da3。
   - lean-phase05 は 30deda3ac74ecff0e7c0ee706281f159ee6f06c5。
   - lean-phase06 は 783d32af924d06b082482b9d9bd8e43ffaa2b781。
-  - lean-phase07 は 783d32a から派生したブランチ（commit は報告に記載）。
+  - lean-phase07 は ea04d76f4cebaafc741a9a8c96c12ad4b4ad8d0f。
+  - lean-phase08 は ea04d76 から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -38,6 +39,11 @@
   - 列テンプレートから局所文字を生成し、全 398 単項式で保存文字 1,078 個と双方向に一致することをカーネルで確認した。ブロックアフィン性と最終段の平行移動不変性も全数検査した（`EL.LGen`、LOCAL_LETTER_DERIVATION_AUDIT.md）。
   - Lemma S56 と語の分類（任意長）を証明した（`EL.Words`）。U001 と 44 件の U 部分を生成元テールにつないだ（`EL.Tails`、WORD_CLASSIFICATION_AUDIT.md）。
   - 未了: S55 の接着補題（記号文字の評価写像）、外積代数との同型、水準 3c、個数 3,792 等の Lean 化、E〜G の本体。
+- **Phase 08:** ブランチ lean-phase08（FEASIBILITY_REPORT_PHASE08_JA.md）。
+  - S55 の接着: 詰め込み多項式の評価写像と繰り上がりなし（`EL.LGen.KPolySem`）、記号文字 = 実文字（`symLetter_sem`）、ブロックアフィン性、頂点代入、usedGroups の被覆、全段の平行移動を証明し、`S55_local`、`S55_translate`、`S55_translate_last`、`S55_word` を得た（S55_GLUE_AUDIT.md）。
+  - 局所単項式の網羅性（`monomials_complete`）と、反復・5 列で外積が 0 になること。
+  - S88 テール: 全 4,752 対の写像、3,792 非零、2,907 テール、1,716 U、1,178 K = P 鏡像をカーネルで検査し、テールと U の意味論の同値を証明した。族分割の個数 1,650/8/2/32/24 をラベル付きで検査した（TAIL_COVERAGE_AUDIT.md）。
+  - 未了: TierPos からの合成とネットワーク行列（水準 3c）、小行列式との同型、族ラベルの意味、S82 の命題、E〜H の本体（S88_REMAINING_OBLIGATIONS.tsv）。
 - S88、S151、Theorem 25 の形式証明は、まだない。
 
 ## 固定したバージョン
@@ -92,7 +98,18 @@ bash tests/run_phase06.sh     # ビルド、公理監査（AxiomAudit3〜6）、
 cat tests/phase06_progress.log
 ```
 
+### Phase 08 の再現
+
+```
+lake exe cache get
+bash tests/run_phase08.sh     # ビルド、公理監査（AxiomAudit3〜8）、テスト（fail-closed）
+cat tests/phase08_progress.log
+# ヒントの再生成（任意）: converter/tail_hints.py → converter/gen_taildata.py → converter/upart_modes.py、表は converter/phase08_tables.py
+```
+
 ### テスト件数の区別
+
+- Phase 08: 93 件（Phase 07 までの 81 件 + refute8 の 9 件 + positive8 の 3 件）。
 
 - 現在（Phase 06）: 65 件。内訳は decide-false 20、type-error 1、refuted 28（Phase 04 の 5、Phase 05 の 10、Phase 06 の 13）、Lean の accepted 10、Python 照合 6（凍結証明書 2、37 文字 2、DB と錐証明書 2）。
 - Phase 05: 49 件。内訳は decide-false 20、type-error 1、refuted 15（偽の主張の否定をカーネルで証明。Phase 04 の 5 件と Phase 05 の 10 件）、accepted 9、Python 照合 4（凍結証明書 2、文字データ 2）。
@@ -132,6 +149,13 @@ cat tests/phase06_progress.log
   - `EL.Cone.cert_inCone`, `certs_ok`, `coverage`, `letter_inCone`, `stored_word_entry_nonneg`, `ucone`, `generator_domain`：生成錐。
   - `EL.S64.U001_level3a`, `batch44_level3a`, `sided_family`, `WBOUND_L2`。
 
+- Phase 08:
+  - `EL.LGen.kEval_kmerge`, `kEval_kmul`, `PG_kmul`, `wpow_sound`, `kEval_unpack`, `kEval_substPoly`：詰め込み多項式。
+  - `EL.LGen.symLetter_sem`, `rMat_blockAffine`, `vertex_inCone`, `S55_local`, `S55_translate`, `S55_translate_last`, `S55_word`：S55。
+  - `EL.LGen.monomials_complete`, `law_repeat_zero`, `law_five_zero`：単項式の網羅。
+  - `EL.TailCov.rows_*`, `classes_*`, `nonzero_count`, `uses_u/k/p`, `tail_sem`, `tail_zero_iff`, `tail_eq_iff`, `U_eq_iff`：テール被覆。
+  - `EL.TailPart.partition`, `firstfam_tails`, `vertex_tails`：族分割（ラベルは信用しない）。
+
 ## 守っていること
 
 - sorry、admit、独自の公理、native_decide を使わない。
@@ -149,6 +173,8 @@ cat tests/phase06_progress.log
 - Lemma S68 の canonical word などの他の内容は、形式化していない。
 - WBOUND は Phase 06 で t ≤ L−2 まで証明した（`WBOUND_L2`）。拡張経路での t ≤ L−1（EXT-BOUND）は未証明。
 - トークン数は測定できていない。
+- Phase 08 の残り（S88_REMAINING_OBLIGATIONS.tsv）: K/P 行の ↔ 定理、族ラベルの意味（各族の領域）、base 1,606 件・split 8・base4 2・vertex 32・第 1 族 24 の非負性、K/P 一般下界、S82 の命題、水準 3c。
+- 大きいデータは 100 要素のチャンクに分け、`gd` で参照する（連結リストへの添字アクセスや全体の `contains` はメモリ不足になった）。
 
 Phase 07 の再現（約 50 分。重い処理は 1 つずつ実行する。文字の照合は単項式ごとに 1 定理で、import の鎖で順に検査される）:
 

@@ -1,3 +1,22 @@
+# Kernel verification summary, Phase 08 (Mathlib from the official cache; one heavy Lean process at a time)
+2026-12-15T05:31:10Z
+new modules (exit 0): KPolySem, LetterSem, Glue 46 s, MonoComplete 47 s, TailData 60 s (hints, untrusted), TailData2
+(hints), TailCov (definitions), TailRows 146 s (18 theorems, all 144 x 33 pairs), TailClasses 144 s (30 theorems, 2,907
+classes), TailMisc 114 s, TailSem, TailPart 75 s; peak RSS about 5.2 GB
+out of memory during development (exit 137, not counted as rejections): all tail theorems in one file; 100 classes per
+declaration over concatenated lists; contains over the full P list; replaced by chunked access (gd) and the pUse hint
+rebuild in tests/run_phase08.sh:
+build: [memtime] exit=0 wall=12.0s user=8.7s sys=6.0s maxrss=937MB 0 errors
+axioms: 242 std, 7 none, 0 bad
+tests: overall: PASS
+phase08 overall: PASS
+axiom audit: AxiomAudit3 (28) + 4 (38) + 5 (37) + 6 (57) + 7 (50) + 8 (58, new) = 268 declarations:
+242 [propext, Classical.choice, Quot.sound], 14 [propext], 5 [propext, Quot.sound], 7 none; 0 sorryAx / ofReduceBool / custom axioms
+tail coverage (kernel): 4,752 pairs recomputed from the generator tails and matched to the class tails; 3,792 nonzero;
+2,907 distinct tails (sorted fingerprints at (b, c, W) = (7, 13, 101), injectivity proved); 1,716 nonzero U classes;
+1,178 K rows, every P row mirrored into a K row; U partition 1,650 / 8 / 2 / 32 / 24 (labels from the frozen certificates)
+test results: 93 tests PASS (20 decide-false, 1 type-error, 50 refuted, 14 Lean accepted, 8 Python alignment checks)
+
 # Kernel verification summary, Phase 07 (Mathlib from the official cache; one heavy Lean process at a time)
 2026-12-15T01:23:15Z
 new modules (exit 0): Hull ~30 s; LetterGen 34 s; LetterGenData (hints, untrusted); LGChunks chain 629 s in total

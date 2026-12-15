@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 08）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 09）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase07 から派生させた新しいブランチで行います。
+   - 作業は lean-phase08 から派生させた新しいブランチ（lean-phase09）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない。
@@ -36,37 +36,55 @@
    - 重いモジュールは import の鎖にして、並列ビルドでメモリ不足にならないようにします。
 6. **JMB 投稿を Lean 研究に依存させない。**
 
-## Phase 07 の結果（FEASIBILITY_REPORT_PHASE07_JA.md、POSITION_HULL_AUDIT.md、LOCAL_LETTER_DERIVATION_AUDIT.md、WORD_CLASSIFICATION_AUDIT.md）
+## これまでの結果
 
-**証明済み**（標準 3 公理のみ。Phase 06 までの結果は継承）：
-- **位置の hull（`EL.Hull`）**：H = Δ₁ − Δ₁ と [−1,1] = [0,1] − [0,1]（構成的、両方向）。任意長の平行移動 c = Σq_i（形式、κ、複合体）。A → B ⊆ C（等号は主張しない）。一般の多重アフィン頂点還元（任意個のブロック、加群値）。
-- **局所文字の独立導出（`EL.LGen`）**：列テンプレート、局所単項式、楔と縮約、頂点代入を Lean で実装した。全 398 単項式で、生成した頂点文字と保存文字 1,078 個が双方向に一致する（単項式ごとに 1 定理、計 629 秒）。ブロックアフィン性（κ を含む）と最終段の平行移動不変性を全数検査した。生成文字は生成元の錐に入る（`gen_inCone`）。
-- **語（`EL.Words`）**：Lemma S56（全成分、Lo/Up の正値性）、字母、状態経路 → 水準列、閉語と開始開放語の分類（任意長、自動機械なし）、上昇の一意性。
-- **テール（`EL.Tails`）**：上昇生成元 144、最終列 33。U001 と 44 件の U 部分 = 明示した生成元テールの U 部分。
+- Phase 07 まで: FEASIBILITY_REPORT_PHASE07_JA.md と CHECKPOINT.md を参照してください。
+- Phase 08: FEASIBILITY_REPORT_PHASE08_JA.md、S55_GLUE_AUDIT.md、TAIL_COVERAGE_AUDIT.md、S88_REMAINING_OBLIGATIONS.tsv を参照してください。
 
-**未証明**：
-- S55 の接着補題（記号文字の評価が BlockAffine、頂点代入の健全性）。これで水準 3b が閉じる。
-- ExteriorAlgebra／小行列式との同型、局所単項式の網羅性の命題。
-- 個数 3,792 / 2,907 / 1,716 / 1,178 の Lean 化（Python 再計算のみ）。S61, S62。
-- 水準 3c、K/P の補償、第一族、vertex、H1、S88、S151、Theorem 25。
+### Phase 08 で証明したこと
 
-## Phase 08 の課題（S151 へのクリティカルパス順の提案）
+標準 3 公理だけを使っています。
 
-1. **S55 の接着補題**：詰めた多項式（`KPoly`）の評価を定義し、次数条件から `EL.Hull.BlockAffine` を、`substPoly` の評価の健全性を証明する。`multiaffine_vertex` と `gen_inCone` をつなぐ。
-2. **個数の Lean 化と U 部分の分類**：上昇生成元ごとに 1 定理で積を計算する（1 宣言に詰め込むとメモリ不足になる）。1,716 個を族に分ける。
-3. **sided 族補題の実適用**：s_f を展開しない判定を作り、U049 を含めて族ごとに閉じる。
-4. **K/P 行の一般補題（S83）、第一族の補償、32 頂点型の鎖分解。**
-5. **水準 3c**：20 状態転送の積と行列式の一致。CascadeModel の単一段から（DESIGN_S151_JA.md §3'）。
-6. **H1（S58〜S60）**：`Wstar_mono` から。S55 の中では使わない。
+- **S55 の局所部分**
+  - 詰め込み多項式の評価写像と、繰り上がりがないこと。
+  - 記号文字 = 実文字。
+  - ブロックアフィン性、頂点代入、usedGroups の被覆。
+  - 全段の平行移動。
+  - 以上をまとめた `S55_local`、`S55_translate`、`S55_translate_last`、`S55_word`。
+- **局所単項式の網羅性**
+- **S88 テールの被覆**
+  - 4,752 対、3,792 非零、2,907 テール、1,716 U、1,178 K = P 鏡像。
+  - テールと U の意味論の同値。
+  - 族分割の個数（ラベル付き）。
 
-### 資源についての注意（Phase 07 で判明）
+### Phase 08 で残ったこと
 
-- `decide +kernel` の 1 宣言でまとめて大量に計算すると、カーネルの簡約キャッシュが宣言の中で増え続け、8 GB を超える。単項式ごと（1 秒前後）に定理を分け、`match` で集める（LGChunks/Collect.lean、converter/gen_lg_chunks.py）。
-- 多項式は、単項式を Nat に詰める（指数を 16 進の桁に格納）とカーネルで速く軽い。
+- TierPos からの合成と、ネットワーク行列（水準 3c）。
+- 小行列式・外積代数との同型。
+- K/P の ↔ 定理。
+- 族ラベルの意味。
+- S82 の命題と、接頭辞の網羅。
+- E〜H の本体。
+
+## Phase 09 の提案（S88 の非負性を先に進める）
+
+1. **K/P 行の一般下界** E_K = k₁(W − m − 1) − |k₂|(m + 1)。1 つの補題で 1,178 行を閉じ、まず数行で試験します。
+2. **base 1,606 件の族補題**（sided／factorized s_f）。U049 で試験してから適用します。個別認証の全数実行はしません。
+3. **split 8 件（27 小領域）、base4 2 件（T ≥ 4 の単調性）。**
+4. **vertex 32 件の鎖補題、第 1 族 24 件の補償。** 種類ラベルによる 240 テールの写像も含みます。
+5. 並行して、または後で、水準 3c と H1 の一般転送に取り組みます（DESIGN_S151_JA.md §3''）。
+
+### 資源についての注意
+
+- `decide +kernel` は、1 宣言あたり 100 件程度の塊にします。
+- データは 100 要素のチャンクに分け、`gd` で参照します。
+- 2 CPU・8 GB の環境では、重い Lean プロセスを 1 つずつ実行し、lake clean は使いません。
+- 最大常駐メモリは約 5.2 GB でした。
 
 ## 再現
 
 ```
 lake exe cache get
-bash tests/run_phase07.sh   # 約 50 分
+bash tests/run_phase08.sh
+cat tests/phase08_progress.log
 ```

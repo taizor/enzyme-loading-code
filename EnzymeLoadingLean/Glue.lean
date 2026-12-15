@@ -834,4 +834,27 @@ theorem rLetter_last_shift (vl : List (Nat × Nat)) (hvl : vl ∈ monomials 2) (
     _ = rLetter 2 vl false x s so := by
         apply hlow; intro v hv; simp only [hz]; rw [if_neg (by omega), if_neg (by omega)]
 
+/-- **S55 with the translation on the last tier**: the position blocks y₀..y₃ are translated by c (κ is not, as in the
+last-tier template); if the translated blocks and κ lie in n·Δ₁, the last-tier letter lies in the cone of its generators. -/
+theorem S55_translate_last (vl : List (Nat × Nat)) (hvl : vl ∈ monomials 2) (n W : ℝ) (hn : 1 ≤ n)
+    (hW : 2 * n - 1 ≤ W) (x : Nat → ℝ) (hx0 : x 0 = n) (hx1 : x 1 = W) (c : EL.Support.Row)
+    (hpos : ∀ s ≤ 3, EL.Hull.tri n (x (2 + 2 * s) + c.1, x (3 + 2 * s) + c.2))
+    (hk : EL.Hull.tri n (x 10, x 11)) :
+    InCone {G | ∃ g ∈ gensOf 2, G = mat (letterOf 2 g) n W} (rMat 2 vl x) := by
+  have heq : rMat 2 vl x = rMat 2 vl (shiftY x c) := by
+    funext a b; simp only [rMat]; exact (rLetter_last_shift vl hvl x c a.val b.val b.isLt).symm
+  rw [heq]
+  refine S55_local 2 (by norm_num) vl hvl n W hn hW (shiftY x c) ?_ ?_ (fun s hs => ?_)
+  · unfold shiftY; rw [if_neg (by omega), hx0]
+  · unfold shiftY; rw [if_neg (by omega), hx1]
+  rcases (show s ≤ 3 ∨ s = 4 by omega) with h | rfl
+  · have e1 : shiftY x c (2 + 2 * s) = x (2 + 2 * s) + c.1 := by
+      unfold shiftY; rw [if_pos ⟨by omega, by omega⟩, if_pos (by omega)]
+    have e2 : shiftY x c (3 + 2 * s) = x (3 + 2 * s) + c.2 := by
+      unfold shiftY; rw [if_pos ⟨by omega, by omega⟩, if_neg (by omega)]
+    rw [e1, e2]; exact hpos s h
+  · have e1 : shiftY x c (2 + 2 * 4) = x 10 := by unfold shiftY; rw [if_neg (by omega)]
+    have e2 : shiftY x c (3 + 2 * 4) = x 11 := by unfold shiftY; rw [if_neg (by omega)]
+    rw [e1, e2]; exact hk
+
 end EL.LGen

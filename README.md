@@ -61,7 +61,20 @@ evaluation of the symbolic letters), the identification with the exterior algebr
 Theorem S88, Theorem S151, Theorem 25.  Report: FEASIBILITY_REPORT_PHASE07_JA.md; audits: POSITION_HULL_AUDIT.md,
 LOCAL_LETTER_DERIVATION_AUDIT.md, WORD_CLASSIFICATION_AUDIT.md.
 
+Phase 08 (branch lean-phase08): the glue of Lemma S55 for the local letters: evaluation of the packed exponent
+polynomials preserved by every operation, with no carry by a structural invariant (`EL.LGen.KPolySem`); symbolic letter =
+real template computation (`symLetter_sem`); block affinity of the real letter (κ included), vertex substitution and
+used-group coverage, translation on all tiers; composed into `S55_local`, `S55_translate`, `S55_translate_last` and
+`S55_word`; completeness of the local monomial rule (`monomials_complete`, zero wedges for repeated laws and five columns).
+S88 tail coverage in the kernel: all 4,752 rise x last products recomputed and mapped, 3,792 nonzero, 2,907 distinct tails,
+1,716 nonzero U parts, 1,178 K rows (= P rows mirrored), with semantic iff theorems for tails and U parts (`EL.TailCov`,
+`EL.TailSem`); the partition 1,650 / 8 / 2 / 32 / 24 of the U parts by untrusted family labels (`EL.TailPart`).  Not proved:
+the link to the network matrix (level 3c), the identification with minors, the nonnegativity of the remaining U parts and
+K/P rows, Theorem S88, Theorem S151, Theorem 25.  Report: FEASIBILITY_REPORT_PHASE08_JA.md; audits: S55_GLUE_AUDIT.md,
+PACKED_POLYNOMIAL_SOUNDNESS.md, LOCAL_MONOMIAL_COMPLETENESS.md, LOCAL_EXTERIOR_SEMANTICS.md, TAIL_COVERAGE_AUDIT.md,
+S82_DECOMPOSITION_AUDIT.md, S88_REMAINING_OBLIGATIONS.tsv.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests).
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests).
 Code: MIT. Documents: CC BY 4.0.

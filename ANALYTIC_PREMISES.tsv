@@ -25,3 +25,6 @@ cascade network, stable sign, loading, statements of S151 / S54 / Theorem 25	mai
 position hull: H = Δ₁ - Δ₁, translation c = Σ q_i, A → B ⊆ C, multiaffine vertex reduction	POSITION_HULL_LEMMA.md	EL.Hull.*	any length, any number of blocks	PROVED	glue to the symbolic letters
 local letters = stored letters (both directions), block affinity, last-tier translation invariance	EXTERIOR_TRANSFER_THEOREM.md, letters.py	EL.LGen.forward_coverage, reverse_coverage, block_affine, last_translation	398 monomials	PROVED	ExteriorAlgebra isomorphism
 Lemma S56 and the word classes of every length	LEVELS_PREFIX_GRAMMAR.md	EL.Words.*	every length	PROVED	S61, S62; values of the classes
+packed polynomial evaluation (no carry under total degree <= 15)	(implementation)	EL.LGen.keyEval_add, noCarry_of_tdeg, good_add, PG_kmul	any key with 14 base-16 digits	PROVED	-
+block affinity of the real letter in each position block (κ included)	Lemma S55 (hull step)	EL.LGen.slot_degree, rMat_blockAffine	every local monomial, every slot	PROVED	-
+substitution at a hull vertex	Lemma S55 (vertex step)	EL.LGen.kEval_substPoly, vertexLetter_eval	admissible assignments (AsgOK)	PROVED	-

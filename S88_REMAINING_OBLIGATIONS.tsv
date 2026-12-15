@@ -1,0 +1,15 @@
+id	obligation	lean_status_phase08	evidence	next_step
+COV-PAIRS	4,752 rise x last products, tail map	PROVED (kernel + semantics)	EL.TailCov.rows_*, tail_sem, tail_zero_iff	-
+COV-TAILS	2,907 distinct tails, 3,792 nonzero	PROVED	classes_*, sorted_cls, tail_eq_iff, nonzero_count	-
+COV-U	1,716 nonzero U classes	PROVED	uses_u, sorted_u, U_eq_iff	-
+COV-KP	1,178 K rows, P rows = K mirror	PROVED (computational + injective)	uses_k, uses_p, sorted_k	K/P semantic iff (as U_eq_iff)
+U-PART	family partition 1,650/8/2/32/24	PARTIAL (labels untrusted, counts kernel)	EL.TailPart.partition	prove the domain of each family from the tail polynomials
+U-BASE	(C1) for the 1,650 base U parts	PARTIAL: 44 certified (inherited), 1,606 open	CERTIFICATE_COVERAGE.tsv	family lemma (sided / factorized s_f), U049 pilot; no one-by-one certification
+U-SPLIT	(C1) for the 8 split parts (27 subdomains)	NOT-RUN	-	subdomain lemma
+U-BASE4	(C1) for the 2 base4 parts (T >= 4)	NOT-RUN	-	monotonicity in T
+U-VERTEX	32 vertex-type parts	NOT-RUN	-	vertex chain lemma (S80, S81)
+FF-24	24 first-family parts: (C1) false, K/P compensation	NOT-RUN	firstfam_tails (map only)	compensation inequality
+FF-240	240 first-family tails by generator kinds	NOT-RUN in Lean (Python: notes/FIRSTFAM.md)	-	kind labels of rise / last generators
+KP-LOWER	K/P rows nonnegative: E_K = k1(W-m-1) - |k2|(m+1)	NOT-RUN	-	general lemma, then a pilot
+S82	prefix x tail = U + K + P contributions; single-variable prefixes	NOT-RUN / PARTIAL	tail_sem	state S82 in Lean
+S55-NET	letters on realizable positions -> network matrix (level 3c)	NOT-RUN	S55_local (slot form)	TierPos -> slot map, determinant link

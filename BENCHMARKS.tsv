@@ -52,3 +52,12 @@ phase07_lettergen_pilot	Phase07	25 / 10	s	pilot: whole first tier in one declara
 phase07_words	Phase07	58	s	Words.lean incl. S56 checks over 1,078 letters and the 2,470 provenance pairs
 phase07_tails	Phase07	57	s	Tails.lean: rise / last counts, U001 and 44 U-part products
 phase07_python_tail_counts	Phase07	~60	s	sympy recomputation of 3,792 / 2,907 / 1,717 / 1,178 from the DB (outside Lean)
+phase08_glue_build	Phase08	46	s	Glue.lean (lake build, incl. S55_translate_last), peak ~5.2 GB
+phase08_monocomplete_build	Phase08	47	s	MonoComplete.lean
+phase08_tailpart_build	Phase08	75	s	TailPart.lean: partition counts and first-family / vertex tail counts
+phase08_taildata_build	Phase08	60	s	TailData.lean hints (~0.7 MB, chunked)
+phase08_tailrows	Phase08	146	s	TailRows.lean: 18 theorems x 8 rise generators x 33 last columns
+phase08_tailclasses	Phase08	144	s	TailClasses.lean: 30 theorems x 100 classes
+phase08_tailmisc	Phase08	114	s	TailMisc.lean: sorting, counts, uses_u/k/p
+phase08_full_build_incremental	Phase08	125	s	lake build after the Glue change (Glue, TailPart, MonoComplete, root)
+phase08_tail_python	Phase08	~120	s	tail hints and family labels (sympy, outside Lean)

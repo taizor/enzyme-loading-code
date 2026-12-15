@@ -1,0 +1,57 @@
+S55_local : ∀ t < 3,
+  ∀ vl ∈ monomials t,
+    ∀ (n W : ℝ),
+      1 ≤ n →
+        2 * n - 1 ≤ W →
+          ∀ (x : ℕ → ℝ),
+            x 0 = n →
+              x 1 = W →
+                (∀ s ≤ 4, Hull.tri n (x (2 + 2 * s), x (3 + 2 * s))) →
+                  Cone.InCone {G | ∃ g ∈ Cone.gensOf t, G = Deriv.mat (Cone.letterOf t g) n W} (rMat t vl x)
+S55_translate : ∀ t < 2,
+  ∀ vl ∈ monomials t,
+    ∀ (n W : ℝ),
+      1 ≤ n →
+        2 * n - 1 ≤ W →
+          ∀ (x : ℕ → ℝ),
+            x 0 = n →
+              x 1 = W →
+                ∀ (c : Support.Row),
+                  (∀ s ≤ 4, Hull.tri n (x (2 + 2 * s) + c.1, x (3 + 2 * s) + c.2)) →
+                    Cone.InCone {G | ∃ g ∈ Cone.gensOf t, G = Deriv.mat (Cone.letterOf t g) n W} (rMat t vl x)
+S55_word : ∀ (W : ℝ) (items : List (ℕ × List (ℕ × ℕ) × ℝ × (ℕ → ℝ))),
+  (∀ q ∈ items,
+      q.1 < 3 ∧
+        q.2.1 ∈ monomials q.1 ∧
+          1 ≤ q.2.2.1 ∧
+            2 * q.2.2.1 - 1 ≤ W ∧
+              q.2.2.2 0 = q.2.2.1 ∧
+                q.2.2.2 1 = W ∧ ∀ s ≤ 4, Hull.tri q.2.2.1 (q.2.2.2 (2 + 2 * s), q.2.2.2 (3 + 2 * s))) →
+    Cone.InCone
+      (Cone.wordSetL
+        (List.map (fun q => {G | ∃ g ∈ Cone.gensOf q.1, G = Deriv.mat (Cone.letterOf q.1 g) q.2.2.1 W}) items))
+      (List.map (fun q => rMat q.1 q.2.1 q.2.2.2) items).prod
+rLetter_last_shift : ∀ vl ∈ monomials 2,
+  ∀ (x : ℕ → ℝ) (c : Support.Row) (s so : ℕ), so < 20 → rLetter 2 vl false (shiftY x c) s so = rLetter 2 vl false x s so
+monomials_complete : ∀ t < 3,
+  ∀ (ms : List ℕ),
+    ms.length ≤ 4 →
+      (∀ k ∈ ms, k ∈ kindsOf t) →
+        validMs ms = true →
+          ∀ (dbl : List Bool),
+            List.Forall₂ (fun k b => b = true → 2 ≤ List.count k ms) (cpxOf t) dbl → mkVl t ms dbl ∈ monomials t
+law_five_zero : ∀ (laws : List (List (ℕ × ℤ))),
+  (∀ v ∈ laws, ∀ t ∈ v, t.1 < 4) → 5 ≤ laws.length → nzAt (List.foldl wedgeLaw unitL laws) fun x => False
+tail_zero_iff : ∀ (r e : ℕ), r < 144 → e < 33 → (pc r e = 0 ↔ ∀ x < 9, ∀ (b c W : ℝ), rt r e x b c W = 0)
+tail_eq_iff : ∀ (r e r' e' : ℕ),
+  r < 144 →
+    e < 33 →
+      r' < 144 →
+        e' < 33 →
+          pc r e ≠ 0 → pc r' e' ≠ 0 → ((∀ x < 9, ∀ (b c W : ℝ), rt r e x b c W = rt r' e' x b c W) ↔ pc r e = pc r' e')
+U_eq_iff : ∀ (k k' : ℕ),
+  k < 2907 →
+    k' < 2907 →
+      ((∀ x < 3, ∀ (b c W : ℝ), kEval (tv b c W) ((ct k).getD x []) = kEval (tv b c W) ((ct k').getD x [])) ↔
+        gd TailData.uOfC k 0 = gd TailData.uOfC k' 0)
+[memtime] exit=0 wall=22.9s user=4.1s sys=9.6s maxrss=5109MB
