@@ -36,3 +36,7 @@ W + 1 >= 2 b Pi + b c X at the cut (from region w >= 0)	S88-U	EL.ULow.W_link	eve
 h(d) <= X max(|d1|,|d2|) + Z min(|d1|,|d2|)	PREM-SIDED	EL.ULow.h_sided	every level	PROVED	-
 class value multilinear in each letter; projections	S55/S88	EL.GenRed.lin_cone, classValM_reduce	any 20x20 real letters, any length	PROVED	-
 integer sizes for letters at actual positions	S55	EL.GenRed.S88_letterAt (LetterAt.n : N)	positive integer sizes	SPECIALIZED	real sizes not required
+Pi_t <= 2 Z_t	S88-U	EL.ULowDom.Zhalf	every t, both parities	PROVED	-
+1 <= X_t - Pi_t (t >= 1)	S88-U	EL.ULowDom.Xq_one	t >= 1	PROVED	-
+z - bL >= 0 at the cut (forms G, index 8) in cut quantities	S113-WSTAR	EL.ULowDom.bL_even, bL_odd	W >= W*, T >= 4, by parity of m	PROVED	-
+W + 1 >= 2 b Pi + b c X + b c (m odd)	S88-U	EL.ULowDom.W_link_odd	W >= W*, m odd	PROVED	-

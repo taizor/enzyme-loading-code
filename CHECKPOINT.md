@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 10（2026-12-16）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 11（2026-12-16）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10 の指示でも再度指摘された）。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -17,7 +17,8 @@
   - lean-phase07 は ea04d76f4cebaafc741a9a8c96c12ad4b4ad8d0f。
   - lean-phase08 は 5dec31aee2e6aa11273d83b369c0c37e48fa08df。
   - lean-phase09 は fce492eed7765c3e57fcb5897b90bae656888337。
-  - lean-phase10 は fce492e から派生したブランチ（commit は報告に記載）。
+  - lean-phase10 は 293a0671465b2020a2f3f1e9844a48e0b7a5bf79。
+  - lean-phase11 は 293a067 から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -62,6 +63,12 @@
   - `remaining_hU10` により、hU は 359 類に減った（base 317、split 8、base4 2、vertex 32）。
   - 一般文字への多重線形帰着（`EL.GenRed.classValM_reduce`、`classValM_eq`、`S88_general`、`S88_letterAt`）。
   - D・F・G（split・base4、第 1 族の補償、vertex）は NOT-RUN。
+- **Phase 11:** ブランチ lean-phase11（FEASIBILITY_REPORT_PHASE11_JA.md）。
+  - 残存集合の完全性（`EL.RemSet.rem_iff`、`cover`。件数 359 / 317 / 1,333 をカーネルで認証）。
+  - 領域制約（`EL.ULowDom.Zhalf`、`Xq_one`、`bL_even`、`bL_odd`、`W_link_odd`）。
+  - 乗数付き低次元検証器（`EL.ULowM.certOK_sound`、`C1U_of_uM`）。
+  - base 309 類の C1U（`C1U_idsM`）と、hU の 50 類への縮約（`remaining_hU11`）。
+  - E〜G は NOT-RUN。
 - S88、S151、Theorem 25 の形式証明は、まだない。
 
 ## 固定したバージョン
@@ -144,7 +151,19 @@ cat tests/phase10_progress.log
 # 低次元検査の探索（任意、Python の結果は前提にしない）: converter/ulow_crude_search.py、ulow_sided_search.py → converter/gen_ulowdata.py
 ```
 
+### Phase 11 の再現
+
+```
+lake exe cache get
+bash tests/run_phase11.sh     # ビルド、公理監査（AxiomAudit3〜11）、テスト（fail-closed、テスト ID の一意性検査を含む）
+cat tests/phase11_progress.log
+# 探索（任意、Python の結果は前提にしない、入力は Lean データのみ）:
+#   converter/gen_remset.py、converter/ulowm_search.py → converter/gen_ulowm_lean.py
+```
+
 ### テスト件数の区別
+
+- Phase 11: 128 件 + テスト ID 一意性の検査（Phase 10 までの 115 件 + negative11 の 5 件 + refute11 の 5 件 + positive11 の 3 件）。
 
 - Phase 10: 115 件（Phase 09 までの 106 件 + refute10 の 6 件 + positive10 の 3 件）。
 
@@ -234,6 +253,7 @@ cat tests/phase10_progress.log
 - 大きいデータは 100 要素のチャンクに分け、`gd` で参照する（連結リストへの添字アクセスや全体の `contains` はメモリ不足になった）。
 - K 行の係数検査は、1 宣言 20 行にする（100 行ではメモリ不足になった）。
 - Phase 09 の残り: (hU) U 類 1,648 個（base 1,606、split 8、base4 2、vertex 32）、(hFF) 第 1 族 24 個、240 テールの種類写像、一般の文字への多重線形帰着、水準 3c、H1。
+- Phase 11 の残り: (hU) 50 類（base 8 = 7 変数領域が必要、split 8、base4 2、vertex 32）、(hFF) 24、240 テール、水準 3c、H1。
 - Phase 10 の残り: (hU) 359 類（base 317 = 乗数あり 188 + 非 crude 129、split 8、base4 2、vertex 32）、(hFF) 24、240 テール、水準 3c、H1。カーネルでの残数の計数（`remU.length`）は 5.7 GB でメモリ不足になったので、繰り返さない。
 
 Phase 07 の再現（約 50 分。重い処理は 1 つずつ実行する。文字の照合は単項式ごとに 1 定理で、import の鎖で順に検査される）:

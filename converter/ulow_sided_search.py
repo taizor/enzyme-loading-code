@@ -1,5 +1,15 @@
 import pickle,sympy as sp,time,collections,sys
-d=pickle.load(open('/tmp/p8/upart.pkl','rb')); ustr=d['ustr']; mode=d['mode']
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import leandata
+# Phase 11 (A3): inputs read from the repository's Lean data (no temporary files).  Run from the repository root;
+# outputs are written to the current directory.
+_R = leandata.Repo(os.environ.get('EL_REPO', '.'))
+import sympy as _sp
+_b, _c, _W = _sp.symbols('b c W')
+ustr = ['|'.join(str(_sp.expand(leandata.kpoly_sympy(p, _b, _c, _W))) for p in _R.upart(u)) for u in range(1716)]
+mode = [['base', 'split', 'base4', 'vertex', 'firstfam'][m] for m in _R.modes]
+
 passed=set(pickle.load(open('crude2_0.pkl','rb')))
 b,c,W=sp.symbols('b c W'); B,C,Xq,R,V=sp.symbols('B C Xq R V')
 bb=1+B; cc=1+C; P=Xq+R+2; X=P+Xq; Z=R+1

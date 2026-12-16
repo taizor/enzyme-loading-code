@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Phase 10: write EnzymeLoadingLean/ULowData.lean from the (untrusted) Python search results
-(crude2_*.pkl from ulow_crude_search.py, sided_pass.pkl from ulow_sided_search.py).
+(crude2_*.pkl from ulow_crude_search.py, sided_pass.pkl from ulow_sided_search.py; give their directory as
+the first argument, default the current directory).
 Every listed class is rechecked by the Lean kernel (ULowA/B/C, uclsOK)."""
 import pickle, sys, glob
-d = sys.argv[1] if len(sys.argv) > 1 else '/tmp/p10'
+d = sys.argv[1] if len(sys.argv) > 1 else '.'
 s = set()
 for f in glob.glob(d + '/crude2_*.pkl'): s |= set(pickle.load(open(f, 'rb')))
 s |= set(pickle.load(open(d + '/sided_pass.pkl', 'rb')))

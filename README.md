@@ -91,7 +91,13 @@ multilinearity, the reduction to generator words and the transfer of S88 to lett
 actual positions (`EL.GenRed.classValM_reduce`, `classValM_eq`, `S88_general`, `S88_letterAt`), conditional on the same
 (hU), (hFF).  Report: FEASIBILITY_REPORT_PHASE10_JA.md.
 
+Phase 11 (branch lean-phase11): exactness of the remaining U set by linear label checks (`EL.RemSet.rem_iff`,
+`cover`); domain constraints at the cut (`EL.ULowDom`); a multiplier low-dimensional certifier with the sign convention
+D p = r + sum lambda prod g over the 8 pieces of the support function (`EL.ULowM.certOK_sound`, `C1U_of_uM`); C1U for
+309 further base U classes (`C1U_idsM`) and the reduction of (hU) to 50 classes (`remaining_hU11`).  Report:
+FEASIBILITY_REPORT_PHASE11_JA.md.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests).
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 128 tests and the test-ID check).
 Code: MIT. Documents: CC BY 4.0.

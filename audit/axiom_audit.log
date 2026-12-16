@@ -26,7 +26,7 @@
 'EL.S88.alignG_f0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.S88.alignP_t7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.S88.Batch.batch_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=18.0s user=3.1s sys=8.0s maxrss=5157MB
+[memtime] exit=0 wall=17.9s user=3.1s sys=8.1s maxrss=5060MB
 'EL.Path.Ge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Path.e1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Path.betaMain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -65,7 +65,7 @@
 'EL.Network.Wst_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Network.Wst_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Path.WBOUND_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=19.2s user=3.2s sys=9.0s maxrss=5254MB
+[memtime] exit=0 wall=16.9s user=2.9s sys=7.9s maxrss=5089MB
 'EL.Cones.cone_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Cones.ray_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Cones.ConeLin.comp_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -103,7 +103,7 @@
 'EL.S64.batch44_actual_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Path.zstar_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Path.Wstar_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=20.2s user=3.2s sys=9.0s maxrss=5263MB
+[memtime] exit=0 wall=18.8s user=3.3s sys=8.5s maxrss=5109MB
 'EL.Transfer.stateBits_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Transfer.states_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Transfer.degrees_equal' depends on axioms: [propext]
@@ -161,7 +161,7 @@
 'EL.S64.sided_le_crude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.S64.XZ_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.S64.WBOUND_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=19.3s user=3.3s sys=8.8s maxrss=5300MB
+[memtime] exit=0 wall=20.5s user=3.7s sys=9.3s maxrss=5101MB
 'EL.Hull.hex_eq_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Hull.seg_eq_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Hull.tri_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -212,7 +212,7 @@
 'EL.Tails.uMatch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Tails.U001_tail_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.Tails.batch44_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=20.9s user=3.4s sys=8.9s maxrss=5265MB
+[memtime] exit=0 wall=18.2s user=3.0s sys=8.3s maxrss=5160MB
 'EL.LGen.add_digits' depends on axioms: [propext, Quot.sound]
 'EL.LGen.keyEval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.LGen.good_add' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -271,7 +271,7 @@
 'EL.TailPart.partition' depends on axioms: [propext]
 'EL.TailPart.firstfam_tails' depends on axioms: [propext]
 'EL.TailPart.vertex_tails' depends on axioms: [propext]
-[memtime] exit=0 wall=18.5s user=3.0s sys=8.2s maxrss=5282MB
+[memtime] exit=0 wall=19.2s user=3.4s sys=8.8s maxrss=5167MB
 'EL.TierLink.slotVec_y' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.TierLink.blk_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.TierLink.S55_tier' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -327,7 +327,7 @@
 'EL.S88Asm.C1U_of_44' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.S88Asm.S88_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.S88Asm.remaining_hU' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=18.9s user=3.4s sys=8.2s maxrss=5287MB
+[memtime] exit=0 wall=19.6s user=3.4s sys=8.9s maxrss=5151MB
 'EL.ULow.W_link' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.ULow.pieceBnd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.ULow.h_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -435,4 +435,85 @@
 'EL.GenRed.S88_general' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.GenRed.LetterOK.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.GenRed.S88_letterAt' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=19.9s user=3.5s sys=8.6s maxrss=5283MB
+[memtime] exit=0 wall=18.1s user=3.0s sys=8.3s maxrss=5121MB
+'EL.RemSet.mem_idxGo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.mem_idxP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.nodup_idxGo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.nodup_idxP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.gd_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.modes_shape' does not depend on any axioms
+'EL.RemSet.gd_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.lab_shape' does not depend on any axioms
+'EL.RemSet.lab_modes' does not depend on any axioms
+'EL.RemSet.i44_eq' does not depend on any axioms
+'EL.RemSet.pass_eq' does not depend on any axioms
+'EL.RemSet.hint44_len' does not depend on any axioms
+'EL.RemSet.lab_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.in44_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.rem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.rem_len' does not depend on any axioms
+'EL.RemSet.rem_kinds' depends on axioms: [propext]
+'EL.RemSet.rem_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.cert_len' does not depend on any axioms
+'EL.RemSet.cert_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.cert_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.RemSet.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowDom.Zhalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowDom.Xq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowDom.bL_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowDom.bL_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowDom.W_link_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.eval_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.eval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.yM_vals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.toM_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.yM_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.pbP_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.prodG_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.certSum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.certOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mem_caseList' depends on axioms: [propext]
+'EL.ULowM.uMOK_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.extras_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.C1U_of_uM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.pilot_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.all_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.idsM_facts' depends on axioms: [propext]
+'EL.ULowM.idsM_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.C1U_idsM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.rem11_facts' depends on axioms: [propext]
+'EL.ULowM.remaining_hU11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ULowM.mcls_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+[memtime] exit=0 wall=17.9s user=3.1s sys=8.1s maxrss=5135MB

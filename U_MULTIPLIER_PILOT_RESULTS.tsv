@@ -1,0 +1,10 @@
+u_index	u_class	role	kind	family_v2.31	result	non-direct cases	max_D	cert_terms	search_s	kernel	note
+0	1	U class 1 (Phase 10 multiplier example)	base	mult	certificate complete	mult1,mult1,mult1,mult1	1	4	0.32	pilot_m PASS (8 classes, 35 s excluding import)	new (in idsM)
+214	215	U001 (regression; certified via the 44)	base	mult	incomplete (2 cases LP-infeasible)	mult1,mult2,lp-infeasible,mult1,mult1,mult2,lp-infeasible,mult1	22	18	0.48	not submitted (S06: uclsM 214 [] rejected)	not counted as new
+942	943	U049 (regression; certified in Phase 10)	base	free	certificate complete	-	1	0	1.49	pilot_m PASS (8 classes, 35 s excluding import)	not counted as new
+157	158	multiplier representative	base	mult	certificate complete	mult1,mult1	1	2	0.29	pilot_m PASS (8 classes, 35 s excluding import)	new (in idsM)
+225	226	multiplier representative	base	mult	certificate complete	mult1,mult2,mult3,mult1,mult2,mult3	6	30	0.44	pilot_m PASS (8 classes, 35 s excluding import)	new (in idsM)
+1128	1129	multiplier representative	base	mult	certificate complete	mult1,mult1	1	2	0.34	pilot_m PASS (8 classes, 35 s excluding import)	new (in idsM)
+444	445	free non-crude representative	base	free	certificate complete	mult3,mult2	2	9	0.36	pilot_m PASS (8 classes, 35 s excluding import)	new (in idsM)
+934	935	free non-crude representative	base	free	certificate complete	-	1	0	0.24	pilot_m PASS (8 classes, 35 s excluding import)	new (in idsM)
+1696	1697	free non-crude representative	base	free	certificate complete	mult3,mult3	12	22	0.36	pilot_m PASS (8 classes, 35 s excluding import)	new (in idsM)

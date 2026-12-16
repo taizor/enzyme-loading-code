@@ -83,3 +83,16 @@ phase10_genred	Phase10	31	s	GenRed.lean (multilinearity, generator reduction)
 phase10_genred2	Phase10	30	s	GenRed2.lean (classValM_eq, S88_general, S88_letterAt)
 phase10_remU_kernel_count	Phase10	OOM	-	decide +kernel on remU.length killed at 5.7 GB after 75 s; not repeated; count 359 by #eval (measurement only)
 phase10_python_low_dim_search	Phase10	-	-	sympy, outside Lean: crude 1,212 / sided +90 of 1,650 base
+phase11_remset	Phase11	30	s	RemSet.lean (linear label checks, exactness, counts); peak 5.0 GB
+phase11_ulowdom	Phase11	28	s	ULowDom.lean (Zhalf, Xq_one, bL_even, bL_odd, W_link_odd)
+phase11_ulowm	Phase11	28	s	ULowM.lean (verifier, certOK_sound, C1U_of_uM)
+phase11_pilot	Phase11	35	s	8 classes in one theorem excluding import (~4.4 s/class wall)
+phase11_search_317	Phase11	105	s	Python LP + exact rational reconstruction for 317 classes (0.33 s/class); 309 complete
+phase11_ulowmA_8_chunks	Phase11	112.7	s CPU	80 classes; wall 154 s; peak 4.9 GB
+phase11_ulowmB_8_chunks	Phase11	85.5	s CPU	80 classes; wall 147 s
+phase11_ulowmC_8_chunks	Phase11	90.0	s CPU	80 classes; wall 380 s (memory contention with a Python run)
+phase11_ulowmD_7_chunks	Phase11	79.8	s CPU	69 classes; wall 108 s; peak 5.1 GB
+phase11_per_class_kernel	Phase11	1.2	s CPU/class	368 s / 309; compare Phase 10 0.34 s (no multipliers), Phase 02 ~132 s, Phase 01 ~173 s
+phase11_cert_data	Phase11	101	KB	ULowMData.lean (3,018 multiplier terms, max denominator 741); certs/ulowm_certs.json 285 KB
+phase11_ulowmall	Phase11	47	s	ULowMAll.lean (all_ok, C1U_idsM, remaining_hU11)
+phase11_oom	Phase11	OOM	-	a Python sampling run (200,000 points) in parallel with the Lean build was killed; rerun with 30,000 points after the build
