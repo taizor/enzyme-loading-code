@@ -84,7 +84,14 @@ S82 for the class rising at L - 1 (`EL.S82.S82_split`, `S82_U`) and K, P terms >
 the 20-state transfer for words of stored letters, conditional on (C1) for 1,648 U classes and on the first family
 (`EL.S88Asm.S88_assembly`).  Report: FEASIBILITY_REPORT_PHASE09_JA.md.
 
+Phase 10 (branch lean-phase10): a 5-variable relaxation of the U obligation at the cut (`EL.ULow.W_link`,
+`h_sided`, `uLow_sound`, `C1U_of_uLow`), checked by the kernel for 1,302 base U classes (`ucls_0..65`,
+`C1U_passList`), reducing (hU) to 359 classes (`remaining_hU10`); the class value on arbitrary 20 x 20 letters, its
+multilinearity, the reduction to generator words and the transfer of S88 to letters in the generator cones and at
+actual positions (`EL.GenRed.classValM_reduce`, `classValM_eq`, `S88_general`, `S88_letterAt`), conditional on the same
+(hU), (hFF).  Report: FEASIBILITY_REPORT_PHASE10_JA.md.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests).
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests).
 Code: MIT. Documents: CC BY 4.0.

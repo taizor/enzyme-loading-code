@@ -17,3 +17,9 @@ NOT-RUN（今回は実施していない）。
 |---|---|
 | FACTORIZED-SF-CRITERION | NOT-RUN |
 | U049-PILOT | NOT-RUN |
+
+## Phase 10 の追記
+
+- factorized s_f の判定基準は使わなかった。
+- 低次元の sided 検査（X·max + Z·min）だけで、乗数なしの base 1,302 類を閉じた。
+- 残る乗数なし・非 crude 129 類に因数分解を試すのは、Phase 11 の候補とする（NOT-RUN）。

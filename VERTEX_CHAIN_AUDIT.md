@@ -19,3 +19,9 @@ NOT-RUN。
 | VERTEX-CHAIN-LEMMA | NOT-RUN |
 | VERTEX-STOP-COVERAGE | NOT-RUN |
 | VERTEX-CERTIFICATION-32 | NOT-RUN |
+
+## Phase 10 の追記
+
+vertex 32 類の鎖補題、停止位置 τ = 0、1、≥ 3 の被覆、Q_{L+1} は NOT-RUN。
+
+低次元検査では 32 類すべてが不合格だった（Python 探索）。

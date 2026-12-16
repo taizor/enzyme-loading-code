@@ -49,3 +49,31 @@
 | S88-CONDITIONAL-ASSEMBLY | PASS |
 | S88-REMAINING-OBLIGATIONS | PASS（義務を命題として固定した） |
 | S88-TRANSFER-FORMALIZATION | PARTIAL（(hU) の 1,648 件と (hFF) が残る） |
+
+## Phase 10 の追記
+
+### 到達水準の 4 区分
+
+| 区分 | 状態 |
+|---|---|
+| 証明書 | 44 + 1,302 類（重複 13）を Lean で認証 |
+| 実際の C1U | 1,333 類（44 ∪ passList） |
+| 保存文字での S88 | `S88_assembly`。条件は hU の残り 359 類と hFF の 24 類 |
+| 論文の S88 | 水準 3c が未了のため未到達 |
+
+### hU の削減
+
+`remaining_hU10` により、義務は 44 件にも `passList` にも属さない非第 1 族の U 類に限られる。
+
+| 時点 | 非第 1 族の U 類 |
+|---|---|
+| Phase 09 | 1,648 |
+| Phase 10 | 359（base 317、split 8、base4 2、vertex 32） |
+
+- 残数 359 は `#eval` による計測値である。
+- カーネルの `decide` による計数は、メモリ不足（5.7 GB で強制終了）のため実行しなかった。
+
+### 一般文字
+
+- `EL.GenRed.S88_general` と `S88_letterAt` により、生成元錐の文字への転送は、保存文字の場合と同じ hU・hFF を条件として成立する。
+- 水準 3c は別扱いである。

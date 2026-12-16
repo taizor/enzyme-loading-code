@@ -2,4 +2,4 @@ false
 tests/negative/N9_multipliers_removed.lean:7:40: error: Tactic `decide` proved that the proposition
   bad.check = true
 is false
-[memtime] exit=1 wall=4.6s user=3.4s sys=1.2s maxrss=3359MB
+[memtime] exit=1 wall=4.7s user=3.8s sys=0.9s maxrss=3420MB

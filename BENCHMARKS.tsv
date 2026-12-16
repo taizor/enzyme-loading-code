@@ -73,3 +73,13 @@ phase09_s82	Phase09	28	s	S82.lean
 phase09_u44	Phase09	25	s	U44.lean
 phase09_s88asm	Phase09	26	s	S88Asm.lean
 phase09_kp_python_search	Phase09	278	s	Python search of the 4-variable relaxation over 1,178 rows (sympy, outside Lean)
+phase10_ulow_module	Phase10	34	s	ULow.lean (W_link, h_sided, soundness, pilot of 5 classes); peak 5.3 GB
+phase10_ulowA_22_chunks	Phase10	129	s	440 classes; peak 4.96 GB
+phase10_ulowB_22_chunks	Phase10	172	s	440 classes; peak 5.09 GB
+phase10_ulowC_22_chunks	Phase10	141	s	422 classes; peak 4.95 GB
+phase10_per_U_class_low_dim	Phase10	0.34	s/case	442 s / 1,302 classes including three imports (~20 s each); compare Phase 01 ~173 s, Phase 02 ~132 s, crude ~22 s, Phase 09 K/P ~0.8 s
+phase10_ulowall	Phase10	28	s	ULowAll.lean (passList_ok, C1U_passList, remaining_hU10)
+phase10_genred	Phase10	31	s	GenRed.lean (multilinearity, generator reduction)
+phase10_genred2	Phase10	30	s	GenRed2.lean (classValM_eq, S88_general, S88_letterAt)
+phase10_remU_kernel_count	Phase10	OOM	-	decide +kernel on remU.length killed at 5.7 GB after 75 s; not repeated; count 359 by #eval (measurement only)
+phase10_python_low_dim_search	Phase10	-	-	sympy, outside Lean: crude 1,212 / sided +90 of 1,650 base

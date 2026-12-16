@@ -19,3 +19,17 @@ NOT-RUN。
 | FIRST-FAMILY-DEAD | NOT-RUN |
 | FIRST-FAMILY-FREE-PART | NOT-RUN |
 | FIRST-FAMILY-COMPENSATION-24 | NOT-RUN |
+
+## Phase 10 の追記
+
+以下はすべて NOT-RUN である。
+
+- 240 テールの写像（通常 216、補償 24）
+- 生存側の補償 s_f − h(−s_U) + E − |s_c| ≥ 0
+- 死経路の支持関数
+- f = 0 の経路
+- hFF
+
+時間は、必須の E（一般文字）と C（base の一括適用）に優先して充てた。
+
+否定例 Z08（Phase 09 の補償不足）は回帰テストで維持している。

@@ -7,12 +7,13 @@ PREFIX	single-variable prefixes, U/K/P flows	728 middle + 79 first letters	EL.Pr
 S82	class value = U + K + P	all words of stored letters, 4,752 pairs	EL.S82.S82_split, S82_U, classVal_tail	decomposition and U term form	general letters (cone + multilinearity)	S88	1	0	same	S82 28 s
 KP-TERMS	K and P terms >= 0	1,178 K classes (P by mirror)	EL.KPCov.kcls_0..58, EL.S82.KP_nonneg_wstar	K, P terms >= 0 on every actual path with W >= W*	none	S88	1178 (+1178 P by symmetry)	0	same	KPCov A/B/C 342 + 361 + 189 s, 5.2 GB
 U-44	(C1) of the 44 certified U parts	44 U classes	EL.U44.C1U_44, EL.S88Asm.C1U_of_44	U term >= 0 against every Horig ratio	none	S88 (hU)	44	0	same	U44 25 s
-U-BASE	(C1) for the base U parts	1,606 U classes	EL.S88Asm.C1U (hypothesis hU)	-	family lemma (sided / factorized s_f), U049 pilot	S88 (hU)	0	1606	-	-
-U-SPLIT	(C1) for the split parts (27 subdomains)	8 U classes	C1U (hU)	-	subdomain coverage	S88 (hU)	0	8	-	-
-U-BASE4	(C1) for base4 (T >= 4)	2 U classes	C1U (hU)	-	monotonicity in T	S88 (hU)	0	2	-	-
-U-VERTEX	vertex-type parts	32 U classes	C1U (hU)	-	chain lemma, stop coverage (VERTEX.md)	S88 (hU)	0	32	-	-
-FF-24	first family: compensation by K/P	24 U classes (their tails)	hypothesis hFF of EL.S88Asm.S88_assembly	-	U lower bound + K/P bound combined (s_f - h(-s_U) + E_K - abs(s_c) >= 0)	S88 (hFF)	0	24	-	-
+U-LOW	soundness of the low-dimensional U test	any U class	EL.ULow.W_link, h_sided, uLow_sound, C1U_of_uLow	uclsOK u = true implies C1U on every actual path with W >= W*	none	S88 (hU)	1	0	propext, Classical.choice, Quot.sound	ULow 34 s, 5.3 GB
+U-BASE	(C1) for the base U parts	1,606 U classes (1,650 base minus the 44)	EL.ULow.C1U_passList, EL.ULow.remaining_hU10	C1U for 1,289 new classes (low-dimensional crude/sided test, kernel); 13 more coincide with the 44	317 classes: 188 with multipliers, 129 multiplier-free non-crude (fail the low-dimensional test)	S88 (hU)	1289	317	propext, Classical.choice, Quot.sound	ULowA/B/C 129 + 172 + 141 s, 5.1 GB
+U-SPLIT	(C1) for the split parts (27 subdomains)	8 U classes	C1U (hU)	-	subdomain coverage (27); low-dimensional test fails (Phase 10)	S88 (hU)	0	8	-	-
+U-BASE4	(C1) for base4 (T >= 4)	2 U classes	C1U (hU)	-	base4 region conditions; low-dimensional test fails (Phase 10)	S88 (hU)	0	2	-	-
+U-VERTEX	vertex-type parts	32 U classes	C1U (hU)	-	chain lemma, stop coverage (VERTEX.md); low-dimensional test fails (Phase 10); NOT-RUN	S88 (hU)	0	32	-	-
+FF-24	first family: compensation by K/P	24 U classes (their tails)	hypothesis hFF of EL.S88Asm.S88_assembly	-	U lower bound + K/P bound combined (s_f - h(-s_U) + E_K - abs(s_c) >= 0); NOT-RUN in Phase 10	S88 (hFF)	0	24	-	-
 FF-240	240 first-family tails by generator kinds	240 tails	-	-	kind labels of rise / last generators	FF-24	0	240	-	-
-ASSEMBLY	Theorem S88 on the 20-state transfer	all words of stored letters	EL.S88Asm.S88_assembly	class value >= 0 given hU, hFF	hU (1,648 U classes), hFF (24)	S151 via S88	conditional	-	same	S88Asm 26 s
-GEN-LETTERS	words of arbitrary letters	S55 cone reduction + multilinearity of the class value	EL.TierLink.S55_translated_word (cone part)	letters at actual positions lie in the generator cone	multilinear reduction of the class value not composed	S88	-	1	same	-
+ASSEMBLY	Theorem S88 on the 20-state transfer	all words of stored letters	EL.S88Asm.S88_assembly	class value >= 0 given hU, hFF	hU (359 non-first-family U classes after Phase 10), hFF (24)	S151 via S88	conditional	-	same	S88Asm 26 s
+GEN-LETTERS	words of arbitrary letters	letters in the generator cones of their tier and size	EL.GenRed.classValM_reduce, classValM_eq, S88_general, S88_letterAt	class value multilinear, reduced to generator words = stored words; S88 transfers to letters at actual positions (integer sizes) given hU, hFF	hU, hFF (as for stored letters)	S88	1	0	propext, Classical.choice, Quot.sound	GenRed 31 s, GenRed2 30 s
 LEVEL3C	20-state transfer -> network determinant	-	-	-	CascadeModel, Cauchy-Binet	S88 (paper form)	0	1	-	-

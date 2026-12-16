@@ -32,3 +32,7 @@ K/P carrier recurrence and lower bound (KTERM)	notes/COUPLED.md section 3	EL.KPS
 box bound |y| <= 2 Pi_t - 2 of the U ratios	BOX-UBOUND	EL.PrefixKP.box_sound, prefix_inv	the 37 maps (boxOK, kernel)	PROVED	-
 Sum n_s <= Pi_t - 1 and W >= 2 Pi - 3 from S89	S88-KTERM	EL.PrefixKP.sig_le, EL.S82.KP_nonneg_wstar	every T >= 4	PROVED	-
 region expressions at the region point: formsW = W	-	EL.U44.formsW_eval	both parities	PROVED	-
+W + 1 >= 2 b Pi + b c X at the cut (from region w >= 0)	S88-U	EL.ULow.W_link	every actual path, W >= W*, both parities	PROVED	-
+h(d) <= X max(|d1|,|d2|) + Z min(|d1|,|d2|)	PREM-SIDED	EL.ULow.h_sided	every level	PROVED	-
+class value multilinear in each letter; projections	S55/S88	EL.GenRed.lin_cone, classValM_reduce	any 20x20 real letters, any length	PROVED	-
+integer sizes for letters at actual positions	S55	EL.GenRed.S88_letterAt (LetterAt.n : N)	positive integer sizes	SPECIALIZED	real sizes not required
