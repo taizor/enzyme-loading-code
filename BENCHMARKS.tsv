@@ -96,3 +96,9 @@ phase11_per_class_kernel	Phase11	1.2	s CPU/class	368 s / 309; compare Phase 10 0
 phase11_cert_data	Phase11	101	KB	ULowMData.lean (3,018 multiplier terms, max denominator 741); certs/ulowm_certs.json 285 KB
 phase11_ulowmall	Phase11	47	s	ULowMAll.lean (all_ok, C1U_idsM, remaining_hU11)
 phase11_oom	Phase11	OOM	-	a Python sampling run (200,000 points) in parallel with the Lean build was killed; rerun with 30,000 points after the build
+phase11b_search_base8	Phase11b	2.5	s	Python, 8 classes with the extended constraints (0.3 s/class)
+phase11b_search_split	Phase11b	60	s	Python, 8 split classes x 9 subdomains (7.5 s/class)
+phase11b_search_base4	Phase11b	2.3	s	Python, 2 base4 classes
+phase11b_ulowm2all	Phase11b	37.6	s CPU	ULowM2All (8 certificates, remaining_hU12); wall 123 s
+phase11b_ulowgall	Phase11b	96.1	s CPU	ULowGAll (8 split x 9 subdomains + 2 base4, remaining_hU13); wall 156 s; peak 4.9 GB
+phase11b_note	Phase11b	-	-	after the pause, lake rebuilt the earlier modules once (ULowDom2 wall 371 s, CPU 24 s); test wall times about 50 s each (file system)

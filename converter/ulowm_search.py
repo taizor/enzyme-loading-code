@@ -3,7 +3,7 @@
 region (EnzymeLoadingLean/ULowM.lean), with exact rational reconstruction and an exact residual check.
 Inputs only from the repository's Lean data (converter/leandata.py).  The floating LP only proposes candidates; a case is
 kept only if D*p - sum A_k * prod g has nonnegative exact coefficients (and the Lean kernel checks it again).
-Usage: python3 -I converter/ulowm_search.py <repo> <out.json> [u ...|remaining-base]"""
+Usage: python3 -I converter/ulowm_search.py <repo> <out.json> [--ext] [u ...|remaining-base]"""
 import sys, os, json, time, itertools
 from fractions import Fraction
 from math import lcm
@@ -27,10 +27,17 @@ def pieceBnd(d1, d2, par, s1, s2, big):
         sel = (not (s2 if big else s1)) if par else (s2 if big else s1)
         return (X * M + Z * m) if sel else ((X - 1) * M + (Z + 1) * m), [m1, m2, M - m]
     return (M - m) * (X if ((not s1) if par else s1) else X - 1) + m * (P - 1), [m1, m2, M - m]
+EXT = '--ext' in sys.argv  # ULowM2: extras ++ [b0 form, bL2 form] (EnzymeLoadingLean/ULowDom2.lean)
+if EXT: sys.argv.remove('--ext')
 def extras(par):
-    if par: return [Wsub + 1 - (cc * (bb + 1) * X + Z + cc)]
-    return [Wsub + 1 - ((cc + 1) * (bb + 1) * Z + cc * (2 * ((bb + 1) * (X - P) + bb) + 1)),
-            Wsub + 1 - (2 * bb * P + bb * cc * X + bb * cc)]
+    if par: ex = [Wsub + 1 - (cc * (bb + 1) * X + Z + cc)]
+    else: ex = [Wsub + 1 - ((cc + 1) * (bb + 1) * Z + cc * (2 * ((bb + 1) * (X - P) + bb) + 1)),
+                Wsub + 1 - (2 * bb * P + bb * cc * X + bb * cc)]
+    if EXT:
+        b0 = (2 * (bb + 1) * (cc + 1) * Z + (bb + 1) * (2 * X - P) + 2 * bb * (cc + 1)) if par else \
+             ((bb + 1) * (cc + 1) * (2 * X - P) + 2 * (bb + 1) * Z + 2 * bb * (cc + 1))
+        ex += [2 * (Wsub + 1) - b0, 2 * (Wsub + 1) - ((bb + 1) * (cc + 2) * P + 2 * bb * (cc + 1))]
+    return ex
 def D_(e): return {k: Fraction(int(v)) for k, v in sp.Poly(sp.expand(e), *VS).as_dict().items()}
 def mul(p, q):
     r = {}

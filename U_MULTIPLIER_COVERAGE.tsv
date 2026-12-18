@@ -34,10 +34,10 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 157	158	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.05	mch_3	EL.ULowM.mcls_3
 165	166	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.05	mch_3	EL.ULowM.mcls_3
 168	169	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	35	0.45	mch_3	EL.ULowM.mcls_3
-170	171	base	mult	open	-	8	7	0	1	2	25	0.32	-	-
+170	171	base	mult	PROVED (C1U_idsM2, extended constraints)	-	8	7	0	0	2	25	0.32	DataM2.mch_0	EL.ULowM.m2cls
 171	172	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	35	0.43	mch_3	EL.ULowM.mcls_3
 172	173	vertex	-	open	-	8	6	0	2	3162	34	0.6	-	-
-175	176	base	mult	open	-	8	7	0	1	2	20	0.34	-	-
+175	176	base	mult	PROVED (C1U_idsM2, extended constraints)	-	8	7	0	0	2	20	0.34	DataM2.mch_0	EL.ULowM.m2cls
 177	178	vertex	-	open	-	8	6	0	2	84	32	0.67	-	-
 178	179	vertex	-	open	-	8	6	0	2	476	33	0.56	-	-
 179	180	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	36	34	0.43	mch_3	EL.ULowM.mcls_3
@@ -45,7 +45,7 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 182	183	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	23	0.5	mch_3	EL.ULowM.mcls_3
 183	184	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	36	34	0.4	mch_3	EL.ULowM.mcls_3
 184	185	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	33	0.41	mch_3	EL.ULowM.mcls_3
-186	187	base4	-	open	-	8	6	0	2	4	18	0.44	-	-
+186	187	base4	-	PROVED for m >= 4 (C1U_base4); open for m <= 3	-	8	6	0	0	4	18	0.44	ULowGData	EL.ULowG.base4_ok
 187	188	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	33	0.41	mch_4	EL.ULowM.mcls_4
 188	189	vertex	-	open	-	8	6	0	2	392	39	0.57	-	-
 193	194	vertex	-	open	-	8	6	0	2	784	39	0.53	-	-
@@ -56,12 +56,12 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 199	200	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	2	30	0.54	mch_4	EL.ULowM.mcls_4
 200	201	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.32	mch_4	EL.ULowM.mcls_4
 202	203	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.35	mch_4	EL.ULowM.mcls_4
-205	206	split	-	open	-	8	6	0	2	2	12	0.42	-	-
-209	210	split	-	open	-	8	6	0	2	2	15	0.5	-	-
+205	206	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	2	12	0.42	ULowGData	EL.ULowG.split_ok_205
+209	210	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	2	15	0.5	ULowGData	EL.ULowG.split_ok_209
 213	214	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	6	33	0.59	mch_4	EL.ULowM.mcls_4
 215	216	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	6	33	0.55	mch_4	EL.ULowM.mcls_4
 216	217	vertex	-	open	-	8	6	0	2	338	35	0.61	-	-
-217	218	base	mult	open	-	8	6	0	2	4	18	0.37	-	-
+217	218	base	mult	PROVED (C1U_idsM2, extended constraints)	-	8	6	0	0	4	18	0.37	DataM2.mch_0	EL.ULowM.m2cls
 219	220	vertex	-	open	-	8	7	0	1	612066	41	0.57	-	-
 220	221	vertex	-	open	-	8	6	0	2	30	28	0.71	-	-
 221	222	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	6	30	0.45	mch_4	EL.ULowM.mcls_4
@@ -79,16 +79,16 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 238	239	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	34	0.44	mch_5	EL.ULowM.mcls_5
 239	240	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.42	mch_5	EL.ULowM.mcls_5
 241	242	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.3	mch_5	EL.ULowM.mcls_5
-244	245	split	-	open	-	8	6	0	2	2	14	0.68	-	-
+244	245	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	2	14	0.68	ULowGData	EL.ULowG.split_ok_244
 246	247	base	free	PROVED (C1U_idsM)	direct	16	0	0	0	1	0	0.3	mch_5	EL.ULowM.mcls_5
-248	249	split	-	open	-	8	6	0	2	4	15	0.67	-	-
+248	249	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	4	15	0.67	ULowGData	EL.ULowG.split_ok_248
 249	250	base	free	PROVED (C1U_idsM)	direct	16	0	0	0	1	0	0.31	mch_5	EL.ULowM.mcls_5
 252	253	vertex	-	open	-	8	6	0	2	30	28	0.41	-	-
 253	254	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	6	30	0.18	mch_6	EL.ULowM.mcls_6
 255	256	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	6	33	0.16	mch_6	EL.ULowM.mcls_6
 256	257	vertex	-	open	-	8	6	0	2	338	35	0.33	-	-
 260	261	vertex	-	open	-	8	6	0	2	48	26	0.43	-	-
-262	263	base	mult	open	-	8	6	0	2	4	18	0.16	-	-
+262	263	base	mult	PROVED (C1U_idsM2, extended constraints)	-	8	6	0	0	4	18	0.16	DataM2.mch_0	EL.ULowM.m2cls
 263	264	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	2	21	0.16	mch_6	EL.ULowM.mcls_6
 264	265	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	6	30	0.16	mch_6	EL.ULowM.mcls_6
 265	266	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	6	33	0.3	mch_6	EL.ULowM.mcls_6
@@ -104,14 +104,14 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 283	284	vertex	-	open	-	8	6	0	2	330	36	0.34	-	-
 284	285	base	free	PROVED (C1U_idsM)	direct	16	0	0	0	1	0	0.06	mch_7	EL.ULowM.mcls_7
 286	287	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.06	mch_7	EL.ULowM.mcls_7
-289	290	split	-	open	-	8	6	0	2	4	15	0.24	-	-
+289	290	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	4	15	0.24	ULowGData	EL.ULowG.split_ok_289
 294	295	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.06	mch_7	EL.ULowM.mcls_7
-295	296	split	-	open	-	8	6	0	2	2	14	0.21	-	-
+295	296	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	2	14	0.21	ULowGData	EL.ULowG.split_ok_295
 297	298	vertex	-	open	-	8	5	0	3	196	22	0.35	-	-
 298	299	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	2	30	0.18	mch_7	EL.ULowM.mcls_7
 299	300	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	33	0.52	mch_7	EL.ULowM.mcls_7
 300	301	vertex	-	open	-	8	6	0	2	392	39	0.3	-	-
-301	302	base4	-	open	-	8	6	0	2	4	18	0.17	-	-
+301	302	base4	-	PROVED for m >= 4 (C1U_base4); open for m <= 3	-	8	6	0	0	4	18	0.17	ULowGData	EL.ULowG.base4_ok
 303	304	vertex	-	open	-	8	6	0	2	96	28	0.32	-	-
 305	306	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	2	21	0.16	mch_7	EL.ULowM.mcls_7
 306	307	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	2	30	0.17	mch_7	EL.ULowM.mcls_7
@@ -121,17 +121,17 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 311	312	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	36	34	0.56	mch_7	EL.ULowM.mcls_7
 312	313	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	35	0.4	mch_7	EL.ULowM.mcls_7
 313	314	vertex	-	open	-	8	6	0	2	3162	34	0.25	-	-
-314	315	base	mult	open	-	8	7	0	1	2	25	0.47	-	-
+314	315	base	mult	PROVED (C1U_idsM2, extended constraints)	-	8	7	0	0	2	25	0.47	DataM2.mch_0	EL.ULowM.m2cls
 316	317	vertex	-	open	-	8	7	0	1	612066	40	0.2	-	-
-317	318	base	mult	open	-	8	7	0	1	2	20	0.36	-	-
+317	318	base	mult	PROVED (C1U_idsM2, extended constraints)	-	8	7	0	0	2	20	0.36	DataM2.mch_0	EL.ULowM.m2cls
 318	319	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	23	0.43	mch_8	EL.ULowM.mcls_8
 319	320	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	36	34	0.49	mch_8	EL.ULowM.mcls_8
 320	321	base	mult	PROVED (C1U_idsM)	mult3	10	6	0	0	12	35	0.49	mch_8	EL.ULowM.mcls_8
 322	323	vertex	-	open	-	8	6	0	2	84	32	0.54	-	-
 325	326	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.43	mch_8	EL.ULowM.mcls_8
-328	329	split	-	open	-	8	6	0	2	2	15	0.2	-	-
+328	329	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	2	15	0.2	ULowGData	EL.ULowG.split_ok_328
 333	334	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.29	mch_8	EL.ULowM.mcls_8
-334	335	split	-	open	-	8	6	0	2	2	12	0.43	-	-
+334	335	split	-	PROVED (C1U_split, integer sizes, 9 subdomains)	-	8	6	0	0	2	12	0.43	ULowGData	EL.ULowG.split_ok_334
 352	353	base	free	PROVED (C1U_idsM)	mult3	14	2	0	0	4	5	0.38	mch_8	EL.ULowM.mcls_8
 355	356	base	free	PROVED (C1U_idsM)	mult3	14	2	0	0	4	5	0.32	mch_8	EL.ULowM.mcls_8
 363	364	base	free	PROVED (C1U_idsM)	mult3	14	2	0	0	4	5	0.35	mch_8	EL.ULowM.mcls_8
@@ -188,7 +188,7 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 520	521	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.35	mch_13	EL.ULowM.mcls_13
 530	531	base	mult	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.3	mch_13	EL.ULowM.mcls_13
 533	534	base	free	PROVED (C1U_idsM)	mult1	14	2	0	0	2	3	0.32	mch_14	EL.ULowM.mcls_14
-538	539	base	mult	open	-	13	2	0	1	77	5	0.52	-	-
+538	539	base	mult	PROVED (C1U_idsM2, extended constraints)	-	13	2	0	0	77	5	0.52	DataM2.mch_0	EL.ULowM.m2cls
 539	540	base	free	PROVED (C1U_idsM)	mult1	14	2	0	0	2	3	0.4	mch_14	EL.ULowM.mcls_14
 544	545	base	free	PROVED (C1U_idsM)	mult0	14	2	0	0	1	2	0.42	mch_14	EL.ULowM.mcls_14
 563	564	base	free	PROVED (C1U_idsM)	mult3	14	2	0	0	4	5	0.48	mch_14	EL.ULowM.mcls_14
@@ -216,7 +216,7 @@ u_index	u_class	kind	family_v2.31	result	route_hardest_case	cases_direct	cases_m
 627	628	base	free	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.27	mch_16	EL.ULowM.mcls_16
 631	632	base	free	PROVED (C1U_idsM)	direct	16	0	0	0	1	0	0.23	mch_16	EL.ULowM.mcls_16
 633	634	base	free	PROVED (C1U_idsM)	mult1	14	2	0	0	1	2	0.27	mch_16	EL.ULowM.mcls_16
-638	639	base	mult	open	-	13	2	0	1	30	3	0.36	-	-
+638	639	base	mult	PROVED (C1U_idsM2, extended constraints)	-	13	2	0	0	30	3	0.36	DataM2.mch_0	EL.ULowM.m2cls
 640	641	base	mult	PROVED (C1U_idsM)	prod0	10	4	2	0	6	12	0.4	mch_16	EL.ULowM.mcls_16
 641	642	base	mult	PROVED (C1U_idsM)	prod0	10	4	2	0	741	12	0.39	mch_16	EL.ULowM.mcls_16
 642	643	base	mult	PROVED (C1U_idsM)	prod1	10	4	2	0	2	14	0.41	mch_17	EL.ULowM.mcls_17

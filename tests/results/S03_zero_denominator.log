@@ -1,4 +1,4 @@
 tests/negative11/S03_zero_denominator.lean:4:49: error: Tactic `decide` proved that the proposition
   certOK (pc_ (-1)) [] 0 [] = true
 is false
-[memtime] exit=1 wall=20.7s user=3.5s sys=10.2s maxrss=5183MB
+[memtime] exit=1 wall=41.7s user=4.6s sys=10.0s maxrss=5150MB

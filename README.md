@@ -97,7 +97,12 @@ D p = r + sum lambda prod g over the 8 pieces of the support function (`EL.ULowM
 309 further base U classes (`C1U_idsM`) and the reduction of (hU) to 50 classes (`remaining_hU11`).  Report:
 FEASIBILITY_REPORT_PHASE11_JA.md.
 
+Phase 11 continued: linear forms of the threshold forms z >= b0, z >= bL2 in cut quantities (`EL.ULowDom.b0_even`,
+`b0_odd`, `bL2_cut`) close the last 8 base classes (`EL.ULowM.C1U_of_uM2`; all 1,650 base classes); a certifier on
+parameterized regions (`EL.ULowG.C1U_of_uG`) gives C1U for the 8 split classes on integer paths (`C1U_split`) and for the
+2 base4 classes for m >= 4 (`C1U_base4`); `remaining_hU13` leaves the 32 vertex classes and base4 at m <= 3.
+
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 128 tests and the test-ID check).
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check).
 Code: MIT. Documents: CC BY 4.0.

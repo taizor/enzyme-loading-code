@@ -1,4 +1,4 @@
-⚠ [6369/6687] Replayed EnzymeLoadingLean.PolyCert
+⚠ [6369/6665] Replayed EnzymeLoadingLean.PolyCert
 warning: EnzymeLoadingLean/PolyCert.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: EnzymeLoadingLean/PolyCert.lean:251:28: This simp argument is unused:
   Expr.eval
@@ -7,16 +7,16 @@ Hint: Omit it from the simp argument list.
   [apply] simp [Expr.pow]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [6370/6687] Ran EnzymeLoadingLean.PolyCert:irArts
+⚠ [6370/6665] Ran EnzymeLoadingLean.PolyCert:irArts
 warning: EnzymeLoadingLean/PolyCert.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [6373/6687] Replayed EnzymeLoadingLean.S88UPartData
+⚠ [6373/6665] Replayed EnzymeLoadingLean.S88UPartData
 warning: EnzymeLoadingLean/S88UPartData.lean:8:10: Variable name `a` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _a
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6377/6687] Replayed EnzymeLoadingLean.S88Fast
+⚠ [6377/6665] Replayed EnzymeLoadingLean.S88Fast
 warning: EnzymeLoadingLean/S88Fast.lean:117:42: This simp argument is unused:
   EqAt
 
@@ -24,7 +24,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp [piece, sgn, h1, h2, hX, hZ, hP]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [6389/6687] Replayed EnzymeLoadingLean.S88Batch
+⚠ [6389/6665] Replayed EnzymeLoadingLean.S88Batch
 warning: EnzymeLoadingLean/S88Batch.lean:51:61: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -41,11 +41,11 @@ warning: EnzymeLoadingLean/S88Batch.lean:59:63: `if_neg` has been deprecated: Us
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [18334/18496] Replayed EnzymeLoadingLean.Path
+⚠ [18334/18512] Replayed EnzymeLoadingLean.Path
 warning: EnzymeLoadingLean/Path.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18335/18496] Ran EnzymeLoadingLean.Path:irArts
+⚠ [18335/18512] Ran EnzymeLoadingLean.Path:irArts
 warning: EnzymeLoadingLean/Path.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18338/18496] Replayed EnzymeLoadingLean.RegionLink
+⚠ [18338/18512] Replayed EnzymeLoadingLean.RegionLink
 warning: EnzymeLoadingLean/RegionLink.lean:87:96: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -124,7 +124,7 @@ warning: EnzymeLoadingLean/RegionLink.lean:193:6: `if_false` has been deprecated
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-⚠ [18340/18496] Replayed EnzymeLoadingLean.GLink
+⚠ [18340/18512] Replayed EnzymeLoadingLean.GLink
 warning: EnzymeLoadingLean/GLink.lean:13:5: Ambiguous namespace `Expr`: it is interpreted as `_root_.EL.Expr` because this `open` occurs inside `namespace EL.S88`, while `_root_.Expr` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.EL.Expr`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
@@ -176,11 +176,11 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/GLink.lean:126:38: Unused tactic linter: `ring` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18342/18496] Replayed EnzymeLoadingLean.SupportFn
+⚠ [18342/18512] Replayed EnzymeLoadingLean.SupportFn
 warning: EnzymeLoadingLean/SupportFn.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18343/18496] Ran EnzymeLoadingLean.SupportFn:irArts
+⚠ [18343/18512] Ran EnzymeLoadingLean.SupportFn:irArts
 warning: EnzymeLoadingLean/SupportFn.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18344/18496] Replayed EnzymeLoadingLean.EvenForms
+⚠ [18344/18512] Replayed EnzymeLoadingLean.EvenForms
 warning: EnzymeLoadingLean/EvenForms.lean:55:0: automatically included section variable(s) unused in theorem `EL.Path.oddW_eq_evenS`:
   hm
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -193,7 +193,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit hm in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [18346/18496] Replayed EnzymeLoadingLean.BothParities
+⚠ [18346/18512] Replayed EnzymeLoadingLean.BothParities
 warning: EnzymeLoadingLean/BothParities.lean:92:21: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
@@ -288,7 +288,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/BothParities.lean:215:5: Ambiguous namespace `Expr`: it is interpreted as `_root_.EL.Expr` because this `open` occurs inside `namespace EL.S88`, while `_root_.Expr` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.EL.Expr`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-⚠ [18348/18496] Replayed EnzymeLoadingLean.BothG
+⚠ [18348/18512] Replayed EnzymeLoadingLean.BothG
 warning: EnzymeLoadingLean/BothG.lean:58:40: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
@@ -348,7 +348,7 @@ warning: EnzymeLoadingLean/BothG.lean:116:8: `if_pos` has been deprecated: Use `
 
 Hint: Replace the deprecated name:
   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-⚠ [18350/18496] Replayed EnzymeLoadingLean.Network
+⚠ [18350/18512] Replayed EnzymeLoadingLean.Network
 warning: EnzymeLoadingLean/Network.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: EnzymeLoadingLean/Network.lean:101:33: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
@@ -358,9 +358,9 @@ warning: EnzymeLoadingLean/Network.lean:105:33: `if_neg` has been deprecated: Us
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [18351/18496] Ran EnzymeLoadingLean.Network:irArts
+⚠ [18351/18512] Ran EnzymeLoadingLean.Network:irArts
 warning: EnzymeLoadingLean/Network.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18352/18496] Replayed EnzymeLoadingLean.Cones
+⚠ [18352/18512] Replayed EnzymeLoadingLean.Cones
 warning: EnzymeLoadingLean/Cones.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: EnzymeLoadingLean/Cones.lean:32:74: this tactic is never executed
 
@@ -452,9 +452,9 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/Cones.lean:102:97: Unused tactic linter: `(try split_ifs)` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18353/18496] Ran EnzymeLoadingLean.Cones:irArts
+⚠ [18353/18512] Ran EnzymeLoadingLean.Cones:irArts
 warning: EnzymeLoadingLean/Cones.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18356/18496] Replayed EnzymeLoadingLean.S64
+⚠ [18356/18512] Replayed EnzymeLoadingLean.S64
 warning: EnzymeLoadingLean/S64.lean:69:34: Variable name `hx` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -483,7 +483,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit hn in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [18358/18496] Replayed EnzymeLoadingLean.Sided
+⚠ [18358/18512] Replayed EnzymeLoadingLean.Sided
 warning: EnzymeLoadingLean/Sided.lean:43:69: Unused tactic linter: `try` can be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -530,7 +530,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/Sided.lean:268:21: Unused tactic linter: `ring` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18360/18496] Replayed EnzymeLoadingLean.ActualC1
+⚠ [18360/18512] Replayed EnzymeLoadingLean.ActualC1
 warning: EnzymeLoadingLean/ActualC1.lean:50:44: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
@@ -837,11 +837,11 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/ActualC1.lean:120:104: Unused tactic linter: `ring` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18362/18496] Replayed EnzymeLoadingLean.Transfer20
+⚠ [18362/18512] Replayed EnzymeLoadingLean.Transfer20
 warning: EnzymeLoadingLean/Transfer20.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18363/18496] Ran EnzymeLoadingLean.Transfer20:irArts
+⚠ [18363/18512] Ran EnzymeLoadingLean.Transfer20:irArts
 warning: EnzymeLoadingLean/Transfer20.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18364/18496] Replayed EnzymeLoadingLean.Derivation
+⚠ [18364/18512] Replayed EnzymeLoadingLean.Derivation
 warning: EnzymeLoadingLean/Derivation.lean:163:100: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
@@ -920,7 +920,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/Derivation.lean:282:99: Unused tactic linter: `ring` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18366/18496] Replayed EnzymeLoadingLean.ConeCert
+⚠ [18366/18512] Replayed EnzymeLoadingLean.ConeCert
 warning: EnzymeLoadingLean/ConeCert.lean:125:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
@@ -932,7 +932,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp [Matrix.mul_add, ih]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [18390/18496] Replayed EnzymeLoadingLean.Level3a
+⚠ [18390/18512] Replayed EnzymeLoadingLean.Level3a
 warning: EnzymeLoadingLean/Level3a.lean:56:56: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
@@ -970,18 +970,18 @@ warning: EnzymeLoadingLean/Level3a.lean:61:6: Unused tactic linter: `(rw [abs_of
   nlinarith [abs_nonneg y, le_abs_self y, neg_abs_le y])` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18392/18496] Replayed EnzymeLoadingLean.H1Mono
+⚠ [18392/18512] Replayed EnzymeLoadingLean.H1Mono
 warning: EnzymeLoadingLean/H1Mono.lean:10:43: Variable name `hβ` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hβ
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18394/18496] Replayed EnzymeLoadingLean.Hull
+⚠ [18394/18512] Replayed EnzymeLoadingLean.Hull
 warning: EnzymeLoadingLean/Hull.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18395/18496] Ran EnzymeLoadingLean.Hull:irArts
+⚠ [18395/18512] Ran EnzymeLoadingLean.Hull:irArts
 warning: EnzymeLoadingLean/Hull.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18410/18496] Replayed EnzymeLoadingLean.LetterGenCheck
+⚠ [18410/18512] Replayed EnzymeLoadingLean.LetterGenCheck
 warning: EnzymeLoadingLean/LetterGenCheck.lean:133:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -989,7 +989,7 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-⚠ [18412/18496] Replayed EnzymeLoadingLean.Words
+⚠ [18412/18512] Replayed EnzymeLoadingLean.Words
 warning: EnzymeLoadingLean/Words.lean:221:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -1003,7 +1003,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _h
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18416/18496] Replayed EnzymeLoadingLean.KPolySem
+⚠ [18416/18512] Replayed EnzymeLoadingLean.KPolySem
 warning: EnzymeLoadingLean/KPolySem.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -1214,7 +1214,7 @@ warning: EnzymeLoadingLean/KPolySem.lean:564:74: `if_pos` has been deprecated: U
 
 Hint: Replace the deprecated name:
   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-⚠ [18418/18496] Replayed EnzymeLoadingLean.LetterSem
+⚠ [18418/18512] Replayed EnzymeLoadingLean.LetterSem
 warning: EnzymeLoadingLean/LetterSem.lean:156:84: This simp argument is unused:
   List.filter_cons
 
@@ -1310,7 +1310,7 @@ warning: EnzymeLoadingLean/LetterSem.lean:481:56: `if_neg` has been deprecated: 
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [18420/18496] Replayed EnzymeLoadingLean.Glue
+⚠ [18420/18512] Replayed EnzymeLoadingLean.Glue
 warning: EnzymeLoadingLean/Glue.lean:45:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -1551,7 +1551,7 @@ warning: EnzymeLoadingLean/Glue.lean:857:69: `if_neg` has been deprecated: Use `
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [18422/18496] Replayed EnzymeLoadingLean.MonoComplete
+⚠ [18422/18512] Replayed EnzymeLoadingLean.MonoComplete
 warning: EnzymeLoadingLean/MonoComplete.lean:71:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -1570,7 +1570,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hb
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18432/18496] Replayed EnzymeLoadingLean.TailSem
+⚠ [18432/18512] Replayed EnzymeLoadingLean.TailSem
 warning: EnzymeLoadingLean/TailSem.lean:36:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
@@ -1626,7 +1626,7 @@ warning: EnzymeLoadingLean/TailSem.lean:481:52: `if_neg` has been deprecated: Us
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [18436/18496] Replayed EnzymeLoadingLean.TierLink
+⚠ [18436/18512] Replayed EnzymeLoadingLean.TierLink
 warning: EnzymeLoadingLean/TierLink.lean:43:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
@@ -1667,7 +1667,7 @@ warning: EnzymeLoadingLean/TierLink.lean:102:8: `if_pos` has been deprecated: Us
 
 Hint: Replace the deprecated name:
   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-⚠ [18438/18496] Replayed EnzymeLoadingLean.TailKP
+⚠ [18438/18512] Replayed EnzymeLoadingLean.TailKP
 warning: EnzymeLoadingLean/TailKP.lean:20:36: This simp argument is unused:
   List.getElem?_take
 
@@ -1720,7 +1720,7 @@ warning: EnzymeLoadingLean/TailKP.lean:151:8: `if_neg` has been deprecated: Use 
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [18448/18496] Replayed EnzymeLoadingLean.KPStep
+⚠ [18448/18512] Replayed EnzymeLoadingLean.KPStep
 warning: EnzymeLoadingLean/KPStep.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: EnzymeLoadingLean/KPStep.lean:106:45: Variable name `hσ0` is not explicitly referenced.
 
@@ -1734,9 +1734,9 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hN
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18449/18496] Ran EnzymeLoadingLean.KPStep:irArts
+⚠ [18449/18512] Ran EnzymeLoadingLean.KPStep:irArts
 warning: EnzymeLoadingLean/KPStep.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18450/18496] Replayed EnzymeLoadingLean.PrefixKP
+⚠ [18450/18512] Replayed EnzymeLoadingLean.PrefixKP
 warning: EnzymeLoadingLean/PrefixKP.lean:146:6: Unused tactic linter: `simp only at this` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -1784,7 +1784,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/PrefixKP.lean:603:33: Unused tactic linter: `<;>` can be replaced with `;`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18454/18496] Replayed EnzymeLoadingLean.U44
+⚠ [18454/18512] Replayed EnzymeLoadingLean.U44
 warning: EnzymeLoadingLean/U44.lean:123:4: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
@@ -1812,7 +1812,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: EnzymeLoadingLean/U44.lean:172:52: Unused tactic linter: `<;>` can be replaced with `;`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18456/18496] Replayed EnzymeLoadingLean.S88Asm
+⚠ [18456/18512] Replayed EnzymeLoadingLean.S88Asm
 warning: EnzymeLoadingLean/S88Asm.lean:102:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -1820,7 +1820,7 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-⚠ [18458/18496] Replayed EnzymeLoadingLean.ULow
+⚠ [18458/18512] Replayed EnzymeLoadingLean.ULow
 warning: EnzymeLoadingLean/ULow.lean:44:50: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
@@ -1873,7 +1873,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: EnzymeLoadingLean/ULow.lean:93:46: Unused tactic linter: `<;>` can be replaced with `;`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18470/18496] Replayed EnzymeLoadingLean.GenRed2
+⚠ [18470/18512] Replayed EnzymeLoadingLean.GenRed2
 warning: EnzymeLoadingLean/GenRed2.lean:43:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -1905,12 +1905,12 @@ warning: EnzymeLoadingLean/GenRed2.lean:178:57: `dif_pos` has been deprecated: U
 
 Hint: Replace the deprecated name:
   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-⚠ [18472/18496] Replayed EnzymeLoadingLean.RemSet
+⚠ [18472/18512] Replayed EnzymeLoadingLean.RemSet
 warning: EnzymeLoadingLean/RemSet.lean:56:28: `if_true` has been deprecated: Use `ite_true` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-⚠ [18474/18496] Replayed EnzymeLoadingLean.ULowDom
+⚠ [18474/18512] Replayed EnzymeLoadingLean.ULowDom
 warning: EnzymeLoadingLean/ULowDom.lean:15:33: Ambiguous namespace `Expr`: it is interpreted as `_root_.EL.Expr` because this `open` occurs inside `namespace EL.ULowDom`, while `_root_.Expr` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.EL.Expr`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
 
 Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
@@ -1918,7 +1918,7 @@ warning: EnzymeLoadingLean/ULowDom.lean:104:17: `if_false` has been deprecated: 
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-⚠ [18476/18496] Replayed EnzymeLoadingLean.ULowM
+⚠ [18476/18512] Replayed EnzymeLoadingLean.ULowM
 warning: EnzymeLoadingLean/ULowM.lean:103:102: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
@@ -1956,7 +1956,76 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: EnzymeLoadingLean/ULowM.lean:260:51: Unused tactic linter: `<;>` can be replaced with `;`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-✔ [18492/18496] Built EnzymeLoadingLean.ULowMPilot (35s)
-✔ [18494/18496] Built EnzymeLoadingLean (21s)
-Build completed successfully (18496 jobs).
-[memtime] exit=0 wall=66.2s user=27.7s sys=23.2s maxrss=5009MB
+⚠ [18494/18512] Replayed EnzymeLoadingLean.ULowDom2
+warning: EnzymeLoadingLean/ULowDom2.lean:12:33: Ambiguous namespace `Expr`: it is interpreted as `_root_.EL.Expr` because this `open` occurs inside `namespace EL.ULowDom`, while `_root_.Expr` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.EL.Expr`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [18496/18512] Replayed EnzymeLoadingLean.ULowM2
+warning: EnzymeLoadingLean/ULowM2.lean:40:17: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: EnzymeLoadingLean/ULowM2.lean:48:37: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: EnzymeLoadingLean/ULowM2.lean:130:40: This simp argument is unused:
+  ef
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [caseTG2, caseTG, eval_sub, hpe.1] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EnzymeLoadingLean/ULowM2.lean:130:44: This simp argument is unused:
+  hpe.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [caseTG2, caseTG, eval_sub, ef] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EnzymeLoadingLean/ULowM2.lean:114:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: EnzymeLoadingLean/ULowM2.lean:114:51: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18504/18512] Replayed EnzymeLoadingLean.ULowG
+warning: EnzymeLoadingLean/ULowG.lean:90:38: unused name: h7
+warning: EnzymeLoadingLean/ULowG.lean:90:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: EnzymeLoadingLean/ULowG.lean:90:54: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: EnzymeLoadingLean/ULowG.lean:112:102: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: EnzymeLoadingLean/ULowG.lean:112:98: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: EnzymeLoadingLean/ULowG.lean:112:102: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: EnzymeLoadingLean/ULowG.lean:242:30: This simp argument is unused:
+  ef
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [caseG, eval_sub, hpe.1] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EnzymeLoadingLean/ULowG.lean:242:34: This simp argument is unused:
+  hpe.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [caseG, eval_sub, ef] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EnzymeLoadingLean/ULowG.lean:227:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: EnzymeLoadingLean/ULowG.lean:227:51: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18510/18512] Built EnzymeLoadingLean (43s)
+Build completed successfully (18512 jobs).
+[memtime] exit=0 wall=59.4s user=15.4s sys=16.6s maxrss=4931MB

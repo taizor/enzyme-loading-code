@@ -40,3 +40,6 @@ Pi_t <= 2 Z_t	S88-U	EL.ULowDom.Zhalf	every t, both parities	PROVED	-
 1 <= X_t - Pi_t (t >= 1)	S88-U	EL.ULowDom.Xq_one	t >= 1	PROVED	-
 z - bL >= 0 at the cut (forms G, index 8) in cut quantities	S113-WSTAR	EL.ULowDom.bL_even, bL_odd	W >= W*, T >= 4, by parity of m	PROVED	-
 W + 1 >= 2 b Pi + b c X + b c (m odd)	S88-U	EL.ULowDom.W_link_odd	W >= W*, m odd	PROVED	-
+z - b0 >= 0 and z - bL2 >= 0 as linear bounds in cut quantities	S113-WSTAR	EL.ULowDom.b0_even, b0_odd, bL2_cut	W >= W*, T >= 4	PROVED	uses n0/(n0+1) >= 1/2, a/(a+1) >= 1/2
+X_t - Pi_t >= 21, 2Z_t - Pi_t >= 20 for t >= 5	verify_s88.py T4	EL.ULowDom.Xq_21, F_20	t = m + 1 >= 5	PROVED	-
+integer sizes for the split route	split	EL.ULowG.split_fit, C1U_split	positive integer sizes	SPECIALIZED	real sizes not covered (G02)

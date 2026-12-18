@@ -156,3 +156,65 @@ python3 -I converter/gen_remset.py . EnzymeLoadingLean/RemSetData.lean
 python3 -I converter/ulowm_search.py . certs/ulowm_certs.json remaining-base
 python3 -I converter/gen_ulowm_lean.py certs/ulowm_certs.json . "" 10
 ```
+
+## 8. Phase 11 継続分（2026-12-18）
+
+同じブランチ lean-phase11 の上で、残項目を進めた。
+
+### 8.1 結果
+
+1. **base の最後の 8 類**
+   - 閾値形式 z ≥ b0、z ≥ bL2 は n(m+1)、n₀ を個別に含む。
+   - n₀/(n₀+1) ≥ 1/2 と a/(a+1) ≥ 1/2 だけを使って、これを切断量の線形制約に直した（`b0_even`、`b0_odd`、`bL2_cut`）。
+   - 制約リストを拡張した検証器（`C1U_of_uM2`）で 8 類を認証した。これで **base 1,650 類すべての C1U が揃った**。
+   - 7 変数の検証器は使わずに済んだ。
+2. **split 8 類**
+   - b, c ∈ {1, 2, ≥3} の 9 つの整数部分領域で、それぞれ証明書を得た。
+   - 結論は `C1U_split`：正の整数の大きさの全経路で C1U が成り立つ。
+   - 整数への特殊化が必要なのはこの部分だけで、`S88_letterAt` の整数条件と整合する。
+3. **base4 2 類**
+   - 原典の T ≥ 4 条件を X − Π ≥ 21、2Z − Π ≥ 20（t ≥ 5）として証明した。
+   - 結論は `C1U_base4`：m ≥ 4 で C1U が成り立つ。
+   - m ≤ 3 は短い経路の義務として残す。v2.31 も base4 を T ≥ 4 でしか認証していない。
+4. **hU の縮約**
+   - 実数経路（`remaining_hU12`）：42 類。
+   - 整数経路（`remaining_hU13`）：vertex 32 類（全 m）と、base4 2 類（m ≤ 3 のみ）。
+5. **vertex と第 1 族**
+   - 着手前の評価として、両者に共通の基盤（h の正確な鎖分解と、追加の最終形式 Q_{L+1}）が必要と判断した（NOT-RUN）。
+
+### 8.2 判定の更新（変わった項目のみ）
+
+| 項目 | 判定 | 根拠 |
+|---|---|---|
+| DOMAIN-CONSTRAINT-SOUNDNESS | PASS | 追加：`b0_even`、`b0_odd`、`bL2_cut`、`Xq_21`、`F_20` |
+| BASE-MULTIPLIER-188 | PASS | 188 / 188 |
+| BASE-REMAINING-CLOSURE | PASS | 317 / 317（base 全 1,650 類） |
+| SPLIT-DOMAIN-COVERAGE | PASS | `split_fit`（9 つの整数部分領域。a についての分割は不要） |
+| SPLIT-C1U-8 | PASS | `C1U_split`（整数経路） |
+| BASE4-DOMAIN | PASS | `Xq_21`、`F_20`（T ≥ 4 ⇔ m ≥ 4） |
+| BASE4-C1U-2 | PARTIAL | m ≥ 4 は証明済み。m ≤ 3 は短い経路の義務 |
+| INTEGER-PATH-ASSEMBLY | PASS | `remaining_hU13`（整数経路）。否定例 G02 |
+| HU-REMAINING | PARTIAL | 359 → 42（実数経路）。整数経路では vertex 32 と base4 2（m ≤ 3） |
+| NEGATIVE-TESTS | PASS | 新規 6 件（G01〜G04、H01、H02）を含む |
+| AXIOM-AUDIT | PASS | AxiomAudit11b（41 宣言）を追加 |
+| PHASE11-COMPLETE | PARTIAL | A〜E は完了（base4 は m ≥ 4 まで）。F・G は NOT-RUN |
+
+FIRST-FAMILY-* と VERTEX-* は NOT-RUN のままで、着手前の評価だけを行った（VERTEX_CHAIN_AUDIT.md、FIRST_FAMILY_COMPENSATION_AUDIT.md）。
+
+### 8.3 件数
+
+| 区分 | 件数 |
+|---|---|
+| 新規 C1U | base 8、split 8（整数経路）、base4 2（m ≥ 4） |
+| 累積 C1U | base 1,650、split 8、base4 2（条件付き） |
+| 残存 hU | vertex 32、base4 2（m ≤ 3） |
+| 残存 hFF | 24 |
+
+### 8.4 Phase 12 の提案（更新）
+
+1. **共通基盤**：Lemma S64 の文字ごとの漸化式から、h の正確な鎖分解（最上位の非運搬文字、運搬鎖）を形式化する。偶数 T の追加の最終形式 Q_{L+1}（n₁ を個別に扱う slice）も入れる。
+2. **適用**：この基盤を使い、vertex 32 類（2,976 不等式）と第 1 族の死経路を、乗数検証器（`certOK_sound`）で認証する。第 1 族の生存経路は、K/P の下界（Phase 09）と組み合わせる。
+3. **短い経路**：base4 の m ≤ 3 は、短い経路の命題（S150）の側で扱う。
+
+その後、水準 3c と H1 に進む。
+

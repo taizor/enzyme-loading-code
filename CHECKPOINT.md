@@ -69,6 +69,12 @@
   - 乗数付き低次元検証器（`EL.ULowM.certOK_sound`、`C1U_of_uM`）。
   - base 309 類の C1U（`C1U_idsM`）と、hU の 50 類への縮約（`remaining_hU11`）。
   - E〜G は NOT-RUN。
+- **Phase 11 継続分（2026-12-18）:**
+  - `EL.ULowDom.b0_even`、`b0_odd`、`bL2_cut`、`Xq_21`、`F_20`。
+  - `EL.ULowM.C1U_of_uM2`、`remaining_hU12`：base 全 1,650 類。
+  - `EL.ULowG.C1U_of_uG`、`C1U_split`：split 8 類、整数経路。
+  - `C1U_base4`：base4 2 類、m ≥ 4。
+  - `remaining_hU13`：整数経路では、残りは vertex 32 と base4（m ≤ 3）。
 - S88、S151、Theorem 25 の形式証明は、まだない。
 
 ## 固定したバージョン
@@ -163,6 +169,7 @@ cat tests/phase11_progress.log
 
 ### テスト件数の区別
 
+- Phase 11 継続分: 134 件 + テスト ID 一意性の検査（G01〜G04、H01、H02 を追加）。
 - Phase 11: 128 件 + テスト ID 一意性の検査（Phase 10 までの 115 件 + negative11 の 5 件 + refute11 の 5 件 + positive11 の 3 件）。
 
 - Phase 10: 115 件（Phase 09 までの 106 件 + refute10 の 6 件 + positive10 の 3 件）。
@@ -253,6 +260,7 @@ cat tests/phase11_progress.log
 - 大きいデータは 100 要素のチャンクに分け、`gd` で参照する（連結リストへの添字アクセスや全体の `contains` はメモリ不足になった）。
 - K 行の係数検査は、1 宣言 20 行にする（100 行ではメモリ不足になった）。
 - Phase 09 の残り: (hU) U 類 1,648 個（base 1,606、split 8、base4 2、vertex 32）、(hFF) 第 1 族 24 個、240 テールの種類写像、一般の文字への多重線形帰着、水準 3c、H1。
+- Phase 11 継続分の残り: (hU) 整数経路で vertex 32 類（全 m）と base4 2 類（m ≤ 3）、(hFF) 24、水準 3c、H1。共通基盤として h の鎖分解と Q_{L+1} が必要。
 - Phase 11 の残り: (hU) 50 類（base 8 = 7 変数領域が必要、split 8、base4 2、vertex 32）、(hFF) 24、240 テール、水準 3c、H1。
 - Phase 10 の残り: (hU) 359 類（base 317 = 乗数あり 188 + 非 crude 129、split 8、base4 2、vertex 32）、(hFF) 24、240 テール、水準 3c、H1。カーネルでの残数の計数（`remU.length`）は 5.7 GB でメモリ不足になったので、繰り返さない。
 

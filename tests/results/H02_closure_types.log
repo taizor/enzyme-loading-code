@@ -1,0 +1,60 @@
+EL.ULowDom.b0_even : ∀ (n : ℕ → ℝ),
+  (∀ (s : ℕ), 1 ≤ n s) →
+    ∀ (m : ℕ) (W : ℝ),
+      EL.Path.WstarT n (m + 4) ≤ W →
+        Even m →
+          2 * (n (m + 2) + 1) * (n (m + 3) + 1) * EL.Path.ZT n (m + 1) +
+                (n (m + 2) + 1) * (2 * EL.Path.XT n (m + 1) - EL.Path.PiT n (m + 1)) +
+              2 * n (m + 2) * (n (m + 3) + 1) ≤
+            2 * (W + 1)
+EL.ULowDom.bL2_cut : ∀ (n : ℕ → ℝ),
+  (∀ (s : ℕ), 1 ≤ n s) →
+    ∀ (m : ℕ) (W : ℝ),
+      EL.Path.WstarT n (m + 4) ≤ W →
+        (n (m + 2) + 1) * (n (m + 3) + 2) * EL.Path.PiT n (m + 1) + 2 * n (m + 2) * (n (m + 3) + 1) ≤ 2 * (W + 1)
+EL.ULowDom.Xq_21 : ∀ (n : ℕ → ℝ), (∀ (s : ℕ), 1 ≤ n s) → ∀ (t : ℕ), 5 ≤ t → 21 ≤ EL.Path.XT n t - EL.Path.PiT n t
+EL.ULowM.C1U_of_uM2 : ∀ (n : ℕ → ℝ),
+  (∀ (s : ℕ), 1 ≤ n s) →
+    ∀ (m : ℕ) (W : ℝ),
+      EL.Path.WstarT n (m + 4) ≤ W →
+        ∀ u < 1716, ∀ (cs : List (ℕ × List (List ℕ × EL.Poly))), EL.ULowM.uclsM2 u cs = true → EL.S88Asm.C1U n W m u
+EL.ULowM.remaining_hU12 : ∀ (n : ℕ → ℝ),
+  (∀ (s : ℕ), 1 ≤ n s) →
+    ∀ (m : ℕ) (W : ℝ),
+      EL.Path.WstarT n (m + 4) ≤ W →
+        (∀ u ∈ EL.ULowM.remList12, EL.S88Asm.C1U n W m u) →
+          ∀ u < 1716, EL.TailCov.gd EL.TailPart.uModeC u 9 ≠ 4 → EL.S88Asm.C1U n W m u
+EL.ULowG.C1U_of_uG : ∀ (s : EL.ULowG.Spec) (n : ℕ → ℝ),
+  (∀ (t : ℕ), 1 ≤ n t) →
+    ∀ (m : ℕ) (W : ℝ),
+      EL.Path.WstarT n (m + 4) ≤ W →
+        ∀ u < 1716,
+          ∀ (cs : List (ℕ × List (List ℕ × EL.Poly))),
+            EL.ULowG.uclsG s u cs = true →
+              EL.ULowG.Fits s (n (m + 2)) (n (m + 3)) →
+                ↑s.xOff ≤ EL.Path.XT n (m + 1) - EL.Path.PiT n (m + 1) →
+                  ↑s.fOff ≤ 2 * EL.Path.ZT n (m + 1) - EL.Path.PiT n (m + 1) → EL.S88Asm.C1U n W m u
+EL.ULowG.C1U_split : ∀ (N : ℕ → ℕ),
+  (∀ (t : ℕ), 1 ≤ N t) →
+    ∀ (m : ℕ) (W : ℝ),
+      EL.Path.WstarT (fun t => ↑(N t)) (m + 4) ≤ W →
+        ∀ u < 1716,
+          ∀ (cs9 : List (List (ℕ × List (List ℕ × EL.Poly)))),
+            EL.ULowG.splitOK u cs9 = true → EL.S88Asm.C1U (fun t => ↑(N t)) W m u
+EL.ULowG.C1U_base4 : ∀ (n : ℕ → ℝ),
+  (∀ (t : ℕ), 1 ≤ n t) →
+    ∀ (m : ℕ),
+      4 ≤ m →
+        ∀ (W : ℝ),
+          EL.Path.WstarT n (m + 4) ≤ W →
+            ∀ u < 1716,
+              ∀ (cs : List (ℕ × List (List ℕ × EL.Poly))),
+                EL.ULowG.uclsG EL.ULowG.base4Spec u cs = true → EL.S88Asm.C1U n W m u
+EL.ULowG.remaining_hU13 : ∀ (N : ℕ → ℕ),
+  (∀ (t : ℕ), 1 ≤ N t) →
+    ∀ (m : ℕ) (W : ℝ),
+      EL.Path.WstarT (fun t => ↑(N t)) (m + 4) ≤ W →
+        (∀ u ∈ EL.ULowG.vertexIds, EL.S88Asm.C1U (fun t => ↑(N t)) W m u) →
+          (m ≤ 3 → ∀ u ∈ EL.ULowG.Data.base4Ids, EL.S88Asm.C1U (fun t => ↑(N t)) W m u) →
+            ∀ u < 1716, EL.TailCov.gd EL.TailPart.uModeC u 9 ≠ 4 → EL.S88Asm.C1U (fun t => ↑(N t)) W m u
+[memtime] exit=0 wall=45.2s user=5.3s sys=10.7s maxrss=5177MB

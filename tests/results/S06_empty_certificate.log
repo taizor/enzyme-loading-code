@@ -1,4 +1,4 @@
 tests/negative11/S06_empty_certificate.lean:5:36: error: Tactic `decide` proved that the proposition
   uclsM 214 [] = true
 is false
-[memtime] exit=1 wall=18.3s user=3.8s sys=8.4s maxrss=5263MB
+[memtime] exit=1 wall=43.2s user=4.8s sys=10.4s maxrss=5151MB
