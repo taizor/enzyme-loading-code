@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 14）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 15）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -6,11 +6,11 @@
 
 1. **報告はすべて日本語で書く。**
    - 対象は、研究中の進捗メッセージ、作業説明、数学的説明、障害報告、検証結果、最終報告、引継ぎプロンプトです。
-   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10、Phase 11、Phase 12 の指示でも再度指摘されました）。
+   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜13 の指示でも再度指摘されました）。
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase13 から派生させた新しいブランチ（lean-phase14）で行います。
+   - 作業は lean-phase14 から派生させた新しいブランチ（lean-phase15）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -38,31 +38,35 @@
 
 ## これまでの結果
 
-- Phase 12 まで：FEASIBILITY_REPORT_PHASE12_JA.md と CHECKPOINT.md を参照してください。
-- Phase 13：FEASIBILITY_REPORT_PHASE13_JA.md、FIRST_FAMILY_COMPENSATION_AUDIT.md、S88_ASSEMBLY_AUDIT.md、S88_REMAINING_OBLIGATIONS.tsv。
+- Phase 13 まで：FEASIBILITY_REPORT_PHASE13_JA.md と CHECKPOINT.md を参照してください。
+- Phase 14：FEASIBILITY_REPORT_PHASE14_JA.md、S88_STATEMENT_AUDIT_JA.md。
 
-### Phase 13 で証明したこと（標準 3 公理のみ）
+### Phase 14 で証明したこと（標準 3 公理のみ）
 
-- 前置部の分類（`EL.FF.pre_class`）：f = 1 なら比は H_t に入り、K と P が未投入なら死んだ語の到達集合 H_d,t に入る。
-- 死経路の鎖上界（`dead_le`）：停止文字は X/uT 文字、τ = 0 は死んだ初手点 3 個。比 −1、n − 1 の C0 文字は支配される。
-- Q₀、Q_{L−2} の非負性（`qxF_nonneg`）と、死経路の鍵ごとの上界（`deadkey_bound`、`deadkey_bound0`）。
-- 生存経路の補償（`kp_alive`、`alive_le`）と 1 テールの定理（`ff_value`）。
-- `hFF_proved`：統合定理の仮定 (hFF)（実経路、全 m）。
-- `S88_full`：整数経路、W ≥ W* で、S88（20 状態の転送）が仮定なしで成り立つ。
+- 論文の Theorem S88 を文言どおりの形で証明した（`EL.S88Paper.S88`）。T ≥ 4、整数の大きさ ≥ 1、W ≥ W*、4,752 テール、すべての語が対象で、仮定は残っていない。
+- 実位置の文字による類の形（`EL.S88Paper.S88_class`）。S151 が S88 を使うときの形である。
+- 類の語は水準 1 に留まる（`single_var_level`）。
 
-### 残り
+### 注意（訂正）
 
-- 水準 3c（20 状態の転送から網の行列式へ）。論文の形の S88 にはこれが必要です。
-- H1。
-- 実経路への拡張（split 8 類の (C1) を実数の大きさで示すと、`S88_full` の整数の条件が外れる）。
+- 以前は「論文の形の S88 には水準 3c が必要」と書いていましたが、不正確でした。S88 の命題は 20 状態の転送の語についての命題です。
+- 水準 3c（Lemma S52）は、S88 などの語の命題を網の行列式（Theorem S151、Theorem 25）につなぐための橋渡しです。
 
-## Phase 14 の提案
+### 残り（Theorem S151 へ）
 
-1. **水準 3c**：CascadeModel と Cauchy–Binet による、20 状態の転送と行列式展開の接続。
-   - まず、転送行列の積の (1, 19) 成分が、網の行列式の該当する項の和になることを、小さい L で確かめる。
-   - 次に、文字の積への分解（GEN-LETTERS、`EL.GenRed`）とつなぐ。
-2. **H1**。
-3. （任意）split 8 類の実経路化。
+- 水準 3c：Lemma S52。入力は Section S1.2 の座標変換（Table S1）、clamp したブロック（Lemma S10、S11）、環座標の Cauchy–Binet（Lemma S34 の形）。
+- H1（Proposition S58〜S60）。
+- S88 以外の語の類（S137、S139、S135、S90〜S92、S98、S140、S149、S150）。
+
+## Phase 15 の提案
+
+1. **水準 3c の基礎**（Lean）：
+   - 有限集合で添字づけた係数による楔積と、その符号（反転数）。結合法則を一般の有限全順序集合で示す（Transfer20.lean には Fin 4 の場合だけがある）。
+   - 行列の行の楔積の最上位係数 = 行列式（行の個数に関する帰納法と、第 1 行に関する余因子展開）。
+   - 行を段ごとのブロックに分けたときの楔積の結合（一般化 Laplace 展開）。
+   - 支持が帯状（段 t の行は U_{t−1}、U_t、K、P の列だけ）であることから、部分積の支持が 20 状態のどれかに制限されること。段ごとの因子が状態だけで決まること（Lemma S52 の証明）。
+2. 次に、法則ベクトルと行ベクトル（Table S1 の環座標の版）から段の因子を計算し、保存された文字（TierDB）と一致することを示す（`EL.LGen` の列テンプレートを使う）。
+3. H1、他の語の類。
 
 ### 資源についての注意
 
@@ -73,6 +77,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase13.sh
-cat tests/phase13_progress.log
+bash tests/run_phase14.sh
+cat tests/phase14_progress.log
 ```

@@ -2,4 +2,4 @@ false
 tests/negative2/Q08_duplicate_id.lean:8:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=2.8s user=1.8s sys=1.0s maxrss=3221MB
+[memtime] exit=1 wall=3.6s user=2.5s sys=1.1s maxrss=3236MB

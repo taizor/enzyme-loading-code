@@ -1,0 +1,4 @@
+tests/negative14/N06_last_count.lean:4:34: error: Tactic `decide` proved that the proposition
+  lastL.length = 34
+is false
+[memtime] exit=1 wall=48.8s user=4.8s sys=11.8s maxrss=5154MB

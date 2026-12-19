@@ -118,3 +118,4 @@ import EnzymeLoadingLean.FFCheck4
 import EnzymeLoadingLean.FFData5
 import EnzymeLoadingLean.FFCheck5
 import EnzymeLoadingLean.FFAll
+import EnzymeLoadingLean.S88Paper

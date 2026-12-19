@@ -122,5 +122,12 @@ Theorem 25 (`EL.FF.qxF_nonneg`); entered K / P triples are compensated by E = k�
 prefix (`EL.FF.hFF_proved`), so the S88 assembly holds without hypotheses on integer paths (`EL.FF.S88_full`).
 Report: FEASIBILITY_REPORT_PHASE13_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check).
+Phase 14 (branch lean-phase14): Theorem S88 of the supplement as stated there, without hypotheses: for T ≥ 4 tiers,
+integer sizes ≥ 1 and W ≥ W*, each of the 4,752 tails has a nonnegative value against every word of single-variable
+letters (`EL.S88Paper.S88`), and every connected word rising once at L − 1, with letters at actual positions, has a
+nonnegative value (`EL.S88Paper.S88_class`); the single-variable letters keep level 1 (`single_var_level`).  The link
+from transfer words to the network determinant (Lemma S52, level 3c) is needed for Theorem S151, not for S88.
+Correspondence: S88_STATEMENT_AUDIT_JA.md; report: FEASIBILITY_REPORT_PHASE14_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check).
 Code: MIT. Documents: CC BY 4.0.
