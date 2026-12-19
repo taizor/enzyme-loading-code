@@ -2,4 +2,4 @@ false
 tests/negative/N4_wrong_identity_target.lean:7:40: error: Tactic `decide` proved that the proposition
   bad.check = true
 is false
-[memtime] exit=1 wall=4.1s user=3.1s sys=1.0s maxrss=3388MB
+[memtime] exit=1 wall=4.3s user=3.2s sys=1.0s maxrss=3327MB

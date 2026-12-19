@@ -113,5 +113,14 @@ every actual path, every m (`EL.Vx.C1U_vx34`; 1,336 + 336 chain inequalities, z 
 obligation (hU) of the S88 assembly now holds for every U class outside the first family (`EL.Vx.remaining_hU14`,
 integer paths); (hFF) remains.  Report: FEASIBILITY_REPORT_PHASE12_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check).
+Phase 13 (branch lean-phase13): the first family.  The prefixes are classified by their top non-carrier letter
+(`EL.FF.pre_class`: with f = 1 the ratio lies in H_t, and in the dead hull H_d,t when neither K nor P is entered); the
+dead hull has the chain bound with the X / uT letters as stops and the three dead first points at τ = 0, the C0 letters
+of ratio −1 and n − 1 being dominated (`EL.FF.dead_le`); the dead certificates add the forms Q₀ and Q_{L−2} of
+Theorem 25 (`EL.FF.qxF_nonneg`); entered K / P triples are compensated by E = k₁ (W − M − 1) − |k₂| (M + 1)
+(`EL.FF.kp_alive`, `alive_le`).  The 24 compensated first-family tails are nonnegative against every single-variable
+prefix (`EL.FF.hFF_proved`), so the S88 assembly holds without hypotheses on integer paths (`EL.FF.S88_full`).
+Report: FEASIBILITY_REPORT_PHASE13_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check).
 Code: MIT. Documents: CC BY 4.0.

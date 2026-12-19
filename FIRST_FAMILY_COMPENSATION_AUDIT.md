@@ -71,3 +71,18 @@ NOT-RUN（hFF は統合定理の唯一の残る仮定）。
 - 比 −1 と比 n − 1 の運搬文字の支配（G_{t−1}(±d) ≥ n(|d₁| + |d₂|)）。
 - 生存経路での S88-KTERM（E_K = k₁(W − m − 1) − |k₂|(m + 1)）と 8 ピースの組合せ。
 - Q₀ と Q_{L−2} の制約（死んだ正準語の値が Q_i(W) になるため、等号で効く）。
+
+## Phase 13 の追記（2026-12-19）
+
+第 1 族 24 件の補償を証明した（`EL.FF.hFF_proved`。実経路、W ≥ W*、全 m、すべての単一変数の前置部）。
+
+| 判定項目 | 判定 |
+|---|---|
+| FIRST-FAMILY-MAP-240 | 不要（統合定理は U 類の印で分ける。216 個は (hU)、24 個は (hFF)） |
+| FIRST-FAMILY-ALIVE | PROVEN（`kp_alive`、`alive_le`。K 生存 48、P 生存 48 の証明書） |
+| FIRST-FAMILY-DEAD | PROVEN（`pre_class`、`dead_le`、`deadkey_bound`、`deadkey_bound0`。不等式 552 + 96） |
+| FIRST-FAMILY-FREE-PART | PROVEN（f = 0 では U 項が 0 で、K/P 項 ≥ 0） |
+| FIRST-FAMILY-COMPENSATION-24 | PROVEN（`hFF_proved`） |
+
+- 各テールの 16 鍵のうち 14 鍵は (C1) の Phase 11 証明書で閉じる。残り 2 鍵（符号が逆）で、K 生存、P 生存、死経路（m ≥ 1、m = 0）の証明書を使う。
+- 否定例 Z08（K/P 寄与の非負性だけでは補償にならない）は、引き続き回帰テストに残している。本 Phase の証明は、死んだ前置部では死経路の鎖上界を使うので、Z08 と矛盾しない。

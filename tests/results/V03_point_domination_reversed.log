@@ -1,4 +1,4 @@
 tests/negative12/V03_point_domination_reversed.lean:4:43: error: Tactic `decide` proved that the proposition
   pdom true false 1 0 = true
 is false
-[memtime] exit=1 wall=42.3s user=4.0s sys=10.0s maxrss=5182MB
+[memtime] exit=1 wall=40.9s user=3.8s sys=9.9s maxrss=5155MB

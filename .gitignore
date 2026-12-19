@@ -1,2 +1,3 @@
 .lake/
 tests/results/N1_data.lean
+__pycache__/
