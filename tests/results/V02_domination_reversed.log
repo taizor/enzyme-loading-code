@@ -1,4 +1,4 @@
 tests/negative12/V02_domination_reversed.lean:5:44: error: Tactic `decide` proved that the proposition
   domBy true false 3 1 = true
 is false
-[memtime] exit=1 wall=48.6s user=4.7s sys=12.0s maxrss=5162MB
+[memtime] exit=1 wall=31.8s user=2.9s sys=8.1s maxrss=5222MB

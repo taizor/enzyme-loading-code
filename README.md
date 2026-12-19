@@ -129,5 +129,10 @@ nonnegative value (`EL.S88Paper.S88_class`); the single-variable letters keep le
 from transfer words to the network determinant (Lemma S52, level 3c) is needed for Theorem S151, not for S88.
 Correspondence: S88_STATEMENT_AUDIT_JA.md; report: FEASIBILITY_REPORT_PHASE14_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check).
+Phase 15 (branch lean-phase15): Proposition S59 of the supplement (sub-path monotonicity, hypothesis (H1) of
+Proposition S58) for every T ≥ 4 and real sizes ≥ 1: W* of the path without its last tier, or without its first tier,
+is at most W* of the path (`EL.H1.S59_last`, `EL.H1.S59_first`), and so is W* of every contiguous sub-path with at
+least three tiers (`EL.H1.S59_sub`).  Correspondence: H1_S59_AUDIT_JA.md; report: FEASIBILITY_REPORT_PHASE15_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check).
 Code: MIT. Documents: CC BY 4.0.

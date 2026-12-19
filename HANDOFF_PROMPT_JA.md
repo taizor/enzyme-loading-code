@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 15）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 16）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -6,11 +6,11 @@
 
 1. **報告はすべて日本語で書く。**
    - 対象は、研究中の進捗メッセージ、作業説明、数学的説明、障害報告、検証結果、最終報告、引継ぎプロンプトです。
-   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜13 の指示でも再度指摘されました）。
+   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜15 の指示でも再度指摘されました）。
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase14 から派生させた新しいブランチ（lean-phase15）で行います。
+   - 作業は lean-phase15 から派生させた新しいブランチ（lean-phase16）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -38,35 +38,36 @@
 
 ## これまでの結果
 
-- Phase 13 まで：FEASIBILITY_REPORT_PHASE13_JA.md と CHECKPOINT.md を参照してください。
-- Phase 14：FEASIBILITY_REPORT_PHASE14_JA.md、S88_STATEMENT_AUDIT_JA.md。
+- Phase 14 まで：FEASIBILITY_REPORT_PHASE14_JA.md、S88_STATEMENT_AUDIT_JA.md、CHECKPOINT.md を参照してください。
+- Phase 15：FEASIBILITY_REPORT_PHASE15_JA.md、H1_S59_AUDIT_JA.md。
 
-### Phase 14 で証明したこと（標準 3 公理のみ）
+### Phase 14 までに証明したこと（標準 3 公理のみ）
 
-- 論文の Theorem S88 を文言どおりの形で証明した（`EL.S88Paper.S88`）。T ≥ 4、整数の大きさ ≥ 1、W ≥ W*、4,752 テール、すべての語が対象で、仮定は残っていない。
-- 実位置の文字による類の形（`EL.S88Paper.S88_class`）。S151 が S88 を使うときの形である。
-- 類の語は水準 1 に留まる（`single_var_level`）。
+- 論文の Theorem S88 を文言どおりの形で証明した（`EL.S88Paper.S88`、類の形 `S88_class`）。
+- 水準 3c（Lemma S52）は、S88 などの語の命題を網の行列式（Theorem S151、Theorem 25）につなぐための橋渡しで、S88 そのものには要らない。
 
-### 注意（訂正）
+### Phase 15 で証明したこと（標準 3 公理のみ）
 
-- 以前は「論文の形の S88 には水準 3c が必要」と書いていましたが、不正確でした。S88 の命題は 20 状態の転送の語についての命題です。
-- 水準 3c（Lemma S52）は、S88 などの語の命題を網の行列式（Theorem S151、Theorem 25）につなぐための橋渡しです。
+- Proposition S59（部分経路の単調性、S58 の仮定 H1）を T ≥ 4 のすべてで証明した。
+  - `EL.H1.S59_last`：最後の段を除いた経路の W* ≤ 経路の W*。
+  - `EL.H1.S59_first`：最初の段を除いた経路の W* ≤ 経路の W*。
+  - `EL.H1.S59_sub`：3 段以上の任意の連続部分経路。
+- 方法：c、d による最後の形式の閉じた形（H1Forms.lean）、6 族の多項式の核（H1Poly.lean、非負実数に持ち上げて `ring_nf; positivity`）、規則形式どうしの比較（H1Comp.lean）。
+- 1 段、2 段の部分経路は対象外（`WstarT` の形式が意味を持つのは 3 段以上）。
 
 ### 残り（Theorem S151 へ）
 
+- Lemma S56、S57（水準 0、水準 3 での語の切断）と Proposition S58（連結な語への帰着）。S59 はここで使う。
+- Proposition S60（開始が開いた経路の閾値）。
+- S88 以外の語の類（S90〜S92、S98、S135、S137、S139、S140、S149、S150）。
 - 水準 3c：Lemma S52。入力は Section S1.2 の座標変換（Table S1）、clamp したブロック（Lemma S10、S11）、環座標の Cauchy–Binet（Lemma S34 の形）。
-- H1（Proposition S58〜S60）。
-- S88 以外の語の類（S137、S139、S135、S90〜S92、S98、S140、S149、S150）。
 
-## Phase 15 の提案
+## Phase 16 の提案
 
-1. **水準 3c の基礎**（Lean）：
-   - 有限集合で添字づけた係数による楔積と、その符号（反転数）。結合法則を一般の有限全順序集合で示す（Transfer20.lean には Fin 4 の場合だけがある）。
-   - 行列の行の楔積の最上位係数 = 行列式（行の個数に関する帰納法と、第 1 行に関する余因子展開）。
-   - 行を段ごとのブロックに分けたときの楔積の結合（一般化 Laplace 展開）。
-   - 支持が帯状（段 t の行は U_{t−1}、U_t、K、P の列だけ）であることから、部分積の支持が 20 状態のどれかに制限されること。段ごとの因子が状態だけで決まること（Lemma S52 の証明）。
-2. 次に、法則ベクトルと行ベクトル（Table S1 の環座標の版）から段の因子を計算し、保存された文字（TierDB）と一致することを示す（`EL.LGen` の列テンプレートを使う）。
-3. H1、他の語の類。
+1. Lemma S56、S57 と Proposition S58 を、20 状態の転送の語（`EL.Transfer`、`EL.TierDB`）の上で述べて証明する。S58 の帰納法では、短い経路の W* が長い経路の W* 以下であることに `S59_sub` を使う。1 段、2 段の部分経路が帰納法に現れる場合は、その扱いを先に確認する。
+2. Proposition S60（開始が開いた経路）。
+3. 他の語の類。S88 で使った証明書の仕組み（鎖、支配、証明書のカーネル検査）を再利用できるか調べる。
+4. 水準 3c の基礎（楔積と行列式、一般化 Laplace 展開、帯状の支持による状態の制限）。
 
 ### 資源についての注意
 
@@ -77,6 +78,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase14.sh
-cat tests/phase14_progress.log
+bash tests/run_phase15.sh
+cat tests/phase15_progress.log
 ```

@@ -1,4 +1,4 @@
 tests/negative13/N03_C1_not_C0.lean:4:45: error: Tactic `decide` proved that the proposition
   isC0 ⟨9, ⋯⟩ = true
 is false
-[memtime] exit=1 wall=45.0s user=4.2s sys=10.7s maxrss=5151MB
+[memtime] exit=1 wall=31.5s user=2.9s sys=7.9s maxrss=5224MB

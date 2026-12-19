@@ -119,3 +119,7 @@ import EnzymeLoadingLean.FFData5
 import EnzymeLoadingLean.FFCheck5
 import EnzymeLoadingLean.FFAll
 import EnzymeLoadingLean.S88Paper
+import EnzymeLoadingLean.H1Forms
+import EnzymeLoadingLean.H1Poly
+import EnzymeLoadingLean.H1Comp
+import EnzymeLoadingLean.H1S59

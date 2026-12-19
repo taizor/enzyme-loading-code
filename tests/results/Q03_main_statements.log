@@ -54,4 +54,4 @@ U_eq_iff : ∀ (k k' : ℕ),
     k' < 2907 →
       ((∀ x < 3, ∀ (b c W : ℝ), kEval (tv b c W) ((ct k).getD x []) = kEval (tv b c W) ((ct k').getD x [])) ↔
         gd TailData.uOfC k 0 = gd TailData.uOfC k' 0)
-[memtime] exit=0 wall=45.5s user=4.2s sys=10.8s maxrss=5147MB
+[memtime] exit=0 wall=31.3s user=3.0s sys=8.0s maxrss=5191MB
