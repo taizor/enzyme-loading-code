@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 11（2026-12-16）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 12（2026-12-19）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -18,7 +18,8 @@
   - lean-phase08 は 5dec31aee2e6aa11273d83b369c0c37e48fa08df。
   - lean-phase09 は fce492eed7765c3e57fcb5897b90bae656888337。
   - lean-phase10 は 293a0671465b2020a2f3f1e9844a48e0b7a5bf79。
-  - lean-phase11 は 293a067 から派生したブランチ（commit は報告に記載）。
+  - lean-phase11 は b7eb8e3（Phase 11 継続分まで）。
+  - lean-phase12 は b7eb8e3 から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -75,7 +76,14 @@
   - `EL.ULowG.C1U_of_uG`、`C1U_split`：split 8 類、整数経路。
   - `C1U_base4`：base4 2 類、m ≥ 4。
   - `remaining_hU13`：整数経路では、残りは vertex 32 と base4（m ≤ 3）。
-- S88、S151、Theorem 25 の形式証明は、まだない。
+- **Phase 12:** ブランチ lean-phase12（FEASIBILITY_REPORT_PHASE12_JA.md）。
+  - h の正確な鎖分解（`EL.Chain.chain_le`、`chain_stop`、`Cst_closed`、`concat`）。
+  - 停止段の変数と Theorem 25 の形式（`EL.Vx.beta_tau`、`delta_tau`、`betaExtra_tau1`、`seg_eq`）。
+  - 領域 U、D、U0 の制約の非負性（`cutG_nonneg`、`gD_nonneg`、`gU0_nonneg`）。
+  - 停止値の上界と支配関係（`K_le_letB`、`K_le_letH0`、`K_dom`、`ip_pt_dom`）。
+  - vertex 32 類と base4 2 類の C1U（実経路、全 m。`C1U_vx34`）。
+  - `remaining_hU14`：第 1 族以外のすべての U 類で C1U（整数経路）。残る仮定は hFF だけ。
+- S88、S151、Theorem 25 の形式証明は、まだない（S88 は hFF と水準 3c が残る）。
 
 ## 固定したバージョン
 
@@ -272,4 +280,14 @@ python3 -I converter/lettergen_hints.py <review> EnzymeLoadingLean/LetterGenData
 python3 -I converter/gen_lg_chunks.py .
 bash tests/run_phase07.sh     # ビルド、公理監査（AxiomAudit3〜7）、テスト（fail-closed）
 cat tests/phase07_progress.log
+```
+
+### Phase 12 の再現
+
+```
+lake exe cache get
+bash tests/run_phase12.sh     # ビルド、公理監査（AxiomAudit3〜12）、テスト（fail-closed）
+cat tests/phase12_progress.log
+# 証明書の再生成（任意）: converter/vx_search.py、converter/vx0_search.py → converter/gen_vx_lean.py、converter/gen_vx0_lean.py、converter/gen_vxall_lean.py
+# VxCheck0..16 は 1 ファイル約 8 分（2 類）。重い処理は 1 つずつ実行する
 ```

@@ -104,5 +104,14 @@ parameterized regions (`EL.ULowG.C1U_of_uG`) gives C1U for the 8 split classes o
 
 NOT proved: Theorem S88, Theorem S151, Theorem 25 (main text). See FORMALIZATION_MAP.tsv and FEASIBILITY_REPORT_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check).
+Phase 12 (branch lean-phase12): the exact chain decomposition of the support function by the top non-carrier letter
+(`EL.Chain.chain_le`, `chain_stop`, `Cst_closed`, `concat`), the stop-tier variables and the forms of Theorem 25 in them
+(`EL.Vx.beta_tau`, `delta_tau`, `betaExtra_tau1`), the constraints of the regions U, D, U0 on the actual path
+(`EL.Vx.cutG_nonneg`, `gD_nonneg`, `gU0_nonneg`), the stop bounds with letter and point domination
+(`EL.Vx.K_le_letB`, `K_le_letH0`, `K_dom`, `ip_pt_dom`), and (C1) for the 32 vertex classes and the 2 base4 classes on
+every actual path, every m (`EL.Vx.C1U_vx34`; 1,336 + 336 chain inequalities, z = W + 1 kept as a variable).  The
+obligation (hU) of the S88 assembly now holds for every U class outside the first family (`EL.Vx.remaining_hU14`,
+integer paths); (hFF) remains.  Report: FEASIBILITY_REPORT_PHASE12_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 144 tests).
 Code: MIT. Documents: CC BY 4.0.
