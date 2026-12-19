@@ -1,4 +1,4 @@
 tests/negative11/G03_split_missing_subdomain.lean:4:63: error: Tactic `decide` proved that the proposition
   splitOK 205 (List.take 8 Data.split_205.2) = true
 is false
-[memtime] exit=1 wall=51.0s user=5.1s sys=12.6s maxrss=5126MB
+[memtime] exit=1 wall=44.7s user=4.0s sys=10.3s maxrss=5132MB

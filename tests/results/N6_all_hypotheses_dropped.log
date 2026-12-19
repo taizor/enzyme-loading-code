@@ -2,4 +2,4 @@ false
 tests/negative/N6_all_hypotheses_dropped.lean:7:40: error: Tactic `decide` proved that the proposition
   bad.check = true
 is false
-[memtime] exit=1 wall=4.8s user=3.5s sys=1.2s maxrss=3348MB
+[memtime] exit=1 wall=3.8s user=2.8s sys=0.9s maxrss=3381MB
