@@ -2,4 +2,4 @@ false
 tests/negative2/Q09_missing_batch_entry.lean:8:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=2.4s user=1.5s sys=0.8s maxrss=3258MB
+[memtime] exit=1 wall=2.6s user=1.7s sys=0.9s maxrss=3237MB

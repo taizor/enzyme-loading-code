@@ -134,5 +134,12 @@ Proposition S58) for every T ≥ 4 and real sizes ≥ 1: W* of the path without 
 is at most W* of the path (`EL.H1.S59_last`, `EL.H1.S59_first`), and so is W* of every contiguous sub-path with at
 least three tiers (`EL.H1.S59_sub`).  Correspondence: H1_S59_AUDIT_JA.md; report: FEASIBILITY_REPORT_PHASE15_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check).
+Phase 16 (branch lean-phase16): Lemma S57 (every middle letter's column into the final state is a nonnegative
+combination of last letters' columns; 727 certificates checked in the kernel, `EL.S57.S57_col`), Lemma S56 on products
+of stored letters (levels, positivity into Lo and out of Up, factorization at cuts of level 0 and 3), and Proposition
+S58 with the threshold as a parameter (`EL.S58.reduction`: (H0), (H1), (H2) on connected words imply that every word of
+every closed or open-start path is nonnegative).  (H0) and (H1) hold for W* on paths of >= 4 tiers and sub-paths of
+>= 3 tiers (`EL.S58.H0_WstarT`, `H1_WstarT`).  Correspondence: S58_AUDIT_JA.md; report: FEASIBILITY_REPORT_PHASE16_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests).
 Code: MIT. Documents: CC BY 4.0.

@@ -1,4 +1,4 @@
 tests/negative12/V04_same_sign_key.lean:4:69: error: Tactic `decide` proved that the proposition
   entryOK [] [] [] (true, true, true, false) [] = true
 is false
-[memtime] exit=1 wall=30.9s user=2.9s sys=7.9s maxrss=5223MB
+[memtime] exit=1 wall=31.6s user=2.9s sys=7.9s maxrss=5139MB

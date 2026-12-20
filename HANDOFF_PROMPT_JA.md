@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 16）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 17）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -6,11 +6,11 @@
 
 1. **報告はすべて日本語で書く。**
    - 対象は、研究中の進捗メッセージ、作業説明、数学的説明、障害報告、検証結果、最終報告、引継ぎプロンプトです。
-   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜15 の指示でも再度指摘されました）。
+   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜16 の指示でも再度指摘されました）。
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase15 から派生させた新しいブランチ（lean-phase16）で行います。
+   - 作業は lean-phase16 から派生させた新しいブランチ（lean-phase17）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -55,19 +55,27 @@
 - 方法：c、d による最後の形式の閉じた形（H1Forms.lean）、6 族の多項式の核（H1Poly.lean、非負実数に持ち上げて `ring_nf; positivity`）、規則形式どうしの比較（H1Comp.lean）。
 - 1 段、2 段の部分経路は対象外（`WstarT` の形式が意味を持つのは 3 段以上）。
 
+### Phase 16 で証明したこと（標準 3 公理のみ）
+
+- Lemma S57（`EL.S57.S57_col`、証明書 727 件、中間文字 528 は終状態への成分なし）。
+- Lemma S56 を保存文字の語の積の上で（`prod_level`、`lo_nonneg`、`up_nonneg`、`val_single`）。
+- Proposition S58（`EL.S58.reduction`）：閾値を引数にして、(H0)、(H1)、(H2：連結な語) からすべての語の非負性。
+- W* の (H0)（4 段以上）と (H1)（3 段以上の部分経路）（`H0_WstarT`、`H1_WstarT`）。
+- 最初の文字 17 個は水準 1 から直接 3 に上がる。f → 終状態の成分の非負性で扱った（`fin1_ok`）。
+
 ### 残り（Theorem S151 へ）
 
-- Lemma S56、S57（水準 0、水準 3 での語の切断）と Proposition S58（連結な語への帰着）。S59 はここで使う。
-- Proposition S60（開始が開いた経路の閾値）。
-- S88 以外の語の類（S90〜S92、S98、S135、S137、S139、S140、S149、S150）。
-- 水準 3c：Lemma S52。入力は Section S1.2 の座標変換（Table S1）、clamp したブロック（Lemma S10、S11）、環座標の Cauchy–Binet（Lemma S34 の形）。
+- (H1) の 1 段・2 段の部分経路と、3 段以下の経路の閾値（S150、Theorem S47）。
+- Proposition S60（開始が開いた経路）。
+- S88 以外の語の類（H2）。
+- 水準 3c（Lemma S52）：語の値の和を網の行列式につなぐ。
 
-## Phase 16 の提案
+## Phase 17 の提案
 
-1. Lemma S56、S57 と Proposition S58 を、20 状態の転送の語（`EL.Transfer`、`EL.TierDB`）の上で述べて証明する。S58 の帰納法では、短い経路の W* が長い経路の W* 以下であることに `S59_sub` を使う。1 段、2 段の部分経路が帰納法に現れる場合は、その扱いを先に確認する。
-2. Proposition S60（開始が開いた経路）。
-3. 他の語の類。S88 で使った証明書の仕組み（鎖、支配、証明書のカーネル検査）を再利用できるか調べる。
-4. 水準 3c の基礎（楔積と行列式、一般化 Laplace 展開、帯状の支持による状態の制限）。
+1. 短い経路の閾値を定め、S58 の (H0)、(H1) を W* についてすべての長さで成り立たせる。論文の S150、Theorem S47 の文言を先に確認する。
+2. 開始が開いた経路の連結な語（S140、S149、S150）と S60。
+3. 他の閉じた語の類（S90〜S92、S98、S135、S137、S139）。S88 の証明書の仕組みを再利用する。
+4. 水準 3c の基礎。
 
 ### 資源についての注意
 
@@ -78,6 +86,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase15.sh
-cat tests/phase15_progress.log
+bash tests/run_phase16.sh
+cat tests/phase16_progress.log
 ```

@@ -26,7 +26,7 @@
 | 9 | Theorem 1 と Cauchy–Binet による展開 | — | □ |
 | 9' | 外積転送の局所部分（20 状態、局所外積の符号、符号ゲージ） | `EL.Transfer.*` | ◧（局所のみ） |
 | 10 | カーネルの縮約と外積の転送 | 格納された 20 状態文字（`EL.TierDB`）。列テンプレートからの局所文字の生成と DB との双方向一致（`EL.LGen`、Phase 07）。ネットワークのカーネルからテンプレートを導く部分と、行列式との一致は □ | ◧ |
-| 11 | H1（S58〜S60、T173） | Proposition S59（部分経路の単調性）は完了：`EL.H1.S59_last`、`S59_first`、`S59_sub`（Phase 15）。S58、S60 は未着手 | ◧（S59 完了） |
+| 11 | H1（S58〜S60、T173） | Proposition S59 は完了（Phase 15）。Lemma S57（`EL.S57.S57_col`）と Proposition S58（閾値を引数にした形、`EL.S58.reduction`）は完了（Phase 16）。W* の (H1) は 3 段以上の部分経路まで。S60 は未着手 | ◧（S58 完了、短い部分経路が残る） |
 | 12 | H2：S88 とその他 | 下の §2 | ◧ |
 | 13 | Theorem S151 | `S151Statement`（両偶奇、Prop） | ◇ |
 | 14 | S54 の unsafe 側（鋭さ：∀ λ > 1/W*, ∃ 状態） | `S54Statement`（両偶奇、Prop） | ◇ |
