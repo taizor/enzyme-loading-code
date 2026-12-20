@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 16（2026-12-20）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 17（2026-12-20）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜16 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜17 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -23,7 +23,8 @@
   - lean-phase13 は 5f737b9（Phase 13）。
   - lean-phase14 は cbdd690（Phase 14）。
   - lean-phase15 は be9ffd2（Phase 15）。
-  - lean-phase16 は be9ffd2 から派生したブランチ（commit は報告に記載）。
+  - lean-phase16 は be94b2e（Phase 16）。
+  - lean-phase17 は be94b2e から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -98,6 +99,8 @@
   - Proposition S59（部分経路の単調性、H1）を T ≥ 4 のすべてで証明した（`EL.H1.S59_last`、`S59_first`、`S59_sub`）。
 - **Phase 16:** ブランチ lean-phase16（FEASIBILITY_REPORT_PHASE16_JA.md、S58_AUDIT_JA.md）。
   - Lemma S57（727 件の証明書）、Lemma S56（語の積の上）、Proposition S58（閾値を引数にした形）を証明した。
+- **Phase 17:** ブランチ lean-phase17（FEASIBILITY_REPORT_PHASE17_JA.md）。証明の簡素化。
+  - S57 を列の一致の検査 1 件に置き換え、証明書 727 件を削除した。S58 を外側の経路の形にし、閾値と (H1) を不要にした。
   - 論文の Theorem S88 を文言どおりの形で証明した（`EL.S88Paper.S88`、`S88_class`、`single_var_level`、仮定なし）。
   - 「論文の形の S88 には水準 3c が必要」という以前の記述を訂正した（水準 3c は S151 と Theorem 25 の課題）。
 - S151、Theorem 25 の形式証明は、まだない（水準 3c、H1、他の語の類が残る）。
@@ -297,6 +300,14 @@ python3 -I converter/lettergen_hints.py <review> EnzymeLoadingLean/LetterGenData
 python3 -I converter/gen_lg_chunks.py .
 bash tests/run_phase07.sh     # ビルド、公理監査（AxiomAudit3〜7）、テスト（fail-closed）
 cat tests/phase07_progress.log
+```
+
+### Phase 17 の再現
+
+```
+lake exe cache get
+bash tests/run_phase17.sh     # ビルド、公理監査（AxiomAudit3〜17）、テスト（fail-closed）
+cat tests/phase17_progress.log
 ```
 
 ### Phase 16 の再現

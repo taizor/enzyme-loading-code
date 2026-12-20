@@ -9,4 +9,4 @@ example (Wst : (ℕ → ℕ) → ℕ → ℝ)
       0 ≤ val closed T N W w)
     (closed : Bool) (T : ℕ) (N : ℕ → ℕ) (W : ℝ) (w : ℕ → ℕ) (hv : Valid closed T w) (hN : ∀ u, 1 ≤ N u)
     (hW : Wst N T ≤ W) : 0 ≤ val closed T N W w :=
-  reduction Wst H0 H1 H2 closed T N W w hv hN hW
+  reduction_threshold Wst H0 H1 H2 closed T N W w hv hN hW

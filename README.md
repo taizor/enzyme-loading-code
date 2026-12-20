@@ -141,5 +141,12 @@ S58 with the threshold as a parameter (`EL.S58.reduction`: (H0), (H1), (H2) on c
 every closed or open-start path is nonnegative).  (H0) and (H1) hold for W* on paths of >= 4 tiers and sub-paths of
 >= 3 tiers (`EL.S58.H0_WstarT`, `H1_WstarT`).  Correspondence: S58_AUDIT_JA.md; report: FEASIBILITY_REPORT_PHASE16_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests).
+Phase 17 (branch lean-phase17): simplification.  Lemma S57 is now a single check: the entries of every middle letter
+into the final state are, literally, those of some last letter (or there are none), so its final column equals a last
+letter's column for all n and W (`EL.S57.coinc_ok`, `S57_col`); the 727 combination certificates were removed.
+Proposition S58 is now stated for a fixed ambient path and W (`EL.S58.reduction`, the form of S60): only W >= 2 N_u - 1
+and the nonnegativity of connected words of its pieces are assumed, no threshold and no (H1); the threshold form is the
+corollary `reduction_threshold`.  Report: FEASIBILITY_REPORT_PHASE17_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests; Phase 17: `bash tests/run_phase17.sh`, 177 tests).
 Code: MIT. Documents: CC BY 4.0.

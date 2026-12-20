@@ -1,9 +1,6 @@
 import EnzymeLoadingLean
 -- Phase 16 declarations (Lemma S56 products, Lemma S57, Proposition S58)
 #print axioms EL.S57.S57_col
-#print axioms EL.S57.all_ok
-#print axioms EL.S57.cover
-#print axioms EL.S57.empty528
 #print axioms EL.S57.entryP_colR
 #print axioms EL.S58.reduction
 #print axioms EL.S58.uni_ok

@@ -1,4 +1,4 @@
 tests/negative13/N01_dead_cover_empty.lean:4:62: error: Tactic `decide` proved that the proposition
   coverOKF (true, true, false, false) [] = true
 is false
-[memtime] exit=1 wall=30.2s user=2.9s sys=7.7s maxrss=5140MB
+[memtime] exit=1 wall=46.2s user=4.1s sys=10.9s maxrss=5191MB

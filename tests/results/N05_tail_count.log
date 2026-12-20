@@ -1,4 +1,4 @@
 tests/negative14/N05_tail_count.lean:5:35: error: Tactic `decide` proved that the proposition
   riseL.length = 145
 is false
-[memtime] exit=1 wall=31.2s user=2.8s sys=8.0s maxrss=5141MB
+[memtime] exit=1 wall=42.1s user=3.8s sys=9.7s maxrss=5186MB

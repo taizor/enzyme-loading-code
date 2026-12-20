@@ -13,7 +13,6 @@
   of either type is nonnegative for W ≥ W*.  The threshold W* is a parameter (`Wst`).
 -/
 import EnzymeLoadingLean.S57
-import EnzymeLoadingLean.Words
 
 namespace EL.S58
 open EL EL.S88 EL.Deriv EL.Cone EL.Words EL.LGen Finset
@@ -272,15 +271,6 @@ theorem val_prefix (closed : Bool) (N : ℕ → ℕ) (W : ℝ) (w : ℕ → ℕ)
   simp only [tierMat, letAt, wq, ↓reduceIte, show c - 1 + 1 = c by omega]
   rw [ht]; rfl
 
-theorem sum_list_comm (P : Fin 20 → ℝ) (g : ℕ → Fin 20 → ℝ) (l : List (ℝ × ℕ)) :
-    ∑ x : Fin 20, P x * (l.map (fun q => q.1 * g q.2 x)).sum =
-      (l.map (fun q => q.1 * ∑ x : Fin 20, P x * g q.2 x)).sum := by
-  induction l with
-  | nil => simp
-  | cons q l ih =>
-    simp only [List.map_cons, List.sum_cons, mul_add, Finset.sum_add_distrib, ih, Finset.mul_sum]
-    congr 1; refine Finset.sum_congr rfl (fun x _ => ?_); ring
-
 /-! ## Tier types at cuts -/
 
 theorem tt_suffix (closed : Bool) (T c u : ℕ) (hc1 : 1 ≤ c) (hu : u < T - c) :
@@ -298,11 +288,78 @@ theorem tt_pre (closed : Bool) (T c u : ℕ) (hcT : c < T) (hu : u < c) (hu1 : u
 
 /-! ## Proposition S58 -/
 
-/-- **Proposition S58** (reduction to connected words), with the threshold `Wst N T` of the T-tier path with sizes N
-as a parameter: (H0) Wst ≥ 2 N_u - 1 on every tier; (H1) Wst of every contiguous sub-path is at most Wst of the path;
-(H2) every connected word of every path, closed or open-start, is nonnegative for W ≥ Wst.  Then every word of every
-path of either type is nonnegative for W ≥ Wst. -/
-theorem reduction (Wst : (ℕ → ℕ) → ℕ → ℝ)
+/-- a piece of an ambient path of L tiers (closed if `amb`): the sub-path on tiers a, …, a + T - 1, closed only as a
+prefix of a closed ambient path, open-start otherwise (in a closed ambient path only from tier a ≥ 1, as in S60) -/
+def Piece (amb closed : Bool) (a T L : ℕ) : Prop :=
+  a + T ≤ L ∧ (closed = true → amb = true ∧ a = 0) ∧ (closed = false → amb = true → 1 ≤ a)
+
+/-- **Proposition S58** (reduction to connected words, in the form of S60).  Fix an ambient path of L tiers with sizes
+N ≥ 1 and W ≥ 2 N_u - 1 on every tier.  If every connected word of every piece is nonnegative at this W, then every word
+of every piece, in particular of the ambient path, is nonnegative.  No threshold and no comparison of thresholds enter;
+these belong to the proofs that connected words are nonnegative. -/
+theorem reduction (amb : Bool) (L : ℕ) (N : ℕ → ℕ) (W : ℝ) (hN : ∀ u, 1 ≤ N u)
+    (hWL : ∀ u < L, 2 * (N u : ℝ) - 1 ≤ W)
+    (H2 : ∀ (closed : Bool) (a T : ℕ) (w : ℕ → ℕ), Piece amb closed a T L → Valid closed T w →
+      Connected closed T w → 0 ≤ val closed T (fun u => N (u + a)) W w) :
+    ∀ (closed : Bool) (a T : ℕ) (w : ℕ → ℕ), Piece amb closed a T L → Valid closed T w →
+      0 ≤ val closed T (fun u => N (u + a)) W w := by
+  intro closed a T
+  induction T using Nat.strong_induction_on generalizing closed a with
+  | _ T ih =>
+  intro w hp hv
+  by_cases hcon : Connected closed T w
+  · exact H2 closed a T w hp hv hcon
+  have hW : ∀ u < T, 2 * ((fun u => N (u + a)) u : ℝ) - 1 ≤ W := fun u hu => hWL _ (by have := hp.1; omega)
+  have hN' : ∀ u, 1 ≤ (fun u => N (u + a)) u := fun u => hN _
+  unfold Connected at hcon; push_neg at hcon
+  obtain ⟨c, hc1, hcT, hlev⟩ := hcon
+  by_cases h0 : lvl closed T w c = 0
+  · -- level 0: a nonnegative prefix times an open-start piece
+    rw [val_single closed T _ W w hv c (by omega) 0 (fun k hk => levN_zero k (by rw [h0] at hk; exact_mod_cast hk)),
+      suffix_eq closed T _ W w c hc1]
+    refine mul_nonneg (lo_nonneg closed T _ W w hv hN' hW 0 c (by omega) _ 0 (by decide)) ?_
+    have e : (fun u => (fun u => N (u + a)) (u + c)) = (fun u => N (u + (a + c))) := by
+      funext u; simp only; congr 1; omega
+    rw [e]
+    refine ih (T - c) (by omega) false (a + c) (fun u => w (u + c))
+      ⟨by have := hp.1; omega, by simp, fun _ _ => by omega⟩ ⟨by omega, by simp, fun u hu => ?_⟩
+    rw [tt_suffix closed T c u hc1 hu]; exact hv.2.2 _ (by omega)
+  · -- level 3: the suffix from the final state is ≥ 0, the prefix is a word of a shorter piece (S57)
+    have h3 : lvl closed T w c = 3 := by tauto
+    rw [val_single closed T _ W w hv c (by omega) 19 (fun k hk => levN_three k (by rw [h3] at hk; exact_mod_cast hk))]
+    refine mul_nonneg ?_ (up_nonneg closed T _ W w hv hN' hW c (T - c) (by omega) 19 (by decide) 19).1
+    by_cases hfirst : closed = true ∧ c = 1
+    · obtain ⟨rfl, rfl⟩ := hfirst
+      simp only [prodFrom, one_mul, zero_add, startSt, ↓reduceIte, tierMat, letAt]
+      rw [tt_first T (hv.2.1 rfl)]
+      exact first_fin_nonneg _ _ _ (by exact_mod_cast hN a) (hWL a (by have := hp.1; have := hv.2.1 rfl; omega))
+    · have hmid : tierType closed T (c - 1) = 1 := tt_mid closed T c hc1 hcT hfirst
+      have hsplit : prodFrom (tierMat closed T (fun u => N (u + a)) W w) 0 c (startSt closed) 19 =
+          ∑ x : Fin 20, prodFrom (tierMat closed T (fun u => N (u + a)) W w) 0 (c - 1) (startSt closed) x *
+            ev (letterOf 1 (w (c - 1))) (N (c - 1 + a)) W x.val 19 := by
+        conv_lhs => rw [show c = (c - 1) + 1 by omega]
+        rw [prodFrom, zero_add, Matrix.mul_apply]
+        refine Finset.sum_congr rfl (fun x _ => ?_)
+        unfold tierMat letAt; rw [hmid]; rfl
+      rw [hsplit]
+      rcases EL.S57.S57_col (w (c - 1)) (N (c - 1 + a)) W with h0 | ⟨j, hj, hcol⟩
+      · simp [h0]
+      · rw [Finset.sum_congr rfl (fun x _ => by rw [hcol x.val]), prefix_eq closed T _ W w c j hcT]
+        rw [show (N (c - 1 + a) : ℝ) = ((fun u => N (u + a)) (c - 1) : ℝ) from rfl,
+          ← val_prefix closed _ W w c j hc1]
+        refine ih c hcT closed a (wq w c j) ⟨by have := hp.1; omega, hp.2.1, hp.2.2⟩
+          ⟨hc1, fun hcl => ?_, fun u hu => ?_⟩
+        · cases closed
+          · simp at hcl
+          · simp at hfirst; omega
+        · unfold wq
+          by_cases hu1 : u = c - 1
+          · rw [if_pos hu1, hu1, tt_last closed c hc1]; exact hj
+          · rw [if_neg hu1, tt_pre closed T c u hcT hu hu1]; exact hv.2.2 u (by omega)
+
+/-- S58 in the threshold form of the supplement: (H0) the threshold is ≥ 2 n_u - 1 on every tier, (H1) the threshold
+of a sub-path is at most that of the path, (H2) connected words of every path are nonnegative above its threshold. -/
+theorem reduction_threshold (Wst : (ℕ → ℕ) → ℕ → ℝ)
     (H0 : ∀ (N : ℕ → ℕ) (T : ℕ), (∀ u, 1 ≤ N u) → ∀ u < T, 2 * (N u : ℝ) - 1 ≤ Wst N T)
     (H1 : ∀ (N : ℕ → ℕ) (a T' T : ℕ), (∀ u, 1 ≤ N u) → 1 ≤ T' → a + T' ≤ T →
       Wst (fun u => N (u + a)) T' ≤ Wst N T)
@@ -310,69 +367,11 @@ theorem reduction (Wst : (ℕ → ℕ) → ℕ → ℝ)
       Wst N T ≤ W → Connected closed T w → 0 ≤ val closed T N W w) :
     ∀ (closed : Bool) (T : ℕ) (N : ℕ → ℕ) (W : ℝ) (w : ℕ → ℕ), Valid closed T w → (∀ u, 1 ≤ N u) →
       Wst N T ≤ W → 0 ≤ val closed T N W w := by
-  intro closed T
-  induction T using Nat.strong_induction_on generalizing closed with
-  | _ T ih =>
-  intro N W w hv hN hWT
-  have hW : ∀ u < T, 2 * (N u : ℝ) - 1 ≤ W := fun u hu => le_trans (H0 N T hN u hu) hWT
-  by_cases hcon : Connected closed T w
-  · exact H2 closed T N W w hv hN hWT hcon
-  unfold Connected at hcon; push_neg at hcon
-  obtain ⟨c, hc1, hcT, hlev⟩ := hcon
-  by_cases h0 : lvl closed T w c = 0
-  · -- level 0: a positive prefix times an open-start suffix
-    rw [val_single closed T N W w hv c (by omega) 0 (fun k hk => levN_zero k (by rw [h0] at hk; exact_mod_cast hk)),
-      suffix_eq closed T N W w c hc1]
-    refine mul_nonneg (lo_nonneg closed T N W w hv hN hW 0 c (by omega) _ 0 (by decide)) ?_
-    have hsub := H1 N c (T - c) T hN (by omega) (by omega)
-    refine ih (T - c) (by omega) false (fun u => N (u + c)) W (fun u => w (u + c)) ?_ (fun u => hN _)
-      (le_trans hsub hWT)
-    refine ⟨by omega, by simp, fun u hu => ?_⟩
-    rw [tt_suffix closed T c u hc1 hu]; exact hv.2.2 _ (by omega)
-  · -- level 3: the suffix from the final state is ≥ 0, the prefix is a combination of shorter words (S57)
-    have h3 : lvl closed T w c = 3 := by tauto
-    rw [val_single closed T N W w hv c (by omega) 19 (fun k hk => levN_three k (by rw [h3] at hk; exact_mod_cast hk))]
-    refine mul_nonneg ?_ (up_nonneg closed T N W w hv hN hW c (T - c) (by omega) 19 (by decide) 19).1
-    by_cases hfirst : closed = true ∧ c = 1
-    · obtain ⟨rfl, rfl⟩ := hfirst
-      simp only [prodFrom, one_mul, zero_add, startSt, ↓reduceIte, tierMat, letAt]
-      rw [tt_first T (hv.2.1 rfl)]
-      exact first_fin_nonneg _ _ _ (by exact_mod_cast hN 0) (hW 0 (by omega))
-    · -- tier c - 1 carries a middle letter
-      have hmid : tierType closed T (c - 1) = 1 := tt_mid closed T c hc1 hcT hfirst
-      have hn1 : (1 : ℝ) ≤ N (c - 1) := by exact_mod_cast hN _
-      obtain ⟨l, hl, hcol⟩ := EL.S57.S57_col (w (c - 1)) (by have := hv.2.2 (c - 1) (by omega); rw [hmid] at this; exact this)
-        (N (c - 1)) W hn1 (hW _ (by omega))
-      have hpre : prodFrom (tierMat closed T N W w) 0 c (startSt closed) 19 =
-          (l.map (fun q => q.1 * val closed c N W (wq w c q.2))).sum := by
-        have hsplit : prodFrom (tierMat closed T N W w) 0 c (startSt closed) 19 =
-            ∑ x : Fin 20, prodFrom (tierMat closed T N W w) 0 (c - 1) (startSt closed) x *
-              tierMat closed T N W w (c - 1) x 19 := by
-          conv_lhs => rw [show c = (c - 1) + 1 by omega]
-          rw [prodFrom, zero_add, Matrix.mul_apply]
-        have e1 : ∀ x : Fin 20, tierMat closed T N W w (c - 1) x 19 =
-            (l.map (fun q => q.1 * ev (letterOf 2 q.2) (N (c - 1)) W x.val 19)).sum := by
-          intro x; unfold tierMat letAt; rw [hmid]; exact hcol x.val
-        rw [hsplit, Finset.sum_congr rfl (fun x _ => by rw [e1 x]),
-          sum_list_comm (fun x => prodFrom (tierMat closed T N W w) 0 (c - 1) (startSt closed) x)
-            (fun j x => ev (letterOf 2 j) (N (c - 1)) W x.val 19) l]
-        refine congrArg List.sum (List.map_congr_left (fun q _ => ?_))
-        rw [val_prefix closed N W w c q.2 hc1, ← prefix_eq closed T N W w c q.2 hcT]
-      rw [hpre]
-      refine List.sum_nonneg (fun r hr => ?_)
-      obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hr
-      refine mul_nonneg (hl q hq).1 ?_
-      have hsub := H1 N 0 c T hN hc1 (by omega)
-      simp only [add_zero] at hsub
-      refine ih c hcT closed N W (wq w c q.2) ⟨hc1, fun hcl => ?_, fun u hu => ?_⟩ hN (le_trans hsub hWT)
-      · cases closed
-        · simp at hcl
-        · simp at hfirst; omega
-      · unfold wq
-        by_cases hu1 : u = c - 1
-        · rw [if_pos hu1, hu1]
-          rw [tt_last closed c hc1]; exact (hl q hq).2
-        · rw [if_neg hu1]
-          rw [tt_pre closed T c u hcT hu hu1]; exact hv.2.2 u (by omega)
+  intro closed T N W w hv hN hWT
+  have h := reduction closed T N W hN (fun u hu => le_trans (H0 N T hN u hu) hWT)
+    (fun cl a T' w' hp hv' hc => H2 cl T' _ W w' hv' (fun u => hN _)
+      (le_trans (H1 N a T' T hN hv'.1 hp.1) hWT) hc) closed 0 T w
+    ⟨by omega, fun h => ⟨h, rfl⟩, fun _ h => by subst h; simp_all⟩ hv
+  simpa using h
 
 end EL.S58

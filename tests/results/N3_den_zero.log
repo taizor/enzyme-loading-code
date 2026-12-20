@@ -2,4 +2,4 @@ false
 tests/negative/N3_den_zero.lean:7:40: error: Tactic `decide` proved that the proposition
   bad.check = true
 is false
-[memtime] exit=1 wall=3.1s user=1.7s sys=1.0s maxrss=3233MB
+[memtime] exit=1 wall=4.2s user=2.5s sys=1.4s maxrss=3275MB
