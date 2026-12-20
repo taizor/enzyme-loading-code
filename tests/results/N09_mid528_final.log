@@ -1,4 +1,4 @@
 tests/negative16/N09_mid528_final.lean:5:75: error: Tactic `decide` proved that the proposition
   (List.any (EL.Cone.letterOf 1 528) fun e => e.2.1 == 19) = true
 is false
-[memtime] exit=1 wall=35.7s user=3.6s sys=8.3s maxrss=5189MB
+[memtime] exit=1 wall=4.7s user=3.2s sys=1.5s maxrss=6564MB

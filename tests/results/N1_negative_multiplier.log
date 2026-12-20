@@ -13,4 +13,4 @@ tests/negative_generated_N1.lean:13:39: error(lean.synthInstanceFailed): failed 
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 tests/negative_generated_N1.lean:31:0: error: Invalid name after `end`: Expected `EL.S88N1`, but found `EL.S88`
-[memtime] exit=1 wall=5.6s user=1.8s sys=1.4s maxrss=3207MB
+[memtime] exit=1 wall=2.4s user=1.6s sys=0.8s maxrss=3315MB

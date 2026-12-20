@@ -148,5 +148,12 @@ Proposition S58 is now stated for a fixed ambient path and W (`EL.S58.reduction`
 and the nonnegativity of connected words of its pieces are assumed, no threshold and no (H1); the threshold form is the
 corollary `reduction_threshold`.  Report: FEASIBILITY_REPORT_PHASE17_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests; Phase 17: `bash tests/run_phase17.sh`, 177 tests).
+Phase 18 (branch lean-phase18): simplification of the U obligation (hU) of S88.  Condition (C1) is linear in the U part,
+and the U parts of the 1,692 classes outside the first family lie in a cone spanned by 24 extreme directions: 1,664
+classes are nonnegative combinations of 30 triangles of base classes (Cramer signs checked on the domain
+W >= 8b + 5bc - 1, which holds on every actual path, `EL.UCone.dom_A`), and 4 more classes join the base.  (C1) for the
+28 base classes (from existing certificates) gives (hU) (`EL.UConeBase.hU_cone`); S88Paper no longer depends on the
+Phase 10-14 chain (189 -> 146 files).  Report: FEASIBILITY_REPORT_PHASE18_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests; Phase 17: `bash tests/run_phase17.sh`, 177 tests; Phase 18: `bash tests/run_phase18.sh`, 181 tests).
 Code: MIT. Documents: CC BY 4.0.

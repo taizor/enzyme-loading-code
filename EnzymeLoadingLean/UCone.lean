@@ -9,11 +9,11 @@
       D · U_u = N₁ U_{v₁} + N₂ U_{v₂} + N₃ U_{v₃}            (an identity of 3-vectors, `cramer`),
   and on the domain D > 0 and N_k ≥ 0 (or D < 0 and N_k ≤ 0).  The domain is b, c ≥ 1, W ≥ 8b + 5bc − 1, which holds on
   every actual path with W ≥ W* (`dom_A`, from W_link, Xq_one and Zhalf); the signs are read off the coefficients
-  after b = 1 + B, c = 1 + C, W = 8b + 5bc − 1 + V.  The kernel computes every determinant from the stored tails; the
-  data are only the triples (UConeData).
+  after b = 1 + B, c = 1 + C, W = 8b + 5bc − 1 + V.  The data (UConeData) are the triangles and their cross products;
+  the kernel recomputes every cross product from the stored tails and compares (`tripleOK`).
 
-  Result: (C1) for the 18 base classes (14 vertices of the U-part polygon and 4 other classes) implies (C1) for all
-  1,692 U classes outside the first family (`hU_of_base`).
+  Result (UConeSound): (C1) for the 28 base classes (24 extreme directions of the U parts outside the first family and
+  4 classes without a triangle) implies (C1) for all 1,692 U classes outside the first family (`hU_of_base`).
 -/
 import EnzymeLoadingLean.UConeData
 import EnzymeLoadingLean.ULowM
@@ -207,32 +207,10 @@ theorem dom_A (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW 
   have hb := hn (m + 2); have hc := hn (m + 3)
   nlinarith [mul_le_mul_of_nonneg_left hX (by positivity : (0 : ℝ) ≤ n (m + 2) * n (m + 3))]
 
-/-! ## Determinants -/
-
-/-- det of the columns (a₁, a₂, a₃), (b₁, b₂, b₃), (c₁, c₂, c₃) -/
-def kdet3 (a1 a2 a3 b1 b2 b3 c1 c2 c3 : KPoly) : KPoly :=
-  padd (ksub (kmul a1 (ksub (kmul b2 c3) (kmul b3 c2))) (kmul a2 (ksub (kmul b1 c3) (kmul b3 c1))))
-    (kmul a3 (ksub (kmul b1 c2) (kmul b2 c1)))
+/-! ## Determinants as triple products -/
 
 def rdet (a1 a2 a3 b1 b2 b3 c1 c2 c3 : ℝ) : ℝ :=
   a1 * (b2 * c3 - b3 * c2) - a2 * (b1 * c3 - b3 * c1) + a3 * (b1 * c2 - b2 * c1)
-
-theorem kdet3_sound (x : Nat → ℝ) {a1 a2 a3 b1 b2 b3 c1 c2 c3 : KPoly}
-    (ha1 : PV 3 3 3 a1) (ha2 : PV 3 3 3 a2) (ha3 : PV 3 3 3 a3) (hb1 : PV 3 3 3 b1) (hb2 : PV 3 3 3 b2)
-    (hb3 : PV 3 3 3 b3) (hc1 : PV 3 3 3 c1) (hc2 : PV 3 3 3 c2) (hc3 : PV 3 3 3 c3) :
-    kEval x (kdet3 a1 a2 a3 b1 b2 b3 c1 c2 c3) =
-      rdet (kEval x a1) (kEval x a2) (kEval x a3) (kEval x b1) (kEval x b2) (kEval x b3)
-        (kEval x c1) (kEval x c2) (kEval x c3) := by
-  have m : ∀ {p q : KPoly}, PV 3 3 3 p → PV 3 3 3 q → PV 6 6 6 (kmul p q) ∧ kEval x (kmul p q) = kEval x p * kEval x q :=
-    fun hp hq => ⟨(PV_kmul hp hq (by norm_num) (by norm_num) (by norm_num)).1,
-      kEval_kmulV x hp hq (by norm_num) (by norm_num) (by norm_num)⟩
-  have s1 := PV_ksub (m hb2 hc3).1 (m hb3 hc2).1
-  have s2 := PV_ksub (m hb1 hc3).1 (m hb3 hc1).1
-  have s3 := PV_ksub (m hb1 hc2).1 (m hb2 hc1).1
-  simp only [kdet3, rdet, kEval_padd, kEval_ksub, kEval_kmulV x ha1 s1 (by norm_num) (by norm_num) (by norm_num),
-    kEval_kmulV x ha2 s2 (by norm_num) (by norm_num) (by norm_num),
-    kEval_kmulV x ha3 s3 (by norm_num) (by norm_num) (by norm_num), (m hb2 hc3).2, (m hb3 hc2).2, (m hb1 hc3).2,
-    (m hb3 hc1).2, (m hb1 hc2).2, (m hb2 hc1).2]
 
 /-- Cramer's rule, dotted with (1, y₁, y₂) -/
 theorem cramer (u1 u2 u3 a1 a2 a3 b1 b2 b3 c1 c2 c3 y1 y2 : ℝ) :
@@ -242,13 +220,25 @@ theorem cramer (u1 u2 u3 a1 a2 a3 b1 b2 b3 c1 c2 c3 y1 y2 : ℝ) :
       rdet a1 a2 a3 b1 b2 b3 u1 u2 u3 * (c1 + y1 * c2 + y2 * c3) := by
   unfold rdet; ring
 
-/-! ## The check -/
+/-- the arithmetic of one certificate -/
+theorem finish (D N1 N2 N3 Xu X1 X2 X3 : ℝ) (key : D * Xu = N1 * X1 + N2 * X2 + N3 * X3)
+    (H1 : 0 ≤ X1) (H2 : 0 ≤ X2) (H3 : 0 ≤ X3)
+    (hs : (0 < D ∧ 0 ≤ N1 ∧ 0 ≤ N2 ∧ 0 ≤ N3) ∨ (D < 0 ∧ N1 ≤ 0 ∧ N2 ≤ 0 ∧ N3 ≤ 0)) : 0 ≤ Xu := by
+  rcases le_or_gt 0 Xu with h | hneg
+  · exact h
+  exfalso
+  rcases hs with ⟨hD, h1, h2, h3⟩ | ⟨hD, h1, h2, h3⟩
+  · have := mul_neg_of_pos_of_neg hD hneg
+    nlinarith [mul_nonneg h1 H1, mul_nonneg h2 H2, mul_nonneg h3 H3]
+  · have := mul_pos_of_neg_of_neg hD hneg
+    nlinarith [mul_nonpos_of_nonpos_of_nonneg h1 H1, mul_nonpos_of_nonpos_of_nonneg h2 H2,
+      mul_nonpos_of_nonpos_of_nonneg h3 H3]
+
+/-! ## Signs of packed polynomials -/
 
 def knn (p : KPoly) : Bool := p.all (fun t => decide (0 ≤ t.1))
 def kpos (p : KPoly) : Bool := knn p && p.any (fun t => t.2 == 0 && decide (0 < t.1))
-
-def ksign (D N1 N2 N3 : KPoly) : Bool :=
-  (kpos D && knn N1 && knn N2 && knn N3) || (kpos (kneg D) && knn (kneg N1) && knn (kneg N2) && knn (kneg N3))
+def kzero (p : KPoly) : Bool := p.all (fun t => t.1 == 0)
 
 theorem keyEval_nonneg (x : Nat → ℝ) (hx : ∀ v, 0 ≤ x v) (k : Nat) : 0 ≤ keyEval x k :=
   Finset.prod_nonneg (fun v _ => pow_nonneg (hx v) _)
@@ -278,38 +268,66 @@ theorem kpos_sound (x : Nat → ℝ) (hx : ∀ v, 0 ≤ x v) (p : KPoly) (h : kp
         mul_nonneg (by exact_mod_cast hn.1) (keyEval_nonneg x hx _)
       linarith
 
-theorem ksign_sound (x : Nat → ℝ) (hx : ∀ v, 0 ≤ x v) (D N1 N2 N3 : KPoly) (h : ksign D N1 N2 N3 = true) :
-    (0 < kEval x D ∧ 0 ≤ kEval x N1 ∧ 0 ≤ kEval x N2 ∧ 0 ≤ kEval x N3) ∨
-    (kEval x D < 0 ∧ kEval x N1 ≤ 0 ∧ kEval x N2 ≤ 0 ∧ kEval x N3 ≤ 0) := by
-  simp only [ksign, Bool.or_eq_true, Bool.and_eq_true] at h
-  rcases h with ⟨⟨⟨hD, h1⟩, h2⟩, h3⟩ | ⟨⟨⟨hD, h1⟩, h2⟩, h3⟩
-  · exact Or.inl ⟨kpos_sound x hx D hD, knn_sound x hx _ h1, knn_sound x hx _ h2, knn_sound x hx _ h3⟩
-  · have := kpos_sound x hx _ hD
-    have g1 := knn_sound x hx _ h1
-    have g2 := knn_sound x hx _ h2
-    have g3 := knn_sound x hx _ h3
-    rw [kEval_kneg] at this g1 g2 g3
-    exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
+theorem kzero_sound (x : Nat → ℝ) (p : KPoly) (h : kzero p = true) : kEval x p = 0 := by
+  unfold kEval
+  refine List.sum_eq_zero (fun r hr => ?_)
+  obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hr
+  have := List.all_eq_true.1 h t ht
+  simp only [beq_iff_eq] at this; simp [this]
+
+/-- a key of the domain variables with digits ≤ d -/
+def gvB (d k : Nat) : Bool := decide (k < 4096) && decide (dig k 0 ≤ d) && decide (dig k 1 ≤ d) && decide (dig k 2 ≤ d)
+
+theorem gvB_sound (d k : Nat) (h : gvB d k = true) : GV d d d k := by
+  simp only [gvB, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨hk, h0⟩, h1⟩, h2⟩ := h
+  refine ⟨Nat.div_eq_of_lt (lt_of_lt_of_le hk (by unfold NV; norm_num)), fun v hv hS => ?_, h0, h1, h2⟩
+  have hv3 : 3 ≤ v := by simp [S3] at hS; omega
+  unfold dig
+  rw [Nat.div_eq_of_lt (lt_of_lt_of_le hk (by
+    calc (4096 : Nat) = 16 ^ 3 := by norm_num
+      _ ≤ 16 ^ v := Nat.pow_le_pow_right (by norm_num) hv3))]
+
+/-! ## The stored U parts and the checks -/
 
 /-- the U part of class u, component k, as a packed polynomial in b, c, W -/
 def uK (u k : Nat) : KPoly := (ct (gd TailData.uRepC u 0)).getD k []
 def uB (u k : Nat) : KPoly := toAK (uK u k)
 
-/-- the degree conditions of the four U parts of an entry -/
-def degOK (e : Nat × Nat × Nat × Nat) : Bool :=
-  (List.range 3).all (fun k => tOK (uK e.1 k) && tOK (uK e.2.1 k) && tOK (uK e.2.2.1 k) && tOK (uK e.2.2.2 k))
+def decKP (l : List Nat) : KPoly := l.map decK
+/-- the stored cross product X_k, component i, of the triangle t -/
+def cGet (t k i : Nat) : KPoly := decKP (((UConeData.crossAll.getD t []).getD k []).getD i [])
+def tri (t : Nat) : Nat × Nat × Nat × Bool := UConeData.triples.getD t (0, 0, 0, true)
 
-def coneOK (e : Nat × Nat × Nat × Nat) : Bool :=
-  decide (e.1 < 1716) && UConeData.baseIds.contains e.2.1 && UConeData.baseIds.contains e.2.2.1 &&
-    UConeData.baseIds.contains e.2.2.2 && degOK e &&
-  ksign
-    (kdet3 (uB e.2.1 0) (uB e.2.1 1) (uB e.2.1 2) (uB e.2.2.1 0) (uB e.2.2.1 1) (uB e.2.2.1 2)
-      (uB e.2.2.2 0) (uB e.2.2.2 1) (uB e.2.2.2 2))
-    (kdet3 (uB e.1 0) (uB e.1 1) (uB e.1 2) (uB e.2.2.1 0) (uB e.2.2.1 1) (uB e.2.2.1 2)
-      (uB e.2.2.2 0) (uB e.2.2.2 1) (uB e.2.2.2 2))
-    (kdet3 (uB e.2.1 0) (uB e.2.1 1) (uB e.2.1 2) (uB e.1 0) (uB e.1 1) (uB e.1 2)
-      (uB e.2.2.2 0) (uB e.2.2.2 1) (uB e.2.2.2 2))
-    (kdet3 (uB e.2.1 0) (uB e.2.1 1) (uB e.2.1 2) (uB e.2.2.1 0) (uB e.2.2.1 1) (uB e.2.2.1 2)
-      (uB e.1 0) (uB e.1 1) (uB e.1 2))
+/-- component i of the cross product of the U parts of p and q -/
+def crossC (p q i : Nat) : KPoly :=
+  if i = 0 then ksub (kmul (uB p 1) (uB q 2)) (kmul (uB p 2) (uB q 1))
+  else if i = 1 then ksub (kmul (uB p 2) (uB q 0)) (kmul (uB p 0) (uB q 2))
+  else ksub (kmul (uB p 0) (uB q 1)) (kmul (uB p 1) (uB q 0))
+
+/-- X₁ = v₂ × v₃, X₂ = v₃ × v₁, X₃ = v₁ × v₂ -/
+def xc (v1 v2 v3 k i : Nat) : KPoly :=
+  if k = 0 then crossC v2 v3 i else if k = 1 then crossC v3 v1 i else crossC v1 v2 i
+
+def dotK (a0 a1 a2 x0 x1 x2 : KPoly) : KPoly := padd (padd (kmul a0 x0) (kmul a1 x1)) (kmul a2 x2)
+
+def tOK3 (u : Nat) : Bool := tOK (uK u 0) && tOK (uK u 1) && tOK (uK u 2)
+
+/-- a triangle: base classes, degree conditions, stored cross products equal to the computed ones (with digit bounds),
+and the sign of the determinant v₁ · X₁ -/
+def tripleOK (t : Nat) : Bool :=
+  decide (t < UConeData.nTri) && UConeData.baseIds.contains (tri t).1 && UConeData.baseIds.contains (tri t).2.1 &&
+    UConeData.baseIds.contains (tri t).2.2.1 && tOK3 (tri t).1 && tOK3 (tri t).2.1 && tOK3 (tri t).2.2.1 &&
+  (List.range 3).all (fun k => (List.range 3).all (fun i =>
+    kzero (ksub (cGet t k i) (xc (tri t).1 (tri t).2.1 (tri t).2.2.1 k i)) && (cGet t k i).all (fun s => gvB 6 s.2))) &&
+  (if (tri t).2.2.2 then kpos else fun p => kpos (kneg p))
+    (dotK (uB (tri t).1 0) (uB (tri t).1 1) (uB (tri t).1 2) (cGet t 0 0) (cGet t 0 1) (cGet t 0 2))
+
+/-- an entry (u, t): the three numerators u · X_k have the sign of the determinant -/
+def entryOK (e : Nat × Nat) : Bool :=
+  decide (e.1 < 1716) && decide (e.2 < UConeData.nTri) && tOK3 e.1 &&
+  (List.range 3).all (fun k =>
+    (if (tri e.2).2.2.2 then knn else fun p => knn (kneg p))
+      (dotK (uB e.1 0) (uB e.1 1) (uB e.1 2) (cGet e.2 k 0) (cGet e.2 k 1) (cGet e.2 k 2)))
 
 end EL.UCone

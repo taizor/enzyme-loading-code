@@ -2,7 +2,7 @@
 import json, sys, collections, itertools
 import sympy as sp, numpy as np
 from scipy.spatial import ConvexHull
-DB='/home/claude/enzyme-loading-code/review/research/TIER_LETTER_DATABASE.json'
+DB=sys.argv[1] if len(sys.argv) > 1 else '../../../enzyme-loading-code/review/research/TIER_LETTER_DATABASE.json'
 db=json.load(open(DB))
 L1=['001001','001100','001010','100001','100100','100010','010001','010100','010010']
 RP=['101','011','110']; ST=['000000']+L1+[a+b for a in RP for b in RP]+['111111']; IDX={s:i for i,s in enumerate(ST)}

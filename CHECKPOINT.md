@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 17（2026-12-20）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 18（2026-12-20）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜17 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜18 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -24,7 +24,8 @@
   - lean-phase14 は cbdd690（Phase 14）。
   - lean-phase15 は be9ffd2（Phase 15）。
   - lean-phase16 は be94b2e（Phase 16）。
-  - lean-phase17 は be94b2e から派生したブランチ（commit は報告に記載）。
+  - lean-phase17 は 54a7194（Phase 17）。
+  - lean-phase18 は 54a7194 から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -103,6 +104,9 @@
   - S57 を列の一致の検査 1 件に置き換え、証明書 727 件を削除した。S58 を外側の経路の形にし、閾値と (H1) を不要にした。
   - 論文の Theorem S88 を文言どおりの形で証明した（`EL.S88Paper.S88`、`S88_class`、`single_var_level`、仮定なし）。
   - 「論文の形の S88 には水準 3c が必要」という以前の記述を訂正した（水準 3c は S151 と Theorem 25 の課題）。
+- **Phase 18:** ブランチ lean-phase18（FEASIBILITY_REPORT_PHASE18_JA.md）。S88 の (hU) の簡素化。
+  - 第 1 族以外の U 類 1,692 個の U 部分は、24 本の端の方向が張る錐に入る。三角形 30 個と項目 1,664 件をカーネルで検査し、基底 28 類の (C1) から全体の (C1) を導いた（`EL.UConeBase.hU_cone`）。
+  - S88Paper の依存から Phase 10〜14 の鎖を外した（189 → 146 ファイル、5.61 → 5.08 MB）。
 - S151、Theorem 25 の形式証明は、まだない（水準 3c、H1、他の語の類が残る）。
 
 ## 固定したバージョン
@@ -300,6 +304,23 @@ python3 -I converter/lettergen_hints.py <review> EnzymeLoadingLean/LetterGenData
 python3 -I converter/gen_lg_chunks.py .
 bash tests/run_phase07.sh     # ビルド、公理監査（AxiomAudit3〜7）、テスト（fail-closed）
 cat tests/phase07_progress.log
+```
+
+### Phase 18 の再現
+
+```
+lake exe cache get
+bash tests/run_phase18.sh     # ビルド、公理監査（AxiomAudit3〜18）、テスト（fail-closed）
+cat tests/phase18_progress.log
+```
+
+錐のデータの再生成（任意、Python と sympy、2 CPU で約 2 分）：
+
+```
+cd converter/s88_ucone
+python3 mode.py ../..; python3 ucone.py <TIER_LETTER_DATABASE.json>; python3 hull2c.py
+python3 bary2.py 0 2000 b2_all.json   # 三角形の探索（失敗 4 類を基底へ）
+python3 mkbase.py; python3 cover.py; python3 gencross.py; python3 genlean.py   # 三角形 30 個への貪欲な被覆、外積、Lean データ
 ```
 
 ### Phase 17 の再現

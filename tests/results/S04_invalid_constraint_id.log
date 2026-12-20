@@ -1,4 +1,4 @@
 tests/negative11/S04_invalid_constraint_id.lean:4:53: error: Tactic `decide` proved that the proposition
   certOK [] [] 1 [([3], pc_ 1)] = true
 is false
-[memtime] exit=1 wall=49.6s user=5.1s sys=12.5s maxrss=5195MB
+[memtime] exit=1 wall=4.1s user=2.8s sys=1.3s maxrss=6592MB

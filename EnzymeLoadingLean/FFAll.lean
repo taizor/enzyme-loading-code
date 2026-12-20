@@ -5,7 +5,7 @@
     `ffData`; `ffData_ok`: each of them passes `ffOK` (FFCheck0..5).
   * `hFF_proved`: the hypothesis (hFF) of `EL.S88Asm.S88_assembly`, for every actual path (sizes ≥ 1, W ≥ W*, m ≥ 0).
   * `S88_full`: on integer paths (sizes N_t ≥ 1) with W ≥ W*, every class rising at L − 1 has a nonnegative value against
-    every single-variable prefix: `S88_assembly` with (hU) from `EL.Vx.remaining_hU14` and (hFF) from `hFF_proved`.
+    every single-variable prefix: `S88_assembly` with (hU) from `EL.UConeBase.hU_cone_nat` (cone reduction, Phase 18) and (hFF) from `hFF_proved`.
 -/
 import EnzymeLoadingLean.FFCheck0
 import EnzymeLoadingLean.FFCheck1
@@ -13,7 +13,7 @@ import EnzymeLoadingLean.FFCheck2
 import EnzymeLoadingLean.FFCheck3
 import EnzymeLoadingLean.FFCheck4
 import EnzymeLoadingLean.FFCheck5
-import EnzymeLoadingLean.VxAll
+import EnzymeLoadingLean.UConeBase
 
 namespace EL.FF
 open EL EL.S88 EL.Deriv EL.LGen EL.TailCov EL.Tails EL.Cone EL.Path EL.Support EL.S82 EL.S88Asm EL.PrefixKP
@@ -90,7 +90,7 @@ theorem S88_full (N : ℕ → ℕ) (hN : ∀ t, 1 ≤ N t) (m : ℕ) (W : ℝ) (
     (F : Ent) (hF : F ∈ TierDB.firstL) (ws : List Ent) (hws : ∀ M ∈ ws, M ∈ TierDB.midL) (hlen : ws.length = m + 1) :
     ∀ r < 144, ∀ e < 33, 0 ≤ classVal (fun t => (N t : ℝ)) W F ws (riseL.getD r 0) (lastL.getD e 0) := by
   have hn : ∀ t, 1 ≤ (fun t => (N t : ℝ)) t := fun t => by show (1 : ℝ) ≤ (N t : ℝ); exact_mod_cast hN t
-  exact S88_assembly _ hn m W hW F hF ws hws hlen (remaining_hU14 N hN m W hW)
+  exact S88_assembly _ hn m W hW F hF ws hws hlen (EL.UConeBase.hU_cone_nat N hN m W hW)
     (hFF_proved _ hn m W hW F hF ws hws hlen)
 
 end EL.FF

@@ -15,7 +15,7 @@
     ≥ 0.  This is the form in which Theorem S88 is used by Theorem S151.
   * `single_var_level`: the single-variable letters keep level 1 (so the restriction in `classVal` is exact on the
     words of the statement).
-  Both hold without remaining hypotheses: (hU) is `EL.Vx.remaining_hU14`, (hFF) is `EL.FF.hFF_proved`.
+  Both hold without remaining hypotheses: (hU) is `EL.UConeBase.hU_cone_nat` (cone reduction, Phase 18), (hFF) is `EL.FF.hFF_proved`.
 -/
 import EnzymeLoadingLean.FFAll
 import EnzymeLoadingLean.GenRed2
@@ -45,7 +45,7 @@ theorem S88_class (T : ℕ) (hT : 4 ≤ T) (N : ℕ → ℕ) (hN : ∀ t, 1 ≤ 
   have e2 : m + 4 - 2 = m + 2 := by omega
   have e3 : m + 4 - 1 = m + 3 := by omega
   rw [e1] at hA ⊢; rw [e2] at hR; rw [e3] at hE
-  exact S88_letterAt N hN m W hW (EL.Vx.remaining_hU14 N hN m W hW)
+  exact S88_letterAt N hN m W hW (EL.UConeBase.hU_cone_nat N hN m W hW)
     (fun F hF ws hws hlen => EL.FF.hFF_proved _ hn m W hW F hF ws hws hlen) qF qR qE qs hF hA hR hE
 
 set_option maxRecDepth 20000 in
