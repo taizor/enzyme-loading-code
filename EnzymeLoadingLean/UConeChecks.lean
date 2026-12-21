@@ -1,8 +1,10 @@
 /-
-  Phase 18: the cone reduction of the S88 U parts, checked in the kernel (30 triangles, 1,664 entries in groups of
-  five; elaboration is sequential so that one check at a time is in memory).
+  Phase 18: the cone reduction of the S88 U parts, checked in the kernel (18 triangles, 911 entries in groups of five, 767 mirror pairs in groups of 40, the cover in
+  groups of 100;
+  elaboration is sequential so that one check at a time is in memory).
 -/
 import EnzymeLoadingLean.UCone
+import EnzymeLoadingLean.UMirror
 
 set_option Elab.async false
 set_option maxRecDepth 100000
@@ -27,18 +29,6 @@ theorem tri14 : tripleOK 14 = true := by decide +kernel
 theorem tri15 : tripleOK 15 = true := by decide +kernel
 theorem tri16 : tripleOK 16 = true := by decide +kernel
 theorem tri17 : tripleOK 17 = true := by decide +kernel
-theorem tri18 : tripleOK 18 = true := by decide +kernel
-theorem tri19 : tripleOK 19 = true := by decide +kernel
-theorem tri20 : tripleOK 20 = true := by decide +kernel
-theorem tri21 : tripleOK 21 = true := by decide +kernel
-theorem tri22 : tripleOK 22 = true := by decide +kernel
-theorem tri23 : tripleOK 23 = true := by decide +kernel
-theorem tri24 : tripleOK 24 = true := by decide +kernel
-theorem tri25 : tripleOK 25 = true := by decide +kernel
-theorem tri26 : tripleOK 26 = true := by decide +kernel
-theorem tri27 : tripleOK 27 = true := by decide +kernel
-theorem tri28 : tripleOK 28 = true := by decide +kernel
-theorem tri29 : tripleOK 29 = true := by decide +kernel
 theorem ent0_ok : UConeData.ent0.all entryOK = true := by decide +kernel
 theorem ent1_ok : UConeData.ent1.all entryOK = true := by decide +kernel
 theorem ent2_ok : UConeData.ent2.all entryOK = true := by decide +kernel
@@ -222,155 +212,43 @@ theorem ent179_ok : UConeData.ent179.all entryOK = true := by decide +kernel
 theorem ent180_ok : UConeData.ent180.all entryOK = true := by decide +kernel
 theorem ent181_ok : UConeData.ent181.all entryOK = true := by decide +kernel
 theorem ent182_ok : UConeData.ent182.all entryOK = true := by decide +kernel
-theorem ent183_ok : UConeData.ent183.all entryOK = true := by decide +kernel
-theorem ent184_ok : UConeData.ent184.all entryOK = true := by decide +kernel
-theorem ent185_ok : UConeData.ent185.all entryOK = true := by decide +kernel
-theorem ent186_ok : UConeData.ent186.all entryOK = true := by decide +kernel
-theorem ent187_ok : UConeData.ent187.all entryOK = true := by decide +kernel
-theorem ent188_ok : UConeData.ent188.all entryOK = true := by decide +kernel
-theorem ent189_ok : UConeData.ent189.all entryOK = true := by decide +kernel
-theorem ent190_ok : UConeData.ent190.all entryOK = true := by decide +kernel
-theorem ent191_ok : UConeData.ent191.all entryOK = true := by decide +kernel
-theorem ent192_ok : UConeData.ent192.all entryOK = true := by decide +kernel
-theorem ent193_ok : UConeData.ent193.all entryOK = true := by decide +kernel
-theorem ent194_ok : UConeData.ent194.all entryOK = true := by decide +kernel
-theorem ent195_ok : UConeData.ent195.all entryOK = true := by decide +kernel
-theorem ent196_ok : UConeData.ent196.all entryOK = true := by decide +kernel
-theorem ent197_ok : UConeData.ent197.all entryOK = true := by decide +kernel
-theorem ent198_ok : UConeData.ent198.all entryOK = true := by decide +kernel
-theorem ent199_ok : UConeData.ent199.all entryOK = true := by decide +kernel
-theorem ent200_ok : UConeData.ent200.all entryOK = true := by decide +kernel
-theorem ent201_ok : UConeData.ent201.all entryOK = true := by decide +kernel
-theorem ent202_ok : UConeData.ent202.all entryOK = true := by decide +kernel
-theorem ent203_ok : UConeData.ent203.all entryOK = true := by decide +kernel
-theorem ent204_ok : UConeData.ent204.all entryOK = true := by decide +kernel
-theorem ent205_ok : UConeData.ent205.all entryOK = true := by decide +kernel
-theorem ent206_ok : UConeData.ent206.all entryOK = true := by decide +kernel
-theorem ent207_ok : UConeData.ent207.all entryOK = true := by decide +kernel
-theorem ent208_ok : UConeData.ent208.all entryOK = true := by decide +kernel
-theorem ent209_ok : UConeData.ent209.all entryOK = true := by decide +kernel
-theorem ent210_ok : UConeData.ent210.all entryOK = true := by decide +kernel
-theorem ent211_ok : UConeData.ent211.all entryOK = true := by decide +kernel
-theorem ent212_ok : UConeData.ent212.all entryOK = true := by decide +kernel
-theorem ent213_ok : UConeData.ent213.all entryOK = true := by decide +kernel
-theorem ent214_ok : UConeData.ent214.all entryOK = true := by decide +kernel
-theorem ent215_ok : UConeData.ent215.all entryOK = true := by decide +kernel
-theorem ent216_ok : UConeData.ent216.all entryOK = true := by decide +kernel
-theorem ent217_ok : UConeData.ent217.all entryOK = true := by decide +kernel
-theorem ent218_ok : UConeData.ent218.all entryOK = true := by decide +kernel
-theorem ent219_ok : UConeData.ent219.all entryOK = true := by decide +kernel
-theorem ent220_ok : UConeData.ent220.all entryOK = true := by decide +kernel
-theorem ent221_ok : UConeData.ent221.all entryOK = true := by decide +kernel
-theorem ent222_ok : UConeData.ent222.all entryOK = true := by decide +kernel
-theorem ent223_ok : UConeData.ent223.all entryOK = true := by decide +kernel
-theorem ent224_ok : UConeData.ent224.all entryOK = true := by decide +kernel
-theorem ent225_ok : UConeData.ent225.all entryOK = true := by decide +kernel
-theorem ent226_ok : UConeData.ent226.all entryOK = true := by decide +kernel
-theorem ent227_ok : UConeData.ent227.all entryOK = true := by decide +kernel
-theorem ent228_ok : UConeData.ent228.all entryOK = true := by decide +kernel
-theorem ent229_ok : UConeData.ent229.all entryOK = true := by decide +kernel
-theorem ent230_ok : UConeData.ent230.all entryOK = true := by decide +kernel
-theorem ent231_ok : UConeData.ent231.all entryOK = true := by decide +kernel
-theorem ent232_ok : UConeData.ent232.all entryOK = true := by decide +kernel
-theorem ent233_ok : UConeData.ent233.all entryOK = true := by decide +kernel
-theorem ent234_ok : UConeData.ent234.all entryOK = true := by decide +kernel
-theorem ent235_ok : UConeData.ent235.all entryOK = true := by decide +kernel
-theorem ent236_ok : UConeData.ent236.all entryOK = true := by decide +kernel
-theorem ent237_ok : UConeData.ent237.all entryOK = true := by decide +kernel
-theorem ent238_ok : UConeData.ent238.all entryOK = true := by decide +kernel
-theorem ent239_ok : UConeData.ent239.all entryOK = true := by decide +kernel
-theorem ent240_ok : UConeData.ent240.all entryOK = true := by decide +kernel
-theorem ent241_ok : UConeData.ent241.all entryOK = true := by decide +kernel
-theorem ent242_ok : UConeData.ent242.all entryOK = true := by decide +kernel
-theorem ent243_ok : UConeData.ent243.all entryOK = true := by decide +kernel
-theorem ent244_ok : UConeData.ent244.all entryOK = true := by decide +kernel
-theorem ent245_ok : UConeData.ent245.all entryOK = true := by decide +kernel
-theorem ent246_ok : UConeData.ent246.all entryOK = true := by decide +kernel
-theorem ent247_ok : UConeData.ent247.all entryOK = true := by decide +kernel
-theorem ent248_ok : UConeData.ent248.all entryOK = true := by decide +kernel
-theorem ent249_ok : UConeData.ent249.all entryOK = true := by decide +kernel
-theorem ent250_ok : UConeData.ent250.all entryOK = true := by decide +kernel
-theorem ent251_ok : UConeData.ent251.all entryOK = true := by decide +kernel
-theorem ent252_ok : UConeData.ent252.all entryOK = true := by decide +kernel
-theorem ent253_ok : UConeData.ent253.all entryOK = true := by decide +kernel
-theorem ent254_ok : UConeData.ent254.all entryOK = true := by decide +kernel
-theorem ent255_ok : UConeData.ent255.all entryOK = true := by decide +kernel
-theorem ent256_ok : UConeData.ent256.all entryOK = true := by decide +kernel
-theorem ent257_ok : UConeData.ent257.all entryOK = true := by decide +kernel
-theorem ent258_ok : UConeData.ent258.all entryOK = true := by decide +kernel
-theorem ent259_ok : UConeData.ent259.all entryOK = true := by decide +kernel
-theorem ent260_ok : UConeData.ent260.all entryOK = true := by decide +kernel
-theorem ent261_ok : UConeData.ent261.all entryOK = true := by decide +kernel
-theorem ent262_ok : UConeData.ent262.all entryOK = true := by decide +kernel
-theorem ent263_ok : UConeData.ent263.all entryOK = true := by decide +kernel
-theorem ent264_ok : UConeData.ent264.all entryOK = true := by decide +kernel
-theorem ent265_ok : UConeData.ent265.all entryOK = true := by decide +kernel
-theorem ent266_ok : UConeData.ent266.all entryOK = true := by decide +kernel
-theorem ent267_ok : UConeData.ent267.all entryOK = true := by decide +kernel
-theorem ent268_ok : UConeData.ent268.all entryOK = true := by decide +kernel
-theorem ent269_ok : UConeData.ent269.all entryOK = true := by decide +kernel
-theorem ent270_ok : UConeData.ent270.all entryOK = true := by decide +kernel
-theorem ent271_ok : UConeData.ent271.all entryOK = true := by decide +kernel
-theorem ent272_ok : UConeData.ent272.all entryOK = true := by decide +kernel
-theorem ent273_ok : UConeData.ent273.all entryOK = true := by decide +kernel
-theorem ent274_ok : UConeData.ent274.all entryOK = true := by decide +kernel
-theorem ent275_ok : UConeData.ent275.all entryOK = true := by decide +kernel
-theorem ent276_ok : UConeData.ent276.all entryOK = true := by decide +kernel
-theorem ent277_ok : UConeData.ent277.all entryOK = true := by decide +kernel
-theorem ent278_ok : UConeData.ent278.all entryOK = true := by decide +kernel
-theorem ent279_ok : UConeData.ent279.all entryOK = true := by decide +kernel
-theorem ent280_ok : UConeData.ent280.all entryOK = true := by decide +kernel
-theorem ent281_ok : UConeData.ent281.all entryOK = true := by decide +kernel
-theorem ent282_ok : UConeData.ent282.all entryOK = true := by decide +kernel
-theorem ent283_ok : UConeData.ent283.all entryOK = true := by decide +kernel
-theorem ent284_ok : UConeData.ent284.all entryOK = true := by decide +kernel
-theorem ent285_ok : UConeData.ent285.all entryOK = true := by decide +kernel
-theorem ent286_ok : UConeData.ent286.all entryOK = true := by decide +kernel
-theorem ent287_ok : UConeData.ent287.all entryOK = true := by decide +kernel
-theorem ent288_ok : UConeData.ent288.all entryOK = true := by decide +kernel
-theorem ent289_ok : UConeData.ent289.all entryOK = true := by decide +kernel
-theorem ent290_ok : UConeData.ent290.all entryOK = true := by decide +kernel
-theorem ent291_ok : UConeData.ent291.all entryOK = true := by decide +kernel
-theorem ent292_ok : UConeData.ent292.all entryOK = true := by decide +kernel
-theorem ent293_ok : UConeData.ent293.all entryOK = true := by decide +kernel
-theorem ent294_ok : UConeData.ent294.all entryOK = true := by decide +kernel
-theorem ent295_ok : UConeData.ent295.all entryOK = true := by decide +kernel
-theorem ent296_ok : UConeData.ent296.all entryOK = true := by decide +kernel
-theorem ent297_ok : UConeData.ent297.all entryOK = true := by decide +kernel
-theorem ent298_ok : UConeData.ent298.all entryOK = true := by decide +kernel
-theorem ent299_ok : UConeData.ent299.all entryOK = true := by decide +kernel
-theorem ent300_ok : UConeData.ent300.all entryOK = true := by decide +kernel
-theorem ent301_ok : UConeData.ent301.all entryOK = true := by decide +kernel
-theorem ent302_ok : UConeData.ent302.all entryOK = true := by decide +kernel
-theorem ent303_ok : UConeData.ent303.all entryOK = true := by decide +kernel
-theorem ent304_ok : UConeData.ent304.all entryOK = true := by decide +kernel
-theorem ent305_ok : UConeData.ent305.all entryOK = true := by decide +kernel
-theorem ent306_ok : UConeData.ent306.all entryOK = true := by decide +kernel
-theorem ent307_ok : UConeData.ent307.all entryOK = true := by decide +kernel
-theorem ent308_ok : UConeData.ent308.all entryOK = true := by decide +kernel
-theorem ent309_ok : UConeData.ent309.all entryOK = true := by decide +kernel
-theorem ent310_ok : UConeData.ent310.all entryOK = true := by decide +kernel
-theorem ent311_ok : UConeData.ent311.all entryOK = true := by decide +kernel
-theorem ent312_ok : UConeData.ent312.all entryOK = true := by decide +kernel
-theorem ent313_ok : UConeData.ent313.all entryOK = true := by decide +kernel
-theorem ent314_ok : UConeData.ent314.all entryOK = true := by decide +kernel
-theorem ent315_ok : UConeData.ent315.all entryOK = true := by decide +kernel
-theorem ent316_ok : UConeData.ent316.all entryOK = true := by decide +kernel
-theorem ent317_ok : UConeData.ent317.all entryOK = true := by decide +kernel
-theorem ent318_ok : UConeData.ent318.all entryOK = true := by decide +kernel
-theorem ent319_ok : UConeData.ent319.all entryOK = true := by decide +kernel
-theorem ent320_ok : UConeData.ent320.all entryOK = true := by decide +kernel
-theorem ent321_ok : UConeData.ent321.all entryOK = true := by decide +kernel
-theorem ent322_ok : UConeData.ent322.all entryOK = true := by decide +kernel
-theorem ent323_ok : UConeData.ent323.all entryOK = true := by decide +kernel
-theorem ent324_ok : UConeData.ent324.all entryOK = true := by decide +kernel
-theorem ent325_ok : UConeData.ent325.all entryOK = true := by decide +kernel
-theorem ent326_ok : UConeData.ent326.all entryOK = true := by decide +kernel
-theorem ent327_ok : UConeData.ent327.all entryOK = true := by decide +kernel
-theorem ent328_ok : UConeData.ent328.all entryOK = true := by decide +kernel
-theorem ent329_ok : UConeData.ent329.all entryOK = true := by decide +kernel
-theorem ent330_ok : UConeData.ent330.all entryOK = true := by decide +kernel
-theorem ent331_ok : UConeData.ent331.all entryOK = true := by decide +kernel
-theorem ent332_ok : UConeData.ent332.all entryOK = true := by decide +kernel
+theorem mirC0 : UConeData.mir0.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC1 : UConeData.mir1.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC2 : UConeData.mir2.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC3 : UConeData.mir3.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC4 : UConeData.mir4.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC5 : UConeData.mir5.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC6 : UConeData.mir6.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC7 : UConeData.mir7.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC8 : UConeData.mir8.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC9 : UConeData.mir9.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC10 : UConeData.mir10.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC11 : UConeData.mir11.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC12 : UConeData.mir12.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC13 : UConeData.mir13.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC14 : UConeData.mir14.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC15 : UConeData.mir15.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC16 : UConeData.mir16.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC17 : UConeData.mir17.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC18 : UConeData.mir18.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem mirC19 : UConeData.mir19.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel
+theorem covC0 : (List.range' 0 100).all covP = true := by decide +kernel
+theorem covC1 : (List.range' 100 100).all covP = true := by decide +kernel
+theorem covC2 : (List.range' 200 100).all covP = true := by decide +kernel
+theorem covC3 : (List.range' 300 100).all covP = true := by decide +kernel
+theorem covC4 : (List.range' 400 100).all covP = true := by decide +kernel
+theorem covC5 : (List.range' 500 100).all covP = true := by decide +kernel
+theorem covC6 : (List.range' 600 100).all covP = true := by decide +kernel
+theorem covC7 : (List.range' 700 100).all covP = true := by decide +kernel
+theorem covC8 : (List.range' 800 100).all covP = true := by decide +kernel
+theorem covC9 : (List.range' 900 100).all covP = true := by decide +kernel
+theorem covC10 : (List.range' 1000 100).all covP = true := by decide +kernel
+theorem covC11 : (List.range' 1100 100).all covP = true := by decide +kernel
+theorem covC12 : (List.range' 1200 100).all covP = true := by decide +kernel
+theorem covC13 : (List.range' 1300 100).all covP = true := by decide +kernel
+theorem covC14 : (List.range' 1400 100).all covP = true := by decide +kernel
+theorem covC15 : (List.range' 1500 100).all covP = true := by decide +kernel
+theorem covC16 : (List.range' 1600 100).all covP = true := by decide +kernel
+theorem covC17 : (List.range' 1700 16).all covP = true := by decide +kernel
 
 end EL.UCone

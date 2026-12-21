@@ -3,7 +3,7 @@ import EnzymeLoadingLean
 #print axioms EL.UCone.dom_A
 #print axioms EL.UCone.tri_all
 #print axioms EL.UCone.ent_all
-#print axioms EL.UCone.cover_ok
+#print axioms EL.UCone.cov_all  -- Phase 20: cover_ok replaced by cov_all (mirror symmetry)
 #print axioms EL.UCone.C1U_of_entry
 #print axioms EL.UCone.hU_of_base
 #print axioms EL.UConeBase.base_C1U

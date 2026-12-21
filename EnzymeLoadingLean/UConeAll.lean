@@ -1,5 +1,6 @@
 /-
-  Phase 18: assembly of the kernel checks of UConeChecks: all 30 triangles and all 1,664 entries.
+  Phase 18 (Phase 20: mirror pairs, cover): assembly of the kernel checks of UConeChecks: all 18 triangles, all
+  911 entries, the 767 mirror pairs and the cover.
 -/
 import EnzymeLoadingLean.UConeChecks
 
@@ -9,7 +10,7 @@ theorem tri_all : ∀ t < UConeData.nTri, tripleOK t = true := by
   intro t ht
   simp only [UConeData.nTri] at ht
   interval_cases t
-  exacts [tri0, tri1, tri2, tri3, tri4, tri5, tri6, tri7, tri8, tri9, tri10, tri11, tri12, tri13, tri14, tri15, tri16, tri17, tri18, tri19, tri20, tri21, tri22, tri23, tri24, tri25, tri26, tri27, tri28, tri29]
+  exacts [tri0, tri1, tri2, tri3, tri4, tri5, tri6, tri7, tri8, tri9, tri10, tri11, tri12, tri13, tri14, tri15, tri16, tri17]
 
 theorem grp0_ok : UConeData.grp0.all entryOK = true := by
   simp only [UConeData.grp0, List.all_append, ent0_ok, ent1_ok, ent2_ok, ent3_ok, ent4_ok, ent5_ok, ent6_ok, ent7_ok, ent8_ok, ent9_ok, ent10_ok, ent11_ok, ent12_ok, ent13_ok, ent14_ok, ent15_ok, ent16_ok, ent17_ok, ent18_ok, ent19_ok, Bool.and_self]
@@ -30,23 +31,17 @@ theorem grp7_ok : UConeData.grp7.all entryOK = true := by
 theorem grp8_ok : UConeData.grp8.all entryOK = true := by
   simp only [UConeData.grp8, List.all_append, ent160_ok, ent161_ok, ent162_ok, ent163_ok, ent164_ok, ent165_ok, ent166_ok, ent167_ok, ent168_ok, ent169_ok, ent170_ok, ent171_ok, ent172_ok, ent173_ok, ent174_ok, ent175_ok, ent176_ok, ent177_ok, ent178_ok, ent179_ok, Bool.and_self]
 theorem grp9_ok : UConeData.grp9.all entryOK = true := by
-  simp only [UConeData.grp9, List.all_append, ent180_ok, ent181_ok, ent182_ok, ent183_ok, ent184_ok, ent185_ok, ent186_ok, ent187_ok, ent188_ok, ent189_ok, ent190_ok, ent191_ok, ent192_ok, ent193_ok, ent194_ok, ent195_ok, ent196_ok, ent197_ok, ent198_ok, ent199_ok, Bool.and_self]
-theorem grp10_ok : UConeData.grp10.all entryOK = true := by
-  simp only [UConeData.grp10, List.all_append, ent200_ok, ent201_ok, ent202_ok, ent203_ok, ent204_ok, ent205_ok, ent206_ok, ent207_ok, ent208_ok, ent209_ok, ent210_ok, ent211_ok, ent212_ok, ent213_ok, ent214_ok, ent215_ok, ent216_ok, ent217_ok, ent218_ok, ent219_ok, Bool.and_self]
-theorem grp11_ok : UConeData.grp11.all entryOK = true := by
-  simp only [UConeData.grp11, List.all_append, ent220_ok, ent221_ok, ent222_ok, ent223_ok, ent224_ok, ent225_ok, ent226_ok, ent227_ok, ent228_ok, ent229_ok, ent230_ok, ent231_ok, ent232_ok, ent233_ok, ent234_ok, ent235_ok, ent236_ok, ent237_ok, ent238_ok, ent239_ok, Bool.and_self]
-theorem grp12_ok : UConeData.grp12.all entryOK = true := by
-  simp only [UConeData.grp12, List.all_append, ent240_ok, ent241_ok, ent242_ok, ent243_ok, ent244_ok, ent245_ok, ent246_ok, ent247_ok, ent248_ok, ent249_ok, ent250_ok, ent251_ok, ent252_ok, ent253_ok, ent254_ok, ent255_ok, ent256_ok, ent257_ok, ent258_ok, ent259_ok, Bool.and_self]
-theorem grp13_ok : UConeData.grp13.all entryOK = true := by
-  simp only [UConeData.grp13, List.all_append, ent260_ok, ent261_ok, ent262_ok, ent263_ok, ent264_ok, ent265_ok, ent266_ok, ent267_ok, ent268_ok, ent269_ok, ent270_ok, ent271_ok, ent272_ok, ent273_ok, ent274_ok, ent275_ok, ent276_ok, ent277_ok, ent278_ok, ent279_ok, Bool.and_self]
-theorem grp14_ok : UConeData.grp14.all entryOK = true := by
-  simp only [UConeData.grp14, List.all_append, ent280_ok, ent281_ok, ent282_ok, ent283_ok, ent284_ok, ent285_ok, ent286_ok, ent287_ok, ent288_ok, ent289_ok, ent290_ok, ent291_ok, ent292_ok, ent293_ok, ent294_ok, ent295_ok, ent296_ok, ent297_ok, ent298_ok, ent299_ok, Bool.and_self]
-theorem grp15_ok : UConeData.grp15.all entryOK = true := by
-  simp only [UConeData.grp15, List.all_append, ent300_ok, ent301_ok, ent302_ok, ent303_ok, ent304_ok, ent305_ok, ent306_ok, ent307_ok, ent308_ok, ent309_ok, ent310_ok, ent311_ok, ent312_ok, ent313_ok, ent314_ok, ent315_ok, ent316_ok, ent317_ok, ent318_ok, ent319_ok, Bool.and_self]
-theorem grp16_ok : UConeData.grp16.all entryOK = true := by
-  simp only [UConeData.grp16, List.all_append, ent320_ok, ent321_ok, ent322_ok, ent323_ok, ent324_ok, ent325_ok, ent326_ok, ent327_ok, ent328_ok, ent329_ok, ent330_ok, ent331_ok, ent332_ok, Bool.and_self]
+  simp only [UConeData.grp9, List.all_append, ent180_ok, ent181_ok, ent182_ok, Bool.and_self]
+
+theorem mir_all : UConeData.mirPairs.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by
+  simp only [UConeData.mirPairs, List.all_append, mirC0, mirC1, mirC2, mirC3, mirC4, mirC5, mirC6, mirC7, mirC8, mirC9, mirC10, mirC11, mirC12, mirC13, mirC14, mirC15, mirC16, mirC17, mirC18, mirC19, Bool.and_self]
+
+theorem cov_all (u : Nat) (hu : u < 1716) : covP u = true := by
+  have h : (List.range' 0 100 ++ List.range' 100 100 ++ List.range' 200 100 ++ List.range' 300 100 ++ List.range' 400 100 ++ List.range' 500 100 ++ List.range' 600 100 ++ List.range' 700 100 ++ List.range' 800 100 ++ List.range' 900 100 ++ List.range' 1000 100 ++ List.range' 1100 100 ++ List.range' 1200 100 ++ List.range' 1300 100 ++ List.range' 1400 100 ++ List.range' 1500 100 ++ List.range' 1600 100 ++ List.range' 1700 16).all covP = true := by
+    simp only [List.all_append, covC0, covC1, covC2, covC3, covC4, covC5, covC6, covC7, covC8, covC9, covC10, covC11, covC12, covC13, covC14, covC15, covC16, covC17, Bool.and_self]
+  exact List.all_eq_true.1 h u (by simp only [List.mem_append, List.mem_range'_1]; omega)
 
 theorem ent_all : UConeData.allEntries.all entryOK = true := by
-  simp only [UConeData.allEntries, List.all_append, grp0_ok, grp1_ok, grp2_ok, grp3_ok, grp4_ok, grp5_ok, grp6_ok, grp7_ok, grp8_ok, grp9_ok, grp10_ok, grp11_ok, grp12_ok, grp13_ok, grp14_ok, grp15_ok, grp16_ok, Bool.and_self]
+  simp only [UConeData.allEntries, List.all_append, grp0_ok, grp1_ok, grp2_ok, grp3_ok, grp4_ok, grp5_ok, grp6_ok, grp7_ok, grp8_ok, grp9_ok, Bool.and_self]
 
 end EL.UCone

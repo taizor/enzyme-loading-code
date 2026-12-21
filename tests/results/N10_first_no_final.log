@@ -1,4 +1,4 @@
 tests/negative16/N10_first_no_final.lean:4:74: error: Tactic `decide` proved that the proposition
   (List.all (EL.Cone.letterOf 0 62) fun e => e.2.1 != 19) = true
 is false
-[memtime] exit=1 wall=3.5s user=2.4s sys=1.1s maxrss=6545MB
+[memtime] exit=1 wall=3.3s user=2.3s sys=1.0s maxrss=6545MB

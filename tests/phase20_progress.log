@@ -1,0 +1,4 @@
+build: [memtime] exit=0 wall=5.1s user=5.4s sys=1.3s maxrss=964MB 0 errors
+axioms: 671 std, 21 none, 0 bad
+tests: overall: PASS
+phase20 overall: PASS

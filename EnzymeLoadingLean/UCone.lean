@@ -330,4 +330,11 @@ def entryOK (e : Nat × Nat) : Bool :=
     (if (tri e.2).2.2.2 then knn else fun p => knn (kneg p))
       (dotK (uB e.1 0) (uB e.1 1) (uB e.1 2) (cGet e.2 k 0) (cGet e.2 k 1) (cGet e.2 k 2)))
 
+/-- Phase 20: a base class or a class with an entry -/
+def direct (u : Nat) : Bool := UConeData.baseIds.contains u || UConeData.allEntries.any (fun e => e.1 == u)
+
+/-- Phase 20: the U class u is in the first family (mode 4), direct, or the mirror of a direct class -/
+def covP (u : Nat) : Bool := gd EL.TailPart.uModeC u 9 == 4 || direct u ||
+  UConeData.mirPairs.any (fun q => q.1 == u && direct q.2)
+
 end EL.UCone

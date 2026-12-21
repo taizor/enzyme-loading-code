@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 19（2026-12-21）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 20（2026-12-21）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜19 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜20 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -26,7 +26,8 @@
   - lean-phase16 は be94b2e（Phase 16）。
   - lean-phase17 は 54a7194（Phase 17）。
   - lean-phase18 は f4a29af（Phase 18）。
-  - lean-phase19 は f4a29af から派生したブランチ（commit は報告に記載）。
+  - lean-phase19 は de0e45f（Phase 19）。
+  - lean-phase20 は de0e45f から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -112,6 +113,9 @@
   - 基底 9 類のうち 5 類を新しい乗数の証明書で、4 類をバッチの 4 件（UBase4Data）で示した。一般化した接続定理 `EL.U44.C1U_of_aligned`（UAlign）。
   - バッチ関係の定理を GLink・BothG・ActualC1・Tails・S88Asm から Level3a・TailsBatch・S88Asm44 に移した（名前は同じ）。
   - S88Paper の依存：146 → 128 ファイル、5.08 → 3.22 MB。論理的な依存の一覧：audit/LogicalDeps19.lean、audit/logical_deps_S88.log。
+- **Phase 20:** ブランチ lean-phase20（FEASIBILITY_REPORT_PHASE20_JA.md）。U 条件の鏡映対称性（`EL.UMirror.C1U_mirror`、到達集合の鏡映 `EL.S64.Ht_mirror` から）。
+  - 1,716 類の U 部分は s₁ ↔ s₂ で閉じる（対 779 組、固定 158 類）。錐の項目 1,664 → 911、三角形 30 → 18、基底の直接の証明 28 → 14 類（残りは鏡映）。
+  - UConeChecks 3,888 → 2,027 秒。S88Paper の依存：128 → 123 ファイル、3.22 → 3.00 MB。
 - S151、Theorem 25 の形式証明は、まだない（水準 3c、H1、他の語の類が残る）。
 
 ## 固定したバージョン
@@ -311,6 +315,22 @@ bash tests/run_phase07.sh     # ビルド、公理監査（AxiomAudit3〜7）、
 cat tests/phase07_progress.log
 ```
 
+### Phase 20 の再現
+
+```
+lake exe cache get
+bash tests/run_phase20.sh     # ビルド、公理監査（AxiomAudit3〜20）、テスト（fail-closed）
+cat tests/phase20_progress.log
+```
+
+錐のデータの再生成（任意、Phase 18 の手順の後）：
+
+```
+cd converter/s88_ucone
+python3 mirror.py; python3 cover_rep.py; python3 gencross_rep.py; python3 genlean_rep.py
+python3 ../s88_base/gen_base.py ../..     # UBaseData.lean、UBase.lean（2 件）
+```
+
 ### Phase 19 の再現
 
 ```
@@ -326,7 +346,7 @@ python3 converter/closure_stats.py S88Paper audit/logical_deps_S88.log
 ```
 python3 -I converter/ulowm_search.py . converter/s88_base/mult_ulowm.json 404 458 509 632 870 1439 1473 1580 1631
 python3 -I converter/ulowm_search.py . converter/s88_base/mult_ulowm2.json --ext 404 458 509 632 870 1439 1580 1631
-python3 converter/s88_base/gen_base4.py .     # UBase4Data.lean、UBase4.lean
+python3 converter/s88_base/gen_base.py .     # Phase 20 以降：UBaseData.lean、UBase.lean（2 件）
 ```
 
 ### Phase 18 の再現
