@@ -1,6 +1,6 @@
 -- Positive (Phase 23): an open two-tier piece on tiers a, a + 1 (a ≥ 1) of an L-tier path with W ≥ W*: Proposition
 -- S60 (the threshold of the piece extended by one tier in front) and Proposition S150 give every connected word ≥ 0.
-import EnzymeLoadingLean.Short2O
+import EnzymeLoadingLean.Short2K
 open EL EL.Path EL.S58 EL.Short
 example (N : ℕ → ℕ) (hN : ∀ u, 1 ≤ N u) (L a : ℕ) (ha : 1 ≤ a) (hle : a + 2 ≤ L) (W : ℝ)
     (hW : WstarT (fun u => (N u : ℝ)) L ≤ W) (w : ℕ → ℕ) (hv : Valid false 2 w) (hc : Connected false 2 w) :

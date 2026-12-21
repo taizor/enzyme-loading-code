@@ -7,7 +7,7 @@
   top bit of every block is set, i.e. (value + OFF) &&& OFF = OFF — one big-integer evaluation and one `land`
   (`kron_cn`).  The kernel computes the value with GMP integers, without expanding any polynomial.
 -/
-import EnzymeLoadingLean.ShortPoly
+import EnzymeLoadingLean.ShortBase
 
 namespace EL.Kron
 open EL EL.S88 EL.Deriv EL.Cone

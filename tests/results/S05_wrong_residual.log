@@ -1,4 +1,4 @@
 tests/negative11/S05_wrong_residual.lean:5:90: error: Tactic `decide` proved that the proposition
   certOK (merge [(1, [1])] (pc_ (-1))) [[(1, [1])]] 1 [([0], pc_ 2)] = true
 is false
-[memtime] exit=1 wall=3.4s user=2.3s sys=1.1s maxrss=6516MB
+[memtime] exit=1 wall=4.0s user=2.8s sys=1.2s maxrss=6579MB

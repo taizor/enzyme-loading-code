@@ -133,7 +133,6 @@ import EnzymeLoadingLean.UBase
 import EnzymeLoadingLean.UMirror
 import EnzymeLoadingLean.FFMirror
 import EnzymeLoadingLean.ShortBase
-import EnzymeLoadingLean.ShortPoly
 import EnzymeLoadingLean.Short2C
 import EnzymeLoadingLean.Short2O
 import EnzymeLoadingLean.KronCN
@@ -147,3 +146,4 @@ import EnzymeLoadingLean.ShortRowData
 import EnzymeLoadingLean.ShortRow
 import EnzymeLoadingLean.Short3O
 import EnzymeLoadingLean.Short3OK
+import EnzymeLoadingLean.Short2K
