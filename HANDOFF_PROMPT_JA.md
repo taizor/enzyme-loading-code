@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 24）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 25）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -6,11 +6,11 @@
 
 1. **報告はすべて日本語で書く。**
    - 対象は、研究中の進捗メッセージ、作業説明、数学的説明、障害報告、検証結果、最終報告、引継ぎプロンプトです。
-   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜23 の指示でも再度指摘されました）。
+   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜24 の指示でも再度指摘されました）。
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase23 から派生させた新しいブランチ（lean-phase24）で行います。
+   - 作業は lean-phase24 から派生させた新しいブランチ（lean-phase25）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -110,17 +110,27 @@
   - Short2C：2 段の共通部分 `piece2`（切れ目の水準への射影 `Pr`、生成元の錐、係数検査）、閉じた 2 段 `closed2`（下界 3n₀(n₁ + 1) + 2n₁ − 1、`B2C_le` で 3 段の W* から）。
   - Short2O：開いた 2 段 `open2`（下界 (n₀ + 1)(n₁ + 2) + n₀(n₁ + 1) − 1、`B2O_le` で S60 の延長経路の W* から。19 分割、約 270 秒、ピーク 9.8 GB）。
 
+### Phase 24 で行ったこと（S150 の完了、FEASIBILITY_REPORT_PHASE24_JA.md）
+
+- KronCN：`EL.Kron.kron_cn`。指数 < 10、係数の絶対値の和 < 2^63 の 4 変数多項式は、X_v = 2^(64·10^v) での値 N について (N + OFF) &&& OFF = OFF なら係数がすべて 0 以上（`kronOK`）。
+- KronTree：式 `KE`（成分 fac t p、和、積）。`toP` は証明の中だけで使う形式的な多項式（展開しない）。`dg`、`nA` で指数と係数の上界、`evZ` で整数点の値。`tree_cn`。
+- ShortK：代入の像 `imgB B t`（n = 1 + a_t、W = B + w）、`tree3`、`tree3_nonneg`。
+- Short3：`piece3`（2 つの切れ目の水準への射影、生成元の錐）、生成元の三つ組の値 `gen3_val`、上界 `tree3_bounds`（`entOK`）。Short3F：3 段の形式、`kron_at`、`gen3_zero`（ずれの合わない三つ組は 0）。
+- Short3C / Short3CK：閉じた 3 段 `closed3`（チャンク 15 個、約 7 分、ピーク約 12.7 GB）。
+- ShortRowData（converter/short/gen_rowcerts.py が生成）/ ShortRow：開始行の証明書 196 件、`row_comb_nonneg`、`rowCover_ok`。
+- Short3O / Short3OK：開いた 3 段 `open3`、`B3O_le`（チャンク 31 個、約 13 分）。
+- 注意：重いチャンクのファイルには `set_option Elab.async false` を置く（並行に精緻化するとメモリ不足になる）。
+
 ### 残り（Theorem S151 へ）
 
-- **S150 の 3 段（M1-a の後半）。** 閉じた 3 段 27,914 値（約 212 万項、β₀ − 1 で 336 値以外が通る。残りは他の下界か μQ。L ≥ 4 の中の閉じた 3 段は外側の閾値で足りるかもしれない）。開いた 3 段は、開始行を端の 12 + 36 本に縮めて 56,244 値（約 1,039 万項、下界 1 つ）。端の一覧は converter/short/start_extremes.json（converter/short/start_extremes.py：5 つの標本点での線形計画、数値。Lean には正確な錐の証明書が要る）。開始行の錐の証明書は ConeCert の certOK と同じ形（行 Z0 だけを取り出す）。
-- **高速化が必要。** 今の方式（毎回 psub）は約 1,000 項/秒。代入済み因子のデータ化（1 回だけ照合）と詰めた単項式（KPoly、KPolySem の健全性を流用）を使う。
-- 鎖の証明書が要る 2 類（186、197）、補題 S55 の錐の証明書の簡素化、S90〜S149 の語の類、水準 3c（Lemma S52）。
+- 2 段の検査をクロネッカー判定に置き換える（Short2C、Short2O：約 5 分 → 数秒）。ShortPoly の展開方式が不要になる。
+- M1-b〜f：長い経路の語の類（S90〜S92、S137、S139、S98、S99〜S135、S140〜S149）。M2：S52、S55 の接続。M3：ネットワークの水準。
+- 鎖の証明書が要る 2 類（186、197）、補題 S55 の錐の証明書の簡素化。
 
-## Phase 24 の提案
+## Phase 25 の提案
 
-1. 開始行の錐の証明書（12 + 36 本）を作り、開いた 3 段の値の数を 56,244 にする。
-2. 代入済み因子と詰めた単項式で、3 段の検査の速さとメモリを測る（まず閉じた 3 段の 1 区画）。
-3. 閉じた 3 段・開いた 3 段を分割して検査し、S150 を完了する。
+1. 2 段の検査のクロネッカー化と ShortPoly の削除（再現の費用を下げる）。
+2. M1-b（S90〜S92：L − 2 での上昇）の調査と、計算部分へのクロネッカー判定の適用。
 
 ### 資源についての注意
 
@@ -131,6 +141,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase23.sh
-cat tests/phase23_progress.log
+bash tests/run_phase24.sh
+cat tests/phase24_progress.log
 ```

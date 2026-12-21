@@ -43,9 +43,12 @@ for name, nc, tgt in (('level1', 2, K.L1), ('level2', 3, K.L2)):
     for nv, Wv in ((1, 1), (1, 5), (2, 3), (3, 40), (5, 9)):
         vecs, idl = [], []
         for i in ids:
-            v = [float(sp.sympify(E_[i].get((Z0, c), 0)).subs({n: nv, W: Wv})) for c in tgt]
-            if any(v) and v not in vecs:
-                vecs.append(v); idl.append(i)
+            v = np.array([float(sp.sympify(E_[i].get((Z0, c), 0)).subs({n: nv, W: Wv})) for c in tgt])
+            if not v.any():
+                continue
+            u = v / np.linalg.norm(v)          # one representative per ray (proportional rows are the same ray)
+            if not any(np.allclose(u, x) for x in vecs):
+                vecs.append(u); idl.append(i)
         sets.append(sorted(idl[k] for k in extreme(np.array(vecs))))
     assert all(s == sets[0] for s in sets), name
     out[name] = {'generators': len(ids), 'extreme': sets[0]}

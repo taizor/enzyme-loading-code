@@ -180,8 +180,15 @@ Phase 23 (branch lean-phase23): short paths of the induction of Proposition S58.
 (H0) for three tiers (`H0_T3`), the one-tier open problems (`open_len1`), and Proposition S150 for two tiers: a
 connected two-tier word is a projection on its cut level of a product of generator cones (`EL.Short.piece2`); closed
 pieces (778 values) pass one coefficient test with the bound of the ambient three-tier path (`closed2`, `B2C_le`),
-open pieces (5,470 values) with the S60 bound (`open2`, `B2O_le`).  Three tiers are pending.
+open pieces (5,470 values) with the S60 bound (`open2`, `B2O_le`).
 Report: FEASIBILITY_REPORT_PHASE23_JA.md.
 
-Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests; Phase 17: `bash tests/run_phase17.sh`, 177 tests; Phase 18: `bash tests/run_phase18.sh`, 181 tests; Phase 19: `bash tests/run_phase19.sh`, 186 tests; Phase 20: `bash tests/run_phase20.sh`, 191 tests; Phase 21: `bash tests/run_phase21.sh`, 196 tests; Phase 23: `bash tests/run_phase23.sh`, 201 tests).
+Phase 24 (branch lean-phase24): Proposition S150 for three tiers, completing the short paths.  Coefficient signs of
+a polynomial are decided by one evaluation at the Kronecker point X_v = 2^(64·10^v) and one `land`
+(`EL.Kron.kron_cn`); word values are kept as expressions of letter entries (`EL.Kron.KE`) and never expanded, with
+exponent and coefficient bounds read from the expression (`tree_cn`).  Closed paths (`EL.Short.closed3`) use the
+three forms of the path and value − Q_i for 10 triples; open-start paths (`open3`) reduce their start rows to 18 + 42
+extreme rows by 196 cone certificates (`row_comb_nonneg`).  Report: FEASIBILITY_REPORT_PHASE24_JA.md.
+
+Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests; Phase 17: `bash tests/run_phase17.sh`, 177 tests; Phase 18: `bash tests/run_phase18.sh`, 181 tests; Phase 19: `bash tests/run_phase19.sh`, 186 tests; Phase 20: `bash tests/run_phase20.sh`, 191 tests; Phase 21: `bash tests/run_phase21.sh`, 196 tests; Phase 23: `bash tests/run_phase23.sh`, 201 tests; Phase 24: `bash tests/run_phase24.sh`, 207 tests).
 Code: MIT. Documents: CC BY 4.0.
