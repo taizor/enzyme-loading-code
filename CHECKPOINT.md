@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 21（2026-12-21）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 23（2026-12-21）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜21 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜23 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -28,7 +28,9 @@
   - lean-phase18 は f4a29af（Phase 18）。
   - lean-phase19 は de0e45f（Phase 19）。
   - lean-phase20 は 8e9bf19（Phase 20）。
-  - lean-phase21 は 8e9bf19 から派生したブランチ（commit は報告に記載）。
+  - lean-phase21 は 829e937（Phase 21）。
+  - lean-phase22 は 42e5bff（Phase 22、ROADMAP_S151_JA.md）。
+  - lean-phase23 は 42e5bff から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -120,7 +122,12 @@
 - **Phase 21:** ブランチ lean-phase21（FEASIBILITY_REPORT_PHASE21_JA.md）。類の値の鏡映対称性（σ：e₁ ↔ e₂、K ↔ P）。
   - 文字の閉性（中間 728、最初 79）と接頭辞の行の閉性 `EL.FF.pre_mirror`、第 1 族の tail の 12 組の対、`EL.FF.ff_value_mirror`。
   - (hFF) の証明書は 12 類分だけ（FFData0、1、4）。FFData2、3、5、FFCheck2、3、5 を削除。S88Paper の依存：123 → 118 ファイル、3.00 → 2.83 MB。
-- S151、Theorem 25 の形式証明は、まだない（水準 3c、H1、他の語の類が残る）。
+- **Phase 22:** ブランチ lean-phase22。S151 までの計画（ROADMAP_S151_JA.md：M1 約 20 段階、M2 4〜6、M3 4〜6）。
+- **Phase 23:** ブランチ lean-phase23（FEASIBILITY_REPORT_PHASE23_JA.md）。M1-a の前半：短い経路。
+  - S60（`EL.S58.S60_thr`）、3 段の (H0)（`H0_T3`）、1 段の開いた問題（`open_len1`、最後の文字 26 個）。
+  - S150 の 2 段：閉じた 778 値（`EL.Short.closed2`、外側の 3 段の閾値で下界 1 つ）、開いた 5,470 値（`open2`、S60 の延長経路の閾値）。共通部分 `piece2`（水準への射影、生成元の錐、係数検査）。
+  - 3 段は未了。開始行の端 12 + 36 本（開いた値 206,158 → 56,244）と、代入済み因子・詰めた単項式による高速化を次に行う。
+- S151、Theorem 25 の形式証明は、まだない（S150 の 3 段、S90〜S149 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン
 
