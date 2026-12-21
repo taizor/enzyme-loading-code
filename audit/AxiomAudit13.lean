@@ -31,7 +31,7 @@ import EnzymeLoadingLean
 #print axioms EL.FF.entryOK0F_of
 #print axioms EL.FF.ffKeyOK_of
 #print axioms EL.FF.Data0.ok_474
-#print axioms EL.FF.Data5.ok_1759
+#print axioms EL.FF.Data4.ok_1224  -- Phase 21: Data5 (mirror tails) removed; was Data5.ok_1759
 #print axioms EL.FF.ff_cover
 #print axioms EL.FF.ffData_ok
 #print axioms EL.FF.hFF_proved

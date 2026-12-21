@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 20（2026-12-21）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 21（2026-12-21）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜20 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜21 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -27,7 +27,8 @@
   - lean-phase17 は 54a7194（Phase 17）。
   - lean-phase18 は f4a29af（Phase 18）。
   - lean-phase19 は de0e45f（Phase 19）。
-  - lean-phase20 は de0e45f から派生したブランチ（commit は報告に記載）。
+  - lean-phase20 は 8e9bf19（Phase 20）。
+  - lean-phase21 は 8e9bf19 から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -116,6 +117,9 @@
 - **Phase 20:** ブランチ lean-phase20（FEASIBILITY_REPORT_PHASE20_JA.md）。U 条件の鏡映対称性（`EL.UMirror.C1U_mirror`、到達集合の鏡映 `EL.S64.Ht_mirror` から）。
   - 1,716 類の U 部分は s₁ ↔ s₂ で閉じる（対 779 組、固定 158 類）。錐の項目 1,664 → 911、三角形 30 → 18、基底の直接の証明 28 → 14 類（残りは鏡映）。
   - UConeChecks 3,888 → 2,027 秒。S88Paper の依存：128 → 123 ファイル、3.22 → 3.00 MB。
+- **Phase 21:** ブランチ lean-phase21（FEASIBILITY_REPORT_PHASE21_JA.md）。類の値の鏡映対称性（σ：e₁ ↔ e₂、K ↔ P）。
+  - 文字の閉性（中間 728、最初 79）と接頭辞の行の閉性 `EL.FF.pre_mirror`、第 1 族の tail の 12 組の対、`EL.FF.ff_value_mirror`。
+  - (hFF) の証明書は 12 類分だけ（FFData0、1、4）。FFData2、3、5、FFCheck2、3、5 を削除。S88Paper の依存：123 → 118 ファイル、3.00 → 2.83 MB。
 - S151、Theorem 25 の形式証明は、まだない（水準 3c、H1、他の語の類が残る）。
 
 ## 固定したバージョン
@@ -313,6 +317,14 @@ python3 -I converter/lettergen_hints.py <review> EnzymeLoadingLean/LetterGenData
 python3 -I converter/gen_lg_chunks.py .
 bash tests/run_phase07.sh     # ビルド、公理監査（AxiomAudit3〜7）、テスト（fail-closed）
 cat tests/phase07_progress.log
+```
+
+### Phase 21 の再現
+
+```
+lake exe cache get
+bash tests/run_phase21.sh     # ビルド、公理監査（AxiomAudit3〜21）、テスト（fail-closed）
+cat tests/phase21_progress.log
 ```
 
 ### Phase 20 の再現

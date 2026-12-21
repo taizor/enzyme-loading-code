@@ -2,4 +2,4 @@ false
 tests/negative2/Q10_wrong_family_inclusion.lean:8:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=2.3s user=1.7s sys=0.6s maxrss=3356MB
+[memtime] exit=1 wall=2.5s user=1.9s sys=0.6s maxrss=3356MB

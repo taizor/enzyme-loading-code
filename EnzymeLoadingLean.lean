@@ -109,14 +109,8 @@ import EnzymeLoadingLean.FFData0
 import EnzymeLoadingLean.FFCheck0
 import EnzymeLoadingLean.FFData1
 import EnzymeLoadingLean.FFCheck1
-import EnzymeLoadingLean.FFData2
-import EnzymeLoadingLean.FFCheck2
-import EnzymeLoadingLean.FFData3
-import EnzymeLoadingLean.FFCheck3
 import EnzymeLoadingLean.FFData4
 import EnzymeLoadingLean.FFCheck4
-import EnzymeLoadingLean.FFData5
-import EnzymeLoadingLean.FFCheck5
 import EnzymeLoadingLean.FFAll
 import EnzymeLoadingLean.S88Paper
 import EnzymeLoadingLean.H1Forms
@@ -137,3 +131,4 @@ import EnzymeLoadingLean.UAlign
 import EnzymeLoadingLean.UBaseData
 import EnzymeLoadingLean.UBase
 import EnzymeLoadingLean.UMirror
+import EnzymeLoadingLean.FFMirror
