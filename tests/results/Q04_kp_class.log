@@ -67,4 +67,4 @@ S88Asm.S88_assembly : ∀ (n : ℕ → ℝ),
                             TailCov.gd TailPart.uModeC (TailCov.gd TailData.uOfC (TailCov.pc r e - 1) 0 - 1) 9 = 4 →
                               0 ≤ S82.classVal n W F ws (TailCov.riseL.getD r 0) (TailCov.lastL.getD e 0)) →
                     ∀ r < 144, ∀ e < 33, 0 ≤ S82.classVal n W F ws (TailCov.riseL.getD r 0) (TailCov.lastL.getD e 0)
-[memtime] exit=0 wall=5.0s user=3.4s sys=1.6s maxrss=6653MB
+[memtime] exit=0 wall=3.4s user=2.3s sys=1.1s maxrss=6660MB

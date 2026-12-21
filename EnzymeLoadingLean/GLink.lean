@@ -1,13 +1,14 @@
 /-
   Phase 03: W ≥ W* on an actual odd-T path gives the region point with all coordinates ≥ 0 and all 11 constraints
   G of `forms` (S88Forms, cut parity todd = true) ≥ 0; connection to the certificate theorems of Phases 01-02.
+  (Phase 19: `batch_odd_path`, the same for the 44 batch entries, moved to Level3a so that this file does not depend
+  on the Phase 02 batch.)
 
   What remains a hypothesis after this file (for odd T): nothing about G or the region; the support-function bound
   h_{L-2}(-s_U) ≤ bnd (Lemma S68 claim, S64, DIAG) is NOT formalized, so (C1) of Theorem S88 is not claimed.
 -/
 import EnzymeLoadingLean.RegionLink
 import EnzymeLoadingLean.S88UPart
-import EnzymeLoadingLean.Batch.Coverage
 
 namespace EL.S88
 open Expr
@@ -157,14 +158,6 @@ theorem U001_odd_path (hn : ∀ u, 1 ≤ n u) (hm : Odd m) (W : ℝ) (hW : Wstar
       0 ≤ (stmt uKey true k).1.eval (regionPt n m W) := by
   obtain ⟨hx, hG⟩ := region_and_G n m hn hm W hW
   exact C1_covered uKey true (fun k hk x hx hB => upart_C1 true k hk x hx hB) _ hx hG
-
-/-- the same for every certified entry of the Phase 02 batch (44 U parts) -/
-theorem batch_odd_path (hn : ∀ u, 1 ≤ n u) (hm : Odd m) (W : ℝ) (hW : WstarOdd n (m + 3) ≤ W) :
-    ∀ e ∈ EL.S88.Batch.allEntries, ∃ k < 8, (∀ g ∈ (stmt (uOf e.d) true k).2, 0 ≤ g.eval (regionPt n m W)) ∧
-      0 ≤ (stmt (uOf e.d) true k).1.eval (regionPt n m W) := by
-  intro e he
-  obtain ⟨hx, hG⟩ := region_and_G n m hn hm W hW
-  exact C1_covered (uOf e.d) true (fun k hk x hx hB => EL.S88.Batch.batch_C1 e he true k hk x hx hB) _ hx hG
 
 end EL.Path
 

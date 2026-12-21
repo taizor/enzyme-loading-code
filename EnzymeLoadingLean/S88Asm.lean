@@ -9,16 +9,19 @@
       (hU)  every U class outside the first family satisfies `C1U`, and
       (hFF) the class value of every word whose tail has a first-family U part is ≥ 0.
     The K and P terms are proved (`KP_nonneg_wstar`), zero tails and zero U parts are handled, and the U term of an
-    f = 0 prefix vanishes (S82).  This is not Theorem S88: (hU) is proved for 44 U classes only (`C1U_44`), (hFF) for
-    none; the passage from stored letters to arbitrary letters (cone, S55) and from the 20-state transfer to the
-    determinant (level 3c) are not part of the statement.
-  * `remaining_hU`: (hU) reduces to the 1,606 base, 8 split, 2 base4 and 32 vertex U classes other than the 44.
+    f = 0 prefix vanishes (S82).  (hU) and (hFF) are proved later (EL.UConeBase.hU_cone, EL.FF); the passage from
+    stored letters to arbitrary letters (cone, S55) and from the 20-state transfer to the determinant (level 3c) are
+    not part of the statement.
+  Phase 19: the facts about the 44 certified U parts (`C1U_of_44`, `remaining_hU`) moved to S88Asm44, so that this
+  file does not depend on the Phase 02 batch.
 -/
-import EnzymeLoadingLean.U44
+import EnzymeLoadingLean.S82
+import EnzymeLoadingLean.ActualC1
+import EnzymeLoadingLean.Tails
 import EnzymeLoadingLean.TailPart
 
 namespace EL.S88Asm
-open EL EL.S88 EL.Deriv EL.LGen EL.TailCov EL.PrefixKP EL.Tails EL.Cone EL.Path EL.Support EL.S82 EL.U44
+open EL EL.S88 EL.Deriv EL.LGen EL.TailCov EL.PrefixKP EL.Tails EL.Cone EL.Path EL.Support EL.S82
 
 /-- (C1) of the U class u (U class index u + 1 in `uOfC`) at the cut m + 1 -/
 def C1U (n : ℕ → ℝ) (W : ℝ) (m : ℕ) (u : Nat) : Prop :=
@@ -26,10 +29,6 @@ def C1U (n : ℕ → ℝ) (W : ℝ) (m : ℕ) (u : Nat) : Prop :=
     0 ≤ kEval (tv (n (m + 2)) (n (m + 3)) W) ((ct (gd TailData.uRepC u 0)).getD 0 []) +
       y.1 * kEval (tv (n (m + 2)) (n (m + 3)) W) ((ct (gd TailData.uRepC u 0)).getD 1 []) +
       y.2 * kEval (tv (n (m + 2)) (n (m + 3)) W) ((ct (gd TailData.uRepC u 0)).getD 2 [])
-
-/-- the 44 certified U classes satisfy their obligation -/
-theorem C1U_of_44 (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) (k : Nat) (hk : k < 44) :
-    C1U n W m ((hint44.getD k default).2 - 1) := fun y hy => C1U_44 n hn m W hW k hk y hy
 
 /-- **S88-CONDITIONAL-ASSEMBLY** -/
 theorem S88_assembly (n : ℕ → ℝ) (hn : ∀ t, 1 ≤ n t) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) (F : Ent)
@@ -90,15 +89,5 @@ theorem S88_assembly (n : ℕ → ℝ) (hn : ∀ t, 1 ≤ n t) (m : ℕ) (W : �
     simp only at h1 h2 h3 this
     rw [h1, h2, h3]; linarith
   · rw [hUt]
-
-/-- **S88-REMAINING-OBLIGATIONS** (U part): with the 44 proved, the obligation (hU) is equivalent to (C1) for the U
-classes outside the first family and outside the 44 -/
-theorem remaining_hU (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W)
-    (h : ∀ u < 1716, gd EL.TailPart.uModeC u 9 ≠ 4 → (∀ k < 44, (hint44.getD k default).2 - 1 ≠ u) → C1U n W m u) :
-    ∀ u < 1716, gd EL.TailPart.uModeC u 9 ≠ 4 → C1U n W m u := by
-  intro u hu hm
-  by_cases h44 : ∃ k < 44, (hint44.getD k default).2 - 1 = u
-  · obtain ⟨k, hk, rfl⟩ := h44; exact C1U_of_44 n hn m W hW k hk
-  · push_neg at h44; exact h u hu hm h44
 
 end EL.S88Asm

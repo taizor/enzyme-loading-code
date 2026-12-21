@@ -2,7 +2,8 @@
   Phase 05 (E, F): the bound of every piece of S88Forms.piece is a bound of the actual support function h_{L-2}
   (`piece_bound`), and the actual condition (C1) of Proposition S82,
       s_f - h_{L-2}(-s_U) ≥ 0   at the region point of every actual path with W ≥ W*,
-  for U001 (`U001_actual_C1`) and the 44 certified U parts (`batch44_actual_C1`), both parities, every length T ≥ 4.
+  for U001 (`U001_actual_C1`), both parities, every length T ≥ 4 (the 44 certified U parts, `batch44_actual_C1`, are in
+  Level3a since Phase 19).
   h_{L-2} is the support function of the reachable set of the 37 transcribed letters (EL.S64.Ht); that these letters
   and H_0 are the complete set of maps of the original determinant transfer (Lemma S55 and the generator reduction)
   is NOT proved here.
@@ -157,13 +158,11 @@ theorem U001_actual_C1 (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : 
         -(uKey (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).2.2.eval (regionPt n m W)) :=
   actual_C1 uKey (fun todd k hk x hx hB => upart_C1 todd k hk x hx hB) n hn m W hW
 
-/-- **the 44 certified U parts: the actual (C1)**, both parities, every length -/
-theorem batch44_actual_C1 (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) :
-    ∀ e ∈ EL.S88.Batch.allEntries,
-      0 ≤ (uOf e.d (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).1.eval (regionPt n m W) -
-        hT n (m + 1) (-(uOf e.d (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).2.1.eval (regionPt n m W),
-          -(uOf e.d (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).2.2.eval (regionPt n m W)) := by
-  intro e he
-  exact actual_C1 (uOf e.d) (fun todd k hk x hx hB => EL.S88.Batch.batch_C1 e he todd k hk x hx hB) n hn m W hW
+/-- the sided bound is never weaker than the crude bound X (|s_1| + |s_2|) (Z ≤ X) -/
+theorem sided_le_crude (X Z a b : ℝ) (hZX : Z ≤ X) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    X * max a b + Z * min a b ≤ X * (a + b) := by
+  rcases le_total a b with h | h
+  · rw [max_eq_right h, min_eq_left h]; nlinarith
+  · rw [max_eq_left h, min_eq_right h]; nlinarith
 
 end EL.S64

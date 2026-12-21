@@ -4,6 +4,7 @@
   * `C1U_passList`: the actual obligation `C1U` holds for every member (soundness `C1U_of_uLow`).
   * `remaining_hU10`: the U obligation of `S88_assembly` reduces to the classes outside the 44 and outside `passList`.
 -/
+import EnzymeLoadingLean.S88Asm44
 import EnzymeLoadingLean.ULowA
 import EnzymeLoadingLean.ULowB
 import EnzymeLoadingLean.ULowC

@@ -7,9 +7,12 @@
     stored letter of every tier is a nonnegative combination of generators (cone part of Lemma S55).
   * `uniform_sided`, `sided_family`: h_t(d) ≤ X_t M(d) + Z_t m(d) (M, m the larger and smaller modulus), so every U part
     with s_f ≥ X_{L-2} M(s_U) + Z_{L-2} m(s_U) at the region point satisfies the actual (C1), without a certificate.
+  Phase 19: the batch statements of earlier files (`EL.S64.batch44_actual_C1`, `EL.Path.batch_odd_path`,
+  `EL.Path.batch_all_parities_path`) moved here, so that only this file and later ones depend on the Phase 02 batch.
 -/
 import EnzymeLoadingLean.ActualC1
 import EnzymeLoadingLean.Cones686.Cover
+import EnzymeLoadingLean.Batch.Coverage
 
 namespace EL.S64
 open EL EL.S88 EL.Support EL.Cones EL.Path EL.Deriv
@@ -30,6 +33,15 @@ theorem U001_level3a (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : �
       hO n W (m + 1) (-(uKey (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).2.1.eval (regionPt n m W),
         -(uKey (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).2.2.eval (regionPt n m W)) := by
   rw [hO_eq]; exact U001_actual_C1 n hn m W hW
+
+/-- **the 44 certified U parts: the actual (C1)**, both parities, every length -/
+theorem batch44_actual_C1 (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) :
+    ∀ e ∈ EL.S88.Batch.allEntries,
+      0 ≤ (uOf e.d (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).1.eval (regionPt n m W) -
+        hT n (m + 1) (-(uOf e.d (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).2.1.eval (regionPt n m W),
+          -(uOf e.d (1 + A) (1 + B) (1 + C) (formsW (decide (Odd m)))).2.2.eval (regionPt n m W)) := by
+  intro e he
+  exact actual_C1 (uOf e.d) (fun todd k hk x hx hB => EL.S88.Batch.batch_C1 e he todd k hk x hx hB) n hn m W hW
 
 /-- **BATCH44-LEVEL3A** -/
 theorem batch44_level3a (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) :
@@ -80,13 +92,6 @@ theorem sided_family (u : Expr → Expr → Expr → Expr → Expr × Expr × Ex
   simp only at hdom
   linarith
 
-/-- the sided bound is never weaker than the crude bound X (|s_1| + |s_2|) (Z ≤ X) -/
-theorem sided_le_crude (X Z a b : ℝ) (hZX : Z ≤ X) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    X * max a b + Z * min a b ≤ X * (a + b) := by
-  rcases le_total a b with h | h
-  · rw [max_eq_right h, min_eq_left h]; nlinarith
-  · rw [max_eq_left h, min_eq_right h]; nlinarith
-
 /-- X_t and Z_t are nondecreasing in t -/
 theorem XZ_mono (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (t : ℕ) :
     XT n t ≤ XT n (t + 1) ∧ ZT n t ≤ ZT n (t + 1) := by
@@ -120,3 +125,26 @@ theorem WBOUND_L2 (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) 
     linarith
 
 end EL.S64
+
+namespace EL.Path
+open EL.S88 Expr
+variable (n : ℕ → ℝ) (m : ℕ)
+
+/-- the same for every certified entry of the batch (44 U parts), both parities -/
+theorem batch_all_parities_path (hn : ∀ u, 1 ≤ n u) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) :
+    ∀ e ∈ EL.S88.Batch.allEntries, ∃ k < 8,
+      (∀ g ∈ (stmt (uOf e.d) (decide (Odd m)) k).2, 0 ≤ g.eval (regionPt n m W)) ∧
+      0 ≤ (stmt (uOf e.d) (decide (Odd m)) k).1.eval (regionPt n m W) := by
+  intro e he
+  obtain ⟨hx, hG⟩ := region_and_G_all n m hn W hW
+  exact C1_covered (uOf e.d) _ (fun k hk x hx hB => EL.S88.Batch.batch_C1 e he _ k hk x hx hB) _ hx hG
+
+/-- the same for every certified entry of the Phase 02 batch (44 U parts) -/
+theorem batch_odd_path (hn : ∀ u, 1 ≤ n u) (hm : Odd m) (W : ℝ) (hW : WstarOdd n (m + 3) ≤ W) :
+    ∀ e ∈ EL.S88.Batch.allEntries, ∃ k < 8, (∀ g ∈ (stmt (uOf e.d) true k).2, 0 ≤ g.eval (regionPt n m W)) ∧
+      0 ≤ (stmt (uOf e.d) true k).1.eval (regionPt n m W) := by
+  intro e he
+  obtain ⟨hx, hG⟩ := region_and_G n m hn hm W hW
+  exact C1_covered (uOf e.d) true (fun k hk x hx hB => EL.S88.Batch.batch_C1 e he true k hk x hx hB) _ hx hG
+
+end EL.Path

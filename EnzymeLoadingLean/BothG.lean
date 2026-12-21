@@ -1,6 +1,7 @@
 /-
   Phase 04: region and G ≥ 0 for even T, the unified W* for every T ≥ 4 at the S88 cut, region_and_G for both
-  parities, the connection to U001 and the 44 certified entries, and Lemma S89 for both parities.
+  parities, the connection to U001 (the 44 certified entries: Level3a since Phase 19), and Lemma S89 for both
+  parities.
 -/
 import EnzymeLoadingLean.BothParities
 
@@ -124,15 +125,6 @@ theorem U001_all_parities_path (hn : ∀ u, 1 ≤ n u) (W : ℝ) (hW : WstarT n 
       0 ≤ (stmt uKey (decide (Odd m)) k).1.eval (regionPt n m W) := by
   obtain ⟨hx, hG⟩ := region_and_G_all n m hn W hW
   exact C1_covered uKey _ (fun k hk x hx hB => upart_C1 _ k hk x hx hB) _ hx hG
-
-/-- the same for every certified entry of the batch (44 U parts), both parities -/
-theorem batch_all_parities_path (hn : ∀ u, 1 ≤ n u) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) :
-    ∀ e ∈ EL.S88.Batch.allEntries, ∃ k < 8,
-      (∀ g ∈ (stmt (uOf e.d) (decide (Odd m)) k).2, 0 ≤ g.eval (regionPt n m W)) ∧
-      0 ≤ (stmt (uOf e.d) (decide (Odd m)) k).1.eval (regionPt n m W) := by
-  intro e he
-  obtain ⟨hx, hG⟩ := region_and_G_all n m hn W hW
-  exact C1_covered (uOf e.d) _ (fun k hk x hx hB => EL.S88.Batch.batch_C1 e he _ k hk x hx hB) _ hx hG
 
 /-- **Lemma S89 (both parities)**: with a = n_{L-2}, b = n_{L-1}, c = n_L, κ = b (c + 2), Π' = Π_{L-3},
 z = W + 1 ≥ κ (a + 1) Π' + b c, hence Π' ≤ (z - b c) / (κ (a + 1)) (κ (a + 1) > 0), z ≥ 2κ(a + 1) + b c and
