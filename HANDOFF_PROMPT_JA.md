@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 26）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 27）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -6,11 +6,11 @@
 
 1. **報告はすべて日本語で書く。**
    - 対象は、研究中の進捗メッセージ、作業説明、数学的説明、障害報告、検証結果、最終報告、引継ぎプロンプトです。
-   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜25 の指示でも再度指摘されました）。
+   - 途中経過の短いメッセージも日本語にします。英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜてはいけません。これまで何度も指摘されています（Phase 10〜26 の指示でも再度指摘されました）。
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase25 から派生させた新しいブランチ（lean-phase26）で行います。
+   - 作業は lean-phase26 から派生させた新しいブランチ（lean-phase27）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -127,15 +127,22 @@
 - ShortPoly を削除した。Short2C、Short2O には `piece2`（生成元の組の仮定を受け取る形）と下界 `B2C_le`、`B2O_le` が残る。
 - テスト N19、N20 を反証テスト R16、R17 に移した（大きな整数の偽の判定は、カーネルの型の不一致として報告されるため）。
 
+### Phase 26 で行ったこと
+
+- UConeK：S88 の U 部分の錐の三角形と項目をクロネッカー判定で検査する（式 `numK`、`sgnK`、点 `ptU`、箱 SU = 8、wU = 36）。`C1U_of_entryK`。UConeSound はこれを使う。外積のデータ（crossAll）と UCone.lean の展開用の補題は削除した。
+- KronCN に正の判定 `kron_pos`（`kronPos`）、KronTree に変数ごとの指数の上界（`dgV`、`tree_cnV`、`tree_posV`）。KronCN は PolyCert と Mathlib だけを取り込む。
+- `EnzymeLoadingLean.Core`：S151 への道の結果だけ。再現はこれをビルドすればよい。
+- 実測：FFCheck0 780 秒（1、4 も同程度）、VxCheck2 516 秒（4 も同程度）、UBaseData 437 秒。いずれも変数 7〜10 個の鎖の証明書で、クロネッカー判定は使えない。
+
 ### 残り（Theorem S151 へ）
 
 - M1-b〜f：長い経路の語の類（S90〜S92、S137、S139、S98、S99〜S135、S140〜S149）。M2：S52、S55 の接続。M3：ネットワークの水準。
 - 鎖の証明書が要る 2 類（186、197）、補題 S55 の錐の証明書の簡素化。
 
-## Phase 26 の提案
+## Phase 27 の提案
 
-1. M1-b（S90〜S92：L − 2 で上昇する類）。S88 の基盤（UCone、FF、鎖の上界）をどこまで流用できるかを先に調べる。
-2. S88 の重い係数検査（UConeChecks、FFCheck）へのクロネッカー判定の適用（再現の費用を下げる）。
+1. M1-b（S90〜S92：L − 2 で上昇する類）。U 部分の (C1) に UCone と同じ錐の縮約とクロネッカー判定（変数 b、c、W の 3 個）が使えるかを調べる。
+2. 鎖の証明書（FF、Vx）の数学的な縮約の可能性（再現の費用の残り約 1 時間の大半）。
 
 ### 資源についての注意
 
@@ -146,6 +153,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase25.sh
-cat tests/phase25_progress.log
+bash tests/run_phase26.sh
+cat tests/phase26_progress.log
 ```

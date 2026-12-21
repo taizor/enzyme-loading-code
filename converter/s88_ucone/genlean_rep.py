@@ -1,4 +1,6 @@
-# Generate UConeData.lean and UConeChecks.lean from cross.json and the base list (base.json).
+# Generate UConeData.lean, UConeChecks.lean and UConeAll.lean from cross.json and the base list (base.json).
+# Phase 26: the cross products are no longer written (the triangles and entries are checked by the Kronecker test in
+# UConeK.lean, written by hand); UConeChecks keeps the mirror pairs and the cover.
 import json, sys
 cr=json.load(open('cross.json')); base=sorted(json.load(open('base.json'))['base'])
 tri=cr['triples']; sg=cr['signs']; X=cr['cross']; ent=cr['entries']; nT=len(tri)
@@ -9,8 +11,6 @@ L.append(f"""/-
   genlean.py from the tails of the repository; every item is checked in the kernel by EL.UCone).
   * baseIds: the {len(base)} base classes (outside the first family);
   * triples: the {nT} triangles (v₁, v₂, v₃) of base classes, with the sign of det(U_{{v₁}}, U_{{v₂}}, U_{{v₃}}) on the domain;
-  * cross t: the cross products X₁ = U_{{v₂}} × U_{{v₃}}, X₂ = U_{{v₃}} × U_{{v₁}}, X₃ = U_{{v₁}} × U_{{v₂}} in the domain variables,
-    packed (coefficient z as 2|z| + [z < 0], times 4096, plus the key of B, C, V);
   * entries: (u, t): the U part of u is a nonnegative combination of the triangle t (one class of each mirror pair);
   * mirPairs: the other class of each mirror pair (Phase 20).
 -/
@@ -28,9 +28,6 @@ MC=[MP[i:i+40] for i in range(0,len(MP),40)]
 for i,c in enumerate(MC): L.append(f"def mir{i} : List (Nat × Nat) := ["+", ".join(f"({a}, {b})" for a,b in c)+"]")
 L.append("def mirPairs : List (Nat × Nat) := "+" ++ ".join(f"mir{i}" for i in range(len(MC)))+"\n")
 L.append("def triples : List (Nat × Nat × Nat × Bool) := ["+", ".join(f"({a}, {b}, {c}, {'true' if s>0 else 'false'})" for (a,b,c),s in zip(tri,sg))+"]\n")
-for t in range(nT):
-    L.append(f"def cross{t} : List (List (List Nat)) := "+json.dumps(X[t]).replace(' ','')+"\n")
-L.append("def crossAll : List (List (List (List Nat))) := ["+", ".join(f"cross{t}" for t in range(nT))+"]\n")
 for i,ch in enumerate(chunks):
     L.append(f"def ent{i} : List (Nat × Nat) := ["+", ".join(f"({u}, {t})" for u,t in ch)+"]")
 G=20; groups=[list(range(i,min(i+G,len(chunks)))) for i in range(0,len(chunks),G)]
@@ -39,8 +36,8 @@ for g,ids in enumerate(groups):
 L.append("def allEntries : List (Nat × Nat) := "+" ++ ".join(f"grp{g}" for g in range(len(groups)))+"\n\nend EL.UConeData\n")
 open('UConeData.lean','w').write("\n".join(L))
 C=[f"""/-
-  Phase 18: the cone reduction of the S88 U parts, checked in the kernel ({nT} triangles, {len(ent):,} entries in groups of five, {len(MP)} mirror pairs in groups of 40, the cover in
-  groups of 100;
+  Phase 18 (Phase 26: the triangles and entries are checked by the Kronecker test in UConeK): the mirror pairs of the
+  S88 U parts in groups of 40 and the cover in groups of 100;
   elaboration is sequential so that one check at a time is in memory).
 -/
 import EnzymeLoadingLean.UCone
@@ -51,31 +48,21 @@ set_option maxRecDepth 100000
 
 namespace EL.UCone
 """]
-for t in range(nT): C.append(f"theorem tri{t} : tripleOK {t} = true := by decide +kernel")
-for i in range(len(chunks)): C.append(f"theorem ent{i}_ok : UConeData.ent{i}.all entryOK = true := by decide +kernel")
 for i in range(len(MC)): C.append(f"theorem mirC{i} : UConeData.mir{i}.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by decide +kernel")
 NCV=(1716+99)//100
 for i in range(NCV): C.append(f"theorem covC{i} : (List.range' {100*i} {min(100,1716-100*i)}).all covP = true := by decide +kernel")
 C.append("\nend EL.UCone\n")
 open('UConeChecks.lean','w').write("\n".join(C))
 A=[f"""/-
-  Phase 18 (Phase 20: mirror pairs, cover): assembly of the kernel checks of UConeChecks: all {nT} triangles, all
-  {len(ent):,} entries, the {len(MP)} mirror pairs and the cover.
+  Phase 18 (Phase 20: mirror pairs, cover; Phase 26: triangles and entries moved to UConeK): assembly of the kernel
+  checks of UConeChecks: the {len(MP)} mirror pairs and the cover.
 -/
 import EnzymeLoadingLean.UConeChecks
 
 namespace EL.UCone
-
-theorem tri_all : ∀ t < UConeData.nTri, tripleOK t = true := by
-  intro t ht
-  simp only [UConeData.nTri] at ht
-  interval_cases t
-  exacts [{', '.join(f'tri{t}' for t in range(nT))}]
 """]
-for g,ids in enumerate(groups):
-    A.append(f"theorem grp{g}_ok : UConeData.grp{g}.all entryOK = true := by\n  simp only [UConeData.grp{g}, List.all_append, {', '.join(f'ent{i}_ok' for i in ids)}, Bool.and_self]")
 A.append(f"\ntheorem mir_all : UConeData.mirPairs.all (fun q => EL.UMirror.mirOK q.2 q.1) = true := by\n  simp only [UConeData.mirPairs, List.all_append, {', '.join(f'mirC{i}' for i in range(len(MC)))}, Bool.and_self]")
 A.append(f"\ntheorem cov_all (u : Nat) (hu : u < 1716) : covP u = true := by\n  have h : ({' ++ '.join(f"List.range' {100*i} {min(100,1716-100*i)}" for i in range(NCV))}).all covP = true := by\n    simp only [List.all_append, {', '.join(f'covC{i}' for i in range(NCV))}, Bool.and_self]\n  exact List.all_eq_true.1 h u (by simp only [List.mem_append, List.mem_range'_1]; omega)")
-A.append(f"\ntheorem ent_all : UConeData.allEntries.all entryOK = true := by\n  simp only [UConeData.allEntries, List.all_append, {', '.join(f'grp{g}_ok' for g in range(len(groups)))}, Bool.and_self]\n\nend EL.UCone\n")
+A.append("\nend EL.UCone\n")
 open('UConeAll.lean','w').write("\n".join(A))
 print(nT,len(ent),len(chunks),len(groups),len(base))

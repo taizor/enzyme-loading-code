@@ -1,8 +1,8 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 25（2026-12-21）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 26（2026-12-22）
 
 ## 報告言語（必ず引き継ぐこと）
 
-途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜25 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
+途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
 
@@ -32,7 +32,8 @@
   - lean-phase22 は 42e5bff（Phase 22、ROADMAP_S151_JA.md）。
   - lean-phase23 は f23f7b4（Phase 23）。
   - lean-phase24 は a63bcb8（Phase 24）。
-  - lean-phase25 は a63bcb8 から派生したブランチ（commit は報告に記載）。
+  - lean-phase25 は 85c346f（Phase 25）。
+  - lean-phase26 は 85c346f から派生したブランチ（commit は報告に記載）。
 - **Phase 02:** 限定試験は完了した（判定は PARTIAL。詳しくは FEASIBILITY_REPORT_PHASE02_JA.md の §8）。
 - **Phase 03:** ブランチ lean-phase03。判定は PARTIAL（FEASIBILITY_REPORT_PHASE03_JA.md の §6）。
   - 奇数 T では、任意の長さの経路と W ≥ W* から、領域の非負性と 11 制約 G ≥ 0 を証明し、U001 と 44 件につないだ（`EL.Path.region_and_G`、`U001_odd_path`、`batch_odd_path`）。
@@ -133,6 +134,7 @@
   - クロネッカー点での係数の符号判定（`EL.Kron.kron_cn`、`tree_cn`）：多項式を展開せず、成分を整数点で評価して land 1 回で判定する。
   - 閉じた 3 段 `EL.Short.closed3`（下界 β₀ − 1、β₁ − 1、β_L − 1、残り 10 組は値 − Q_i）、開いた 3 段 `open3`（開始行を端の 18 + 42 本に縮める `row_comb_nonneg`、証明書 196 件）。
 - **Phase 25:** ブランチ lean-phase25（FEASIBILITY_REPORT_PHASE25_JA.md）。2 段の検査をクロネッカー判定に置き換えた（Short2K、約 5 分 → 約 46 秒）。ShortPoly を削除し、`piece2` を生成元の組についての仮定を受け取る形にした。
+- **Phase 26:** ブランチ lean-phase26（FEASIBILITY_REPORT_PHASE26_JA.md）。S88 の U 部分の錐の検査をクロネッカー判定にした（UConeK、約 34 分 → 約 1 分、外積のデータを削除）。正の判定 `kron_pos`、変数ごとの指数の上界 `tree_cnV`。再現の範囲 `EnzymeLoadingLean.Core`（143 ファイル）。重いファイルの実測（FFCheck 約 13 分 × 3、VxCheck 約 8.6 分 × 2、UBaseData 約 7 分）。
 - S151、Theorem 25 の形式証明は、まだない（S90〜S149 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン

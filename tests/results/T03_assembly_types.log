@@ -23,4 +23,4 @@ EL.ULowM.remaining_hU11 : ∀ (n : ℕ → ℝ),
       EL.Path.WstarT n (m + 4) ≤ W →
         (∀ u ∈ EL.ULowM.remList11, EL.S88Asm.C1U n W m u) →
           ∀ u < 1716, EL.TailCov.gd EL.TailPart.uModeC u 9 ≠ 4 → EL.S88Asm.C1U n W m u
-[memtime] exit=0 wall=5.2s user=3.8s sys=1.4s maxrss=6597MB
+[memtime] exit=0 wall=4.9s user=3.5s sys=1.4s maxrss=6590MB

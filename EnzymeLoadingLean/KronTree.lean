@@ -9,7 +9,7 @@
 import EnzymeLoadingLean.KronCN
 
 namespace EL.Kron
-open EL EL.S88 EL.Deriv EL.Cone
+open EL
 
 /-! ## formal operations (concatenating; used only in proofs) -/
 
@@ -276,5 +276,116 @@ theorem tree_cn (img : Nat → List Poly) (himg : ∀ t j, Deg 1 ((img t).getD j
     (by rw [evalZ_toP]; exact hchk) x hx
   obtain ⟨h1, h2⟩ := deg_toP img himg e t ht
   exact ⟨h1, fun v _ => lt_of_le_of_lt (h2 v) hdg⟩
+
+/-! ## exponents per variable (Phase 26) -/
+
+/-- at most four variables, the exponent of variable v ≤ D v -/
+def DegP (D : Nat → Nat) (p : Poly) : Prop := ∀ t ∈ p, t.2.length ≤ 4 ∧ ∀ v, t.2.getD v 0 ≤ D v
+
+def mdegV (v : Nat) (p : Poly) : Nat := (p.map (fun t => t.2.getD v 0)).foldr max 0
+
+theorem le_mdegV (v : Nat) (p : Poly) : ∀ t ∈ p, t.2.getD v 0 ≤ mdegV v p := by
+  induction p with
+  | nil => simp
+  | cons s p ih =>
+    intro t ht
+    simp only [mdegV, List.map_cons, List.foldr_cons] at ih ⊢
+    rcases List.mem_cons.1 ht with rfl | h
+    · exact le_max_left _ _
+    · exact le_trans (ih t h) (le_max_right _ _)
+
+def lenOK (p : Poly) : Bool := p.all (fun t => decide (t.2.length ≤ 4))
+
+theorem degP_mono {D E : Nat → Nat} {p : Poly} (h : DegP D p) (hDE : ∀ v, D v ≤ E v) : DegP E p :=
+  fun t ht => ⟨(h t ht).1, fun v => le_trans ((h t ht).2 v) (hDE v)⟩
+
+theorem degP_mulF {D E : Nat → Nat} {p q : Poly} (hp : DegP D p) (hq : DegP E q) :
+    DegP (fun v => D v + E v) (mulF p q) := by
+  intro s hs
+  simp only [mulF, List.mem_flatMap, List.mem_map] at hs
+  obtain ⟨t, ht, r, hr, rfl⟩ := hs
+  refine ⟨by rw [addExp_length]; exact max_le (hp t ht).1 (hq r hr).1, fun v => ?_⟩
+  rw [addExp_getD]; exact Nat.add_le_add ((hp t ht).2 v) ((hq r hr).2 v)
+
+theorem degP_one : DegP (fun _ => 0) one := by
+  intro t ht; simp [one] at ht; subst ht; exact ⟨by simp, fun v => by cases v <;> simp⟩
+
+theorem degP_img (p : Poly) (hp : lenOK p = true) : DegP (fun v => mdegV v p) p := fun t ht =>
+  ⟨by simpa using List.all_eq_true.1 hp t ht, fun v => le_mdegV v p t ht⟩
+
+theorem degP_powF {D : Nat → Nat} {p : Poly} (hp : DegP D p) : ∀ k, DegP (fun v => k * D v) (powF p k)
+  | 0 => by simpa [powF] using degP_one
+  | k + 1 => by
+    rw [powF]; exact degP_mono (degP_mulF hp (degP_powF hp k)) (fun v => by ring_nf; omega)
+
+/-- the exponent bound of a substituted monomial -/
+def wdeg (imgs : List Poly) (v : Nat) : Nat → Mono → Nat
+  | _, [] => 0
+  | i, k :: e => k * mdegV v (imgs.getD i one) + wdeg imgs v (i + 1) e
+
+theorem degP_monoF (imgs : List Poly) (himg : ∀ j, lenOK (imgs.getD j one) = true) :
+    ∀ (i : Nat) (e : Mono), DegP (fun v => wdeg imgs v i e) (monoF imgs i e)
+  | _, [] => by simpa [monoF, wdeg] using degP_one
+  | i, k :: e => by
+    rw [monoF]
+    exact degP_mono (degP_mulF (degP_powF (degP_img _ (himg i)) k) (degP_monoF imgs himg (i + 1) e))
+      (fun v => by simp [wdeg])
+
+def fdeg (imgs : List Poly) (p : Poly) (v : Nat) : Nat := (p.map (fun t => wdeg imgs v 0 t.2)).foldr max 0
+
+theorem le_fdeg (imgs : List Poly) (p : Poly) (v : Nat) : ∀ t ∈ p, wdeg imgs v 0 t.2 ≤ fdeg imgs p v := by
+  induction p with
+  | nil => simp
+  | cons s p ih =>
+    intro t ht
+    simp only [fdeg, List.map_cons, List.foldr_cons] at ih ⊢
+    rcases List.mem_cons.1 ht with rfl | h
+    · exact le_max_left _ _
+    · exact le_trans (ih t h) (le_max_right _ _)
+
+theorem degP_psubF (imgs : List Poly) (himg : ∀ j, lenOK (imgs.getD j one) = true) (p : Poly) :
+    DegP (fdeg imgs p) (psubF imgs p) := by
+  intro s hs
+  simp only [psubF, scaleT, List.mem_flatMap, List.mem_map] at hs
+  obtain ⟨t, ht, r, hr, rfl⟩ := hs
+  exact degP_mono (degP_monoF imgs himg 0 t.2) (fun v => le_fdeg imgs p v t ht) r hr
+
+/-- the exponent bound of an expression, per variable -/
+def dgV (img : Nat → List Poly) : KE → Nat → Nat
+  | .fac t p => fdeg (img t) p
+  | .add a b => fun v => max (dgV img a v) (dgV img b v)
+  | .mul a b => fun v => dgV img a v + dgV img b v
+
+theorem degP_toP (img : Nat → List Poly) (himg : ∀ t j, lenOK ((img t).getD j one) = true) :
+    ∀ e, DegP (dgV img e) (toP img e)
+  | .fac t p => degP_psubF _ (himg t) p
+  | .add a b => by
+    intro s hs; simp only [toP, List.mem_append] at hs
+    rcases hs with h | h
+    · exact degP_mono (degP_toP img himg a) (fun v => le_max_left _ _) s h
+    · exact degP_mono (degP_toP img himg b) (fun v => le_max_right _ _) s h
+  | .mul a b => degP_mulF (degP_toP img himg a) (degP_toP img himg b)
+
+/-- **the Kronecker test for an expression, exponent bounds per variable** -/
+theorem tree_cnV (img : Nat → List Poly) (himg : ∀ t j, lenOK ((img t).getD j one) = true) (S w : Nat) (hw : 1 ≤ w)
+    (e : KE) (hS : 0 < S) (hdg : ∀ v < 4, dgV img e v < S) (hH : nA img e < 2 ^ (w - 1))
+    (hchk : kronOK S w (evZ (fun t j => evalZ (Xk S w) ((img t).getD j one)) e) = true)
+    (x : Nat → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ evR (fun t j => Poly.eval x ((img t).getD j one)) e := by
+  rw [← eval_toP]
+  refine kron_cn S w hS hw (toP img e) (fun t ht => ?_) (by rw [normA_toP]; exact hH)
+    (by rw [evalZ_toP]; exact hchk) x hx
+  obtain ⟨h1, h2⟩ := degP_toP img himg e t ht
+  exact ⟨h1, fun v hv => lt_of_le_of_lt (h2 v) (hdg v hv)⟩
+
+/-- **the positivity test for an expression** -/
+theorem tree_posV (img : Nat → List Poly) (himg : ∀ t j, lenOK ((img t).getD j one) = true) (S w : Nat) (hw : 1 ≤ w)
+    (e : KE) (hS : 0 < S) (hdg : ∀ v < 4, dgV img e v < S) (hH : nA img e < 2 ^ (w - 1))
+    (hchk : kronPos S w (evZ (fun t j => evalZ (Xk S w) ((img t).getD j one)) e) = true)
+    (x : Nat → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 < evR (fun t j => Poly.eval x ((img t).getD j one)) e := by
+  rw [← eval_toP]
+  refine kron_pos S w hS hw (toP img e) (fun t ht => ?_) (by rw [normA_toP]; exact hH)
+    (by rw [evalZ_toP]; exact hchk) x hx
+  obtain ⟨h1, h2⟩ := degP_toP img himg e t ht
+  exact ⟨h1, fun v hv => lt_of_le_of_lt (h2 v) (hdg v hv)⟩
 
 end EL.Kron

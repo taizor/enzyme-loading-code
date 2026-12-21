@@ -7,10 +7,11 @@
   top bit of every block is set, i.e. (value + OFF) &&& OFF = OFF — one big-integer evaluation and one `land`
   (`kron_cn`).  The kernel computes the value with GMP integers, without expanding any polynomial.
 -/
-import EnzymeLoadingLean.ShortBase
+import EnzymeLoadingLean.PolyCert
+import Mathlib
 
 namespace EL.Kron
-open EL EL.S88 EL.Deriv EL.Cone
+open EL
 
 /-! ## blocks of bits -/
 
@@ -257,5 +258,77 @@ theorem kron_cn (S w : Nat) (hS : 0 < S) (hw : 1 ≤ w) (p : Poly) (hbox : BoxOK
   rw [eval_group S (mval S x) x p hidx (fun t ht => monoEval_idx S hS x t.2 (hbox t ht).1 (hbox t ht).2)]
   exact Finset.sum_nonneg (fun i hi => mul_nonneg (by exact_mod_cast hcnn i (Finset.mem_range.1 hi))
     (mval_nonneg S x hx i))
+
+/-- the positivity test: nonnegative coefficients and constant coefficient ≥ 1 -/
+def kronPos (S w : Nat) (N : Int) : Bool :=
+  kronOK S w N && decide (2 ^ (w - 1) < (N + offN S w).toNat % 2 ^ w)
+
+theorem dsum_mod (w : Nat) (d : Nat → Nat) (hd : ∀ i, d i < 2 ^ w) : ∀ K, 1 ≤ K → dsum w d K % 2 ^ w = d 0
+  | 0, h => absurd h (by norm_num)
+  | 1, _ => by simp [dsum, Nat.mod_eq_of_lt (hd 0)]
+  | K + 2, _ => by
+    rw [dsum, show w * (K + 1) = w + w * K by ring, pow_add, mul_comm (2 ^ w), ← mul_assoc,
+      Nat.add_mul_mod_self_right]
+    exact dsum_mod w d hd (K + 1) (by omega)
+
+/-- **positive constant coefficient and nonnegative coefficients from one evaluation**: the value is > 0 -/
+theorem kron_pos (S w : Nat) (hS : 0 < S) (hw : 1 ≤ w) (p : Poly) (hbox : BoxOK S p)
+    (hH : normA p < 2 ^ (w - 1)) (hchk : kronPos S w (evalZ (Xk S w) p) = true)
+    (x : Nat → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 < Poly.eval x p := by
+  have hidx : ∀ t ∈ p, idx S t.2 < S ^ 4 := fun t ht => idx_lt S t.2 (hbox t ht).2
+  set K := S ^ 4
+  set c := coefI S p
+  have hc : ∀ i, |(c i : ℝ)| < 2 ^ (w - 1) := fun i =>
+    lt_of_le_of_lt (coefI_abs S p i) (by exact_mod_cast hH)
+  have hcZ : ∀ i, |c i| < 2 ^ (w - 1) := fun i => by
+    have := hc i; rw [← Int.cast_abs] at this; exact_mod_cast this
+  -- digits
+  set d : Nat → Nat := fun i => (c i + 2 ^ (w - 1)).toNat
+  have hdZ : ∀ i, (d i : Int) = c i + 2 ^ (w - 1) := fun i => by
+    have := abs_lt.1 (hcZ i); simp only [d]; rw [Int.toNat_of_nonneg (by linarith)]
+  have hw2 : (2 : Int) ^ w = 2 * 2 ^ (w - 1) := by
+    rw [← pow_succ']; congr 1; omega
+  have hd : ∀ i, d i < 2 ^ w := fun i => by
+    have h1 := hdZ i; have h2 := (abs_lt.1 (hcZ i)).2
+    have : (d i : Int) < 2 ^ w := by rw [h1, hw2]; linarith
+    exact_mod_cast this
+  -- the value at the Kronecker point
+  have hval : (evalZ (Xk S w) p : ℝ) = ∑ i ∈ Finset.range K, (c i : ℝ) * 2 ^ (w * i) := by
+    rw [evalZ_cast]
+    exact eval_group S (fun i => 2 ^ (w * i)) _ p hidx (fun t ht => monoEval_Xk S w t.2 (hbox t ht).1)
+  have hdsum : ∀ (f : Nat → Nat) (n : Nat), (dsum w f n : ℝ) = ∑ i ∈ Finset.range n, (f i : ℝ) * 2 ^ (w * i) := by
+    intro f n; induction n with
+    | zero => simp [dsum]
+    | succ n ih => rw [dsum, Finset.sum_range_succ, ← ih]; push_cast; ring
+  have hoff : (offN S w : ℝ) = ∑ i ∈ Finset.range K, (2 : ℝ) ^ (w - 1) * 2 ^ (w * i) := by
+    rw [offN, ← dsum_const w hw, hdsum]; push_cast; rfl
+  have hsum : ((evalZ (Xk S w) p + offN S w : Int) : ℝ) = (dsum w d K : ℝ) := by
+    push_cast; rw [hval, hoff, hdsum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    have := hdZ i
+    have : ((d i : Int) : ℝ) = (c i : ℝ) + 2 ^ (w - 1) := by rw [this]; push_cast; ring
+    rw [show ((d i : ℕ) : ℝ) = ((d i : Int) : ℝ) by push_cast; rfl, this]; ring
+  have hsumZ : evalZ (Xk S w) p + offN S w = (dsum w d K : Int) := by exact_mod_cast hsum
+  -- the check gives the top bits and the constant digit
+  simp only [kronPos, kronOK, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hchk
+  rw [hsumZ, Int.toNat_natCast, offN, ← dsum_const w hw] at hchk
+  have hK : 1 ≤ K := Nat.one_le_iff_ne_zero.2 (by positivity)
+  rw [dsum_mod w d hd K hK] at hchk
+  have hc0 : 1 ≤ c 0 := by
+    have h1 := hdZ 0; have h2 : (2 ^ (w - 1) : Int) < d 0 := by exact_mod_cast hchk.2
+    linarith
+  have htop := top_bits w hw d hd K hchk.1.2
+  have hcnn : ∀ i < K, 0 ≤ c i := fun i hi => by
+    have h1 := hdZ i; have h2 : (2 ^ (w - 1) : Int) ≤ d i := by exact_mod_cast htop i hi
+    linarith
+  -- the value at x
+  rw [eval_group S (mval S x) x p hidx (fun t ht => monoEval_idx S hS x t.2 (hbox t ht).1 (hbox t ht).2)]
+  have hterm : ∀ i ∈ Finset.range K, 0 ≤ (c i : ℝ) * mval S x i := fun i hi =>
+    mul_nonneg (by exact_mod_cast hcnn i (Finset.mem_range.1 hi)) (mval_nonneg S x hx i)
+  have h0 := Finset.single_le_sum hterm (Finset.mem_range.2 (show 0 < K by omega))
+  have hm0 : mval S x 0 = 1 := by simp [mval]
+  rw [hm0, mul_one] at h0
+  have : (1 : ℝ) ≤ c 0 := by exact_mod_cast hc0
+  linarith
 
 end EL.Kron
