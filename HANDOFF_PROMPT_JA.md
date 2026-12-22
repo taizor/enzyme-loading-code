@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 32）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 33）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase31 から派生させた新しいブランチ（lean-phase32）で行います。
+   - 作業は lean-phase32 から派生させた新しいブランチ（lean-phase33）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -172,10 +172,18 @@
 - S92Dead：`dead_inv`（死んだ接頭辞の帰納法。X と比 n − 1 の運搬は停止、比 −(n+1)、−1 は鎖の継続）、`dead_bound`。文字の作用は `hint_ok`（xMaps、cMaps）。
 - S92Def、S92Check、S92：極端な U 部分 32 個（`extOK1`、`ext_alg`）、残り 16 個は U 三角形 12 個（基底、極端、e_f のプール）。gen_dead.py。v2.31 の DEAD 証明書と τ ごとの領域は使わない。
 
-## Phase 32 の提案
+### Phase 32 で行ったこと（FEASIBILITY_REPORT_PHASE32_JA.md）
 
-1. ROADMAP_S151_JA.md の M1-c（S137、S139）。v2.31 の該当する証明と証明書を読み、錐、鏡映、Theorem 25 の規則形との恒等式など、Phase 28〜31 と同じ縮約が使えるかを先に調べる。
-2. 基底の証明書（S91UCert、約 20 分）の高速化。
+- S136.lean：規則形の下界 `beta_ge3`、`beta_le_W`、`W_ge_3n`、`W_ge_entry`。U-DIAG `diag_l1`。Lemma S136 (c) `boxe_inv`（述語 `Bx`、`bx_carrier`、`bx_entry`、文字のデータ `hint2_ok`、`first_kp_ok`）。K 項 `kterm_boxe`。
+- S137.lean：最後の生成元 `genL1`（42 個、TierDB.lastL の番号）、`colT`、`classVal1`、`classVal1_split`、`kp1_all`、`S137_KP`。
+- 調査：cut L − 3 への再切断は尾 10,640 個（不採用）。(C1) at L − 1 の素朴な上界は領域 G なしでは不成立。
+
+## Phase 33 の提案（S137 の完成）
+
+1. 死んだ語（結合した 8 個の生成元）：`dead_inv` を長さ m + 2 で使う。τ ≤ L − 2 は既存の `beta_link`、`delta_link` と `Am_succ`、`Ap_succ` から Am τ (m+2) = (a+1)(b+1)·Am τ m + b、β_τ = δ_τ + c·A₂、δ_τ − (b+1)a − A₂ = (a+1)(b+1)·Bp ≥ 0。τ = L − 2、L − 1 は Theorem 25 の定義から直接（τ = L − 1 では δ ≥ A₂ だけ。δ − (b+1)a − A₂ は負になりうる：n = [1, 7, 1, 1] で −5）。いずれも Q ≥ 0 から A₂·x ≤ z²（x = (c+1)(W+2) − 1）。U 部分ごとに s_f·x − M·z² ≥ 0 をクロネッカー判定（数値で確かめてから）。
+2. (C1) at cut L − 1：S88Forms の lvl2 を 2 回（fa、fb）適用した stmt1 と actual_C1_1（ActualC1 と S91C1 の型）。v2.31 の certificates/s137_cert.json.gz の c1 証明書を読む。先に 22 個の U 部分を錐で極端なものに縮約する。
+3. 生きた語：K 項 ≥ t_K1 − |t_c|（`S137_KP`）。alive ベクトル (s_f + t_K1 ∓ t_c, u₁, u₂) を (C1) 済みの U 部分と e_f の錐に入れる。
+4. 組み立て：`S137_class`（すべての接頭辞、42 個の生成元で値 ≥ 0）。その後 S139（tier 0 で上昇、23 × 33 の組）。
 
 ### 資源についての注意
 
@@ -186,6 +194,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase31.sh
-cat tests/phase31_progress.log
+bash tests/run_phase32.sh
+cat tests/phase32_progress.log
 ```

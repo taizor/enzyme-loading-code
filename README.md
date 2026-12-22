@@ -250,3 +250,12 @@ s_f − A M = Q + A((a+1)(b+1)x − M) + (s_f − z² + bx + (b+1)az) + (a+1)(b+
 U parts, the other 16 lie in U triangles of {base vectors, extremes, e_f} (S92Check, about 45 seconds).  No stop-tier
 region and no DEAD certificate of v2.31.  Data: converter/s91_u/gen_dead.py.  Tests R28, R29, P29;
 audit/AxiomAudit31.lean.
+
+## Phase 32 (Lemma S136 (c); Proposition S137, K and P terms)
+
+EnzymeLoadingLean/S136.lean: the rule bounds of Theorem 25 (`beta_ge3`, `W_ge_3n`, `W_ge_entry`), U-DIAG (`diag_l1`)
+and Lemma S136 (c) (`boxe_inv`: every K triple and mirrored P triple of a prefix is dormant or alive with |c| = 1 and
+d₁ − |d₂| ≥ 1; letter data checked by `hint2_ok`), with the K-term bound `kterm_boxe`.  EnzymeLoadingLean/S137.lean:
+the value `classVal1` of a closed level-1 word and its split; S137-KP for the 42 level-1 last generators (`kp1_all`,
+Kronecker checks) and `S137_KP`.  The U term of S137 ((C1) at the cut L − 1) and the coupled generators come next.
+Tests R30, R31, P30; audit/AxiomAudit32.lean.
