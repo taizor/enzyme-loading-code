@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 30）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 31）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase29 から派生させた新しいブランチ（lean-phase30）で行います。
+   - 作業は lean-phase30 から派生させた新しいブランチ（lean-phase31）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -159,10 +159,18 @@
 - M1-b の残り：結合した 48 テール（S91 の生きた語は verify_coupled.py の証明書、S92 の死んだ語）。
 - M1-c〜f：S137、S139、S98、S99〜S135、S140〜S149。M2：S52、S55 の接続。M3：ネットワークの水準。
 
-## Phase 30 の提案
+### Phase 30 で行ったこと（FEASIBILITY_REPORT_PHASE30_JA.md）
 
-1. 結合した 48 テール（S91 の生きた語、S92）。
-2. 基底の証明書（S91UCert、約 20 分、いま最も重い）の高速化（s_f の展開のキャッシュ）。S91UPieces（約 13 分）の上界の一様評価。
+- 結合した 48 テールの生きた語：`EL.S91.S92_alive`、`EL.S91.S91_class_alive`（死んだ語を除く類の値 ≥ 0）。
+- 生きた K（P）三つ組の K 項 ≥ E − |s_c|（`kp_alive`）。Ka (E − |s_c|) ≥ k₁ Dz − s₁ s_c Ka − s₂ k₂ Q（`alive_weak`）。alive ベクトルは基底 42 本の U 三角形 14 個（`atris`）に入る（gen_alive.py、S91AliveCheck 約 42 秒）。v2.31 の ALIVE 証明書は使わない。
+- KPStep、PrefixKP は変更していない（新しい補題は S91Alive にある。再ビルドを避けるため）。
+
+## Phase 31 の提案：死んだ語（Proposition S92 本体）
+
+1. 接頭辞の不変量の拡張（S91Alive などの新しいファイルで、prefix_inv と同じ帰納法）：f = 1 かつ π₄ = π₇ = 0 なら、比は死んだ比の集合（最上位の非運搬文字が X または死んだ第 1 文字、以後は運搬文字 C0 だけ）にある。
+2. DEAD-BELLMAN（v2.31 verify_coupled.py の DEAD 節、notes/COUPLED.md §4）：G_T(−w) ≤ max_τ C_τ。
+3. 停止段 τ の領域（lib/deadparts.py の tau_forms：変数 A、B、C、N0、R0、R1、V、E1、E2、w。Theorem 25 の Q_τ、z ≥ β_τ）と、48 個の U 部分の判定。鏡映で 24 個にでき、v2.31 の乗数証明書の代わりにクロネッカー判定（10 変数）が使えるかを先に調べる。
+4. 基底の証明書（S91UCert、約 20 分）の高速化。
 
 ### 資源についての注意
 
@@ -173,6 +181,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase29.sh
-cat tests/phase29_progress.log
+bash tests/run_phase30.sh
+cat tests/phase30_progress.log
 ```

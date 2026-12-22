@@ -228,3 +228,13 @@ the generator parts that give bad pieces.  Only 104 of the 934 parts need a bad 
 from 12,838 to 1,512 (plus the 48 coupled tails), checked in S91UExc0 and S91UExc1 (about 6 minutes instead of about
 68).  The main theorem `EL.S91.S91_class_all` is unchanged.  Data: converter/s91_u/gen_base.py, gen_s91u.py.
 Tests R24, R25, P27; audit/AxiomAudit29.lean; tests/run_phase29.sh.
+
+## Phase 30 (Proposition S92, alive words of the coupled tails)
+
+`EL.S91.S92_alive` (EnzymeLoadingLean/S91Alive.lean): for a coupled tail, the value is ≥ 0 when the prefix has f = 0
+or a live K or P part.  An alive K part gives K term ≥ E − |s_c| (`kp_alive`, `prefix_K_alive`); with
+Ka Π′ + b c ≤ W + 1, Ka (E − |s_c|) ≥ k₁ Dz − s₁ s_c Ka − s₂ k₂ Q (`alive_weak`), and the alive vector
+(Ka t₁ + k₁ Dz − s₁ s_c Ka − s₂ k₂ Q, Ka t₂, Ka t₃) lies in a U triangle of the 42 base vectors (14 triangles,
+S91AliveCheck, about 42 seconds), so no certificate beyond the 21 base certificates is needed.
+`EL.S91.S91_class_alive`: the class value is ≥ 0 except for the dead words of the coupled tails (Proposition S92
+proper, next phase).  Data: converter/s91_u/gen_alive.py.  Tests R26, R27, P28; audit/AxiomAudit30.lean.

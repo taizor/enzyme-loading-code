@@ -1,4 +1,4 @@
 tests/negative25/N23_open2_entry_bound.lean:5:45: error: Tactic `decide` proved that the proposition
   entOK 1 (yB B2O) 1000 = true
 is false
-[memtime] exit=1 wall=15.1s user=13.6s sys=1.4s maxrss=7426MB
+[memtime] exit=1 wall=13.4s user=12.0s sys=1.3s maxrss=7429MB
