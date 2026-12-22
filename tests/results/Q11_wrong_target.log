@@ -2,4 +2,4 @@ false
 tests/negative2/Q11_wrong_target.lean:8:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=4.2s user=3.2s sys=1.0s maxrss=3391MB
+[memtime] exit=1 wall=4.0s user=3.1s sys=1.0s maxrss=3400MB

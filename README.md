@@ -217,6 +217,14 @@ EnzymeLoadingLean/S91KPData.lean (untrusted hints).  Tests R20, R21, P25; audit/
 that rises at L − 2 is ≥ 0 unless its tail is one of the 48 coupled tails.  (C1) at the cut L − 3 (`S91C1`,
 `actual_C1_3`) is proved for 21 certified base U parts (certificates of v2.31, S91UCert); the non-coupled U parts are
 nonnegative combinations of the 42 base vectors, through the pieces B_p(r) g (S91UPieces) or, for 12,838 tails that
-use a bad piece, directly (S91UExc0–11, about 68 minutes).  Data: converter/s91_u/gen_base.py, gen_s91u.py,
+use a bad piece, directly.  Data: converter/s91_u/gen_base.py, gen_s91u.py,
 gen_zero.py.  Tests R22, R23, P26; audit/AxiomAudit28.lean.
 
+
+## Phase 29 (Proposition S91, (C1), simplified)
+
+The U route now uses its own triangulation of the level-2 parts (151 part triangles, `ptris`, `pmemH`), chosen to avoid
+the generator parts that give bad pieces.  Only 104 of the 934 parts need a bad vertex, so the exceptional tails drop
+from 12,838 to 1,512 (plus the 48 coupled tails), checked in S91UExc0 and S91UExc1 (about 6 minutes instead of about
+68).  The main theorem `EL.S91.S91_class_all` is unchanged.  Data: converter/s91_u/gen_base.py, gen_s91u.py.
+Tests R24, R25, P27; audit/AxiomAudit29.lean; tests/run_phase29.sh.

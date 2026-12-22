@@ -8,8 +8,12 @@
 * Pieces: the U part of a tail (r, s, e) is sum_p B_p(r) u_p(s, e) over the three level-2 parts; u_p is a Cramer
   combination of the generator parts of S91KPData, so the U part is a nonnegative combination of the pieces
   B_p(r) g.  A piece of a representative U block is given a U triangle, or marked bad (58 pieces are outside the cone).
-* Tails: a tail whose part triangles use a bad piece gets its own U triangle (the U part itself); the 48 coupled tails
-  (U part outside the cone, (C1) fails) are listed.  Everything is checked by the kernel (S91UCheck).
+* Part triangles (Phase 29): each part u_p(s, e) is a Cramer combination of three generator parts of S91KPData,
+  chosen (exhaustive exact search in (B, C, w')) so that the vertices with a nonzero coefficient avoid, as far as
+  possible, the generators whose piece is bad for some rise: only 104 of the 934 parts need a bad vertex.
+* Tails: a tail whose part triangles still use a bad piece with a nonzero coefficient (1,512 tails) gets its own U
+  triangle (the U part itself); the 48 coupled tails (U part outside the cone, (C1) fails) are listed.  Everything is
+  checked by the kernel (S91UPieces, S91UExc*).
 """
 import sys, os, re, ast, json, gzip, itertools, pickle, collections
 REV, BL, OUT = sys.argv[1:4]
@@ -139,54 +143,85 @@ for p, dd in ublk.items():
             pieceH[(r, p, g)] = tri_for(w) if any(x != 0 for x in w) else 0 if False else (tri_for(w) if any(x != 0 for x in w) else -1)
 nb = sum(1 for v in pieceH.values() if v is None)
 print('pieces', len(pieceH), 'bad', nb, 'U triangles', len(UTRI), flush=True)
-# ---- tails
+# ---- part triangles avoiding the bad generators
+badr = collections.defaultdict(set)
+for r in range(144):
+    for p in range(3):
+        rr = urep[r][p]
+        if rr is None: continue
+        for g in range(len(GENS[p])):
+            if pieceH.get((rr, p, g)) is None: badr[(p, g)].add(r)
+c3 = flint.fmpz_mpoly_ctx.get(('B', 'C', 'w'), 'lex')
+hB, hC, hw = c3.gens(); one3 = c3.from_dict({(0, 0, 0): 1})
+hb, hc = 1 + hB, 1 + hC; hW3 = 5 * hb * hc + 8 * hb - 1 + hw
+def tofl3(e):
+    e = sp.expand(e); r = 0 * one3
+    if e != 0:
+        for mon, co in sp.Poly(e, b, c, W).terms():
+            t = one3 * int(co)
+            for bs, k in zip((hb, hc, hW3), mon):
+                if k: t = t * bs ** k
+            r = r + t
+    return r
+def const3(p): return dict(zip(p.monoms(), [int(x) for x in p.coeffs()])).get((0, 0, 0), 0)
 S2 = [K.block(K.s53(mids[i]), K.L2, K.L2) for i in SI]
 COL = []
 for i in lastL:
     E = K.s53(lasts[i]); COL.append([sp.expand(E.get((s, '111111'), 0)) for s in K.L2])
-# zero Cramer numerators of the part triangles of S91KPData (exact, in b, c, W)
-c3 = flint.fmpz_mpoly_ctx.get(('b', 'c', 'W'), 'lex')
-def to3(e):
-    e = sp.expand(e); r = c3.from_dict({(0, 0, 0): 0})
-    if e != 0:
-        for mon, co in sp.Poly(e, b, c, W).terms():
-            r = r + c3.from_dict({tuple(mon): int(co)})
-    return r
-G3 = [[[to3(x) for x in g] for g in GENS[p]] for p in range(3)]
-zN = {}
-def zeroflags(s, e, p, v2):
-    key = (s, e, p)
-    if key not in zN:
-        u = [to3(v2[3 * p + j]) for j in range(3)]
-        _, i, j, k, _ = tris27[memH[33 * s + e][p]]
-        gi, gj, gk = G3[p][i], G3[p][j], G3[p][k]
-        zN[key] = (det3(u, gj, gk).is_zero(), det3(gi, u, gk).is_zero(), det3(gi, gj, u).is_zero())
-    return zN[key]
-def good(r, p, g):
-    rr = urep[r][p]
-    if rr is None: return True
-    v = pieceH[(rr, p, g)]
-    return v is not None
-exc = collections.defaultdict(list); ncoup = 0; ndir = 0; FAIL = []; V2C = {}
+V2 = {}
+for si in range(28):
+    for ei in range(33):
+        V2[(si, ei)] = (S2[si].subs(n, b) * sp.Matrix([x.subs(n, c) for x in COL[ei]])).applyfunc(sp.expand)
+G3 = [[[tofl3(e) for e in g] for g in GENS[p]] for p in range(3)]
+PTRI = []; ptIdx = {}; ptCache = {}
+def ptri_for(p, u):
+    if (p, u) in ptCache: return ptCache[(p, u)]
+    G = G3[p]; uf = [tofl3(e) for e in u]; best = None
+    for (i, j, k) in itertools.combinations(range(len(G)), 3):
+        D = det3(G[i], G[j], G[k]); ds = sgn(D)
+        if not ds or const3(ds * D) <= 0: continue
+        Ns = [det3(uf, G[j], G[k]), det3(G[i], uf, G[k]), det3(G[i], G[j], uf)]
+        ns = [sgn(x) for x in Ns]
+        if not all(x is not None and x * ds >= 0 for x in ns): continue
+        cost = len(set().union(*[badr[(p, g)] for g, N in zip((i, j, k), Ns) if not N.is_zero()]))
+        if best is None or cost < best[0]: best = (cost, (p, i, j, k, ds), [N.is_zero() for N in Ns])
+        if cost == 0: break
+    key = best[1]
+    if key not in ptIdx: ptIdx[key] = len(PTRI); PTRI.append(key)
+    ptCache[(p, u)] = (ptIdx[key], best[2])
+    return ptCache[(p, u)]
+pmemH = []; zH = []
+for si in range(28):
+    for ei in range(33):
+        row = []; zr = []
+        for p in range(3):
+            u = tuple(V2[(si, ei)][3 * p + j] for j in range(3))
+            t, zf = ptri_for(p, u)
+            row.append(t); zr += [3 * p + v for v in range(3) if zf[v]]
+        pmemH.append(row); zH.append(zr)
+print('part triangles', len(PTRI), flush=True)
+# ---- tails
+exc = collections.defaultdict(list); ncoup = 0; ndir = 0; FAIL = []
 for r in range(144):
-    for s in range(28):
-        for e in range(33):
-            if (s, e) not in V2C:
-                V2C[(s, e)] = (S2[s].subs(n, b) * sp.Matrix([x.subs(n, c) for x in COL[e]])).applyfunc(sp.expand)
-            v2 = V2C[(s, e)]
-            if all(urep[r][p] is None or all(good(r, p, g) or zf for g, zf in
-                    zip(tris27[memH[33 * s + e][p]][1:4], zeroflags(s, e, p, v2))) for p in range(3)):
-                continue
-            u = tuple(sp.expand(x.subs(n, a)) for x in (RM[r][0:3, :] * v2))
+    for si in range(28):
+        for ei in range(33):
+            k = 33 * si + ei
+            badT = False
+            for p in range(3):
+                rr = urep[r][p]
+                if rr is None: continue
+                _, i, j, kk, _ = PTRI[pmemH[k][p]]
+                for v, g in enumerate((i, j, kk)):
+                    if (3 * p + v) not in zH[k] and pieceH.get((rr, p, g)) is None: badT = True
+            if not badT: continue
+            u = tuple(sp.expand(x.subs(n, a)) for x in (RM[r][0:3, :] * V2[(si, ei)]))
             if u in openU:
-                exc[r].append((33 * s + e, 0)); ncoup += 1; continue
+                exc[r].append((k, 0)); ncoup += 1; continue
             t = tri_for(u) if any(x != 0 for x in u) else 0
-            if t is None:
-                FAIL.append((r, s, e, u)); continue
-            exc[r].append((33 * s + e, t + 1)); ndir += 1
-    if r % 20 == 0: print('rise', r, ndir, ncoup, flush=True)
+            if t is None: FAIL.append((r, si, ei)); continue
+            exc[r].append((k, t + 1)); ndir += 1
 print('direct tails', ndir, 'coupled', ncoup, 'U triangles', len(UTRI), 'FAIL', len(FAIL), flush=True)
-pickle.dump(FAIL, open('/tmp/m28/fail_tails.pkl', 'wb'))
+assert not FAIL
 # ---- Lean
 def lpoly(e):
     e = sp.expand(e)
@@ -197,19 +232,31 @@ def lpoly(e):
         while ex and ex[-1] == 0: ex.pop()
         out.append(f"({int(co)}, [{', '.join(map(str, ex))}])")
     return '[' + ', '.join(out) + ']'
-O = ['/-', '  Phase 28: data of the cone reduction of the U parts of the class that rises at L - 2 (generated by',
-     '  converter/s91_u/gen_s91u.py; untrusted hints, checked in EnzymeLoadingLean/S91UCheck.lean).', '-/',
-     'import EnzymeLoadingLean.PolyCert', '', 'namespace EL.S91UData', 'open EL', '']
-O.append('/-- base vectors (polynomials in a, b, c, W): the 19 certified base parts, then their mirrors -/')
-O.append('def baseV : List (List Poly) := [' + ',\n  '.join('[' + ', '.join(lpoly(e) for e in u) + ']' for u in BASE) + ']\n')
+O = ['/-', '  Phase 28-29: data of the cone reduction of the U parts of the class that rises at L - 2 (generated by',
+     '  converter/s91_u/gen_s91u.py; untrusted hints, checked in S91UPieces.lean and S91UExc*.lean).', '-/',
+     'import EnzymeLoadingLean.PolyCert', '', 'namespace EL.S91UData', 'open EL', '', 'set_option maxRecDepth 20000', '']
+O.append('/-- base vectors (polynomials in a, b, c, W): the 21 certified base parts, then their mirrors -/')
+for i, u in enumerate(BASE): O.append(f'def bv{i} : List Poly := [' + ', '.join(lpoly(e) for e in u) + ']')
+O.append('def baseV : List (List Poly) := [' + ', '.join(f'bv{i}' for i in range(len(BASE))) + ']\n')
 O.append('/-- U triangles (i, j, k, orientation) of base vectors -/')
 O.append('def utris : List (Nat × Nat × Nat × Bool) := [' + ', '.join(f"({i}, {j}, {k}, {'true' if ds > 0 else 'false'})" for i, j, k, ds in UTRI) + ']\n')
 O.append('/-- U blocks: rise r ↦ part ↦ representative rise (none: zero block) -/')
 O.append('def urepH : List (List (Option Nat)) := [' + ', '.join('[' + ', '.join('none' if x is None else f'some {x}' for x in row) + ']' for row in urep) + ']\n')
-O.append('/-- pieces: (part, representative rise, generator, U triangle); missing triples are bad pieces -/')
-O.append('def pieceH : List (Nat × Nat × Nat × Nat) := [' + ', '.join(f'({p}, {r}, {g}, {t})' for (r, p, g), t in sorted(pieceH.items(), key=lambda x: (x[0][1], x[0][0], x[0][2])) if t is not None and t >= 0) + ']\n')
-O.append('/-- zero pieces (part, representative rise, generator) -/')
-O.append('def pieceZ : List (Nat × Nat × Nat) := [' + ', '.join(f'({p}, {r}, {g})' for (r, p, g), t in sorted(pieceH.items()) if t == -1) + ']\n')
+ng = [len(GENS[p]) for p in range(3)]
+for p in range(3):
+    rows = []
+    for r in range(144):
+        if not any((r, p, g) in pieceH for g in range(ng[p])): rows.append('[]'); continue
+        rows.append('[' + ', '.join(str((pieceH[(r, p, g)] + 1) if pieceH.get((r, p, g)) is not None else 0) for g in range(ng[p])) + ']')
+    O.append(f'def ptab{p} : List (List Nat) := [' + ', '.join(rows) + ']')
+O.append('/-- pieces table: part ↦ representative rise ↦ generator ↦ U triangle + 1 (0: bad piece) -/')
+O.append('def ptab : List (List (List Nat)) := [ptab0, ptab1, ptab2]\n')
+O.append('/-- part triangles of the U route (part, i, j, k, orientation) of generator parts of S91KPData -/')
+O.append('def ptris : List (Nat × Nat × Nat × Nat × Bool) := [' + ', '.join(f"({p}, {i}, {j}, {k}, {'true' if ds > 0 else 'false'})" for p, i, j, k, ds in PTRI) + ']\n')
+O.append('/-- part triangle of (s, e, p): 33 s + e ↦ part ↦ index in ptris -/')
+O.append('def pmemH : List (List Nat) := [' + ', '.join('[' + ', '.join(map(str, rw)) + ']' for rw in pmemH) + ']\n')
+O.append('/-- zero Cramer numerators of the part triangles: 33 s + e ↦ codes 3 p + v -/')
+O.append('def zH : List (List Nat) := [' + ', '.join('[' + ', '.join(map(str, rw)) + ']' for rw in zH) + ']\n')
 O.append('/-- exceptional tails per rise: (33 s + e, 0 = coupled | t + 1 = U triangle t of the U part) -/')
 for r in range(144):
     O.append(f'def exc{r} : List (Nat × Nat) := [' + ', '.join(f'({k}, {h})' for k, h in exc[r]) + ']')

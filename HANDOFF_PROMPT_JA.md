@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 29）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 30）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase26 から派生させた新しいブランチ（lean-phase27）で行います。
+   - 作業は lean-phase29 から派生させた新しいブランチ（lean-phase30）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -146,17 +146,23 @@
 
 - M1-b の U 部分：`EL.S91.S91_class_all`（結合した 48 テールを除く L − 2 上昇の類の値 ≥ 0）。Core には `S91_class`（例外テールを `excAllR` で仮定）まで。
 - (C1) の cut L − 3 の枠組み `S91C1`（`stmt3`、`actual_C1_3`、`C1p`）。基底 21 個の証明書は v2.31 の u_parts_cert.json.gz から写す（gen_base.py）。
-- 片の経路（gen_s91u.py、gen_zero.py）、例外テール 12,838 は S91UExc0〜11（1 ファイル 1〜4 上昇文字。1 ファイルにまとめるとメモリ不足で落ちた）。
+- 片の経路（gen_s91u.py、gen_zero.py）、例外テール 12,838（Phase 29 で 1,512 に縮約）。
+
+### Phase 29 で行ったこと（FEASIBILITY_REPORT_PHASE29_JA.md）
+
+- U 部分の経路に、悪い生成部分（部分 0 の g1、g4、部分 1 の g2、g4）を避ける部分三角形 151 個（`ptris`、`pmemH`）を使う。Phase 27 の三角形分割（`triT`、`S91Data.memH`）は K・P の判定にだけ使う。
+- 悪い頂点が要る部分は 934 個中 104 個。例外テールは 1,512 個（ほかに結合した 48 個）、S91UExc0、S91UExc1 で約 6 分（以前は約 68 分）。S91Chunk は削除した。
+- gen_s91u.py が zH も出力する（gen_zero.py は Phase 28 の記録として残す）。
 
 ### 残り（Theorem S151 へ）
 
 - M1-b の残り：結合した 48 テール（S91 の生きた語は verify_coupled.py の証明書、S92 の死んだ語）。
 - M1-c〜f：S137、S139、S98、S99〜S135、S140〜S149。M2：S52、S55 の接続。M3：ネットワークの水準。
 
-## Phase 29 の提案
+## Phase 30 の提案
 
 1. 結合した 48 テール（S91 の生きた語、S92）。
-2. 例外テールの検査の簡素化：木の上界を一様に評価してカーネルはクロネッカーの評価だけにする（時間の約 7 割が上界）。または悪い片を含む部分をまとめる分解。基底の証明書（1 個約 45 秒）の高速化（s_f の展開のキャッシュ）。
+2. 基底の証明書（S91UCert、約 20 分、いま最も重い）の高速化（s_f の展開のキャッシュ）。S91UPieces（約 13 分）の上界の一様評価。
 
 ### 資源についての注意
 
@@ -167,6 +173,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase28.sh
-cat tests/phase28_progress.log
+bash tests/run_phase29.sh
+cat tests/phase29_progress.log
 ```

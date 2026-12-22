@@ -1,7 +1,6 @@
 /-
   Phase 28: the (C1) certificates of the 21 base U parts of the class that rises at L - 2 (about 45 s each).
 -/
-import EnzymeLoadingLean.S91UDef
 import EnzymeLoadingLean.S91C1
 
 set_option Elab.async false

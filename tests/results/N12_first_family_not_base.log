@@ -1,4 +1,4 @@
 tests/negative18/N12_first_family_not_base.lean:4:57: error: Tactic `decide` proved that the proposition
   EL.UConeData.baseIds.contains 196 = true
 is false
-[memtime] exit=1 wall=1.2s user=0.7s sys=0.5s maxrss=804MB
+[memtime] exit=1 wall=0.9s user=0.5s sys=0.3s maxrss=811MB

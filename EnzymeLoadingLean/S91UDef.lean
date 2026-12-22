@@ -72,19 +72,38 @@ def urepOK (r : Nat) : Bool :=
     | none => (List.range 3).all (fun i => (List.range 3).all (fun j => isZ (ubE r p i j)))
     | some r' => (List.range 3).all (fun i => (List.range 3).all (fun j => same (ubE r p i j) (ubE r' p i j))))
 
-/-- the Cramer numerator of vertex position v of the part triangle of (s, e, p) (S91KPDef), with the orientation -/
+/-- a part triangle of the U route (part, i, j, k, orientation) of generator parts of S91KPData -/
+def ptriT (t : Nat) : Nat × Nat × Nat × Nat × Bool := S91UData.ptris.getD t (0, 0, 0, 0, true)
+
+/-- a part triangle: its determinant (with the orientation) is positive -/
+def ptriOK (t : Nat) : Bool :=
+  let q := ptriT t
+  posE (orE q.2.2.2.2 (det3T (gT q.1 q.2.1) (gT q.1 q.2.2.1) (gT q.1 q.2.2.2.1)))
+
+/-- membership of the part p of (s, e) in part triangle t: the three Cramer numerators are ≥ 0 -/
+def pmemOK1 (s e p t : Nat) : Bool :=
+  let q := ptriT t
+  decide (t < S91UData.ptris.length) && decide (q.1 = p) &&
+  chkE (orE q.2.2.2.2 (det3T (uT s e p) (gT p q.2.2.1) (gT p q.2.2.2.1))) &&
+  chkE (orE q.2.2.2.2 (det3T (gT p q.2.1) (uT s e p) (gT p q.2.2.2.1))) &&
+  chkE (orE q.2.2.2.2 (det3T (gT p q.2.1) (gT p q.2.2.1) (uT s e p)))
+
+def pmemOK (s e : Nat) : Bool :=
+  (List.range 3).all (fun p => pmemOK1 s e p ((S91UData.pmemH.getD (33 * s + e) []).getD p 0))
+
+/-- the Cramer numerator of vertex position v of the part triangle of (s, e, p), with the orientation -/
 def numT (s e p v : Nat) : KE :=
-  let q := triT ((S91Data.memH.getD (33 * s + e) []).getD p 0)
+  let q := ptriT ((S91UData.pmemH.getD (33 * s + e) []).getD p 0)
   if v = 0 then orE q.2.2.2.2 (det3T (uT s e p) (gT p q.2.2.1) (gT p q.2.2.2.1))
   else if v = 1 then orE q.2.2.2.2 (det3T (gT p q.2.1) (uT s e p) (gT p q.2.2.2.1))
   else orE q.2.2.2.2 (det3T (gT p q.2.1) (gT p q.2.2.1) (uT s e p))
 
-/-- the generator at vertex position v of a part triangle t (S91KPDef) -/
+/-- the generator at vertex position v of a part triangle t -/
 def vtxT (t v : Nat) : Nat :=
-  let q := triT t
+  let q := ptriT t
   if v = 0 then q.2.1 else if v = 1 then q.2.2.1 else q.2.2.2.1
 
-/-- the pieces route of a tail, given its row of part triangles (memH) and of zero numerators (zH), and for each part
+/-- the pieces route of a tail, given its row of part triangles (pmemH) and of zero numerators (zH), and for each part
 the U representative of the rise and its row of the piece table: every vertex of a part triangle has a piece with a
 U triangle, or a zero Cramer numerator -/
 def routeRow (ur : List (Option Nat)) (prow : List (List Nat)) (mrow zrow : List Nat) : Bool :=
@@ -107,7 +126,7 @@ def zeroOK (k : Nat) : Bool :=
 /-- an exceptional tail: coupled (h = 0) or its U part in U triangle h - 1 -/
 def excOK (r k h : Nat) : Bool := h == 0 || memU chkU (utT r (k / 33) (k % 33)) (h - 1)
 
-/-- the walk over the tails k = 33 s + e of rise r, along memH, zH and the sorted exceptions -/
+/-- the walk over the tails k = 33 s + e of rise r, along pmemH, zH and the sorted exceptions -/
 def walk (xo : Nat → Nat → Bool) (ur : List (Option Nat)) (prow : List (List Nat)) :
     List (List Nat) → List (List Nat) → List (Nat × Nat) → Nat → Bool
   | m :: ms, z :: zs, ex, k =>
@@ -120,7 +139,7 @@ def walk (xo : Nat → Nat → Bool) (ur : List (Option Nat)) (prow : List (List
 
 /-- the pieces route of every tail of rise r outside its list of exceptions -/
 def tailsRoute (r : Nat) : Bool :=
-  walk (fun _ _ => true) (S91UData.urepH.getD r []) (prowOf r) S91Data.memH S91UData.zH (S91UData.excH.getD r []) 0
+  walk (fun _ _ => true) (S91UData.urepH.getD r []) (prowOf r) S91UData.pmemH S91UData.zH (S91UData.excH.getD r []) 0
 
 /-- the exceptional tails of rise r -/
 def excAllR (r : Nat) : Bool := (S91UData.excH.getD r []).all (fun q => excOK r q.1 q.2)

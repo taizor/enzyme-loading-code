@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 28（2026-12-22）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 29（2026-12-22）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 29**：Proposition S91 の (C1) の証明を簡素化した。U 部分の経路で悪い生成部分を避ける部分三角形（151 個）を使い、例外テールを 12,838 個から 1,512 個（ほかに結合した 48 個）に減らした。例外の検査は約 68 分から約 6 分（S91UExc0、S91UExc1）。主定理 `EL.S91.S91_class_all` は同じ（標準 3 公理）。報告は FEASIBILITY_REPORT_PHASE29_JA.md。テスト R24、R25、P27（220 件）。
 
 - **Phase 28**：M1-b の U 部分（Proposition S91 の (C1)）を証明した。結合した 48 テールを除く L − 2 で上昇する類の値は ≥ 0（`EL.S91.S91_class_all`、標準 3 公理）。基底 42 本（証明書 21 個）、片 2,188、零分子 5,021、例外テール 12,838。S91UCert 約 17 分、S91UPieces 約 13 分、S91UExc0〜11 約 68 分。報告は FEASIBILITY_REPORT_PHASE28_JA.md。テスト R22、R23、P26（217 件）。
 
@@ -139,6 +141,9 @@
   - 閉じた 3 段 `EL.Short.closed3`（下界 β₀ − 1、β₁ − 1、β_L − 1、残り 10 組は値 − Q_i）、開いた 3 段 `open3`（開始行を端の 18 + 42 本に縮める `row_comb_nonneg`、証明書 196 件）。
 - **Phase 25:** ブランチ lean-phase25（FEASIBILITY_REPORT_PHASE25_JA.md）。2 段の検査をクロネッカー判定に置き換えた（Short2K、約 5 分 → 約 46 秒）。ShortPoly を削除し、`piece2` を生成元の組についての仮定を受け取る形にした。
 - **Phase 26:** ブランチ lean-phase26（FEASIBILITY_REPORT_PHASE26_JA.md）。S88 の U 部分の錐の検査をクロネッカー判定にした（UConeK、約 34 分 → 約 1 分、外積のデータを削除）。正の判定 `kron_pos`、変数ごとの指数の上界 `tree_cnV`。再現の範囲 `EnzymeLoadingLean.Core`（143 ファイル）。重いファイルの実測（FFCheck 約 13 分 × 3、VxCheck 約 8.6 分 × 2、UBaseData 約 7 分）。
+- **Phase 27:** ブランチ lean-phase27（786a524、FEASIBILITY_REPORT_PHASE27_JA.md）。Proposition S91 の (C2)、(C3)。
+- **Phase 28:** ブランチ lean-phase28（a63d9e7、FEASIBILITY_REPORT_PHASE28_JA.md）。Proposition S91 の (C1)。
+- **Phase 29:** ブランチ lean-phase29（FEASIBILITY_REPORT_PHASE29_JA.md）。(C1) の例外テールを部分三角形の組み替えで 12,838 → 1,512 に縮約（約 68 分 → 約 6 分）。
 - S151、Theorem 25 の形式証明は、まだない（S90〜S149 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン

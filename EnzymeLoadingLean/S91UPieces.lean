@@ -122,9 +122,103 @@ set_option maxRecDepth 100000 in
 theorem urep_all : (List.range 144).all urepOK = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
+theorem ptri_all : (List.range S91UData.ptris.length).all ptriOK = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem pmem_0 : (List.range 33).all (pmemOK 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_1 : (List.range 33).all (pmemOK 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_2 : (List.range 33).all (pmemOK 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_3 : (List.range 33).all (pmemOK 3) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_4 : (List.range 33).all (pmemOK 4) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_5 : (List.range 33).all (pmemOK 5) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_6 : (List.range 33).all (pmemOK 6) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_7 : (List.range 33).all (pmemOK 7) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_8 : (List.range 33).all (pmemOK 8) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_9 : (List.range 33).all (pmemOK 9) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_10 : (List.range 33).all (pmemOK 10) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_11 : (List.range 33).all (pmemOK 11) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_12 : (List.range 33).all (pmemOK 12) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_13 : (List.range 33).all (pmemOK 13) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_14 : (List.range 33).all (pmemOK 14) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_15 : (List.range 33).all (pmemOK 15) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_16 : (List.range 33).all (pmemOK 16) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_17 : (List.range 33).all (pmemOK 17) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_18 : (List.range 33).all (pmemOK 18) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_19 : (List.range 33).all (pmemOK 19) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_20 : (List.range 33).all (pmemOK 20) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_21 : (List.range 33).all (pmemOK 21) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_22 : (List.range 33).all (pmemOK 22) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_23 : (List.range 33).all (pmemOK 23) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_24 : (List.range 33).all (pmemOK 24) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_25 : (List.range 33).all (pmemOK 25) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_26 : (List.range 33).all (pmemOK 26) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem pmem_27 : (List.range 33).all (pmemOK 27) = true := by decide +kernel
+
+theorem pmem_all (s e : Nat) (hs : s < 28) (he : e < 33) : pmemOK s e = true := by
+  have key : ∀ s < 28, (List.range 33).all (pmemOK s) = true := by
+    intro s hs
+    interval_cases s
+    · exact pmem_0
+    · exact pmem_1
+    · exact pmem_2
+    · exact pmem_3
+    · exact pmem_4
+    · exact pmem_5
+    · exact pmem_6
+    · exact pmem_7
+    · exact pmem_8
+    · exact pmem_9
+    · exact pmem_10
+    · exact pmem_11
+    · exact pmem_12
+    · exact pmem_13
+    · exact pmem_14
+    · exact pmem_15
+    · exact pmem_16
+    · exact pmem_17
+    · exact pmem_18
+    · exact pmem_19
+    · exact pmem_20
+    · exact pmem_21
+    · exact pmem_22
+    · exact pmem_23
+    · exact pmem_24
+    · exact pmem_25
+    · exact pmem_26
+    · exact pmem_27
+  exact List.all_eq_true.1 (key s hs) e (List.mem_range.2 he)
+
+set_option maxRecDepth 100000 in
 theorem route_all : (List.range 144).all tailsRoute = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem lens : S91Data.memH.length = 924 ∧ S91UData.zH.length = 924 ∧ S91UData.excH.length = 144 := by decide +kernel
+theorem lens : S91UData.pmemH.length = 924 ∧ S91UData.zH.length = 924 ∧ S91UData.excH.length = 144 := by decide +kernel
 
 end EL.S91

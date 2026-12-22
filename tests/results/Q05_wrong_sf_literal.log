@@ -2,4 +2,4 @@ false
 tests/negative2/Q05_wrong_sf_literal.lean:8:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=20.7s user=19.4s sys=1.3s maxrss=4451MB
+[memtime] exit=1 wall=22.6s user=21.4s sys=1.2s maxrss=4459MB

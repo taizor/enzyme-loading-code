@@ -1,4 +1,4 @@
 tests/negative15/N07_Deven_onestep.lean:5:53: error: Tactic `decide` proved that the proposition
   0 ≤ 2 * (31 - 19) - (28 - 2)
 is false
-[memtime] exit=1 wall=1.4s user=0.8s sys=0.6s maxrss=804MB
+[memtime] exit=1 wall=1.0s user=0.6s sys=0.4s maxrss=811MB

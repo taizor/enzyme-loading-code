@@ -155,7 +155,7 @@ noncomputable def qv (r s e p i : Nat) (a b c W : ℝ) : ℝ :=
 theorem part_C1p (n : ℕ → ℝ) (W : ℝ) (m : ℕ) (a b c : ℝ) (hD : Dom a b c W)
     (hB : ∀ i, C1p n W m (bv i 0 a b c W) (bv i 1 a b c W) (bv i 2 a b c W)) (r s e p : Nat) (hr : r < 144)
     (hs : s < 28) (he : e < 33) (hp : p < 3)
-    (hR : routeRow (S91UData.urepH.getD r []) (prowOf r) (S91Data.memH.getD (33 * s + e) [])
+    (hR : routeRow (S91UData.urepH.getD r []) (prowOf r) (S91UData.pmemH.getD (33 * s + e) [])
       (S91UData.zH.getD (33 * s + e) []) = true) :
     C1p n W m (qv r s e p 0 a b c W) (qv r s e p 1 a b c W) (qv r s e p 2 a b c W) := by
   have hu := List.all_eq_true.1 urep_all r (List.mem_range.2 hr)
@@ -176,18 +176,18 @@ theorem part_C1p (n : ℕ → ℝ) (W : ℝ) (m : ℕ) (a b c : ℝ) (hD : Dom a
     simp only [List.all_eq_true, List.mem_range] at hu' hR'
     have hBB : ∀ i < 3, ∀ j < 3, Bu r p i j a W = Bu r' p i j a W := fun i hi j hj => same_sound _ _ _ (hu' i hi j hj)
     -- the part triangle of (s, e, p)
-    have hm := mem_all s e hs he
-    simp only [memOK, List.all_eq_true, List.mem_range] at hm
+    have hm := pmem_all s e hs he
+    simp only [pmemOK, List.all_eq_true, List.mem_range] at hm
     have hm1 := hm p hp
     have hz := zero_all (33 * s + e) (by omega)
     simp only [zeroOK, List.all_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hz
     obtain ⟨ds, de⟩ := divmod33 s e he
     rw [ds, de] at hz
-    generalize ht0 : (S91Data.memH.getD (33 * s + e) []).getD p 0 = t at hm1 hR'
-    simp only [memOK1, Bool.and_eq_true, decide_eq_true_eq] at hm1
+    generalize ht0 : (S91UData.pmemH.getD (33 * s + e) []).getD p 0 = t at hm1 hR'
+    simp only [pmemOK1, Bool.and_eq_true, decide_eq_true_eq] at hm1
     obtain ⟨⟨⟨⟨ht, hqp⟩, hN1⟩, hN2⟩, hN3⟩ := hm1
-    have hT := List.all_eq_true.1 tri_all t (List.mem_range.2 ht)
-    simp only [triOK] at hT
+    have hT := List.all_eq_true.1 ptri_all t (List.mem_range.2 ht)
+    simp only [ptriOK] at hT
     have hzv : ∀ v < 3, (3 * p + v) ∈ S91UData.zH.getD (33 * s + e) [] → 0 ≤ -evR (yv a b c W) (numT s e p v) := by
       intro v hv hmem
       have := (hz _ hmem).2
@@ -198,7 +198,7 @@ theorem part_C1p (n : ℕ → ℝ) (W : ℝ) (m : ℕ) (a b c : ℝ) (hD : Dom a
       simp only [evR_negE _ _ (fun k => ev_cP k _)] at this; exact this
     simp only [numT, ht0] at hzv
     simp only [vtxT] at hR'
-    generalize triT t = q at hqp hN1 hN2 hN3 hT hR' hzv
+    generalize ptriT t = q at hqp hN1 hN2 hN3 hT hR' hzv
     obtain ⟨p', i, j, k, o⟩ := q
     simp only at hqp hN1 hN2 hN3 hT hR' hzv
     subst hqp

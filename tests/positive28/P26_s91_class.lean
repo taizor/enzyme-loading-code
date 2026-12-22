@@ -1,5 +1,5 @@
 -- Positive (Phase 28): Proposition S91 for the class that rises at L - 2: the value of every word is ≥ 0 unless the
--- tail is one of the 48 coupled tails (the exceptional tails are checked in S91UExc0–11).
+-- tail is one of the 48 coupled tails (the exceptional tails are checked in S91UExc0, S91UExc1).
 import EnzymeLoadingLean.S91UExc
 open EL EL.Path EL.S91
 example (n : ℕ → ℝ) (hn : ∀ t, 1 ≤ n t) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) (F : EL.Deriv.Ent)
