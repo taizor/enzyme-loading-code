@@ -2,4 +2,4 @@ false
 tests/negative2/Q03_too_many_variables.lean:8:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=19.0s user=17.6s sys=1.3s maxrss=4420MB
+[memtime] exit=1 wall=21.7s user=20.3s sys=1.3s maxrss=4409MB

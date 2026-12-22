@@ -1,4 +1,4 @@
 tests/negative20/N16_mirror_wrong_pair.lean:3:47: error: Tactic `decide` proved that the proposition
   EL.UMirror.mirOK 67 312 = true
 is false
-[memtime] exit=1 wall=4.4s user=3.1s sys=1.3s maxrss=6575MB
+[memtime] exit=1 wall=4.8s user=3.2s sys=1.5s maxrss=6567MB

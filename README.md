@@ -211,3 +211,12 @@ or 12 generator parts.  The kernel checks 9,888 generator tests, 2,772 membershi
 (S91KPCheck, about 5 minutes) in place of the 46,420 rows of v2.31.  Data: converter/s91_kp/gen_s91kp.py →
 EnzymeLoadingLean/S91KPData.lean (untrusted hints).  Tests R20, R21, P25; audit/AxiomAudit27.lean.
 
+## Phase 28 (Proposition S91, (C1))
+
+`EL.S91.S91_class_all` (EnzymeLoadingLean/S91UExc.lean): for T ≥ 4 and W ≥ W*, the value of every word of the class
+that rises at L − 2 is ≥ 0 unless its tail is one of the 48 coupled tails.  (C1) at the cut L − 3 (`S91C1`,
+`actual_C1_3`) is proved for 21 certified base U parts (certificates of v2.31, S91UCert); the non-coupled U parts are
+nonnegative combinations of the 42 base vectors, through the pieces B_p(r) g (S91UPieces) or, for 12,838 tails that
+use a bad piece, directly (S91UExc0–11, about 68 minutes).  Data: converter/s91_u/gen_base.py, gen_s91u.py,
+gen_zero.py.  Tests R22, R23, P26; audit/AxiomAudit28.lean.
+
