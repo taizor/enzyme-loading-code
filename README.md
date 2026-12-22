@@ -238,3 +238,15 @@ Ka Π′ + b c ≤ W + 1, Ka (E − |s_c|) ≥ k₁ Dz − s₁ s_c Ka − s₂ 
 S91AliveCheck, about 42 seconds), so no certificate beyond the 21 base certificates is needed.
 `EL.S91.S91_class_alive`: the class value is ≥ 0 except for the dead words of the coupled tails (Proposition S92
 proper, next phase).  Data: converter/s91_u/gen_alive.py.  Tests R26, R27, P28; audit/AxiomAudit30.lean.
+
+## Phase 31 (Proposition S92, dead words; the class rising at L − 2 in full)
+
+`EL.S92.S92_dead`, `EL.S92.S91_class_complete` (EnzymeLoadingLean/S92.lean): every word of the class that rises at
+L − 2 has value ≥ 0 for T ≥ 4, W ≥ W*.  Route of the paper (Proposition 109): the dead prefixes satisfy the chain bound
+−u·y ≤ Am τ m · max(u₁, u₂) for a stop tier τ (`dead_inv`, S92Dead, by induction on the prefix with the letter maps
+of the database); the stop tier enters only through A = Am τ m and B = Bp τ m ≥ 0, which are tied to the rule forms of
+Theorem 25 (`beta_link`, `delta_link`, `Q_link`, S92Chain); the identity
+s_f − A M = Q + A((a+1)(b+1)x − M) + (s_f − z² + bx + (b+1)az) + (a+1)(b+1)Bz (`ext_alg`) closes the 32 extreme coupled
+U parts, the other 16 lie in U triangles of {base vectors, extremes, e_f} (S92Check, about 45 seconds).  No stop-tier
+region and no DEAD certificate of v2.31.  Data: converter/s91_u/gen_dead.py.  Tests R28, R29, P29;
+audit/AxiomAudit31.lean.

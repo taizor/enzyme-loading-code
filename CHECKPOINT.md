@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 30（2026-12-22）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 31（2026-12-23）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 31**：死んだ語（Proposition S92）を証明し、L − 2 で上昇する類の値がすべて ≥ 0 になった（`EL.S92.S92_dead`、`EL.S92.S91_class_complete`、標準 3 公理、M1-b 完了）。論文の経路（Proposition 109）で、鎖の上界の帰納法（`dead_inv`）と Theorem 25 の規則形との恒等式（`Q_link`）を使う。τ ごとの領域と DEAD 証明書は不要（S92Check 約 45 秒）。報告は FEASIBILITY_REPORT_PHASE31_JA.md。テスト R28、R29、P29（226 件）。
 
 - **Phase 30**：結合した 48 テールの生きた語（接頭辞の f = 0、または K・P 部分が生きている）を証明した（`EL.S91.S92_alive`、`EL.S91.S91_class_alive`、標準 3 公理）。K 項の下界を加えた alive ベクトルが基底 42 本の U 三角形（14 個）に入るので、新しい証明書は不要（S91AliveCheck 約 42 秒）。残りは死んだ語（Proposition S92 本体）。報告は FEASIBILITY_REPORT_PHASE30_JA.md。テスト R26、R27、P28（223 件）。
 
@@ -146,7 +148,8 @@
 - **Phase 27:** ブランチ lean-phase27（786a524、FEASIBILITY_REPORT_PHASE27_JA.md）。Proposition S91 の (C2)、(C3)。
 - **Phase 28:** ブランチ lean-phase28（a63d9e7、FEASIBILITY_REPORT_PHASE28_JA.md）。Proposition S91 の (C1)。
 - **Phase 29:** ブランチ lean-phase29（b4109f1、FEASIBILITY_REPORT_PHASE29_JA.md）。(C1) の例外テールを部分三角形の組み替えで 12,838 → 1,512 に縮約（約 68 分 → 約 6 分）。
-- **Phase 30:** ブランチ lean-phase30（FEASIBILITY_REPORT_PHASE30_JA.md）。結合した 48 テールの生きた語を錐への帰着で証明（証明書なし）。
+- **Phase 30:** ブランチ lean-phase30（3608633、FEASIBILITY_REPORT_PHASE30_JA.md）。結合した 48 テールの生きた語を錐への帰着で証明（証明書なし）。
+- **Phase 31:** ブランチ lean-phase31（FEASIBILITY_REPORT_PHASE31_JA.md）。死んだ語と L − 2 上昇の類の完成（M1-b 完了）。
 - S151、Theorem 25 の形式証明は、まだない（S90〜S149 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン
