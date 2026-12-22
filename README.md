@@ -201,3 +201,13 @@ results on the route to Theorem S151 (143 files).  Report: FEASIBILITY_REPORT_PH
 
 Build: `lake exe cache get && lake build` (about 12 min on 2 CPUs, peak about 5.1 GB). Tests: `bash tests/run_tests.sh` (Phase 07: `bash tests/run_phase07.sh`, 81 tests; Phase 08: `bash tests/run_phase08.sh`, 93 tests; Phase 09: `bash tests/run_phase09.sh`, 106 tests; Phase 10: `bash tests/run_phase10.sh`, 115 tests; Phase 11: `bash tests/run_phase11.sh`, 134 tests and the test-ID check; Phase 12: `bash tests/run_phase12.sh`, 145 tests including the test-ID check; Phase 13: `bash tests/run_phase13.sh`, 155 tests including the test-ID check; Phase 14: `bash tests/run_phase14.sh`, 160 tests including the test-ID check; Phase 15: `bash tests/run_phase15.sh`, 167 tests including the test-ID check; Phase 16: `bash tests/run_phase16.sh`, 174 tests; Phase 17: `bash tests/run_phase17.sh`, 177 tests; Phase 18: `bash tests/run_phase18.sh`, 181 tests; Phase 19: `bash tests/run_phase19.sh`, 186 tests; Phase 20: `bash tests/run_phase20.sh`, 191 tests; Phase 21: `bash tests/run_phase21.sh`, 196 tests; Phase 23: `bash tests/run_phase23.sh`, 201 tests; Phase 24: `bash tests/run_phase24.sh`, 207 tests; Phase 25: `bash tests/run_phase25.sh`, 208 tests; Phase 26: `bash tests/run_phase26.sh`, 211 tests).
 Code: MIT. Documents: CC BY 4.0.
+
+## Phase 27 (Proposition S91, (C2) and (C3))
+
+`EL.S91.S91_KP` (EnzymeLoadingLean/S91KP.lean): for the class that rises at L − 2, the K and P terms of every word are
+≥ 0 for T ≥ 4 and W ≥ W*.  The K row of a tail (rise r, single letter s, last generator e) is Σ_p B_p u_p over the three
+level-2 parts; the test is linear in u_p, and every part is a Cramer combination with nonnegative coefficients of 14, 14
+or 12 generator parts.  The kernel checks 9,888 generator tests, 2,772 memberships and 119 triangles
+(S91KPCheck, about 5 minutes) in place of the 46,420 rows of v2.31.  Data: converter/s91_kp/gen_s91kp.py →
+EnzymeLoadingLean/S91KPData.lean (untrusted hints).  Tests R20, R21, P25; audit/AxiomAudit27.lean.
+

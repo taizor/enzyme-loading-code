@@ -1,4 +1,4 @@
 tests/negative13/N02_dead_point_three.lean:5:2: error: Tactic `decide` proved that the proposition
   ((List.range 79).any fun i => (firstHint.getD i (9, 9)).1 == 0 && decide (3 ≤ (firstHint.getD i (9, 9)).2)) = true
 is false
-[memtime] exit=1 wall=5.6s user=3.9s sys=1.8s maxrss=6606MB
+[memtime] exit=1 wall=6.0s user=4.4s sys=1.6s maxrss=6614MB
