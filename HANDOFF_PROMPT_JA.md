@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 41）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 42）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase40 から派生させた新しいブランチ（lean-phase41）で行います。
+   - 作業は lean-phase41 から派生させた新しいブランチ（lean-phase42）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -224,10 +224,18 @@
 - S98Def・S98Cone・S98Check・S98Step・S98：左右の多面錐、引き戻しの判定 `midOK`、`left_inv`、`right_inv`、`S98_bounce`（Theorem S98、T ≥ 4）。
 - S98Check はカーネル判定に約 280 秒、最大 10 GB を使う。ほかの重いビルドと同時に走らせない。
 
-## Phase 41 の提案（完成優先）
+### Phase 41 で行ったこと（FEASIBILITY_REPORT_PHASE41_JA.md）
 
-1. S140（開いた開始、3 変数の最初の文字）：S98 により語は level 2 に留まる。右の錐 `CR2` を最初の文字の行と組み合わせる。大きさの条件 W ≥ n₀M(3n_L + 4) − 2 は Dom より弱いので、別の領域の判定（`chkB` の img を替えたもの）を用意する。
-2. その後 M1-e（S99〜S135）。補足 S3.8 以降を読み、錐の不変式、鎖の不変式のどちらで済むかを、まず余裕（W* での最小値）の数値で見分ける。
+- S140Def・S140Check・S140：別の大きさの領域（`iWm`、`iWe`）での判定 `chkG`、一般の付値での健全性、`S140_raw`、`S140_open`。
+- S149Def・S149Check・S149CheckRise・S149：六角形の錐 `CLH`、level 2 の錐 `CLO`、`left_inv2`、`S149_raw`（T ≥ 2、跳ね返りなし）、`open_all`（開始が開いた経路のすべての連結な語、T ≥ 4）。
+- S149CheckRise はメモリ最大 12.9 GB。ほかの重いビルドと同時に走らせない。
+- 計画表の訂正：M1-a（S60、S150）は Phase 23〜24 で完了済み。
+
+## Phase 42 の提案（完成優先）
+
+1. M1 の残りは M1-e（S99〜S135、閉じた経路で 1 ≤ j ≤ L − 3 で上がる語）だけ。補足 S3.8 以降を読む。
+2. Phase 41 の探索（PLAN_COMPLETION_JA.md の「M1-e の方針」）に従い、切断ごとの錐に 2 つの結合を入れる。level 1 は U の行に D₁、Q₂、level 2 は KU・PU の行に KP の先頭 q。最初に、死んだ行の多角形の上界の閉じた式を求める。余裕は n_L → ∞ で 1/n_L の程度なので、最後の文字の判定で n_L の主要項を正確に扱う。
+3. その後 M2（S52、S55 の残り）、M3（Theorem 1、Lemma 2、Certificates、Lemma 3 から S151）。
 
 ### 資源についての注意
 
@@ -238,6 +246,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase40.sh
-cat tests/phase40_progress.log
+bash tests/run_phase41.sh
+cat tests/phase41_progress.log
 ```

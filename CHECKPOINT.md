@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 40（2026-12-25）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 41（2026-12-25）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 41**：開始が開いた経路（S140〜S149、T ≥ 4）を閉じた（`EL.S149.open_all`、標準 3 公理）。跳ね返りのない語は T ≥ 2 と W + 1 ≥ n₀M(3n_L + 4) + M だけで ≥ 0（`S149_raw`）。左の行に level ごとに 1 つの錐（level 1 は六角形、level 2 の比の上界は B + 4Π/(3n_L + 4)）。M1-f 完了。M1-a（S60、S150）は Phase 23〜24 で完了済みで、計画表の更新漏れを訂正した。M1 の残りは M1-e（S99〜S135）だけ。報告は FEASIBILITY_REPORT_PHASE41_JA.md。テスト R50〜R54、P39、P40。
 
 - **Phase 40**：Theorem S98（跳ね返りのある語、閉じた開始と開いた開始、T ≥ 4）を閉じた（`EL.S98.S98_bounce`、標準 3 公理）。値は S58 の `val`、語はすべての保存された文字。左右それぞれ level ごとに 1 つの多面錐を置き、すべての文字が錐を保つ。M1-d 完了。報告は FEASIBILITY_REPORT_PHASE40_JA.md。テスト R48、R49、P38。
 
@@ -176,8 +178,9 @@
 - **Phase 37:** ブランチ lean-phase37（9fdfc4e、FEASIBILITY_REPORT_PHASE37_JA.md）。U 行の鎖の不変式、特別な組の死んだ語の値。
 - **Phase 38:** ブランチ lean-phase38（185a9b7、FEASIBILITY_REPORT_PHASE38_JA.md）。特別な組の死んだ語の完了（S139_dead_ik）。
 - **Phase 39:** ブランチ lean-phase39（b75f7ab、FEASIBILITY_REPORT_PHASE39_JA.md）。Proposition S139 の完了（S139_class）。
-- **Phase 40:** ブランチ lean-phase40（FEASIBILITY_REPORT_PHASE40_JA.md）。Theorem S98 の完了（S98_bounce）。
-- S151、Theorem 25 の形式証明は、まだない（S90〜S149 の語の類、水準 3c が残る）。
+- **Phase 40:** ブランチ lean-phase40（644d058、FEASIBILITY_REPORT_PHASE40_JA.md）。Theorem S98 の完了（S98_bounce）。
+- **Phase 41:** ブランチ lean-phase41（FEASIBILITY_REPORT_PHASE41_JA.md）。開始が開いた経路 S140〜S149 の完了（open_all）。
+- S151、Theorem 25 の形式証明は、まだない（S99〜S135 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン
 

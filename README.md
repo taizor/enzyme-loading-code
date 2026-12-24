@@ -351,3 +351,14 @@ bounce has value ≥ 0.  The induction runs over the cuts instead of the number 
 for the left rows (`CL1`, `CL2`) and for the right columns (`CR1`, `CR2`), kept by every stored letter (`midOK`, kernel
 checks in S98Check, about 280 s and 10 GB).  This replaces Lemma S95 and Propositions S96, S97 and needs neither the cone
 generators nor the level-2 projection.  T ≤ 3 is left to S150.  Tests R48, R49, P38; audit/AxiomAudit40.lean.
+
+## Phase 41 (open-start paths, Propositions S140 to S149)
+
+EnzymeLoadingLean/S140Def.lean, S140Check.lean, S140.lean, S149Def.lean, S149Check.lean, S149CheckRise.lean, S149.lean.
+`open_all`: for T = m + 4 >= 4 and W >= W*(n', n_0, ..., n_L) (the threshold of Proposition S60), every connected word of
+an open-start path has value >= 0.  `S149_raw`: without a bounce this holds for every T >= 2 as soon as
+W + 1 >= n_0 M (3 n_L + 4) + M.  One cone per level for the left rows replaces the case analysis of S141 to S149: at level
+1 the ratio y lies in the hexagon |y1|, |y2|, |y1 + y2| <= B, |y1 - y2| <= B + Pi with B = (2 n_0 + 1) Pi - 1; at level 2
+|kp| <= (B + 4 Pi / (3 n_L + 4)) times the lead.  First letters 0 -> 2 (S140) use the right cone `CR2` of Phase 40.  The
+kernel checks need up to 13 GB (S149CheckRise); build the heavy files one at a time.  Tests R50 to R54, P39, P40;
+audit/AxiomAudit41.lean.

@@ -1,4 +1,4 @@
 tests/negative11/G04_base4_without_offsets.lean:5:75: error: Tactic `decide` proved that the proposition
   uclsG { bConst := false, bOff := 1, cConst := false, cOff := 1, xOff := 1, fOff := 0 } 186 Data.base4_186 = true
 is false
-[memtime] exit=1 wall=7.1s user=5.6s sys=1.5s maxrss=6732MB
+[memtime] exit=1 wall=4.6s user=3.6s sys=1.0s maxrss=6689MB
