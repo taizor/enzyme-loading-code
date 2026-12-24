@@ -1,4 +1,4 @@
 tests/negative24/N22_open_rows_need_extremes.lean:6:2: error: Tactic `decide` proved that the proposition
   ((shiftG 1 1).all fun g => rowCerts.any fun c => c.1 == 1 && c.2.1 == g && rowCertOK c) = true
 is false
-[memtime] exit=1 wall=6.1s user=4.7s sys=1.4s maxrss=6628MB
+[memtime] exit=1 wall=4.3s user=3.3s sys=1.0s maxrss=6627MB

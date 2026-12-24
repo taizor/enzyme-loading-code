@@ -296,3 +296,16 @@ EnzymeLoadingLean/S139KP.lean: `kp_inv` (Lemma S138 (d)): the KP row of every le
 (q_k ≥ ‖q_l‖₁, all 33 last generators) the KP terms are ≥ 0.  EnzymeLoadingLean/S139Class.lean: `S139_value`: the value
 of every closed word that rises at tier 0 is ≥ 0 for the 23 starts and the 29 last generators of Step 1 (the special
 generators 175, 181, 247, 255 remain).  Tests R38, R39, P33; audit/AxiomAudit35.lean.
+
+## Phase 36 (Proposition S139, special last generators: dead words, elimination of the stop tier)
+
+EnzymeLoadingLean/S139DeadAlg.lean, S139DeadChain.lean.  For the special last generators 175, 181, 247, 255 and a
+word whose KP row is zero at the cut, the chain bound S of the measured U row (lead L, second component ±k) satisfies
+(c + 1) S ≤ V = (W + 1) L − c σ k (≤ the value) for every stop tier τ ≤ m + 2 (`dead_17`, `dead_19`, `dead_13`,
+`dead_21`, `dead_23`, `dead_27`, the six start families).  The chains split by coordinate (the U maps act by one scalar
+g on both coordinates and the stop tier depends on the letters only), so S ≤ L Am + k Ap (σ = +1) or (L + k) Am
+(σ = −1).  The stop value is eliminated with the Theorem 25 quadratic at τ (`Q_link`; new `Q_link1`, `Q_link2` for
+τ = m + 1, m + 2) by one ring identity (`dead_alg_pos`, `dead_alg_neg`), the second chain contributes through
+B ≥ n₀ · (product) (`Bp_ge`, `c2_ge`), and the remaining cores are nine polynomials in c − 1, n₀ − 1,
+W − (2(c + 2)(n₀ + 1) + c − 1) with nonnegative coefficients (`positivity`).  Tests R40, R41, P34;
+audit/AxiomAudit36.lean.

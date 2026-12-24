@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 36）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 37）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase35 から派生させた新しいブランチ（lean-phase36）で行います。
+   - 作業は lean-phase36 から派生させた新しいブランチ（lean-phase37）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -199,12 +199,16 @@
 - S139KP：`kp_inv`（KP 行の不変式 |kt|、|pt| ≤ kp。入口と運搬は Phase 32 の fcOK、c1OK、carOK）、`InF_l1`、`kp_term`、開始の判定 `startKPOK`、`kpPartOK`。
 - S139Class：`classVal0`（level 2 の閉じた語の値）、`S139_value`（23 × 29 の組で値 ≥ 0）。
 
-## Phase 36 の提案（S139 の特別な組）
+### Phase 36 で行ったこと（FEASIBILITY_REPORT_PHASE36_JA.md）
 
-1. 特別な最後の生成元 175、181、247、255 と t_U ≠ 0 の開始（56 組）。どれも q_k − ‖q_l‖₁ = W。
-2. 生きた語（KP 行 ≠ 0）：値 ≥ (t_f + ℓ W) + t_U·Y。ℓ は KP 行の入口の先頭のノルム（`kp_inv` を、入口のノルムの下界つきに強める）。alive ベクトル 112 本のうち 56 本は Phase 34 の 12 本の錐に入る。残りは新しい極端なベクトルとして、v2.31 の certificates/s139_cert.json.gz の 'sp' の alive 証明書を読む。分割の開始は行ごとに分ける。
-3. 死んだ語（KP 行 = 0）：直前の X（uT）の後は運搬だけ。Phase 31 の `dead_inv` の型の帰納法を level 2 で作り、停止段 τ は Theorem 25 の式で消す（`Q_link`、`A2_bound` の型）。v2.31 の DEAD2（τ 変数）は使わない方針。t_U が混合符号の 16 組に注意。
-4. `S139_class` で S139 を閉じる。その後 M1-d（S98）。
+- S139DeadAlg：`dead_alg_pos`、`dead_alg_neg`（停止値 A を消す恒等式）、核 `core_*`（3 変数の多項式 9 個、positivity）。
+- S139DeadChain：`Q_link1`、`Q_link2`（停止段 m + 1、m + 2 の二次式）、`Bp_ge`、`c2_ge`、`dead_tau_pos`、`dead_tau_neg`、開始の 6 族の `dead_17`〜`dead_27`（τ ≤ m + 2 ごとに (c + 1)S ≤ V）。
+
+## Phase 37 の提案（S139 の特別な組の残り）
+
+1. level 2 の死んだ語の不変式：pre2 の KP 行が cut で 0 なら停止段 τ ≤ m + 2 があり、測る U 行の比 y = G·Y₀ + w の両座標が鎖の上界（停止値 sc τ。入口の行が 0 の FC・C1 では片方の座標で sc τ + 1）を満たす。Phase 31 の `x_step`、`c_step` を u = e₁, e₂ で使い、各段の側の上界は Phase 34 の `SInv` から出す。τ = 0（KP 行のない開始 15、16、19、20、23、24 と鏡映）は開始の比を直接使う。これを Phase 36 の `dead_*` に渡す（族と開始の対応は FEASIBILITY_REPORT_PHASE36_JA.md）。
+2. 生きた語（KP 行 ≠ 0）：値 ≥ (t_f + ℓ W) + t_U·Y。`kp_inv` を入口のノルムの下界つきに強める。alive ベクトル 112 本のうち錐に入らない 56 本の証明書（v2.31 の 'sp' または LP）。
+3. `S139_class` で S139 を閉じる。その後 M1-d（S98）。
 
 ### 資源についての注意
 
@@ -215,6 +219,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase35.sh
-cat tests/phase35_progress.log
+bash tests/run_phase36.sh
+cat tests/phase36_progress.log
 ```

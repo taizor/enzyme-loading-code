@@ -1,0 +1,33 @@
+import EnzymeLoadingLean
+-- Phase 36 declarations (Proposition S139, dead case of the special lasts: the τ elimination)
+#print axioms EL.S139.dead_alg_pos
+#print axioms EL.S139.dead_alg_neg
+#print axioms EL.S139.core_17a
+#print axioms EL.S139.core_17b
+#print axioms EL.S139.core_19a
+#print axioms EL.S139.core_19b
+#print axioms EL.S139.core_13a
+#print axioms EL.S139.core_13b
+#print axioms EL.S139.core_21
+#print axioms EL.S139.core_23
+#print axioms EL.S139.core_27
+#print axioms EL.S139.br_17
+#print axioms EL.S139.br_19
+#print axioms EL.S139.br_13
+#print axioms EL.S139.Q_link1
+#print axioms EL.S139.Q_link2
+#print axioms EL.S139.Qj_nonneg
+#print axioms EL.S139.c_ge_n0
+#print axioms EL.S139.c_ge_n0'
+#print axioms EL.S139.Bp_ge
+#print axioms EL.S139.c2_ge
+#print axioms EL.S139.Ap_le_Am_Bp
+#print axioms EL.S139.dead_tau_pos
+#print axioms EL.S139.dead_tau_neg
+#print axioms EL.S139.core_hyp
+#print axioms EL.S139.dead_17
+#print axioms EL.S139.dead_19
+#print axioms EL.S139.dead_13
+#print axioms EL.S139.dead_21
+#print axioms EL.S139.dead_23
+#print axioms EL.S139.dead_27

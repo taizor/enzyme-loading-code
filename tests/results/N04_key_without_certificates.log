@@ -1,4 +1,4 @@
 tests/negative13/N04_key_without_certificates.lean:4:97: error: Tactic `decide` proved that the proposition
   ffKeyOK 474 [] [] [] [] [] (caseList.getD 0 (false, false, false, false)) = true
 is false
-[memtime] exit=1 wall=4.7s user=3.2s sys=1.4s maxrss=6590MB
+[memtime] exit=1 wall=4.3s user=3.1s sys=1.2s maxrss=6590MB
