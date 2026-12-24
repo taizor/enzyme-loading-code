@@ -1,4 +1,4 @@
 tests/negative11/S02_negative_multiplier.lean:4:69: error: Tactic `decide` proved that the proposition
   certOK (pc_ (-1)) [pc_ 1] 1 [([0], pc_ (-1))] = true
 is false
-[memtime] exit=1 wall=6.4s user=4.5s sys=1.9s maxrss=6600MB
+[memtime] exit=1 wall=5.1s user=3.7s sys=1.4s maxrss=6582MB

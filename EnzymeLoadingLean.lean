@@ -190,3 +190,5 @@ import EnzymeLoadingLean.S139Step1Def
 import EnzymeLoadingLean.S139Step1CertA
 import EnzymeLoadingLean.S139Step1CertB
 import EnzymeLoadingLean.S139Step1
+import EnzymeLoadingLean.S139KP
+import EnzymeLoadingLean.S139Class

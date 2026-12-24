@@ -1,4 +1,4 @@
 tests/negative17/N11_mid_col_not_last.lean:5:88: error: Tactic `decide` proved that the proposition
   EL.S57.colR (EL.Cone.letterOf 1 0) = EL.S57.colR (EL.Cone.letterOf 2 0)
 is false
-[memtime] exit=1 wall=5.8s user=4.2s sys=1.6s maxrss=6560MB
+[memtime] exit=1 wall=4.5s user=3.1s sys=1.4s maxrss=6542MB

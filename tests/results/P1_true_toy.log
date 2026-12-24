@@ -1,3 +1,3 @@
 'EL.S88.good_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EL.S88.good2_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
-[memtime] exit=0 wall=3.9s user=2.7s sys=1.2s maxrss=3314MB
+[memtime] exit=0 wall=3.0s user=2.2s sys=0.8s maxrss=3321MB

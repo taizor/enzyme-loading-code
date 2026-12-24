@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 35）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 36）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase34 から派生させた新しいブランチ（lean-phase35）で行います。
+   - 作業は lean-phase35 から派生させた新しいブランチ（lean-phase36）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -194,11 +194,17 @@
 - S139Step1：`S139_step1`（KP 以外の項 ≥ 0）。開始の比 `start_ratio`、分割の開始は行ごとの和、Step 1 のベクトル 120 本を 12 本の錐（証明書 6 本）。`dom_S139`。データは converter/s139/gen_s139c1.py。
 - 証明書ファイル S139Step1CertA/B は 1 本ずつビルドする。
 
-## Phase 35 の提案（S139 の完成）
+### Phase 35 で行ったこと（FEASIBILITY_REPORT_PHASE35_JA.md）
 
-1. KP 項：Lemma S138 (d)（生きた KP 行で kp ≥ ‖lead‖∞。入口は FC と C1、開始の KP 行）と S139-KPPART（q_k ≥ ‖q_l‖₁）。`lev2_inv` に KP 行の不変式を加える（Phase 32 の BOXE と同じ型）。v2.31 の notes/S139.md の S138-ALIVEKP を参照。
-2. 特別な最後の生成元 175、181、247、255（56 組）：生きた語は t_f − F(−t_U) + ℓ(q_k − ‖q_l‖₁) ≥ 0、死んだ語は DEAD2。`dead_inv` と `A2_bound` の型で停止段 τ を消せるかを先に数値で調べる。
-3. 組み立て：`S139_class`（23 × 33 の組すべてで、閉じた語の値 ≥ 0）。その後 M1-d（S98）へ。
+- S139KP：`kp_inv`（KP 行の不変式 |kt|、|pt| ≤ kp。入口と運搬は Phase 32 の fcOK、c1OK、carOK）、`InF_l1`、`kp_term`、開始の判定 `startKPOK`、`kpPartOK`。
+- S139Class：`classVal0`（level 2 の閉じた語の値）、`S139_value`（23 × 29 の組で値 ≥ 0）。
+
+## Phase 36 の提案（S139 の特別な組）
+
+1. 特別な最後の生成元 175、181、247、255 と t_U ≠ 0 の開始（56 組）。どれも q_k − ‖q_l‖₁ = W。
+2. 生きた語（KP 行 ≠ 0）：値 ≥ (t_f + ℓ W) + t_U·Y。ℓ は KP 行の入口の先頭のノルム（`kp_inv` を、入口のノルムの下界つきに強める）。alive ベクトル 112 本のうち 56 本は Phase 34 の 12 本の錐に入る。残りは新しい極端なベクトルとして、v2.31 の certificates/s139_cert.json.gz の 'sp' の alive 証明書を読む。分割の開始は行ごとに分ける。
+3. 死んだ語（KP 行 = 0）：直前の X（uT）の後は運搬だけ。Phase 31 の `dead_inv` の型の帰納法を level 2 で作り、停止段 τ は Theorem 25 の式で消す（`Q_link`、`A2_bound` の型）。v2.31 の DEAD2（τ 変数）は使わない方針。t_U が混合符号の 16 組に注意。
+4. `S139_class` で S139 を閉じる。その後 M1-d（S98）。
 
 ### 資源についての注意
 
@@ -209,6 +215,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase34.sh
-cat tests/phase34_progress.log
+bash tests/run_phase35.sh
+cat tests/phase35_progress.log
 ```

@@ -286,3 +286,13 @@ of length m + 2 and the 29 last generators of Step 1, the non-KP terms of the va
 of tier 0 (`start_ratio`), split starts as the sum of their KU and PU parts, and the 120 Step 1 vectors in the cone of 12
 vectors (6 certified, S139Step1CertA/B, and their mirrors; 20 triangles, Kronecker checks on Dom(n₀, 1, c, W) with
 `dom_S139`).  Data: converter/s139/gen_s139c1.py.  Tests R35, R36, R37, P32; audit/AxiomAudit34.lean.
+
+## Phase 35 (Lemma S138 (d); Proposition S139 for the last generators of Step 1)
+
+EnzymeLoadingLean/S139KP.lean: `kp_inv` (Lemma S138 (d)): the KP row of every level-2 prefix satisfies |kt| ≤ kp and
+|pt| ≤ kp (a zero row included, so no alive / dead distinction).  Carriers keep it (`carOK`, W ≥ 3n); an entry FC
+(C1) builds it from KU (PU) with the start lead conditions kt ≥ |pt| (pt ≥ |kt|), |Y|₁ ≤ 2Π − 1 on the sided body
+(`InF_l1`), the data checks `fcOK` (`c1OK`) of Phase 32 and W ≥ n_s (2Π_s + 1).  `kp_term`: with KPPART
+(q_k ≥ ‖q_l‖₁, all 33 last generators) the KP terms are ≥ 0.  EnzymeLoadingLean/S139Class.lean: `S139_value`: the value
+of every closed word that rises at tier 0 is ≥ 0 for the 23 starts and the 29 last generators of Step 1 (the special
+generators 175, 181, 247, 255 remain).  Tests R38, R39, P33; audit/AxiomAudit35.lean.
