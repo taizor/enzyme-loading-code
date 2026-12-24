@@ -272,3 +272,17 @@ nonnegative coefficients), the others lie in 14 triangles (Kronecker checks of t
 `dead_inv` at length m + 2 and `A2_bound` (A₂ x ≤ z², S137Dead) remove the stop tier; per coupled U part three Kronecker
 checks (u_big ≥ u_small ≥ 0, s_f x ≥ u_big z²).  Data: converter/s91_u/gen_s137c1.py.  Tests R32, R33, R34, P31;
 audit/AxiomAudit33.lean.
+
+## Phase 34 (level-2 prefixes; Proposition S139, Step 1)
+
+EnzymeLoadingLean/S139Lev2.lean: Lemma S93 from the database (`mid2_all`: every middle letter has no level-2 block or
+the block `spec2` of its map and shape) and the level-2 prefix `pre2`; `lev2_inv`: the prefix row is zero or keeps the
+KU and PU leads with both kp of the form G kp(0) + κ⊥·w for one affine map y ↦ G y + w (the U maps of level 1), with the
+sided invariant |G| F₀(±u) + u·w ≤ F_t(u) (Lemma S138 (b); one letter-ray inequality per map from the S64 bounds,
+`letter_sided`).  No ratio of the start or of the cut is formed.  EnzymeLoadingLean/S139U.lean: the sided body `InF`,
+`ratio_body`, `kp_ratio`, (C1) on the body `C1F` (linear, mirror-symmetric) and Step 1 at the cut L − 1 without U-DIAG
+(`pieceNd`, `stmtN`, `C1F_of_certsN`).  EnzymeLoadingLean/S139Step1.lean: `S139_step1`: for the 23 starts, every prefix
+of length m + 2 and the 29 last generators of Step 1, the non-KP terms of the value are ≥ 0.  Start ratios in the body
+of tier 0 (`start_ratio`), split starts as the sum of their KU and PU parts, and the 120 Step 1 vectors in the cone of 12
+vectors (6 certified, S139Step1CertA/B, and their mirrors; 20 triangles, Kronecker checks on Dom(n₀, 1, c, W) with
+`dom_S139`).  Data: converter/s139/gen_s139c1.py.  Tests R35, R36, R37, P32; audit/AxiomAudit34.lean.

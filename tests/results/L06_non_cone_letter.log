@@ -26,4 +26,4 @@ Hint: Omit it from the simp argument list.
   [apply] simp [Matrix.single_mul_single_same]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-[memtime] exit=0 wall=5.1s user=3.6s sys=1.5s maxrss=6578MB
+[memtime] exit=0 wall=5.1s user=3.6s sys=1.4s maxrss=6615MB

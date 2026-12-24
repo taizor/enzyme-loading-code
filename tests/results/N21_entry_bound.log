@@ -1,4 +1,4 @@
 tests/negative24/N21_entry_bound.lean:5:45: error: Tactic `decide` proved that the proposition
   entOK 2 (yB B0) 31000 = true
 is false
-[memtime] exit=1 wall=5.0s user=3.4s sys=1.6s maxrss=6533MB
+[memtime] exit=1 wall=5.6s user=3.8s sys=1.8s maxrss=6569MB

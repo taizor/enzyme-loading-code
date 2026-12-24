@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 34）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 35）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase33 から派生させた新しいブランチ（lean-phase34）で行います。
+   - 作業は lean-phase34 から派生させた新しいブランチ（lean-phase35）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -187,12 +187,18 @@
 - `U_cases`：S82_U の変形（W ≥ n_t だけを仮定）。
 - データ：converter/s91_u/gen_s137c1.py（約 3 分、信用しない）。
 
-## Phase 34 の提案（S139：段 0 で上昇する閉じた語）
+### Phase 34 で行ったこと（FEASIBILITY_REPORT_PHASE34_JA.md）
 
-1. v2.31 の notes/S139.md と verifiers/verify_s139.py を読む。対象は 2 変数の最初の生成元 23 個 × level-2 列を持つ最後の生成元 33 個（759 組、t_U ≠ 0 は 340 組）。
-2. S138-SIDED（片側の上界 h_t ≤ F_t の文字ごとの伝播、592 件の不等式）と S138-STARTS（開始の比、017、018、021、022 は分割）を Lean にする。既存の `horig_bounds`、`le_h`、Phase 05 の文字の検査と比べて、再利用できるものを確かめる。
-3. S139-STEP1：cut L − 1 の (C1)。`EL.S137C.stmt1` の枠組みが使える（開始が異なるので、領域と片の形を確認する）。証明書の前に、U ベクトルを錐で縮約できるかを数値で調べる。
-4. S138-ALIVEKP、S139-KPPART、S139-DEAD2、S139-SPECIAL（56 組）。死んだ語は `dead_inv` と `A2_bound` の型で τ を消せるかを先に調べる。
+- S139Lev2：Lemma S93（`spec2`、`mid2_all`。Lean のデータの符号は κ⊥ = (pt, −kt)、FC は KP に −κ_KU、C1 は +κ_PU）、`pre2`、`lev2_inv`（零か、(G, w) と不変式 `SInv`）。比は作らない。
+- S139U：`InF`、`ratio_body`、`kp_ratio`、`C1F`（線形、鏡映対称）、`pieceNd`（U-DIAG なし）、`stmtN`（U データは a = n₀、b = 1 の 4 変数）、`C1F_of_certsN`。
+- S139Step1：`S139_step1`（KP 以外の項 ≥ 0）。開始の比 `start_ratio`、分割の開始は行ごとの和、Step 1 のベクトル 120 本を 12 本の錐（証明書 6 本）。`dom_S139`。データは converter/s139/gen_s139c1.py。
+- 証明書ファイル S139Step1CertA/B は 1 本ずつビルドする。
+
+## Phase 35 の提案（S139 の完成）
+
+1. KP 項：Lemma S138 (d)（生きた KP 行で kp ≥ ‖lead‖∞。入口は FC と C1、開始の KP 行）と S139-KPPART（q_k ≥ ‖q_l‖₁）。`lev2_inv` に KP 行の不変式を加える（Phase 32 の BOXE と同じ型）。v2.31 の notes/S139.md の S138-ALIVEKP を参照。
+2. 特別な最後の生成元 175、181、247、255（56 組）：生きた語は t_f − F(−t_U) + ℓ(q_k − ‖q_l‖₁) ≥ 0、死んだ語は DEAD2。`dead_inv` と `A2_bound` の型で停止段 τ を消せるかを先に数値で調べる。
+3. 組み立て：`S139_class`（23 × 33 の組すべてで、閉じた語の値 ≥ 0）。その後 M1-d（S98）へ。
 
 ### 資源についての注意
 
@@ -203,6 +209,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase33.sh
-cat tests/phase33_progress.log
+bash tests/run_phase34.sh
+cat tests/phase34_progress.log
 ```
