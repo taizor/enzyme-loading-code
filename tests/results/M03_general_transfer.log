@@ -60,4 +60,4 @@ classValM_eq : ∀ (n : ℕ → ℝ) (W : ℝ) (F : EL.Deriv.Ent) (ws : List EL.
   classValM (EL.Deriv.mat F (n 0) W) (midMats n W ws) (EL.Deriv.mat (EL.Cone.letterOf 1 i) (n (ws.length + 1)) W)
       (EL.Deriv.mat (EL.Cone.letterOf 2 j) (n (ws.length + 2)) W) =
     EL.S82.classVal n W F ws i j
-[memtime] exit=0 wall=3.5s user=2.5s sys=1.0s maxrss=6584MB
+[memtime] exit=0 wall=4.4s user=3.1s sys=1.3s maxrss=6609MB

@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 40）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 41）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase39 から派生させた新しいブランチ（lean-phase40）で行います。
+   - 作業は lean-phase40 から派生させた新しいブランチ（lean-phase41）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -219,11 +219,15 @@
 - S139Alive・S139Special：`W_ge_Pi`、`pick_P`／`pick_K`、`alive_val_*`、`combine`、`kp_W`、`special_P`／`special_K`、`aliveOK`／`alive_all`、`S139_special`、`S139_class`（Proposition S139 の完了）。
 - S139DeadInv の変更：`carrier_grow`、`KPc` の第 3 条件、`uchain_inv` の左の選択肢に鎖の上界。
 
-## Phase 40 の提案（M1-d：S98、跳ね返り）
+### Phase 40 で行ったこと（FEASIBILITY_REPORT_PHASE40_JA.md、計画は PLAN_COMPLETION_JA.md）
 
-1. 補足の S98（跳ね返りのある語）と S95〜S97 を読み、v2.31 の検証器（review/verifiers）とデータ（certificates）でどの量が計算されているかを確かめる。
-2. 既存の仕組み（level 2 の接頭辞 `pre2`、`lev2_inv`、`SInv`、`uchain_inv` の鎖、Kronecker 判定 `chkA`／`posA`、データの表を 1 回のカーネル判定で確かめる形）をどこまで再利用できるかを調べ、問題の縮約を先に数値で確かめてから Lean に入れる。
-3. 規模の見込みは 2 フェーズ。
+- S98Def・S98Cone・S98Check・S98Step・S98：左右の多面錐、引き戻しの判定 `midOK`、`left_inv`、`right_inv`、`S98_bounce`（Theorem S98、T ≥ 4）。
+- S98Check はカーネル判定に約 280 秒、最大 10 GB を使う。ほかの重いビルドと同時に走らせない。
+
+## Phase 41 の提案（完成優先）
+
+1. S140（開いた開始、3 変数の最初の文字）：S98 により語は level 2 に留まる。右の錐 `CR2` を最初の文字の行と組み合わせる。大きさの条件 W ≥ n₀M(3n_L + 4) − 2 は Dom より弱いので、別の領域の判定（`chkB` の img を替えたもの）を用意する。
+2. その後 M1-e（S99〜S135）。補足 S3.8 以降を読み、錐の不変式、鎖の不変式のどちらで済むかを、まず余裕（W* での最小値）の数値で見分ける。
 
 ### 資源についての注意
 
@@ -234,6 +238,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase39.sh
-cat tests/phase39_progress.log
+bash tests/run_phase40.sh
+cat tests/phase40_progress.log
 ```

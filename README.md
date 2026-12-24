@@ -342,3 +342,12 @@ the special last generators alive and dead words are one argument (`S139_special
 ≥ the source lead; the KP row alive since the start has π₁₈ ≥ π₀,₁₈ ≥ L + k, `carrier_grow`), and (c + 1) Π ≤ W
 (`W_ge_Pi`); dead words are the case X = 0.  The extra per-pair data (`aliveOK`) are one kernel check.  Tests R46, R47,
 P37; audit/AxiomAudit39.lean.
+
+## Phase 40 (Theorem S98, the bounce class)
+
+EnzymeLoadingLean/S98Def.lean, S98Cone.lean, S98Check.lean, S98Step.lean, S98.lean.  `S98_bounce`: for T = m + 4 ≥ 4,
+integer sizes ≥ 1 and W ≥ W*, every connected word (closed or open start, all stored letters, value `EL.S58.val`) with a
+bounce has value ≥ 0.  The induction runs over the cuts instead of the number of bounces: one polyhedral cone per level
+for the left rows (`CL1`, `CL2`) and for the right columns (`CR1`, `CR2`), kept by every stored letter (`midOK`, kernel
+checks in S98Check, about 280 s and 10 GB).  This replaces Lemma S95 and Propositions S96, S97 and needs neither the cone
+generators nor the level-2 projection.  T ≤ 3 is left to S150.  Tests R48, R49, P38; audit/AxiomAudit40.lean.
