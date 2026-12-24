@@ -1,4 +1,4 @@
 tests/negative19/N13_wrong_class_of_tail.lean:4:65: error: Tactic `decide` proved that the proposition
   EL.U44.ok44 ((560, 181), (82, 12), 872) = true
 is false
-[memtime] exit=1 wall=3.5s user=2.5s sys=1.1s maxrss=6582MB
+[memtime] exit=1 wall=4.9s user=3.4s sys=1.5s maxrss=6563MB

@@ -1,4 +1,4 @@
 tests/negative20/N15_mirror_not_identity.lean:3:46: error: Tactic `decide` proved that the proposition
   EL.UMirror.mirOK 67 67 = true
 is false
-[memtime] exit=1 wall=3.8s user=2.6s sys=1.1s maxrss=6578MB
+[memtime] exit=1 wall=5.0s user=3.5s sys=1.4s maxrss=6557MB

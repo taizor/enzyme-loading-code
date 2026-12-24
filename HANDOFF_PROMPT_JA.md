@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 33）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 34）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase32 から派生させた新しいブランチ（lean-phase33）で行います。
+   - 作業は lean-phase33 から派生させた新しいブランチ（lean-phase34）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -178,12 +178,21 @@
 - S137.lean：最後の生成元 `genL1`（42 個、TierDB.lastL の番号）、`colT`、`classVal1`、`classVal1_split`、`kp1_all`、`S137_KP`。
 - 調査：cut L − 3 への再切断は尾 10,640 個（不採用）。(C1) at L − 1 の素朴な上界は領域 G なしでは不成立。
 
-## Phase 33 の提案（S137 の完成）
+### Phase 33 で行ったこと（FEASIBILITY_REPORT_PHASE33_JA.md）
 
-1. 死んだ語（結合した 8 個の生成元）：`dead_inv` を長さ m + 2 で使う。τ ≤ L − 2 は既存の `beta_link`、`delta_link` と `Am_succ`、`Ap_succ` から Am τ (m+2) = (a+1)(b+1)·Am τ m + b、β_τ = δ_τ + c·A₂、δ_τ − (b+1)a − A₂ = (a+1)(b+1)·Bp ≥ 0。τ = L − 2、L − 1 は Theorem 25 の定義から直接（τ = L − 1 では δ ≥ A₂ だけ。δ − (b+1)a − A₂ は負になりうる：n = [1, 7, 1, 1] で −5）。いずれも Q ≥ 0 から A₂·x ≤ z²（x = (c+1)(W+2) − 1）。U 部分ごとに s_f·x − M·z² ≥ 0 をクロネッカー判定（数値で確かめてから）。
-2. (C1) at cut L − 1：S88Forms の lvl2 を 2 回（fa、fb）適用した stmt1 と actual_C1_1（ActualC1 と S91C1 の型）。v2.31 の certificates/s137_cert.json.gz の c1 証明書を読む。先に 22 個の U 部分を錐で極端なものに縮約する。
-3. 生きた語：K 項 ≥ t_K1 − |t_c|（`S137_KP`）。alive ベクトル (s_f + t_K1 ∓ t_c, u₁, u₂) を (C1) 済みの U 部分と e_f の錐に入れる。
-4. 組み立て：`S137_class`（すべての接頭辞、42 個の生成元で値 ≥ 0）。その後 S139（tier 0 で上昇、23 × 33 の組）。
+- S137 の完成：`EL.S92.S137_class`（S137Class.lean）。
+- S137C1.lean：cut L − 1 の (C1)（`L3` = lvl2 を 2 回、`cut_lvl3`、`stmt1`、`actual_C1_1`、`C1p_of_stmt1`、`certsOK1`、`C1p_of_certs1`）。S139-STEP1 でもそのまま使える。
+- 縮約：(C1) が必要な 54 本（U 部分 22、alive 32）が 9 本の錐に入る。証明書は 9 本（S137C1CertA/B/C、1 本約 100 秒、並行ビルド不可）。三角形 14 個（e_f は不要）。alive 証明書の absp は不要（同じ乗数列が ∓ t_c の両方に効く）。
+- 死んだ語：`A2_bound`（S137Dead）で A₂·x ≤ z²。U 部分ごとに 3 件のクロネッカー判定（`deadOK1`）。
+- `U_cases`：S82_U の変形（W ≥ n_t だけを仮定）。
+- データ：converter/s91_u/gen_s137c1.py（約 3 分、信用しない）。
+
+## Phase 34 の提案（S139：段 0 で上昇する閉じた語）
+
+1. v2.31 の notes/S139.md と verifiers/verify_s139.py を読む。対象は 2 変数の最初の生成元 23 個 × level-2 列を持つ最後の生成元 33 個（759 組、t_U ≠ 0 は 340 組）。
+2. S138-SIDED（片側の上界 h_t ≤ F_t の文字ごとの伝播、592 件の不等式）と S138-STARTS（開始の比、017、018、021、022 は分割）を Lean にする。既存の `horig_bounds`、`le_h`、Phase 05 の文字の検査と比べて、再利用できるものを確かめる。
+3. S139-STEP1：cut L − 1 の (C1)。`EL.S137C.stmt1` の枠組みが使える（開始が異なるので、領域と片の形を確認する）。証明書の前に、U ベクトルを錐で縮約できるかを数値で調べる。
+4. S138-ALIVEKP、S139-KPPART、S139-DEAD2、S139-SPECIAL（56 組）。死んだ語は `dead_inv` と `A2_bound` の型で τ を消せるかを先に調べる。
 
 ### 資源についての注意
 
@@ -194,6 +203,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase32.sh
-cat tests/phase32_progress.log
+bash tests/run_phase33.sh
+cat tests/phase33_progress.log
 ```

@@ -259,3 +259,16 @@ d₁ − |d₂| ≥ 1; letter data checked by `hint2_ok`), with the K-term bound
 the value `classVal1` of a closed level-1 word and its split; S137-KP for the 42 level-1 last generators (`kp1_all`,
 Kronecker checks) and `S137_KP`.  The U term of S137 ((C1) at the cut L − 1) and the coupled generators come next.
 Tests R30, R31, P30; audit/AxiomAudit32.lean.
+
+## Phase 33 (Proposition S137 in full)
+
+`EL.S92.S137_class` (EnzymeLoadingLean/S137Class.lean): every closed level-1 word (prefix of length m + 2, one of the
+42 level-1 last generators) has value ≥ 0 for T = m + 4 ≥ 4, W ≥ W*.  (C1) at the cut L − 1 (EnzymeLoadingLean/S137C1.lean:
+`lvl2` applied twice, `stmt1`, `actual_C1_1`, `certsOK1`) is needed for 54 vectors (22 U parts and the 32 alive vectors
+u + (t_K1 ∓ t_c, 0, 0) of the 8 coupled generators); all lie in the cone of 9 of them, so only 9 vectors carry
+certificates (copied from certificates/s137_cert.json.gz of v2.31, checked in S137C1CertA/B/C, about 100 s each; the
+alive certificates of v2.31 use absp(t_c), and the same multipliers certify both signs ∓ t_c since absp(t_c) ∓ t_c has
+nonnegative coefficients), the others lie in 14 triangles (Kronecker checks of the Cramer numerators on Dom).  Dead words:
+`dead_inv` at length m + 2 and `A2_bound` (A₂ x ≤ z², S137Dead) remove the stop tier; per coupled U part three Kronecker
+checks (u_big ≥ u_small ≥ 0, s_f x ≥ u_big z²).  Data: converter/s91_u/gen_s137c1.py.  Tests R32, R33, R34, P31;
+audit/AxiomAudit33.lean.

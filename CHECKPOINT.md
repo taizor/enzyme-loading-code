@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 32（2026-12-23）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 33（2026-12-24）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 33**：Proposition S137 を完成した（`EL.S92.S137_class`、level 1 に留まる閉じた語の値はすべて ≥ 0、標準 3 公理）。cut L − 1 の (C1) が必要な 54 本のベクトルを 9 本の錐に縮約し、証明書は 9 本だけ kernel で検査する（約 100 秒 × 9）。alive 証明書の absp は不要、死んだ語では停止段 τ が消える（`A2_bound`）。報告は FEASIBILITY_REPORT_PHASE33_JA.md。テスト R32、R33、R34、P31。
 
 - **Phase 32**：Lemma S136 (c)（`EL.S92.boxe_inv`）と、規則形の下界（`W_ge_3n`、`W_ge_entry`）、U-DIAG（`diag_l1`）を証明した。Proposition S137 の K・P 項（`EL.S92.S137_KP`、level-1 の最後の生成元 42 個）も証明した（標準 3 公理）。S137 の U 項と結合した生成元は Phase 33。報告は FEASIBILITY_REPORT_PHASE32_JA.md。テスト R30、R31、P30（229 件）。
 
@@ -152,7 +154,8 @@
 - **Phase 29:** ブランチ lean-phase29（b4109f1、FEASIBILITY_REPORT_PHASE29_JA.md）。(C1) の例外テールを部分三角形の組み替えで 12,838 → 1,512 に縮約（約 68 分 → 約 6 分）。
 - **Phase 30:** ブランチ lean-phase30（3608633、FEASIBILITY_REPORT_PHASE30_JA.md）。結合した 48 テールの生きた語を錐への帰着で証明（証明書なし）。
 - **Phase 31:** ブランチ lean-phase31（d4fb29f、FEASIBILITY_REPORT_PHASE31_JA.md）。死んだ語と L − 2 上昇の類の完成（M1-b 完了）。
-- **Phase 32:** ブランチ lean-phase32（FEASIBILITY_REPORT_PHASE32_JA.md）。Lemma S136 (c)、Proposition S137 の K・P 項。
+- **Phase 32:** ブランチ lean-phase32（ecfb30e、FEASIBILITY_REPORT_PHASE32_JA.md）。Lemma S136 (c)、Proposition S137 の K・P 項。
+- **Phase 33:** ブランチ lean-phase33（FEASIBILITY_REPORT_PHASE33_JA.md）。Proposition S137 の完成（9 本の錐への縮約、cut L − 1 の (C1)、死んだ語）。
 - S151、Theorem 25 の形式証明は、まだない（S90〜S149 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン
