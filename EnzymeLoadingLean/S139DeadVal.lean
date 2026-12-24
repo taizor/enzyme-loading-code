@@ -157,7 +157,7 @@ theorem dead_val_Ppos (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (h
   obtain ⟨z16, z17, -⟩ := hz
   have e15 := (kp_ratio π0 π G w hA Y).2 hY
   have he1 := e_zero_of π0 π e1 13 14 z16 z17 (Or.inr hL.ne') hK.1
-  obtain ⟨he2a, he2b⟩ := e_le_of π0 π e2 sh 10 11 z16 hsh0 hsh hK.2
+  obtain ⟨he2a, he2b⟩ := e_le_of π0 π e2 sh 10 11 z16 hsh0 hsh hK.2.1
   obtain ⟨u1, -, -, u4⟩ := hU
   rw [show m + 2 + 1 = m + 3 from rfl, he1, zero_mul, add_zero] at *
   set P := prI n (τ + 1) (m + 3)
@@ -180,7 +180,7 @@ theorem dead_val_Pneg (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (h
   obtain ⟨z16, z17, -⟩ := hz
   have e15 := (kp_ratio π0 π G w hA Y).2 hY
   have he1 := e_zero_of π0 π e1 13 14 z16 z17 (Or.inr hL.ne') hK.1
-  obtain ⟨he2a, he2b⟩ := e_le_of π0 π e2 sh 10 11 z16 hsh0 hsh hK.2
+  obtain ⟨he2a, he2b⟩ := e_le_of π0 π e2 sh 10 11 z16 hsh0 hsh hK.2.1
   obtain ⟨u1, -, u3, -⟩ := hU
   rw [show m + 2 + 1 = m + 3 from rfl, he1, zero_mul, add_zero] at *
   set P := prI n (τ + 1) (m + 3)
@@ -203,7 +203,7 @@ theorem dead_val_Kpos (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (h
     0 ≤ V - (n (m + 3) + 1) * π 12 := by
   obtain ⟨z16, z17, -⟩ := hz
   have e12 := (kp_ratio π0 π G w hA Y).1 hY
-  have he2 := e_zero_of π0 π e2 10 11 z16 z17 (Or.inl hL.ne') hK.2
+  have he2 := e_zero_of π0 π e2 10 11 z16 z17 (Or.inl hL.ne') hK.2.1
   obtain ⟨he1a, he1b⟩ := e_le_of' π0 π e1 sh 13 14 z17 hsh0 hsh hK.1
   obtain ⟨-, u2, u3, -⟩ := hU
   rw [show m + 2 + 1 = m + 3 from rfl, he2, zero_mul, add_zero] at *
@@ -226,7 +226,7 @@ theorem dead_val_Kneg (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (h
     0 ≤ V - (n (m + 3) + 1) * π 12 := by
   obtain ⟨z16, z17, -⟩ := hz
   have e12 := (kp_ratio π0 π G w hA Y).1 hY
-  have he2 := e_zero_of π0 π e2 10 11 z16 z17 (Or.inl hL.ne') hK.2
+  have he2 := e_zero_of π0 π e2 10 11 z16 z17 (Or.inl hL.ne') hK.2.1
   obtain ⟨he1a, he1b⟩ := e_le_of' π0 π e1 sh 13 14 z17 hsh0 hsh hK.1
   obtain ⟨u1, -, u3, -⟩ := hU
   rw [show m + 2 + 1 = m + 3 from rfl, he2, zero_mul, add_zero] at *

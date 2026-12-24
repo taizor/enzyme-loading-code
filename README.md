@@ -332,3 +332,13 @@ second component, shift flag, start ratio) checked by one kernel computation `de
 cores `coreE`/`brE`, the leads, the column of the last generator and the start ratio).  Starts without a KP row use
 explicit ratios (ε₁ n₀, ε₂ n₀) in the hexagon of the body F₀ (`hex_body`).  Tests R44, R45, P36;
 audit/AxiomAudit38.lean.
+
+## Phase 39 (Proposition S139 closed)
+
+EnzymeLoadingLean/S139Alive.lean, S139Special.lean.  `S139_class`: for T = m + 4 ≥ 4 and W ≥ W*, every closed word
+that rises at tier 0 (23 starts, every prefix of length m + 2, the 33 last generators `lastsAll`) has value ≥ 0.  For
+the special last generators alive and dead words are one argument (`S139_special`): the KP part is ≥ W π₁₈
+(q₁₈ − |q₁₆| − |q₁₇| ≥ W), the chain invariant gives U ≥ −(c + 1) Π X with X ≤ π₁₈ (a shifted stop leaves the KP lead
+≥ the source lead; the KP row alive since the start has π₁₈ ≥ π₀,₁₈ ≥ L + k, `carrier_grow`), and (c + 1) Π ≤ W
+(`W_ge_Pi`); dead words are the case X = 0.  The extra per-pair data (`aliveOK`) are one kernel check.  Tests R46, R47,
+P37; audit/AxiomAudit39.lean.

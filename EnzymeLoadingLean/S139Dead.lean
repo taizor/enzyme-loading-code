@@ -74,19 +74,37 @@ theorem hex_body (a : ℝ) (_ha : 0 ≤ a) (Y : Row) (h1 : -a ≤ Y.1) (h2 : Y.1
 
 /-! ### the dead words -/
 
+/-- the KP invariant along every prefix of a start (Phase 35) -/
+theorem kpi_all (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) (i : Nat)
+    (hi : i ∈ EL.S139D.starts) : ∀ ws : List Ent, (∀ M ∈ ws, M ∈ TierDB.midL) →
+      (∀ s, 1 ≤ s → s ≤ ws.length → n s * (2 * Pi n s + 1) ≤ W) → (∀ s ≤ ws.length, 3 * n s ≤ W) →
+      KPI (pre2 n W (TierDB.firstL.getD i []) ws) := by
+  have hD := dom_S139 n hn m W hW
+  set F := TierDB.firstL.getD i []
+  obtain ⟨YK, YP, hYK, hYP, eK, eP, -⟩ := start_ratio i hi (n 0) (n (m + 3)) W hD
+  obtain ⟨l1, l2, l3, l4⟩ := start_kp i hi (n 0) (n (m + 3)) W hD
+  have h0 : ∀ y, lev2 y = true → pre2 n W F [] y = ev F (n 0) W 1 y := fun y hy => by simp [pre2, hy]
+  exact kp_inv n hn W F YK YP hYK hYP
+    (by rw [h0 12 rfl, h0 11 rfl, h0 10 rfl]; exact eK) (by rw [h0 15 rfl, h0 14 rfl, h0 13 rfl]; exact eP)
+    (by rw [h0 11 rfl, h0 10 rfl]; exact l1) (by rw [h0 13 rfl, h0 14 rfl]; exact l2)
+    ⟨by rw [h0 16 rfl, h0 18 rfl]; exact l3, by rw [h0 17 rfl, h0 18 rfl]; exact l4⟩
+
 theorem dead_setup (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) (hW : WstarT n (m + 4) ≤ W) (F : Ent) (Y : Row)
     (hY : ∀ u, ip u Y ≤ Fs false (n 0 + 1) (n 0) u) (hY0 : KPz (pre2 n W F []) → |Y.1| ≤ n 0 ∧ |Y.2| ≤ n 0)
+    (hKPI : ∀ ws : List Ent, (∀ M ∈ ws, M ∈ TierDB.midL) →
+      (∀ s, 1 ≤ s → s ≤ ws.length → n s * (2 * Pi n s + 1) ≤ W) → (∀ s ≤ ws.length, 3 * n s ≤ W) →
+      KPI (pre2 n W F ws))
     (ws : List Ent) (hws : ∀ M ∈ ws, M ∈ TierDB.midL) (hlen : ws.length = m + 2) (hz : KPz (pre2 n W F ws)) :
     (∀ y, lev2 y = true → pre2 n W F ws y = 0) ∨
       ∃ G : ℝ, ∃ w : Row, ∃ τ, τ ≤ m + 2 ∧ ∃ e1 e2 : ℝ, Alive2 (pre2 n W F []) (pre2 n W F ws) G w ∧
         KPc (pre2 n W F []) (pre2 n W F ws) e1 e2 ∧ UChain n (m + 2) τ e1 e2 (G • Y + w) := by
-  rcases uchain_inv n hn W F Y hY hY0 ws hws (fun s hs => W_ge_3n n hn m W hW s (by omega)) with h |
-    ⟨G, w, hA, -, τ, hτ, e1, e2, hK, hU⟩
+  rcases uchain_inv n hn W F Y hY hY0 hKPI ws hws (fun s h1 h2 => W_ge_entry n hn m W hW s h1 (by omega))
+    (fun s hs => W_ge_3n n hn m W hW s (by omega)) with h | ⟨G, w, hA, -, τ, hτ, e1, e2, hK, hU⟩
   · exact Or.inl h
   · right
-    rcases hU with ⟨-, hnz⟩ | hU
-    · exact absurd hz hnz
+    rcases hK with hK | ⟨-, -, -, -, hnz, -⟩
     · rw [hlen] at hU hτ; exact ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
+    · exact absurd hz hnz
 
 /-- the explicit start ratio (ε₁ n₀, ε₂ n₀) -/
 theorem ratio_hex (a : ℝ) (ha : 0 ≤ a) (e1 e2 : Int) (h : -1 ≤ e1 ∧ e1 ≤ 1 ∧ -1 ≤ e2 ∧ e2 ≤ 1 ∧ -1 ≤ e1 + e2 ∧ e1 + e2 ≤ 1) :
@@ -211,7 +229,7 @@ theorem S139_dead (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) 
         rw [evR_brE, f 14 rfl, f 13 rfl] at hb'
         rw [evR_coreE, hV, f 14 rfl, f 13 rfl] at hcA' hcB'
         push_cast at hb' hcA' hcB'
-        rcases dead_setup n hn m W hW F Y hY hY0 ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
+        rcases dead_setup n hn m W hW F Y hY hY0 (kpi_all n hn m W hW i hi) ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
         · exact hzero h
         · have := dead_val_Ppos n hn m W hW π0 π G w Y τ hτ e1 e2 hA hK hz hU (hYr rfl) _ sh hL' hk' hsh0 hshr
             hb' hcA' hcB'
@@ -226,7 +244,7 @@ theorem S139_dead (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) 
         rw [evR_brE, f 14 rfl, evR_negE', f 13 rfl] at hb'
         rw [evR_coreE, hV, f 14 rfl, evR_negE', f 13 rfl] at hcB'
         push_cast at hb' hcB'
-        rcases dead_setup n hn m W hW F Y hY hY0 ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
+        rcases dead_setup n hn m W hW F Y hY hY0 (kpi_all n hn m W hW i hi) ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
         · exact hzero h
         · have := dead_val_Pneg n hn m W hW π0 π G w Y τ hτ e1 e2 hA hK hz hU (hYr rfl) _ sh hL' (by linarith)
             hsh0 hshr hb' hcB'
@@ -266,7 +284,7 @@ theorem S139_dead (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) 
         rw [evR_brE, f 10 rfl, f 11 rfl] at hb'
         rw [evR_coreE, hV, f 10 rfl, f 11 rfl] at hcA' hcB'
         push_cast at hb' hcA' hcB'
-        rcases dead_setup n hn m W hW F Y hY hY0 ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
+        rcases dead_setup n hn m W hW F Y hY hY0 (kpi_all n hn m W hW i hi) ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
         · exact hzero h
         · have := dead_val_Kpos n hn m W hW π0 π G w Y τ hτ e1 e2 hA hK hz hU (hYr rfl) _ sh hL' hk' hsh0 hshr
             hb' hcA' hcB'
@@ -281,7 +299,7 @@ theorem S139_dead (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (m : ℕ) (W : ℝ) 
         rw [evR_brE, f 10 rfl, evR_negE', f 11 rfl] at hb'
         rw [evR_coreE, hV, f 10 rfl, evR_negE', f 11 rfl] at hcB'
         push_cast at hb' hcB'
-        rcases dead_setup n hn m W hW F Y hY hY0 ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
+        rcases dead_setup n hn m W hW F Y hY hY0 (kpi_all n hn m W hW i hi) ws hws hlen hz with h | ⟨G, w, τ, hτ, e1, e2, hA, hK, hU⟩
         · exact hzero h
         · have := dead_val_Kneg n hn m W hW π0 π G w Y τ hτ e1 e2 hA hK hz hU (hYr rfl) _ sh hL' (by linarith)
             hsh0 hshr hb' hcB'

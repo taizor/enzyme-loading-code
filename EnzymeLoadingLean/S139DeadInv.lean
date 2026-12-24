@@ -129,12 +129,12 @@ def UChain (n : ℕ → ℝ) (t τ : ℕ) (e1 e2 : ℝ) (y : Row) : Prop :=
 /-- a shift e₁ (e₂) leaves the KP lead equal to ± the PU (KU) lead -/
 def KPc (π0 π : ℕ → ℝ) (e1 e2 : ℝ) : Prop :=
   (e1 = 0 ∨ (e1 = 1 ∧ |π 16| = |π0 13| ∧ |π 17| = |π0 14|)) ∧
-    (e2 = 0 ∨ (e2 = 1 ∧ |π 16| = |π0 10| ∧ |π 17| = |π0 11|))
+    (e2 = 0 ∨ (e2 = 1 ∧ |π 16| = |π0 10| ∧ |π 17| = |π0 11|)) ∧ (e1 = 0 ∨ e2 = 0)
 
 theorem smul_step (g G : ℝ) (Y w v : Row) : (g * G) • Y + (g • w + v) = (v.1 + g * (G • Y + w).1, v.2 + g * (G • Y + w).2) := by
   ext <;> simp <;> ring
 
-theorem KPc_zero (π0 π : ℕ → ℝ) : KPc π0 π 0 0 := ⟨Or.inl rfl, Or.inl rfl⟩
+theorem KPc_zero (π0 π : ℕ → ℝ) : KPc π0 π 0 0 := ⟨Or.inl rfl, Or.inl rfl, Or.inl rfl⟩
 
 /-- the KP row is zero -/
 def KPz (π : ℕ → ℝ) : Prop := π 16 = 0 ∧ π 17 = 0 ∧ π 18 = 0
@@ -157,6 +157,19 @@ theorem carrier_nz (d : LData) (hd : d ∈ cMaps) (x W : ℝ) (hx : 1 ≤ x) (hW
     · exact h1
   exact h ⟨a16, a17, a18⟩
 
+/-- a carrier does not decrease the KP lead (W ≥ 3 n, |π₁₆|, |π₁₇| ≤ π₁₈) -/
+theorem carrier_grow (d : LData) (hd : d ∈ cMaps) (x W : ℝ) (hx : 1 ≤ x) (hW : 3 * x ≤ W) (π π' : ℕ → ℝ)
+    (e18 : π' 18 = (W - gR d x) * π 18 - (vR d x).1 * π 17 + (vR d x).2 * π 16) (hK : KPI π) : π 18 ≤ π' 18 := by
+  obtain ⟨h16, h17⟩ := hK
+  have a16 := abs_le.1 h16; have a17 := abs_le.1 h17
+  have h0 : 0 ≤ π 18 := le_trans (abs_nonneg _) h16
+  simp only [cMaps, List.mem_cons, List.not_mem_nil, or_false] at hd
+  rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [gR, vR] at e18 <;> push_cast at e18 <;>
+    nlinarith [mul_le_mul_of_nonneg_left a16.1 (by linarith : (0 : ℝ) ≤ x),
+      mul_le_mul_of_nonneg_left a16.2 (by linarith : (0 : ℝ) ≤ x),
+      mul_le_mul_of_nonneg_left a17.1 (by linarith : (0 : ℝ) ≤ x),
+      mul_le_mul_of_nonneg_left a17.2 (by linarith : (0 : ℝ) ≤ x)]
+
 theorem uchain_stop (n : ℕ → ℝ) (t : ℕ) (y : Row) (h1 : |y.1| ≤ sc n (t + 1)) (h2 : |y.2| ≤ sc n (t + 1)) :
     UChain n (t + 1) (t + 1) 0 0 y := by
   unfold UChain; rw [Am_self, Ap_self]; simp only [zero_mul, add_zero]
@@ -166,38 +179,52 @@ theorem uchain_stop (n : ℕ → ℝ) (t : ℕ) (y : Row) (h1 : |y.1| ≤ sc n (
 set_option maxHeartbeats 1000000 in
 /-- **the chain invariant of the U rows** (every level-2 prefix, alive or dead) -/
 theorem uchain_inv (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (W : ℝ) (F : Ent) (Y : Row)
-    (hY : ∀ u, ip u Y ≤ Fs false (n 0 + 1) (n 0) u) (hY0 : KPz (pre2 n W F []) → |Y.1| ≤ n 0 ∧ |Y.2| ≤ n 0) :
-    ∀ ws : List Ent, (∀ M ∈ ws, M ∈ TierDB.midL) → (∀ s ≤ ws.length, 3 * n s ≤ W) →
+    (hY : ∀ u, ip u Y ≤ Fs false (n 0 + 1) (n 0) u) (hY0 : KPz (pre2 n W F []) → |Y.1| ≤ n 0 ∧ |Y.2| ≤ n 0)
+    (hKPI : ∀ ws : List Ent, (∀ M ∈ ws, M ∈ TierDB.midL) →
+      (∀ s, 1 ≤ s → s ≤ ws.length → n s * (2 * Pi n s + 1) ≤ W) → (∀ s ≤ ws.length, 3 * n s ≤ W) →
+      KPI (pre2 n W F ws)) :
+    ∀ ws : List Ent, (∀ M ∈ ws, M ∈ TierDB.midL) → (∀ s, 1 ≤ s → s ≤ ws.length → n s * (2 * Pi n s + 1) ≤ W) →
+      (∀ s ≤ ws.length, 3 * n s ≤ W) →
       (∀ y, lev2 y = true → pre2 n W F ws y = 0) ∨
         ∃ G : ℝ, ∃ w : Row, Alive2 (pre2 n W F []) (pre2 n W F ws) G w ∧ SInv n ws.length G w ∧
-          ∃ τ ≤ ws.length, ∃ e1 e2 : ℝ, KPc (pre2 n W F []) (pre2 n W F ws) e1 e2 ∧
-            ((τ = 0 ∧ ¬ KPz (pre2 n W F ws)) ∨ UChain n ws.length τ e1 e2 (G • Y + w))
-  | [], _, _ => by
+          ∃ τ ≤ ws.length, ∃ e1 e2 : ℝ, (KPc (pre2 n W F []) (pre2 n W F ws) e1 e2 ∨
+            (τ = 0 ∧ e1 = 1 ∧ e2 = 1 ∧ ¬ KPz (pre2 n W F []) ∧ ¬ KPz (pre2 n W F ws) ∧
+              pre2 n W F [] 18 ≤ pre2 n W F ws 18)) ∧ UChain n ws.length τ e1 e2 (G • Y + w)
+  | [], _, _, _ => by
     rcases lev2_inv n hn W F [] (fun _ h => by simp at h) with hz | ⟨G0, w0, hA0, hS0⟩
     · left; exact hz
     · right
-      by_cases hz0 : KPz (pre2 n W F [])
-      swap
-      · refine ⟨1, (0, 0), by simp [Alive2], ?_, 0, le_rfl, 0, 0, KPc_zero _ _, Or.inl ⟨rfl, hz0⟩⟩
+      have hS1 : SInv n 0 1 (0, 0) := by
         intro u
         obtain ⟨-, hX, hZ⟩ := XZ_init n
         have : decide (Odd 0) = false := by decide
-        simp [hX, hZ, ip]
-      obtain ⟨hY1, hY2⟩ := hY0 hz0
-      refine ⟨1, (0, 0), by simp [Alive2], ?_, 0, le_rfl, 0, 0, KPc_zero _ _, Or.inr ?_⟩
-      · intro u
-        obtain ⟨-, hX, hZ⟩ := XZ_init n
-        have : decide (Odd 0) = false := by decide
         simp [this, hX, hZ, ip]
+      by_cases hz0 : KPz (pre2 n W F [])
+      swap
+      · refine ⟨1, (0, 0), by simp [Alive2], hS1, 0, le_rfl, 1, 1, Or.inr ⟨rfl, rfl, rfl, hz0, hz0, le_rfl⟩, ?_⟩
+        have hI := ratio_body n 0 1 (0, 0) hS1 Y hY
+        have hy0 : (1 : ℝ) • Y + ((0 : ℝ), (0 : ℝ)) = Y := by ext <;> simp
+        rw [hy0] at hI ⊢
+        obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := inF_coord n hn 0 Y hI
+        obtain ⟨-, hX, -⟩ := XZ_init n
+        have he : eps 0 = 1 := by simp [eps]
+        rw [hX, he] at a1 a2 b1 b2
+        unfold UChain
+        simp only [List.length_nil, Am_self, Ap_self, sc_zero, prI_self, one_mul]
+        exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+      obtain ⟨hY1, hY2⟩ := hY0 hz0
+      refine ⟨1, (0, 0), by simp [Alive2], hS1, 0, le_rfl, 0, 0, Or.inl (KPc_zero _ _), ?_⟩
       · have hy0 : (1 : ℝ) • Y + ((0 : ℝ), (0 : ℝ)) = Y := by ext <;> simp
         unfold UChain
         rw [hy0]
         simp only [List.length_nil, Am_self, Ap_self, sc_zero, zero_mul, add_zero]
         exact ⟨by linarith [neg_abs_le Y.1], by linarith [le_abs_self Y.1], by linarith [neg_abs_le Y.2],
           by linarith [le_abs_self Y.2]⟩
-  | M :: ws, hws, h3 => by
-    have ih := uchain_inv n hn W F Y hY hY0 ws (fun M' hM' => hws M' (List.mem_cons_of_mem _ hM'))
-      (fun s hs => h3 s (by simp; omega))
+  | M :: ws, hws, hEw, h3 => by
+    have hws' : ∀ M' ∈ ws, M' ∈ TierDB.midL := fun M' hM' => hws M' (List.mem_cons_of_mem _ hM')
+    have hEw' : ∀ s, 1 ≤ s → s ≤ ws.length → n s * (2 * Pi n s + 1) ≤ W := fun s h1 h2 => hEw s h1 (by simp; omega)
+    have h3' : ∀ s ≤ ws.length, 3 * n s ≤ W := fun s hs => h3 s (by simp; omega)
+    have ih := uchain_inv n hn W F Y hY hY0 hKPI ws hws' hEw' h3'
     have h3x : 3 * n (ws.length + 1) ≤ W := h3 _ (by simp)
     obtain ⟨i, hi, rfl⟩ := mem_getD _ M (hws M List.mem_cons_self)
     rw [midL_len] at hi
@@ -248,39 +275,48 @@ theorem uchain_inv (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (W : ℝ) (F : Ent)
         rcases (show q.2 = 0 ∨ q.2 = 1 ∨ q.2 = 2 ∨ q.2 = 3 by omega) with h | h | h | h
         · -- a carrier: a stop or the chains go on
           obtain ⟨e16, e17, e18⟩ := k0 h
-          rcases hU with ⟨rfl, hnz⟩ | hU
-          · -- the KP row is alive since the start (carriers only)
-            obtain ⟨⟨a1', a2'⟩, ⟨b1', b2'⟩⟩ := inF_coord n hn ws.length y hI
-            obtain ⟨-, -, -, -, -, hX⟩ := XZ_bounds n hn ws.length
-            have he := eps_bounds ws.length
-            rcases coord_c n hn ws.length y hI d (hX3.2 h) _ _ _ _ hX hX hX hX (by linarith) (by linarith)
-                (by linarith) (by linarith) with ⟨r1, r2⟩ | -
-            · exact ⟨ws.length + 1, le_rfl, 0, 0, KPc_zero _ _, Or.inr (uchain_stop n _ _ r1 r2)⟩
-            · refine ⟨0, Nat.zero_le _, 0, 0, KPc_zero _ _, Or.inl ⟨rfl, ?_⟩⟩
-              intro hz; apply carrier_nz d (hX3.2 h) x W (hn _) h3x (pre2 n W F ws) _ ?_ ?_ ?_ hnz hz
-              · rw [hP 16 rfl, e16]
-              · rw [hP 17 rfl, e17]
-              · rw [hP 18 rfl, e18]
-          have he1 : 0 ≤ e1 := by rcases hK.1 with r | ⟨r, -⟩ <;> linarith
-          have he2 : 0 ≤ e2 := by rcases hK.2 with r | ⟨r, -⟩ <;> linarith
-          have hPr : 0 ≤ prI n (τ + 1) (ws.length + 1) := le_trans zero_le_one (prI_ge_one n (fun u => by linarith [hn u]) _ _)
-          have q1 := mul_nonneg he1 hPr
-          have q2 := mul_nonneg he2 hPr
           obtain ⟨u1, u2, u3, u4⟩ := hU
-          rcases coord_c n hn ws.length y hI d (hX3.2 h) _ _ _ _ (by linarith [Am_ge n hn τ ws.length])
-              (by linarith [Ap_ge n hn τ ws.length]) (by linarith [Am_ge n hn τ ws.length])
-              (by linarith [Ap_ge n hn τ ws.length]) u1 u2 u3 u4 with ⟨r1, r2⟩ | ⟨r1, r2, r3, r4⟩
-          · exact ⟨ws.length + 1, le_rfl, 0, 0, KPc_zero _ _, Or.inr (uchain_stop n _ _ r1 r2)⟩
-          · refine ⟨τ, by omega, e1, e2, ?_, Or.inr ?_⟩
-            · rw [KPc, hP 16 rfl, hP 17 rfl, e16, e17, abs_neg, abs_neg]; exact hK
-            · unfold UChain
+          have hPr : 0 ≤ prI n (τ + 1) (ws.length + 1) := le_trans zero_le_one (prI_ge_one n (fun u => by linarith [hn u]) _ _)
+          have hstep : ∀ f1 f2 : ℝ, 0 ≤ f1 → 0 ≤ f2 → -y.1 ≤ Am n τ ws.length + f1 * prI n (τ + 1) (ws.length + 1) →
+              y.1 ≤ Ap n τ ws.length + f1 * prI n (τ + 1) (ws.length + 1) →
+              -y.2 ≤ Am n τ ws.length + f2 * prI n (τ + 1) (ws.length + 1) →
+              y.2 ≤ Ap n τ ws.length + f2 * prI n (τ + 1) (ws.length + 1) →
+              UChain n (ws.length + 1) (ws.length + 1) 0 0
+                ((vR d x).1 + gR d x * y.1, (vR d x).2 + gR d x * y.2) ∨
+              UChain n (ws.length + 1) τ f1 f2 ((vR d x).1 + gR d x * y.1, (vR d x).2 + gR d x * y.2) := by
+            intro f1 f2 hf1 hf2 c1 c2 c3 c4
+            have q1 := mul_nonneg hf1 hPr
+            have q2 := mul_nonneg hf2 hPr
+            rcases coord_c n hn ws.length y hI d (hX3.2 h) _ _ _ _ (by linarith [Am_ge n hn τ ws.length])
+                (by linarith [Ap_ge n hn τ ws.length]) (by linarith [Am_ge n hn τ ws.length])
+                (by linarith [Ap_ge n hn τ ws.length]) c1 c2 c3 c4 with ⟨r1, r2⟩ | ⟨r1, r2, r3, r4⟩
+            · exact Or.inl (uchain_stop n _ _ r1 r2)
+            · right; unfold UChain
               rw [Am_succ n τ ws.length hτ, Ap_succ n τ ws.length hτ, prI_succ n _ _ (by omega)]
               exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+          rcases hK with hK | ⟨rfl, rfl, rfl, hz0, hnz, h18⟩
+          · have he1 : 0 ≤ e1 := by rcases hK.1 with r | ⟨r, -⟩ <;> linarith
+            have he2 : 0 ≤ e2 := by rcases hK.2.1 with r | ⟨r, -⟩ <;> linarith
+            rcases hstep e1 e2 he1 he2 u1 u2 u3 u4 with hU' | hU'
+            · exact ⟨ws.length + 1, le_rfl, 0, 0, Or.inl (KPc_zero _ _), hU'⟩
+            · refine ⟨τ, by omega, e1, e2, Or.inl ?_, hU'⟩
+              rw [KPc, hP 16 rfl, hP 17 rfl, e16, e17, abs_neg, abs_neg]; exact hK
+          · -- the KP row is alive since the start (carriers only)
+            rcases hstep 1 1 zero_le_one zero_le_one u1 u2 u3 u4 with hU' | hU'
+            · exact ⟨ws.length + 1, le_rfl, 0, 0, Or.inl (KPc_zero _ _), hU'⟩
+            · refine ⟨0, Nat.zero_le _, 1, 1, Or.inr ⟨rfl, rfl, rfl, hz0, ?_, ?_⟩, hU'⟩
+              · intro hz; apply carrier_nz d (hX3.2 h) x W (hn _) h3x (pre2 n W F ws) _ ?_ ?_ ?_ hnz hz
+                · rw [hP 16 rfl, e16]
+                · rw [hP 17 rfl, e17]
+                · rw [hP 18 rfl, e18]
+              · have := carrier_grow d (hX3.2 h) x W (hn _) h3x (pre2 n W F ws) (pre2 n W F (TierDB.midL.getD i [] :: ws)) (by rw [hP 18 rfl, e18])
+                  (hKPI ws hws' hEw' h3')
+                linarith
         · -- a C1 letter: a stop moved by (1, 0)
           obtain ⟨e16, e17, -⟩ := k1 h
           obtain ⟨ev, eg⟩ := subA_v d x
           obtain ⟨r1, r2⟩ := coord_x n hn ws.length y hI _ (hS3.1 h)
-          refine ⟨ws.length + 1, le_rfl, 1, 0, ⟨Or.inr ⟨rfl, ?_, ?_⟩, Or.inl rfl⟩, Or.inr ?_⟩
+          refine ⟨ws.length + 1, le_rfl, 1, 0, Or.inl ⟨Or.inr ⟨rfl, ?_, ?_⟩, Or.inl rfl, Or.inr rfl⟩, ?_⟩
           · rw [hP 16 rfl, e16, a3]
           · rw [hP 17 rfl, e17, a4]
           · unfold UChain; rw [Am_self, Ap_self, prI_self, ev, eg]
@@ -291,7 +327,7 @@ theorem uchain_inv (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (W : ℝ) (F : Ent)
           obtain ⟨e16, e17, -⟩ := k2 h
           obtain ⟨ev, eg⟩ := subB_v d x
           obtain ⟨r1, r2⟩ := coord_x n hn ws.length y hI _ (hS3.2 h)
-          refine ⟨ws.length + 1, le_rfl, 0, 1, ⟨Or.inl rfl, Or.inr ⟨rfl, ?_, ?_⟩⟩, Or.inr ?_⟩
+          refine ⟨ws.length + 1, le_rfl, 0, 1, Or.inl ⟨Or.inl rfl, Or.inr ⟨rfl, ?_, ?_⟩, Or.inl rfl⟩, ?_⟩
           · rw [hP 16 rfl, e16, a1, abs_neg]
           · rw [hP 17 rfl, e17, a2, abs_neg]
           · unfold UChain; rw [Am_self, Ap_self, prI_self, ev, eg]
@@ -300,6 +336,6 @@ theorem uchain_inv (n : ℕ → ℝ) (hn : ∀ s, 1 ≤ n s) (W : ℝ) (F : Ent)
             exact ⟨by linarith, by linarith, by linarith, by linarith⟩
         · -- an X or uT letter: a stop
           obtain ⟨r1, r2⟩ := coord_x n hn ws.length y hI d (hX3.1 h)
-          exact ⟨ws.length + 1, le_rfl, 0, 0, KPc_zero _ _, Or.inr (uchain_stop n _ _ r1 r2)⟩
+          exact ⟨ws.length + 1, le_rfl, 0, 0, Or.inl (KPc_zero _ _), uchain_stop n _ _ r1 r2⟩
 
 end EL.S139

@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 39）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 40）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase38 から派生させた新しいブランチ（lean-phase39）で行います。
+   - 作業は lean-phase39 から派生させた新しいブランチ（lean-phase40）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -214,10 +214,16 @@
 - S139DeadData：表 `deadPairs`（92 組、`DPair`）と判定 `deadOK`、`dead_all`（カーネル判定）、`dead_cover`。
 - S139Dead：`hex_body`（F₀ の 6 角形）、`start_Y`、`dead_setup`、`S139_dead`、`S139_dead_ik`（特別な最後の生成元の死んだ語で val01 ≥ 0）。
 
-## Phase 39 の提案（S139 の特別な組の生きた語、S139_class）
+### Phase 39 で行ったこと（FEASIBILITY_REPORT_PHASE39_JA.md）
 
-1. 生きた語（cut で KP 行 ≠ 0）：値 = val01 + KP 部分。KP 部分は ≥ W·π₁₈（kpPartOK、q_k − |q_l|₁ = W）。`uchain_inv` はすべての語で成り立つが、生きた語ではずれ e が測る行にも付きうる。また τ = 0（開始から KP が生きている）では鎖の上界がない。π₁₈ の下界（入口の先頭 × W 程度）を `kp_inv` または `uchain_inv` に加え、損失 (c + 1)·L·Π を W·π₁₈ で吸収できるかをまず数値で確かめる。τ = 0 は Step 1 の錐（alive ベクトル、v2.31 の 'sp' 証明書）が要るかもしれない。測る行が 0 の 36 組は、U 部分が恒等的に 0（S139_KP で済む）。
-2. `S139_class`（23 × 33 の組、S139_value と合わせる）で S139 を閉じる。その後 M1-d（S98）。
+- S139Alive・S139Special：`W_ge_Pi`、`pick_P`／`pick_K`、`alive_val_*`、`combine`、`kp_W`、`special_P`／`special_K`、`aliveOK`／`alive_all`、`S139_special`、`S139_class`（Proposition S139 の完了）。
+- S139DeadInv の変更：`carrier_grow`、`KPc` の第 3 条件、`uchain_inv` の左の選択肢に鎖の上界。
+
+## Phase 40 の提案（M1-d：S98、跳ね返り）
+
+1. 補足の S98（跳ね返りのある語）と S95〜S97 を読み、v2.31 の検証器（review/verifiers）とデータ（certificates）でどの量が計算されているかを確かめる。
+2. 既存の仕組み（level 2 の接頭辞 `pre2`、`lev2_inv`、`SInv`、`uchain_inv` の鎖、Kronecker 判定 `chkA`／`posA`、データの表を 1 回のカーネル判定で確かめる形）をどこまで再利用できるかを調べ、問題の縮約を先に数値で確かめてから Lean に入れる。
+3. 規模の見込みは 2 フェーズ。
 
 ### 資源についての注意
 
@@ -228,6 +234,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase38.sh
-cat tests/phase38_progress.log
+bash tests/run_phase39.sh
+cat tests/phase39_progress.log
 ```

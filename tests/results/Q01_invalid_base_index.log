@@ -2,4 +2,4 @@ false
 tests/negative2/Q01_invalid_base_index.lean:8:34: error: Tactic `decide` proved that the proposition
   bad = true
 is false
-[memtime] exit=1 wall=14.6s user=13.9s sys=0.8s maxrss=4352MB
+[memtime] exit=1 wall=14.9s user=14.0s sys=0.9s maxrss=4352MB

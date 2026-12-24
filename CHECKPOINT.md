@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 38（2026-12-25）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 39（2026-12-25）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 39**：Proposition S139 を閉じた（`EL.S139.S139_class`、23 開始 × 33 最後の生成元、標準 3 公理）。特別な最後の生成元は、生きた語と死んだ語を 1 つの議論で扱う（`S139_special`）。U 部分は ≥ −(c + 1)ΠX（X ≤ π₁₈）、KP 部分は ≥ Wπ₁₈、(c + 1)Π ≤ W。M1-c 完了。次は M1-d（S98）。報告は FEASIBILITY_REPORT_PHASE39_JA.md。テスト R46、R47、P37。
 
 - **Phase 38**：Proposition S139 の特別な最後の生成元（175、181、247、255）の死んだ語を閉じた（`EL.S139.S139_dead_ik`、23 開始 × 4、標準 3 公理）。組ごとの判定は 92 行の表 `deadPairs` を 1 回のカーネル判定 `dead_all` で確かめる。KP 行のない開始の比は F₀ の 6 角形にある明示的な比（`hex_body`）を使う。S139 で残るのは、特別な組の生きた語と `S139_class`。報告は FEASIBILITY_REPORT_PHASE38_JA.md。テスト R44、R45、P36。
 
@@ -170,7 +172,8 @@
 - **Phase 35:** ブランチ lean-phase35（32acae5、FEASIBILITY_REPORT_PHASE35_JA.md）。Lemma S138 (d)、KPPART、S139（特別でない最後の生成元）。
 - **Phase 36:** ブランチ lean-phase36（0f2f1ae、FEASIBILITY_REPORT_PHASE36_JA.md）。S139 の特別な組、死んだ語の停止段の消去。
 - **Phase 37:** ブランチ lean-phase37（9fdfc4e、FEASIBILITY_REPORT_PHASE37_JA.md）。U 行の鎖の不変式、特別な組の死んだ語の値。
-- **Phase 38:** ブランチ lean-phase38（FEASIBILITY_REPORT_PHASE38_JA.md）。特別な組の死んだ語の完了（S139_dead_ik）。
+- **Phase 38:** ブランチ lean-phase38（185a9b7、FEASIBILITY_REPORT_PHASE38_JA.md）。特別な組の死んだ語の完了（S139_dead_ik）。
+- **Phase 39:** ブランチ lean-phase39（FEASIBILITY_REPORT_PHASE39_JA.md）。Proposition S139 の完了（S139_class）。
 - S151、Theorem 25 の形式証明は、まだない（S90〜S149 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン
