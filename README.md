@@ -322,3 +322,13 @@ EnzymeLoadingLean/S139DeadVal.lean: `dead_tau_negS` and `dead_val_Ppos`, `dead_v
 `dead_val_Kneg`: for a dead word (KP row zero at the cut) V + (c + 1) kp_PU ≥ 0 (lasts 175, 181) or
 V − (c + 1) kp_KU ≥ 0 (lasts 247, 255), given per-pair polynomial checks (converter/s139/check_dead_pairs.py lists
 them; all 60 pairs have nonnegative cores).  Tests R42, R43, P35; audit/AxiomAudit37.lean.
+
+## Phase 38 (Proposition S139, special last generators: dead words closed)
+
+EnzymeLoadingLean/S139DeadData.lean, S139Dead.lean.  `S139_dead_ik`: for T = m + 4 ≥ 4, W ≥ W*, every start and
+special last generator (175, 181, 247, 255), a closed word whose KP row is zero at the cut has val01 ≥ 0 (its value,
+since the KP part is zero).  The per-pair data are a table of 92 records `DPair` (measured row, zero row, sign of the
+second component, shift flag, start ratio) checked by one kernel computation `dead_all` (Kronecker positivity of the
+cores `coreE`/`brE`, the leads, the column of the last generator and the start ratio).  Starts without a KP row use
+explicit ratios (ε₁ n₀, ε₂ n₀) in the hexagon of the body F₀ (`hex_body`).  Tests R44, R45, P36;
+audit/AxiomAudit38.lean.

@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 38）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 39）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase37 から派生させた新しいブランチ（lean-phase38）で行います。
+   - 作業は lean-phase38 から派生させた新しいブランチ（lean-phase39）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -209,11 +209,15 @@
 - S139DeadInv：`uchain_inv`（level 2 の U 行の鎖の不変式。すべての接頭辞で、KP が開始から運搬だけで生きているか、最後の停止段 τ の鎖の上界 −y_i ≤ Am + e_iΠ、y_i ≤ Ap + e_iΠ が成り立つ。e₁（e₂）は C1（FC）の停止だけで、そのとき KP の先頭は ±PU（±KU）の先頭）。
 - S139DeadVal：`dead_tau_negS`（逆符号でずれのある τ の消去）、`dead_val_Ppos`・`Pneg`・`Kpos`・`Kneg`（死んだ語の値 V ± (c + 1)kp ≥ 0。前提は組ごとの多項式判定）。
 
-## Phase 38 の提案（S139 の特別な組の残り）
+### Phase 38 で行ったこと（FEASIBILITY_REPORT_PHASE38_JA.md）
 
-1. 死んだ組の判定：組ごとに、測る行の先頭 > 0（`posA`）、第 2 成分の符号（`chkA`）、ずれ（もう一方の先頭が 0 なら sh = 1、そうでなければ先頭 > 0 の `posA`）、核 `coreP`／`brP` の `chkA` を KE で書く（データの一覧は converter/s139/check_dead_pairs.py の出力。60 組すべて OK）。開始の比は、KP 行のない開始（15、16、19、20、23、24、40〜43、48、49）で |Y₀,i| ≤ n₀ を示す（rHint の比）。特別な最後の生成元の列の値（q_kp = ±(c + 1)、測らない行の q = 0）も判定する。`uchain_inv`（W ≥ 3n は `W_ge_3n`）と `dead_val_*` を合わせて、死んだ語の値 ≥ 0。
-2. 生きた語（KP 行 ≠ 0）：値 ≥ (t_f + ℓ W) + t_U·Y。`kp_inv` を入口のノルムの下界つきに強め、alive ベクトルのうち錐に入らない 56 本の証明書を作る。
-3. `S139_class` で S139 を閉じる。その後 M1-d（S98）。
+- S139DeadData：表 `deadPairs`（92 組、`DPair`）と判定 `deadOK`、`dead_all`（カーネル判定）、`dead_cover`。
+- S139Dead：`hex_body`（F₀ の 6 角形）、`start_Y`、`dead_setup`、`S139_dead`、`S139_dead_ik`（特別な最後の生成元の死んだ語で val01 ≥ 0）。
+
+## Phase 39 の提案（S139 の特別な組の生きた語、S139_class）
+
+1. 生きた語（cut で KP 行 ≠ 0）：値 = val01 + KP 部分。KP 部分は ≥ W·π₁₈（kpPartOK、q_k − |q_l|₁ = W）。`uchain_inv` はすべての語で成り立つが、生きた語ではずれ e が測る行にも付きうる。また τ = 0（開始から KP が生きている）では鎖の上界がない。π₁₈ の下界（入口の先頭 × W 程度）を `kp_inv` または `uchain_inv` に加え、損失 (c + 1)·L·Π を W·π₁₈ で吸収できるかをまず数値で確かめる。τ = 0 は Step 1 の錐（alive ベクトル、v2.31 の 'sp' 証明書）が要るかもしれない。測る行が 0 の 36 組は、U 部分が恒等的に 0（S139_KP で済む）。
+2. `S139_class`（23 × 33 の組、S139_value と合わせる）で S139 を閉じる。その後 M1-d（S98）。
 
 ### 資源についての注意
 
@@ -224,6 +228,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase37.sh
-cat tests/phase37_progress.log
+bash tests/run_phase38.sh
+cat tests/phase38_progress.log
 ```

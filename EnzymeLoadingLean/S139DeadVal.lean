@@ -57,6 +57,14 @@ theorem e_le_of (π0 π : ℕ → ℝ) (e sh : ℝ) (a b : ℕ) (hz : π 16 = 0)
     · exact ⟨zero_le_one, h⟩
     · exfalso; rw [hz, abs_zero] at h16; exact h (abs_eq_zero.1 h16.symm)
 
+theorem e_le_of' (π0 π : ℕ → ℝ) (e sh : ℝ) (a b : ℕ) (hz : π 17 = 0) (hsh0 : 0 ≤ sh) (hsh : 1 ≤ sh ∨ π0 b ≠ 0)
+    (h : e = 0 ∨ (e = 1 ∧ |π 16| = |π0 a| ∧ |π 17| = |π0 b|)) : 0 ≤ e ∧ e ≤ sh := by
+  rcases h with rfl | ⟨rfl, -, h17⟩
+  · exact ⟨le_rfl, hsh0⟩
+  · rcases hsh with h | h
+    · exact ⟨zero_le_one, h⟩
+    · exfalso; rw [hz, abs_zero] at h17; exact h (abs_eq_zero.1 h17.symm)
+
 set_option maxHeartbeats 400000
 
 section
@@ -188,7 +196,7 @@ theorem dead_val_Pneg (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (h
 theorem dead_val_Kpos (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (hτ : τ ≤ m + 2) (e1 e2 : ℝ)
     (hA : Alive2 π0 π G w) (hK : KPc π0 π e1 e2) (hz : KPz π) (hU : UChain n (m + 2) τ e1 e2 (G • Y + w))
     (hY : π0 12 = π0 11 * Y.1 - π0 10 * Y.2) (V sh : ℝ) (hL : 0 < π0 10) (hk : 0 ≤ π0 11) (hsh0 : 0 ≤ sh)
-    (hsh : 1 ≤ sh ∨ π0 13 ≠ 0)
+    (hsh : 1 ≤ sh ∨ π0 14 ≠ 0)
     (hbr : 0 ≤ brP (n (m + 3)) W (n 0) (π0 10) (π0 11) 1 sh)
     (hcA : 0 ≤ coreP (n (m + 3)) W V (π0 10) (π0 11) 4 (brP (n (m + 3)) W (n 0) (π0 10) (π0 11) 1 sh))
     (hcB : 0 ≤ coreP (n (m + 3)) W V (π0 10) (π0 11) 2 (brP (n (m + 3)) W (n 0) (π0 10) (π0 11) 0 sh)) :
@@ -196,7 +204,7 @@ theorem dead_val_Kpos (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (h
   obtain ⟨z16, z17, -⟩ := hz
   have e12 := (kp_ratio π0 π G w hA Y).1 hY
   have he2 := e_zero_of π0 π e2 10 11 z16 z17 (Or.inl hL.ne') hK.2
-  obtain ⟨he1a, he1b⟩ := e_le_of π0 π e1 sh 13 14 z16 hsh0 hsh hK.1
+  obtain ⟨he1a, he1b⟩ := e_le_of' π0 π e1 sh 13 14 z17 hsh0 hsh hK.1
   obtain ⟨-, u2, u3, -⟩ := hU
   rw [show m + 2 + 1 = m + 3 from rfl, he2, zero_mul, add_zero] at *
   set P := prI n (τ + 1) (m + 3)
@@ -212,14 +220,14 @@ theorem dead_val_Kpos (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (h
 theorem dead_val_Kneg (π0 π : ℕ → ℝ) (G : ℝ) (w Y : Row) (τ : ℕ) (hτ : τ ≤ m + 2) (e1 e2 : ℝ)
     (hA : Alive2 π0 π G w) (hK : KPc π0 π e1 e2) (hz : KPz π) (hU : UChain n (m + 2) τ e1 e2 (G • Y + w))
     (hY : π0 12 = π0 11 * Y.1 - π0 10 * Y.2) (V sh : ℝ) (hL : 0 < π0 10) (hk : π0 11 ≤ 0) (hsh0 : 0 ≤ sh)
-    (hsh : 1 ≤ sh ∨ π0 13 ≠ 0)
+    (hsh : 1 ≤ sh ∨ π0 14 ≠ 0)
     (hbr : 0 ≤ brP (n (m + 3)) W (n 0) (π0 10) (-π0 11) 0 sh)
     (hcB : 0 ≤ coreP (n (m + 3)) W V (π0 10) (-π0 11) 2 (brP (n (m + 3)) W (n 0) (π0 10) (-π0 11) 0 sh)) :
     0 ≤ V - (n (m + 3) + 1) * π 12 := by
   obtain ⟨z16, z17, -⟩ := hz
   have e12 := (kp_ratio π0 π G w hA Y).1 hY
   have he2 := e_zero_of π0 π e2 10 11 z16 z17 (Or.inl hL.ne') hK.2
-  obtain ⟨he1a, he1b⟩ := e_le_of π0 π e1 sh 13 14 z16 hsh0 hsh hK.1
+  obtain ⟨he1a, he1b⟩ := e_le_of' π0 π e1 sh 13 14 z17 hsh0 hsh hK.1
   obtain ⟨u1, -, u3, -⟩ := hU
   rw [show m + 2 + 1 = m + 3 from rfl, he2, zero_mul, add_zero] at *
   set P := prI n (τ + 1) (m + 3)

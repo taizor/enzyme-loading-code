@@ -196,3 +196,5 @@ import EnzymeLoadingLean.S139DeadAlg
 import EnzymeLoadingLean.S139DeadChain
 import EnzymeLoadingLean.S139DeadInv
 import EnzymeLoadingLean.S139DeadVal
+import EnzymeLoadingLean.S139DeadData
+import EnzymeLoadingLean.S139Dead

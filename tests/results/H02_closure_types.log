@@ -57,4 +57,4 @@ EL.ULowG.remaining_hU13 : ∀ (N : ℕ → ℕ),
         (∀ u ∈ EL.ULowG.vertexIds, EL.S88Asm.C1U (fun t => ↑(N t)) W m u) →
           (m ≤ 3 → ∀ u ∈ EL.ULowG.Data.base4Ids, EL.S88Asm.C1U (fun t => ↑(N t)) W m u) →
             ∀ u < 1716, EL.TailCov.gd EL.TailPart.uModeC u 9 ≠ 4 → EL.S88Asm.C1U (fun t => ↑(N t)) W m u
-[memtime] exit=0 wall=4.0s user=2.8s sys=1.2s maxrss=6601MB
+[memtime] exit=0 wall=3.3s user=2.3s sys=1.0s maxrss=6601MB

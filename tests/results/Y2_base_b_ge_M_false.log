@@ -7,4 +7,4 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 tests/refute5/Y2_base_b_ge_M_false.lean:29:93: warning: Unused tactic linter: `norm_num` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-[memtime] exit=0 wall=4.4s user=3.4s sys=1.2s maxrss=6555MB
+[memtime] exit=0 wall=3.5s user=2.8s sys=0.9s maxrss=6555MB
