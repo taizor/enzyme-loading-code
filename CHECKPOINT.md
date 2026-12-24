@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 36（2026-12-24）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 37（2026-12-24）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 37**：level 2 の U 行の鎖の不変式（`EL.S139.uchain_inv`）と、特別な組の死んだ語の値（`dead_val_Ppos`、`dead_val_Pneg`、`dead_val_Kpos`、`dead_val_Kneg`）を証明した（標準 3 公理）。運搬以外の文字はすべて停止になる（FC、C1 は X の写像のずれ）。そのため不変式はすべての語で成り立ち、死んでいるかは KP の先頭によるずれの制限としてだけ入る。組ごとに残るのは多項式判定で、60 組すべてで係数が非負になることを確かめた（Python、探索用）。残りは、その判定の Lean 化と開始の比の上界、生きた語、`S139_class`。報告は FEASIBILITY_REPORT_PHASE37_JA.md。テスト R42、R43、P35。
 
 - **Phase 36**：Proposition S139 の特別な最後の生成元（175、181、247、255）のうち、死んだ語（KP 行が cut で 0）の停止段の消去を証明した（`EL.S139.dead_17` ほか開始の 6 族、標準 3 公理）。鎖は座標ごとに分かれる。停止段 τ ≤ m + 2 は Q_link（τ ≤ m）と新しい Q_link1、Q_link2 で消える。残る核は 3 変数の多項式 9 個で、係数はすべて非負（positivity）。残りは level 2 の死んだ語の不変式（鎖の上界を出す部分）、生きた語、`S139_class`。報告は FEASIBILITY_REPORT_PHASE36_JA.md。テスト R40、R41、P34。
 
@@ -164,7 +166,8 @@
 - **Phase 33:** ブランチ lean-phase33（edb617a、FEASIBILITY_REPORT_PHASE33_JA.md）。Proposition S137 の完成（9 本の錐への縮約、cut L − 1 の (C1)、死んだ語）。
 - **Phase 34:** ブランチ lean-phase34（dd09152、FEASIBILITY_REPORT_PHASE34_JA.md）。level 2 の接頭辞と Proposition S139 の Step 1。
 - **Phase 35:** ブランチ lean-phase35（32acae5、FEASIBILITY_REPORT_PHASE35_JA.md）。Lemma S138 (d)、KPPART、S139（特別でない最後の生成元）。
-- **Phase 36:** ブランチ lean-phase36（FEASIBILITY_REPORT_PHASE36_JA.md）。S139 の特別な組、死んだ語の停止段の消去。
+- **Phase 36:** ブランチ lean-phase36（0f2f1ae、FEASIBILITY_REPORT_PHASE36_JA.md）。S139 の特別な組、死んだ語の停止段の消去。
+- **Phase 37:** ブランチ lean-phase37（FEASIBILITY_REPORT_PHASE37_JA.md）。U 行の鎖の不変式、特別な組の死んだ語の値。
 - S151、Theorem 25 の形式証明は、まだない（S90〜S149 の語の類、水準 3c が残る）。
 
 ## 固定したバージョン

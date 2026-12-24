@@ -194,3 +194,5 @@ import EnzymeLoadingLean.S139KP
 import EnzymeLoadingLean.S139Class
 import EnzymeLoadingLean.S139DeadAlg
 import EnzymeLoadingLean.S139DeadChain
+import EnzymeLoadingLean.S139DeadInv
+import EnzymeLoadingLean.S139DeadVal

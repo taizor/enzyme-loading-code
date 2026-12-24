@@ -1,4 +1,4 @@
 tests/negative12/V01_cover_empty.lean:4:61: error: Tactic `decide` proved that the proposition
   coverOK (true, true, false, false) [] = true
 is false
-[memtime] exit=1 wall=3.2s user=2.2s sys=0.9s maxrss=6581MB
+[memtime] exit=1 wall=4.0s user=2.9s sys=1.1s maxrss=6582MB

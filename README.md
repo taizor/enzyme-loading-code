@@ -309,3 +309,16 @@ g on both coordinates and the stop tier depends on the letters only), so S ≤ L
 B ≥ n₀ · (product) (`Bp_ge`, `c2_ge`), and the remaining cores are nine polynomials in c − 1, n₀ − 1,
 W − (2(c + 2)(n₀ + 1) + c − 1) with nonnegative coefficients (`positivity`).  Tests R40, R41, P34;
 audit/AxiomAudit36.lean.
+
+## Phase 37 (Proposition S139, special last generators: chain invariant of the U rows, dead value)
+
+EnzymeLoadingLean/S139DeadInv.lean: `uchain_inv`: for every level-2 prefix (alive or dead), either the KP row is alive
+since the start through carriers only, or the ratio y = G Y₀ + w satisfies the chain bounds −y_i ≤ Am τ t + e_i Π,
+y_i ≤ Ap τ t + e_i Π at the last stop tier τ.  Every letter except the carriers of ratio −1, −(n + 1) is a stop: X and
+uT maps (`xMaps`), carriers of ratio n − 1, and the entries FC, C1 whose U maps are X maps moved by (0, 1), (1, 0)
+(`hintSOK`, kernel check); the shift e₁ (e₂) of a C1 (FC) stop leaves the KP lead equal to ± the PU (KU) lead (`KPc`).
+The steps are the level-1 steps `x_step`, `c_step` in the directions e₁, e₂ with the sided bounds of `SInv`.
+EnzymeLoadingLean/S139DeadVal.lean: `dead_tau_negS` and `dead_val_Ppos`, `dead_val_Pneg`, `dead_val_Kpos`,
+`dead_val_Kneg`: for a dead word (KP row zero at the cut) V + (c + 1) kp_PU ≥ 0 (lasts 175, 181) or
+V − (c + 1) kp_KU ≥ 0 (lasts 247, 255), given per-pair polynomial checks (converter/s139/check_dead_pairs.py lists
+them; all 60 pairs have nonnegative cores).  Tests R42, R43, P35; audit/AxiomAudit37.lean.
