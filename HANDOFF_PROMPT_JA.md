@@ -257,6 +257,11 @@
 - SignFlip（`exists_negative`、`separate`）、CascadeFlip（`unsafe_of_data`）、SharpChain（`chain_unsafe`）、Sharp（`elim`、`wrong_mid`、`wrong_odd`、`wrong_main`、`wrong_extra`、`S54_net`）。
 - 整理版のブランチ lean-theorem25：必要な 238 ファイル、README.md、PROOF.md、MODULES.md、check.sh。
 
+### Phase 46 で行ったこと（FEASIBILITY_REPORT_PHASE46_JA.md）
+
+- 定理5（`EL.NSite.Theorem5`、`Theorem5_clamped`）と、定理25の不安定性（`EL.Cascade.S54_unstable`）を証明した。
+- 整理版に加え、公開用の資料（Release の本文、手順書、CITATION.cff、.zenodo.json）を作った。
+
 ## 残っていること（利用者の判断が要る）
 
 1. 整理版の公開（main への統合、Release、Zenodo）。承認なしに行わない。

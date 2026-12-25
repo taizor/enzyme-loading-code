@@ -434,3 +434,9 @@ forces e_r = 0 identically (`exists_negative`).  CascadeFlip.lean: a list of str
 a zero, by separation (`unsafe_of_data`).  SharpChain.lean: the amplification along the tiers (`chain_unsafe`).  Sharp.lean: eliminating
 one parameter gives exactly the forms of Theorem 25.  No tables.  (Replaces Theorem S53 and the use of Lemma S22.)
 Tests R64, P48, P49; audit/AxiomAudit45.lean.
+
+## Phase 46 (Theorem 5)
+
+`EL.NSite.Theorem5`, `Theorem5_clamped` (n-site cycles, safe loading exactly 1/(n-1)) and `EL.Cascade.S54_unstable` (a positive real
+eigenvalue above the threshold of Theorem 25).  Files Eigen, NSite, NSiteNet; no tables.  Tests P50 and P51 are in the branch
+`lean-theorem25`.

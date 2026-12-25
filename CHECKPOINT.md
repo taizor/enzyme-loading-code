@@ -1,4 +1,4 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 45（2026-12-25）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 46（2026-12-26）
 
 ## 報告言語（必ず引き継ぐこと）
 
@@ -192,6 +192,7 @@
 - **Phase 43:** ブランチ lean-phase43（FEASIBILITY_REPORT_PHASE43_JA.md）。M1 の完成（safe_transfer、safe_positions）。 最終コミット bfe0da1349213dd23ff41924aabfbaa9e527de6d。
 - **Phase 44:** ブランチ lean-phase44（FEASIBILITY_REPORT_PHASE44_JA.md）。Theorem S151 の完成（EL.Cascade.S151）。 最終コミット 0dad8fc720899ce05eefe8bcbc96243aa55efbe1。
 - **Phase 45:** ブランチ lean-phase45（FEASIBILITY_REPORT_PHASE45_JA.md）。定理25の完成（EL.Cascade.Theorem25）。整理版 lean-theorem25。
+- **Phase 46:** ブランチ lean-phase46（FEASIBILITY_REPORT_PHASE46_JA.md）。定理5（EL.NSite.Theorem5、Theorem5_clamped）、S54_unstable。公開の準備（タグ、Release、Zenodo は未実施）。
 - S151、Theorem 25 の形式証明は、まだない（水準 3c とネットワークの水準が残る）。
 
 ## 固定したバージョン

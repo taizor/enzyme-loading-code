@@ -243,3 +243,6 @@ import EnzymeLoadingLean.SignFlip
 import EnzymeLoadingLean.CascadeFlip
 import EnzymeLoadingLean.SharpChain
 import EnzymeLoadingLean.Sharp
+import EnzymeLoadingLean.Eigen
+import EnzymeLoadingLean.NSite
+import EnzymeLoadingLean.NSiteNet
