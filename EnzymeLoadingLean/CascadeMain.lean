@@ -119,17 +119,19 @@ theorem load_le (x : Species T n → ℝ) (E : Species T n) (W : ℝ) (hW : 0 < 
   linarith
 end
 
+/-- W* ≥ 2 n_u - 1 for every tier -/
+theorem Wst_ge (T : ℕ) (n : ℕ → ℕ) (hT : 3 ≤ T) (hn : ∀ u, 1 ≤ n u) (u : ℕ) (hu : u < T) : 2 * (n u : ℝ) - 1 ≤ Wst T n := by
+  rcases (show T = 3 ∨ 4 ≤ T by omega) with rfl | h
+  · exact H0_T3 (fun u => (n u : ℝ)) (fun u => Nat.one_le_cast.2 (hn u)) _ le_rfl u hu
+  · exact H0_WstarT n hn T h u hu
+
 /-- **Theorem S151, written out**: K, P and every top form but the last loaded at most 1/W* -/
 theorem S151_net (T : ℕ) (n : ℕ → ℕ) (hT : 3 ≤ T) (hn : ∀ u, 1 ≤ n u) (k : Reaction T n → ℝ) (x : Species T n → ℝ)
     (hss : (net T n).PosSteadyState k x)
     (hload : ∀ E ∈ enzymes T n, loading x E ((univ.filter (fun c => enz c = E)).image .C) ≤ 1 / Wst T n) :
     StableSign ((net T n).jac k x) (net T n).rank := by
   obtain ⟨hk, hx, hst⟩ := hss
-  have hWL : ∀ u < T, 2 * (n u : ℝ) - 1 ≤ Wst T n := by
-    intro u hu
-    rcases (show T = 3 ∨ 4 ≤ T by omega) with rfl | h
-    · exact H0_T3 (fun u => (n u : ℝ)) (fun u => Nat.one_le_cast.2 (hn u)) _ le_rfl u hu
-    · exact H0_WstarT n hn T h u hu
+  have hWL : ∀ u < T, 2 * (n u : ℝ) - 1 ≤ Wst T n := Wst_ge T n hT hn
   have hWpos : 0 < Wst T n := by
     have h1 := hWL 0 (by omega)
     have h2 : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0

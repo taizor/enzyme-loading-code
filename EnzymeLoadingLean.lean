@@ -239,3 +239,7 @@ import EnzymeLoadingLean.CascadeKernel
 import EnzymeLoadingLean.CascadeNet
 import EnzymeLoadingLean.CascadeMain
 import EnzymeLoadingLean.CascadeExists
+import EnzymeLoadingLean.SignFlip
+import EnzymeLoadingLean.CascadeFlip
+import EnzymeLoadingLean.SharpChain
+import EnzymeLoadingLean.Sharp

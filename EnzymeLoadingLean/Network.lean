@@ -1,6 +1,7 @@
 /-
   Phase 03 (Priority E): definitions for the final theorems.  The statements are recorded as `Prop` definitions; `S151Statement` is
-  proved for the cascade network in CascadeMain.lean (Phase 44, `EL.Cascade.S151`), `S54Statement` is not proved.
+  proved for the cascade network in CascadeMain.lean (`EL.Cascade.S151`), `S54Statement` and `Theorem25Statement` in
+  Sharp.lean (`EL.Cascade.S54`, `EL.Cascade.Theorem25`).
 
   * stable sign: (-1)^r e_r(J) > 0, a NECESSARY condition for local exponential stability on the stoichiometric
     class, not a sufficient one (the manuscript's definition; no stability statement is made);
@@ -83,7 +84,7 @@ def S151Statement (C : CascadeModel) : Prop :=
     ∀ (k : C.ρ T n → ℝ) (x : C.σ T n → ℝ), (C.net T n).PosSteadyState k x →
       LoadingLE C T n x (1 / Wst T n) → StableSign ((C.net T n).jac k x) (C.net T n).rank
 
-/-- **Statement of the unsafe side (Theorem S54), both parities, as a proposition (not proved).**  Sharpness: for
+/-- **Statement of the unsafe side (Theorem S54), both parities, as a proposition (proved: `EL.Cascade.S54`).**  Sharpness: for
 EVERY λ above 1/W* there are positive rates and a positive steady state with every enzyme loaded at most λ and
 the wrong sign.  (The quantifier is ∀ λ > 1/W*, ∃ state; not a wrong sign for every W.) -/
 def S54Statement (C : CascadeModel) : Prop :=
@@ -93,7 +94,7 @@ def S54Statement (C : CascadeModel) : Prop :=
       ∃ (k : C.ρ T n → ℝ) (x : C.σ T n → ℝ), (C.net T n).PosSteadyState k x ∧ LoadingLE C T n x lam ∧
         (-1 : ℝ) ^ (C.net T n).rank * er ((C.net T n).jac k x) (C.net T n).rank < 0
 
-/-- **Statement of Theorem 25 (main text), both parities, as a proposition (not proved)**: λ* = 1/W*. -/
+/-- **Statement of Theorem 25 (main text), both parities, as a proposition (proved: `EL.Cascade.Theorem25`)**: λ* = 1/W*. -/
 def Theorem25Statement (C : CascadeModel) : Prop := S151Statement C ∧ S54Statement C
 
 /-- for odd T the unified threshold is the Phase 03 odd threshold -/
