@@ -181,7 +181,7 @@ theorem lv_pre (k : ℕ) (hk : k ≤ m + 2) (hl : ∀ c, 1 ≤ c → c ≤ k + 1
     simp only [lt, Nat.add_comm 1 k]
 
 /-- the level-2 left rows after a rise at tier j = k + 1 -/
-theorem lv_post (k : ℕ) (hk : k + 1 ≤ m) (hl : ∀ c, 1 ≤ c → c ≤ k + 1 → EL.S58.lvl true (m + 4) w c = 1) (q : ℕ) (hq : k + 1 + q ≤ m + 2)
+theorem lv_post (k : ℕ) (hk : k + 1 ≤ m + 2) (hl : ∀ c, 1 ≤ c → c ≤ k + 1 → EL.S58.lvl true (m + 4) w c = 1) (q : ℕ) (hq : k + 1 + q ≤ m + 2)
     (hl2 : ∀ c, k + 2 ≤ c → c ≤ k + 2 + q → EL.S58.lvl true (m + 4) w c = 2) (y : ℕ) (h1 : 10 ≤ y) (h9 : y ≤ 18) :
     lv true (m + 4) N W w (k + 2 + q) y = post (fun u => (N u : ℝ)) W (k + 1)
       (pi0 (fun u => (N u : ℝ)) W (lt m w 0) (lst (lt m w) 1 k) (lt m w (k + 1))) (lst (lt m w) (k + 2) q) y := by
@@ -277,7 +277,7 @@ theorem S135_word (hc : EL.S58.Connected true (m + 4) w) (hnb : ¬ Bounce true (
         exact this x hx hx'), zero_mul])]
   refine Finset.sum_congr rfl (fun x hx => ?_)
   simp only [Finset.mem_Ico] at hx
-  have h := lv_post m N W w hv k hjm p1 q (by omega) (fun c a b => p2 c (by omega) (by omega)) x hx.1 (by omega)
+  have h := lv_post m N W w hv k (by omega) p1 q (by omega) (fun c a b => p2 c (by omega) (by omega)) x hx.1 (by omega)
   rw [show k + 2 + q = m + 3 by omega] at h
   rw [h, ← he]
   congr 1

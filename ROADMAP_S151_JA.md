@@ -43,7 +43,7 @@
 | M1-c | S137、S139：Phase 33〜39 で完了 | 2〜3 |
 | M1-d | S98（跳ね返り）：Phase 40 で完了 | 2 |
 | M1-e | S99〜S135（中央で上がる語）：Phase 42 で完了 | 6〜8 |
-| M1-g | 生成元で述べた類（S88、S91〜S92、S137、S139）をすべての文字の `val` の形に統合し、S58 に代入 | 1〜2 |
+| M1-g | 生成元で述べた類（S88、S91〜S92、S137、S139）をすべての文字の `val` の形に統合し、S58 に代入：Phase 43 で完了（`safe_transfer`、`safe_positions`）。M1 完成 | 1〜2 |
 | M1-f | S140〜S149（開始が開いた経路）：Phase 41 で完了 | 3〜4 |
 | M2 | 転送と頂点値の接続（S52、S55 の残り）、データベースの前提を外す | 4〜6 |
 | M3 | ネットワークの水準（CascadeModel、Theorem 1、Lemma 2、Certificates、Lemma 3）から stable sign | 4〜6 |

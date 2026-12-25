@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 43）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 44）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase42 から派生させた新しいブランチ（lean-phase43）で行います。
+   - 作業は lean-phase43 から派生させた新しいブランチ（lean-phase44）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -238,11 +238,17 @@
 - S135Prefix・S135RiseDef・S135Chain・S135Rise・S135RiseCheckT・S135RiseCheckF・S135RiseInv：上がる前の行、頂点での判定、鎖の文字、`rise_inv`。
 - S135：`S135_class`、`S135_word`（1 ≤ j ≤ L − 3 で上がる、跳ね返りのない閉じた語）。`lv_pre`、`lv_post`、`profile`、`val_dead` は、語の値を行に直すための補題で、統合にも使える。
 
-## Phase 43 の提案（完成優先）
+### Phase 43 で行ったこと（FEASIBILITY_REPORT_PHASE43_JA.md）
 
-1. 閉じた経路の統合。S88（`S88Paper.S88`）、S91〜S92（`EL.S92.S91_class_complete`）、S137（`S137_class`）、S139（`S139_class`）は生成元の文字で述べてある。生成元からすべての文字への帰着（T = 3 では `piece3` と LetterGen で実施済み）を使い、S98、S135 と合わせて「T ≥ 4 の閉じた経路の連結な語はすべて ≥ 0」を `EL.S58.val` の形で示す。
-2. S58 と (H1) に代入し、転送の水準の安全側（M1 の最終形）を 1 つの定理にする。
-3. その後 M2（S52、S55 の残り）、M3（Theorem 1、Lemma 2、Certificates、Lemma 3 から S151）。
+- ClosedAll：`letter_red`（1 文字を錐の生成元に置き換える）、`cover_*`（生成元の被覆）、`closed_all`（T ≥ 4 の閉じた連結な語）。
+- SafeTransfer：`safe_transfer`（T ≥ 3、すべての語）、`safe_transfer2`（T = 2）。M1 の最終形。
+- SafePositions：`safe_positions`（実際の位置の局所文字）。
+
+## Phase 44 の提案（完成優先、M2）
+
+1. Lemma S52 を線形代数の定理として示す。段ごとの変数は、支持 {U_{t−1}, U_t, K, P} と {P_{t−1}, P_t, z_K, z_P} の中の法則・行ベクトルの組。det Λ・det Ρ の一般化 Laplace 展開を、段ごとの帰納法に直す。局所の外積は `EL.LGen`（`wedgeLaw`、`wedgeRow`、`rMat`）、符号は `EL.Transfer.wedgeSign`。目標は、係数 = `prodFrom (fun c => (q c).realMat W) 0 T 1 19`。
+2. これと `safe_positions` から、頂点の式の係数の非負性を得る。
+3. その後 M3（ネットワークの構成、Theorem 1、Lemma 2、Certificates、Lemma 3 から S151）。
 
 ### 資源についての注意
 
@@ -253,6 +259,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase42.sh
-cat tests/phase42_progress.log
+bash tests/run_phase43.sh
+cat tests/phase43_progress.log
 ```

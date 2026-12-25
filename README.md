@@ -376,3 +376,14 @@ block are chain steps for a dead prefix (`CL_step`).  The two rise checks need a
 done: one statement for all closed words (the theorems S88, S91, S137, S139 are stated for the cone generators), the
 link of the transfer matrices to the vertex values, and Theorem S151.  Tests R55 to R58, P41, P42;
 audit/AxiomAudit42.lean.
+
+## Phase 43 (the safe side of the transfer matrices, M1 complete)
+
+EnzymeLoadingLean/ClosedAll.lean, SafeTransfer.lean, SafePositions.lean.  `closed_all`: every connected word of a closed
+path with T >= 4 tiers has value >= 0 for W >= W*.  `safe_transfer`: for T >= 3 and W >= W* EVERY word (connected or not)
+has value >= 0 (Proposition S58 with the closed prefixes and open-start pieces); `safe_transfer2` is T = 2.
+`safe_positions`: the same for the local letters at arbitrary realizable positions of the tiers (Lemma S55); no stored
+letter occurs in this statement.  The class theorems S88, S91, S137, S139 are extended from cone generators to all
+letters by linearity in one letter at a time (`letter_red`).  These are theorems about products of 20 x 20 matrices.
+Not yet done: Lemma S52 (these products are the coefficients of the determinant), the cascade network, Theorem 1 of the
+main text and Lemma 3, hence Theorem S151.  Tests R59, R60, P43, P44; audit/AxiomAudit43.lean.

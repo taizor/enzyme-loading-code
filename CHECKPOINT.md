@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 42（2026-12-25）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 43（2026-12-25）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 43**：転送行列の水準での安全側（M1）を完成した。`EL.ClosedAll.closed_all`（T ≥ 4 の閉じた連結な語）、`EL.Safe.safe_transfer`（T ≥ 3、W ≥ W\*、すべての語）、`safe_transfer2`（T = 2）、`safe_positions`（実際の位置の局所文字。主張に保存データベースは現れない）。標準 3 公理。S151 は未証明で、残りは S52（行列式と転送の一致）、ネットワークの構成、Theorem 1、Lemma 2、Certificates、Lemma 3。報告は FEASIBILITY_REPORT_PHASE43_JA.md。テスト R59、R60、P43、P44。
 
 - **Phase 42**：閉じた経路で 1 ≤ j ≤ L − 3 で上がる語（S99〜S135）を閉じた（`EL.S135.S135_word`、`S135_class`、標準 3 公理、すべての保存された文字、値は S58 の `val`）。上がった後の誤差の閉じた式 θ_j = X_j(Z_j + 2)/(W − X_j) と、行ごとの不変式 `Inv2`。上がる文字は 8 + 4 + 4 の頂点で判定し、例外の 9 文字（ブロックごと）は鎖の不等式 `CL_step` で扱う。M1-e 完了。(H2) の類はすべて個別に証明済み。残りは、生成元の類（S88、S91〜S92、S137、S139）をすべての文字の `val` の形に統合すること、M2、M3。報告は FEASIBILITY_REPORT_PHASE42_JA.md。テスト R55〜R58、P41、P42。
 
@@ -182,8 +184,9 @@
 - **Phase 39:** ブランチ lean-phase39（b75f7ab、FEASIBILITY_REPORT_PHASE39_JA.md）。Proposition S139 の完了（S139_class）。
 - **Phase 40:** ブランチ lean-phase40（644d058、FEASIBILITY_REPORT_PHASE40_JA.md）。Theorem S98 の完了（S98_bounce）。
 - **Phase 41:** ブランチ lean-phase41（2a1aade、FEASIBILITY_REPORT_PHASE41_JA.md）。開始が開いた経路 S140〜S149 の完了（open_all）。
-- **Phase 42:** ブランチ lean-phase42（FEASIBILITY_REPORT_PHASE42_JA.md）。中央で上がる閉じた語 S99〜S135 の完了（S135_word）。
-- S151、Theorem 25 の形式証明は、まだない（閉じた語の類の統合、水準 3c が残る）。
+- **Phase 42:** ブランチ lean-phase42（32a20b6、FEASIBILITY_REPORT_PHASE42_JA.md）。中央で上がる閉じた語 S99〜S135 の完了（S135_word）。
+- **Phase 43:** ブランチ lean-phase43（FEASIBILITY_REPORT_PHASE43_JA.md）。M1 の完成（safe_transfer、safe_positions）。
+- S151、Theorem 25 の形式証明は、まだない（水準 3c とネットワークの水準が残る）。
 
 ## 固定したバージョン
 
