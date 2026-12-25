@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 42）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 43）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase41 から派生させた新しいブランチ（lean-phase42）で行います。
+   - 作業は lean-phase42 から派生させた新しいブランチ（lean-phase43）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -231,10 +231,17 @@
 - S149CheckRise はメモリ最大 12.9 GB。ほかの重いビルドと同時に走らせない。
 - 計画表の訂正：M1-a（S60、S150）は Phase 23〜24 で完了済み。
 
-## Phase 42 の提案（完成優先）
+### Phase 42 で行ったこと（FEASIBILITY_REPORT_PHASE42_JA.md）
 
-1. M1 の残りは M1-e（S99〜S135、閉じた経路で 1 ≤ j ≤ L − 3 で上がる語）だけ。補足 S3.8 以降を読む。
-2. Phase 41 の探索（PLAN_COMPLETION_JA.md の「M1-e の方針」）に従い、切断ごとの錐に 2 つの結合を入れる。level 1 は U の行に D₁、Q₂、level 2 は KU・PU の行に KP の先頭 q。最初に、死んだ行の多角形の上界の閉じた式を求める。余裕は n_L → ∞ で 1/n_L の程度なので、最後の文字の判定で n_L の主要項を正確に扱う。
+- S135Sums・S135Ineq：重みつき和の分解、余裕の不等式 `slack_glob`、`slack_chain`、`slack_stop`。
+- S135Lev2・S135Last：level 2 の不変式 `Inv2`、`Inv2_step`、最後の文字 `last2_sound`。
+- S135Prefix・S135RiseDef・S135Chain・S135Rise・S135RiseCheckT・S135RiseCheckF・S135RiseInv：上がる前の行、頂点での判定、鎖の文字、`rise_inv`。
+- S135：`S135_class`、`S135_word`（1 ≤ j ≤ L − 3 で上がる、跳ね返りのない閉じた語）。`lv_pre`、`lv_post`、`profile`、`val_dead` は、語の値を行に直すための補題で、統合にも使える。
+
+## Phase 43 の提案（完成優先）
+
+1. 閉じた経路の統合。S88（`S88Paper.S88`）、S91〜S92（`EL.S92.S91_class_complete`）、S137（`S137_class`）、S139（`S139_class`）は生成元の文字で述べてある。生成元からすべての文字への帰着（T = 3 では `piece3` と LetterGen で実施済み）を使い、S98、S135 と合わせて「T ≥ 4 の閉じた経路の連結な語はすべて ≥ 0」を `EL.S58.val` の形で示す。
+2. S58 と (H1) に代入し、転送の水準の安全側（M1 の最終形）を 1 つの定理にする。
 3. その後 M2（S52、S55 の残り）、M3（Theorem 1、Lemma 2、Certificates、Lemma 3 から S151）。
 
 ### 資源についての注意
@@ -246,6 +253,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase41.sh
-cat tests/phase41_progress.log
+bash tests/run_phase42.sh
+cat tests/phase42_progress.log
 ```

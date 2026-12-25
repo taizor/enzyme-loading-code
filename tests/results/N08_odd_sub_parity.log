@@ -1,4 +1,4 @@
 tests/negative15/N08_odd_sub_parity.lean:3:62: error: Tactic `decide` proved that the proposition
   ∀ (T : Nat), T < 20 → 5 ≤ T → T % 2 = 1 → (T - 1) % 2 = 1
 is false
-[memtime] exit=1 wall=0.8s user=0.5s sys=0.3s maxrss=806MB
+[memtime] exit=1 wall=0.8s user=0.5s sys=0.3s maxrss=812MB

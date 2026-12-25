@@ -2,4 +2,4 @@ false
 tests/negative/N7_false_toy.lean:7:40: error: Tactic `decide` proved that the proposition
   bad.check = true
 is false
-[memtime] exit=1 wall=2.4s user=1.7s sys=0.7s maxrss=3308MB
+[memtime] exit=1 wall=2.1s user=1.5s sys=0.6s maxrss=3317MB

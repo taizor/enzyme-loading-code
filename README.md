@@ -362,3 +362,17 @@ W + 1 >= n_0 M (3 n_L + 4) + M.  One cone per level for the left rows replaces t
 |kp| <= (B + 4 Pi / (3 n_L + 4)) times the lead.  First letters 0 -> 2 (S140) use the right cone `CR2` of Phase 40.  The
 kernel checks need up to 13 GB (S149CheckRise); build the heavy files one at a time.  Tests R50 to R54, P39, P40;
 audit/AxiomAudit41.lean.
+
+## Phase 42 (closed words that rise at 1 <= j <= L - 3, Propositions S99 to S135)
+
+EnzymeLoadingLean/S135Sums.lean, S135Ineq.lean, S135Lev2.lean, S135Last.lean, S135Prefix.lean, S135RiseDef.lean,
+S135Chain.lean, S135Rise.lean, S135RiseCheckT.lean, S135RiseCheckF.lean, S135RiseInv.lean, S135.lean.  `S135_word`: for
+T = m + 4 (L = m + 3), integer sizes >= 1 and W >= W*, every connected word of a closed path (all stored letters, value
+`EL.S58.val`) without a bounce that rises from level 1 to level 2 at a tier 1 <= j <= L - 3 has value >= 0.  The 33
+computational obligations of the supplement are replaced by one invariant per cut (`Inv2`) with closed-form errors
+theta_j = X_j (Z_j + 2) / (W - X_j) (global) and X_j (Z_j + 1) / (W - X_j) (chains), and by finite kernel checks: a rise
+letter is checked at the 8 vertices of the sided polygon and the 4 + 4 vertices of the K and P boxes; nine letters per
+block are chain steps for a dead prefix (`CL_step`).  The two rise checks need about 5 minutes and 8 GB each.  Not yet
+done: one statement for all closed words (the theorems S88, S91, S137, S139 are stated for the cone generators), the
+link of the transfer matrices to the vertex values, and Theorem S151.  Tests R55 to R58, P41, P42;
+audit/AxiomAudit42.lean.
