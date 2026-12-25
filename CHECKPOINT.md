@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 44（2026-12-25）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 45（2026-12-25）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 45**：**定理25の全体を証明した**（`EL.Cascade.S54`、`EL.Cascade.Theorem25`、標準 3 公理）。経路：`exists_negative`（e_r は各 1/x_s の 1 次式）→ `unsafe_of_data`（分離定理）→ `chain_unsafe`（段ごとの増幅）→ p の消去で全形式。S53、S22 は使わない。整理版はブランチ lean-theorem25。報告は FEASIBILITY_REPORT_PHASE45_JA.md。テスト R64、P48、P49。
 
 - **Phase 44**：**Theorem S151 を反応ネットワークの水準で証明した**（`EL.Cascade.S151 : S151Statement cascade`、標準 3 公理、仮定なし）。経路：符号を核の条件に直す（`stable_of_kernel`）→ 転送 = 変数 1 つの消去（`transfer_schur`、`chain_inj`）→ 段の行列は局所文字の錐（`tier_cone`）→ 1 つの単項式から厳密な正（`vec_pos0`、`vec_pos19`）→ `cascade_kernel` → ネットワーク（CascadeNet、CascadeMain）。Theorem 1、Lemma 2、Lemma 3、S52 は使わない。仮定の充足可能性 `exists_state`。残り：S54（鋭さ）は未証明なので、Theorem 25 は安全側だけ。報告は FEASIBILITY_REPORT_PHASE44_JA.md。テスト R61〜R63、P45〜P47。
 
@@ -188,7 +190,8 @@
 - **Phase 41:** ブランチ lean-phase41（2a1aade、FEASIBILITY_REPORT_PHASE41_JA.md）。開始が開いた経路 S140〜S149 の完了（open_all）。
 - **Phase 42:** ブランチ lean-phase42（32a20b6、FEASIBILITY_REPORT_PHASE42_JA.md）。中央で上がる閉じた語 S99〜S135 の完了（S135_word）。
 - **Phase 43:** ブランチ lean-phase43（FEASIBILITY_REPORT_PHASE43_JA.md）。M1 の完成（safe_transfer、safe_positions）。 最終コミット bfe0da1349213dd23ff41924aabfbaa9e527de6d。
-- **Phase 44:** ブランチ lean-phase44（FEASIBILITY_REPORT_PHASE44_JA.md）。Theorem S151 の完成（EL.Cascade.S151）。
+- **Phase 44:** ブランチ lean-phase44（FEASIBILITY_REPORT_PHASE44_JA.md）。Theorem S151 の完成（EL.Cascade.S151）。 最終コミット 0dad8fc720899ce05eefe8bcbc96243aa55efbe1。
+- **Phase 45:** ブランチ lean-phase45（FEASIBILITY_REPORT_PHASE45_JA.md）。定理25の完成（EL.Cascade.Theorem25）。整理版 lean-theorem25。
 - S151、Theorem 25 の形式証明は、まだない（水準 3c とネットワークの水準が残る）。
 
 ## 固定したバージョン

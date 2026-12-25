@@ -1,20 +1,22 @@
-# enzyme-loading-code — Lean formalization of Theorem S151
+# enzyme-loading-code — Lean formalization of Theorem 25
 
-**Status (Phase 44).**  Theorem S151, the safe side of the threshold law for a cascade in which the kinase K and the
-phosphatase P act on every tier, is proved in Lean for every T >= 3 at the level of the reaction network:
+**Status (Phase 45).**  Theorem 25 (lambda* = 1/W* when K and P act on every tier, T >= 3) is proved in Lean at the level of the
+reaction network:
 
-    theorem EL.Cascade.S151 : S151Statement cascade
+    theorem EL.Cascade.Theorem25 : Theorem25Statement cascade
 
-For all sizes n_t >= 1, all positive rates and every positive steady state with every enzyme loaded at most 1/W*, the
-Jacobian has the stable sign (-1)^r e_r(J) > 0.  Axioms: propext, Classical.choice, Quot.sound.
-Not proved in Lean: Theorem S54 (sharpness), hence Theorem 25 only in its safe half; the other theorems of the main text.
+Safe side: `EL.Cascade.S151`.  Unsafe side: `EL.Cascade.S54`.  Axioms: propext, Classical.choice, Quot.sound.
+Not proved in Lean: the other theorems of the main text.
+
+**To read or to rebuild the proof use the branch `lean-theorem25`**: it contains only what Theorem 25 needs, with a guide to the
+proof.  This branch keeps the record of all phases.
 
 To check it:
 
     lake exe cache get
-    lake build EnzymeLoadingLean.Core          # Theorem S151 and exactly what it needs
+    lake build EnzymeLoadingLean.Core          # Theorem 25 and exactly what it needs
     echo 'import EnzymeLoadingLean.Core
-    #print axioms EL.Cascade.S151' > /tmp/ax.lean && lake env lean /tmp/ax.lean
+    #print axioms EL.Cascade.Theorem25' > /tmp/ax.lean && lake env lean /tmp/ax.lean
 
 To know what the theorem says, read only the definitions in Network.lean (Jacobian, e_r, loading, `S151Statement`), the first
 half of CascadeNet.lean (species, reactions, enzymes) and Path.lean, Theorem25Forms.lean, EvenForms.lean (W*).
@@ -424,3 +426,11 @@ main text and Lemma 3, hence Theorem S151.  Tests R59, R60, P43, P44; audit/Axio
 5. CascadeKernel, CascadeNet, CascadeMain: `cascade_kernel`, the network, `S151`.  CascadeExists: the hypotheses are
    satisfiable.
 `EnzymeLoadingLean.Core` now builds S151 and exactly what it needs.  Tests R61 to R63, P45 to P47; audit/AxiomAudit44.lean.
+
+## Phase 45 (Theorem S54 and Theorem 25)
+
+`EL.Cascade.S54`, `EL.Cascade.Theorem25`.  SignFlip.lean: at fixed fluxes e_r(J) is affine in each 1/x_s, so a zero next to correct signs
+forces e_r = 0 identically (`exists_negative`).  CascadeFlip.lean: a list of strict inequalities on a tangent vector gives such
+a zero, by separation (`unsafe_of_data`).  SharpChain.lean: the amplification along the tiers (`chain_unsafe`).  Sharp.lean: eliminating
+one parameter gives exactly the forms of Theorem 25.  No tables.  (Replaces Theorem S53 and the use of Lemma S22.)
+Tests R64, P48, P49; audit/AxiomAudit45.lean.

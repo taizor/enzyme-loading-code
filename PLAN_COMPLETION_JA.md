@@ -64,3 +64,7 @@ S94〜S97 の場合分けは使わず、左右それぞれ level ごとに 1 つ
 ## 完了（Phase 44）
 
 Theorem S151 は `EL.Cascade.S151` として証明済み。残るのは Theorem S54（鋭さ）と、再現用の整理だけである。
+
+## 完了（Phase 45）
+
+Theorem S54 と定理25（`EL.Cascade.Theorem25`）を証明し、整理版のブランチ lean-theorem25 を作った。優先度8は完了した。

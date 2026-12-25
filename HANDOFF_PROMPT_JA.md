@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 45）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 完了後）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase44 から派生させた新しいブランチ（lean-phase45）で行います。
+   - 作業は lean-theorem25（整理版）または lean-phase45（全記録）から派生させた新しいブランチで行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -251,10 +251,16 @@
 - Theorem 1、Lemma 2、Lemma 3、Lemma S52 は使わない経路にした。
 - `EnzymeLoadingLean.Core` は S151 に必要なファイルだけを取り込む。
 
-## Phase 45 の提案
+### Phase 45 で行ったこと（FEASIBILITY_REPORT_PHASE45_JA.md）
 
-1. 再現用の整理：S151 に使わない古い経路のファイルの扱いを決め、README を最終定理から読める順に整える。利用者の判断が要る（記録として残すか、別ブランチに分けるか）。
-2. Theorem S54（鋭さ：λ > 1/W\* なら符号が逆の定常状態がある）。これが済めば `Theorem25Statement cascade` が証明できる。安全側と違い、極限の状態の構成と主要項の評価が要る。
+- **定理25の全体を証明した**：`EL.Cascade.S54`、`EL.Cascade.Theorem25`（標準 3 公理、T ≥ 3）。
+- SignFlip（`exists_negative`、`separate`）、CascadeFlip（`unsafe_of_data`）、SharpChain（`chain_unsafe`）、Sharp（`elim`、`wrong_mid`、`wrong_odd`、`wrong_main`、`wrong_extra`、`S54_net`）。
+- 整理版のブランチ lean-theorem25：必要な 238 ファイル、README.md、PROOF.md、MODULES.md、check.sh。
+
+## 残っていること（利用者の判断が要る）
+
+1. 整理版の公開（main への統合、Release、Zenodo）。承認なしに行わない。
+2. 原稿の改訂で S54 の短い証明を使うかどうか。
 
 ### 資源についての注意
 
@@ -265,6 +271,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase44.sh
-cat tests/phase44_progress.log
+bash tests/run_phase45.sh
+cat tests/phase45_progress.log
 ```
