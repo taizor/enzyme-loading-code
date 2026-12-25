@@ -22,8 +22,8 @@ The other theorems of the paper are not formalized here.
     lake exe cache get      # compiled Mathlib
     bash check.sh           # build, axioms, tests
 
-Needs about 14 GB of memory.  The modules are built one after the other where they are heavy; see "Time" below.
-`check.sh` fails if the build fails, if a forbidden word (sorry, admit, native_decide, axiom, ...) occurs, if any
+Use a machine with 16 GB of memory or more; see "Time" below.
+`check.sh` writes the build output to `build.log`.  It fails if the build fails, if a forbidden word (sorry, admit, native_decide, axiom, ...) occurs, if any
 declaration uses an axiom other than propext, Classical.choice, Quot.sound, or if a test does not behave as expected.
 
 ## Read it
@@ -45,7 +45,11 @@ earlier routes and the reports of all phases are in the branch `lean-phase45`.
 
 ## Time
 
-@@TIME@@
+Building all 238 modules from zero (compiled Mathlib present) takes about 4.3 hours, one module at a time on a machine with
+2 cores and 15 GB of memory (December 2026).  The twelve slowest modules take 124 minutes: Short3OK 20, S91UCert 15,
+S91UPieces 14, FFCheck1 13, FFCheck0 11, FFCheck4 9, Short3CK 8, VxCheck2 8, VxCheck4 7, S135RiseCheckT 7, S135RiseCheckF 7, KPCovB 6.
+The proof of the unsafe side builds in about one minute.  `check.sh` uses `LEAN_NUM_THREADS=1`, so that lake builds one module at a
+time; with two heavy modules in parallel the build ran out of 15 GB.
 
 ## Use of AI
 
