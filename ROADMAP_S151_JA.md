@@ -45,8 +45,8 @@
 | M1-e | S99〜S135（中央で上がる語）：Phase 42 で完了 | 6〜8 |
 | M1-g | 生成元で述べた類（S88、S91〜S92、S137、S139）をすべての文字の `val` の形に統合し、S58 に代入：Phase 43 で完了（`safe_transfer`、`safe_positions`）。M1 完成 | 1〜2 |
 | M1-f | S140〜S149（開始が開いた経路）：Phase 41 で完了 | 3〜4 |
-| M2 | 転送と頂点値の接続（S52、S55 の残り）、データベースの前提を外す | 4〜6 |
-| M3 | ネットワークの水準（CascadeModel、Theorem 1、Lemma 2、Certificates、Lemma 3）から stable sign | 4〜6 |
+| M2 | 転送と頂点値の接続（S52、S55 の残り）、データベースの前提を外す：**Phase 44 で完了**（S52 は変数の消去で置き換え） | 4〜6 |
+| M3 | ネットワークの水準（CascadeModel、Theorem 1、Lemma 2、Certificates、Lemma 3）から stable sign：**Phase 44 で完了**（`EL.Cascade.S151`。核の条件への帰着で置き換え） | 4〜6 |
 
 - 各段階の終わりに、それだけで意味のある定理が Lean に残る（M1：転送の水準の安全側、M2：頂点値の安全側、M3：S151）。
 - 合計で約 30 フェーズの見込み。各フェーズは、これまでと同じく専用ブランチ、累積 ZIP、日本語の報告で区切る。

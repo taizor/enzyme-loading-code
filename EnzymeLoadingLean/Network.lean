@@ -1,6 +1,6 @@
 /-
-  Phase 03 (Priority E): definitions for the final theorems (prototype).  Nothing here is proved about cascades;
-  the statements are recorded as `Prop` definitions, separate from proved theorems.
+  Phase 03 (Priority E): definitions for the final theorems.  The statements are recorded as `Prop` definitions; `S151Statement` is
+  proved for the cascade network in CascadeMain.lean (Phase 44, `EL.Cascade.S151`), `S54Statement` is not proved.
 
   * stable sign: (-1)^r e_r(J) > 0, a NECESSARY condition for local exponential stability on the stoichiometric
     class, not a sufficient one (the manuscript's definition; no stability statement is made);
@@ -48,7 +48,7 @@ def StableSign (J : Matrix σ σ ℝ) (r : ℕ) : Prop := 0 < (-1 : ℝ) ^ r * e
 /-- catalytic loading of an enzyme species E: Σ of its catalytic complexes over its free amount -/
 noncomputable def loading (x : σ → ℝ) (E : σ) (catalytic : Finset σ) : ℝ := (∑ c ∈ catalytic, x c) / x E
 
-/-- What a cascade model must provide (to be constructed in a later phase): for T tiers with sizes n, a network,
+/-- What a cascade model must provide (constructed in CascadeNet.lean, `EL.Cascade.cascade`): for T tiers with sizes n, a network,
 **the set of all catalytic enzyme species** (Phase 04, I2: the manuscript's "loading ≤ λ" means ℓ(E) ≤ λ for EVERY
 enzyme E — the kinase K, the shared phosphatase P, and every active tier form acting as the kinase of the next tier),
 and for each enzyme the set of complexes in which it acts as a catalyst.  K and P are named members. -/
@@ -74,7 +74,7 @@ def LoadingLE (C : CascadeModel) (T : ℕ) (n : ℕ → ℕ) (x : C.σ T n → �
 main and the additional last forms for even T) -/
 noncomputable def Wst (T : ℕ) (n : ℕ → ℕ) : ℝ := EL.Path.WstarT (fun u => (n u : ℝ)) T
 
-/-- **Statement of Theorem S151 (safe side), both parities, as a proposition (not proved).**  For every T ≥ 3,
+/-- **Statement of Theorem S151 (safe side), both parities, as a proposition (proved: `EL.Cascade.S151`).**  For every T ≥ 3,
 sizes n ≥ 1, positive rates, positive steady state, and every catalytic enzyme loaded at most 1/W* (boundary
 included), the Jacobian has the stable sign. -/
 def S151Statement (C : CascadeModel) : Prop :=

@@ -1,4 +1,4 @@
-# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 44）
+# 引継ぎプロンプト（Enzyme Loading 優先度8 → Phase 45）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
 
@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-phase43 から派生させた新しいブランチ（lean-phase44）で行います。
+   - 作業は lean-phase44 から派生させた新しいブランチ（lean-phase45）で行います。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
    - ハートビートの制限を外さない（有限の値に上げるのはよい）。
@@ -244,11 +244,17 @@
 - SafeTransfer：`safe_transfer`（T ≥ 3、すべての語）、`safe_transfer2`（T = 2）。M1 の最終形。
 - SafePositions：`safe_positions`（実際の位置の局所文字）。
 
-## Phase 44 の提案（完成優先、M2）
+### Phase 44 で行ったこと（FEASIBILITY_REPORT_PHASE44_JA.md）
 
-1. Lemma S52 を線形代数の定理として示す。段ごとの変数は、支持 {U_{t−1}, U_t, K, P} と {P_{t−1}, P_t, z_K, z_P} の中の法則・行ベクトルの組。det Λ・det Ρ の一般化 Laplace 展開を、段ごとの帰納法に直す。局所の外積は `EL.LGen`（`wedgeLaw`、`wedgeRow`、`rMat`）、符号は `EL.Transfer.wedgeSign`。目標は、係数 = `prodFrom (fun c => (q c).realMat W) 0 T 1 19`。
-2. これと `safe_positions` から、頂点の式の係数の非負性を得る。
-3. その後 M3（ネットワークの構成、Theorem 1、Lemma 2、Certificates、Lemma 3 から S151）。
+- **Theorem S151 を証明した**：`EL.Cascade.S151 : S151Statement cascade`（標準 3 公理、T ≥ 3、反応ネットワークの水準）。
+- SignReduction（`stable_of_kernel`）、Minors・TierElim（`transfer_schur`）、LetterTensor・TierExpand・TierCone（`tier_cone`）、ChainInj（`chain_inj`）、ChainPos（`vec_pos0`、`vec_pos19`）、CascadeKernel（`cascade_kernel`）、CascadeNet（カスケードの定義）、CascadeMain（`S151_net`、`S151`）、CascadeExists（`exists_state`）。
+- Theorem 1、Lemma 2、Lemma 3、Lemma S52 は使わない経路にした。
+- `EnzymeLoadingLean.Core` は S151 に必要なファイルだけを取り込む。
+
+## Phase 45 の提案
+
+1. 再現用の整理：S151 に使わない古い経路のファイルの扱いを決め、README を最終定理から読める順に整える。利用者の判断が要る（記録として残すか、別ブランチに分けるか）。
+2. Theorem S54（鋭さ：λ > 1/W\* なら符号が逆の定常状態がある）。これが済めば `Theorem25Statement cascade` が証明できる。安全側と違い、極限の状態の構成と主要項の評価が要る。
 
 ### 資源についての注意
 
@@ -259,6 +265,6 @@
 
 ```
 lake exe cache get
-bash tests/run_phase43.sh
-cat tests/phase43_progress.log
+bash tests/run_phase44.sh
+cat tests/phase44_progress.log
 ```

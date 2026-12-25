@@ -1,4 +1,27 @@
-# enzyme-loading-code — Lean formalization, Phases 01-07 (limited trials)
+# enzyme-loading-code — Lean formalization of Theorem S151
+
+**Status (Phase 44).**  Theorem S151, the safe side of the threshold law for a cascade in which the kinase K and the
+phosphatase P act on every tier, is proved in Lean for every T >= 3 at the level of the reaction network:
+
+    theorem EL.Cascade.S151 : S151Statement cascade
+
+For all sizes n_t >= 1, all positive rates and every positive steady state with every enzyme loaded at most 1/W*, the
+Jacobian has the stable sign (-1)^r e_r(J) > 0.  Axioms: propext, Classical.choice, Quot.sound.
+Not proved in Lean: Theorem S54 (sharpness), hence Theorem 25 only in its safe half; the other theorems of the main text.
+
+To check it:
+
+    lake exe cache get
+    lake build EnzymeLoadingLean.Core          # Theorem S151 and exactly what it needs
+    echo 'import EnzymeLoadingLean.Core
+    #print axioms EL.Cascade.S151' > /tmp/ax.lean && lake env lean /tmp/ax.lean
+
+To know what the theorem says, read only the definitions in Network.lean (Jacobian, e_r, loading, `S151Statement`), the first
+half of CascadeNet.lean (species, reactions, enzymes) and Path.lean, Theorem25Forms.lean, EvenForms.lean (W*).
+
+The rest of this file is the log of the phases; statements such as "not proved" below refer to the state at that phase.
+
+## Phases 01-07 (limited trials)
 
 Research branch, separate from the published v2.31 (Zenodo 10.5281/zenodo.24453096; tag v2.31 = 3e68c6e), which is not changed.
 Lean 4.36.0, Mathlib v4.36.0 (pinned in `lean-toolchain`, `lake-manifest.json`).
@@ -387,3 +410,17 @@ letter occurs in this statement.  The class theorems S88, S91, S137, S139 are ex
 letters by linearity in one letter at a time (`letter_red`).  These are theorems about products of 20 x 20 matrices.
 Not yet done: Lemma S52 (these products are the coefficients of the determinant), the cascade network, Theorem 1 of the
 main text and Lemma 3, hence Theorem S151.  Tests R59, R60, P43, P44; audit/AxiomAudit43.lean.
+
+## Phase 44 (Theorem S151)
+
+`EL.Cascade.S151`.  The route from the transfer matrices to the network is much shorter than in the paper:
+1. SignReduction.lean, `stable_of_kernel`: at a fixed state shrink the net fluxes to zero; at detailed balance -J X is positive
+   semidefinite, so the sign can only change where e_r(J) = 0.  It is enough that the only tangent vector of a steady flux
+   that satisfies the conservation laws is 0.  (Replaces Theorem 1, Lemma 2 and Lemma 3.)
+2. Minors, TierElim, ChainInj: the 20 states are the minors of a 3 x 3 matrix, the transfer is the elimination of one
+   variable (`transfer_schur`, `chain_inj`).  (Replaces Lemma S52.)
+3. LetterTensor, TierExpand, TierCone: the transfer of a tier is a nonnegative combination of the local letters (`tier_cone`).
+4. ChainPos: `safe_transfer` (Phase 43) gives >= 0, one monomial gives > 0.
+5. CascadeKernel, CascadeNet, CascadeMain: `cascade_kernel`, the network, `S151`.  CascadeExists: the hypotheses are
+   satisfiable.
+`EnzymeLoadingLean.Core` now builds S151 and exactly what it needs.  Tests R61 to R63, P45 to P47; audit/AxiomAudit44.lean.
