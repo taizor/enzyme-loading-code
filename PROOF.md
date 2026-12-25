@@ -1,4 +1,4 @@
-# The proof of Theorem 25 as it is done in Lean
+# The proofs of Theorem 5 and Theorem 25 as they are done in Lean
 
 This is a guide for a human reader.  It gives the statement, the steps of the proof in ordinary mathematical language, and the
 Lean name of every step.  The Lean kernel checks all of it; nothing below has to be trusted.
@@ -94,14 +94,36 @@ This proof is short and has no tables.
    These are exactly the forms Q_i, Q_L and Q_{L+1} of Theorem 25.  So W* is attained: below the largest root the sign can be
    wrong, and the four rows explain where the forms come from.
 
-## 5. Differences from the paper
+## 5. Theorem 5: the n-site cycle
+
+The same idea gives a proof of half a page (`NSite.lean`, `NSiteNet.lean`).  One tier, K and P; put D = z_K - z_P.
+
+**Safe side** (`cycle_kernel`).  Let z satisfy the rung equations and the three laws, and let M and m be the largest and the smallest
+z of the forms.  Each rung changes z by less than |D| (or D = 0), so M - m < n |D| or M = m.  The z of the substrate part of a
+complex lies between m and M.
+- Law of K: x_K z_K + sum C (z_K + s_C) = 0 with x_K >= (n-1) sum C.  If z_K > 0, some s_C <= -n z_K, hence m <= -n z_K; if
+  z_K < 0, then M >= -n z_K.  The same holds for P.
+- With the laws of K and P the law of the forms becomes: sum F z = x_K z_K + x_P z_P.
+If z_K and z_P have opposite signs, the first point gives M - m >= n |D|, a contradiction.  If both are >= 0 and not both 0, the second
+gives M >= 0 and the first m <= -n max(z_K, z_P) <= -n |D|, a contradiction; the case <= 0 is the mirror image.  So z_K = z_P = 0,
+hence M = m, and the second point gives z = 0.  With the kinase clamped put z_K = 0 (`clamped_kernel`).
+
+**Unsafe side** (`unsafe_side`).  z_K = 1, z_P = -1 and forms on a straight line from l to -l with W + 1 < l < n; then steps 1 and 2
+of section 4.
+
+**A wrong sign is an instability** (`Eigen.lean`, `unstable_of_neg`).  The characteristic polynomial divided by its trivial power of the
+variable has the value (-1)^r e_r(J) < 0 at 0 and tends to infinity, so J has a positive real eigenvalue.  This gives the second
+half of Theorem 5 and `EL.Cascade.S54_unstable`.
+
+## 6. Differences from the paper
 
 - Theorem 1, Lemma 2, Lemma 3 (determinants on a kernel basis, the strict sign) are replaced by step 3.1 and 3.5.
 - Lemma S52 (a generalized Laplace expansion) is replaced by the elimination of one variable, step 3.2.
 - Theorem S53 and the depth weights of Lemma S22 in the proof of Theorem S54 are replaced by section 4.
+- The moment determinant and the case list in the proof of Theorem 5 are replaced by section 5.
 - Several certificates of the archive v2.31 are replaced by invariants; the statements are the same.
 
-## 6. Not proved here
+## 7. Not proved here
 
-The other theorems of the main text (Theorems 5, 7, 18, ... and the MAPK example), and any statement about stability itself
-rather than the sign of e_r(J).
+The other theorems of the main text (Theorems 7, 12 to 14, 18 to 24 and the MAPK example).  The safe sides are statements about the
+sign of e_r(J), as in the paper; they do not say that the states are stable.

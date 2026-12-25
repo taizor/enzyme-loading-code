@@ -36,4 +36,7 @@ run_cmd do
   logInfo m!"{mine.length} declarations of this development, {seen.toList.length} with their dependencies; axioms used: {ax}"
 
 #print axioms EL.Cascade.Theorem25
+#print axioms EL.Cascade.S54_unstable
 #print axioms EL.Cascade.exists_state
+#print axioms EL.NSite.Theorem5
+#print axioms EL.NSite.Theorem5_clamped

@@ -1,20 +1,28 @@
-# Theorem 25 of the enzyme-loading paper, proved in Lean 4
+# Exact loading thresholds in Lean 4: Theorems 5 and 25 of the enzyme-loading paper
 
 Paper: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant
-sign in enzymatic cascades* (v2.31, Zenodo 10.5281/zenodo.24453096).  This branch contains the Lean proof of Theorem 25 and nothing
-else.  The published version v2.31 (tag `v2.31`) does not depend on it.
+sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).  This branch contains the Lean proofs of two
+theorems of the paper and nothing else.  The published version v2.31 (tag `v2.31`) does not depend on it.
 
-    theorem EL.Cascade.Theorem25 : Theorem25Statement cascade
+The loading of an enzyme is the amount of its complexes divided by its free amount.  The Jacobian J at a positive steady state has the
+*stable sign* when (-1)^r e_r(J) > 0 (r: rank of the stoichiometric matrix).  This is necessary, not sufficient, for local
+exponential stability; the opposite sign gives a positive real eigenvalue, that is, an unstable state.
 
-For a cascade of T >= 3 tiers of any sizes n_t >= 1 in which the kinase K and the phosphatase P act on every tier:
+**Theorem 5, the n-site cycle** (`EL.NSite.Theorem5`): for n >= 2 the safe loading is exactly 1/(n-1).
 
-- **safe side** (`EL.Cascade.S151`): at every positive steady state with every enzyme loaded at most 1/W*, the Jacobian has the
-  stable sign (-1)^r e_r(J) > 0;
-- **unsafe side** (`EL.Cascade.S54`): for every lambda > 1/W* there are positive rates and a positive steady state with every enzyme
-  loaded at most lambda and (-1)^r e_r(J) < 0.
+- every positive steady state with both loadings <= 1/(n-1) has the stable sign;
+- for every lambda > 1/(n-1) some positive steady state with both loadings <= lambda has a positive real eigenvalue.
 
-W* is the largest root of explicit quadratic forms (Theorem 25).  The hypotheses of the safe side are satisfiable
-(`EL.Cascade.exists_state`).  The stable sign is necessary, not sufficient, for local exponential stability.
+`EL.NSite.Theorem5_clamped`: with the kinase held fixed, a phosphatase loading <= 1/(n-1) is enough.
+
+**Theorem 25, both enzymes on every tier** (`EL.Cascade.Theorem25`): for a cascade of T >= 3 tiers of any sizes n_t >= 1 in which the
+kinase K and the phosphatase P act on every tier, the safe loading is exactly 1/W*, W* the largest root of explicit quadratic forms.
+
+- `EL.Cascade.S151`: every positive steady state with all loadings <= 1/W* has the stable sign;
+- `EL.Cascade.S54`: for every lambda > 1/W* some positive steady state with all loadings <= lambda has the opposite sign, and
+  (`EL.Cascade.S54_unstable`) some such state has a positive real eigenvalue.
+
+The hypotheses of S151 are satisfiable (`EL.Cascade.exists_state`).  All rates and all flux directions are allowed.
 The other theorems of the paper are not formalized here.
 
 ## Check it
@@ -35,20 +43,22 @@ What the theorem says is fixed by a few short definitions.  Read these:
 3. `Path.lean`, `Theorem25Forms.lean`, `EvenForms.lean`, and `WstarT` in `BothG.lean`: the forms and W*.
 
 `tests/P46_network_by_hand.lean` compares the network for T = 3, n = 1 with a list written by hand, and
-`tests/P49_threshold_value.lean` proves W* = 3 + sqrt 19 for three single-site cycles.
+`tests/P49_threshold_value.lean` proves W* = 3 + sqrt 19 for three single-site cycles.  `tests/P51_cycle_by_hand.lean` does the comparison for the 2-site cycle.
+
+For Theorem 5 the network is `net 1 (fun _ => n)` (one tier), and the statements are at the end of `NSiteNet.lean`.
 
 How it is proved: `PROOF.md`.  What each file contains: `MODULES.md`.
 
 The files with the names `...Data`, `...Cert...`, `...Check...` contain tables and their checks.  The tables were written by scripts;
 the scripts are not needed for the proof, because the kernel checks the inequalities that the tables claim.  The scripts, the
-earlier routes and the reports of all phases are in the branch `lean-phase45`.
+earlier routes and the reports of all phases are in the branches `lean-phase01` to `lean-phase46`.
 
 ## Time
 
-Building all 238 modules from zero (compiled Mathlib present) takes about 4.3 hours, one module at a time on a machine with
+Building all 241 modules from zero (compiled Mathlib present) takes about 4.3 hours, one module at a time on a machine with
 2 cores and 15 GB of memory (December 2026).  The twelve slowest modules take 124 minutes: Short3OK 20, S91UCert 15,
 S91UPieces 14, FFCheck1 13, FFCheck0 11, FFCheck4 9, Short3CK 8, VxCheck2 8, VxCheck4 7, S135RiseCheckT 7, S135RiseCheckF 7, KPCovB 6.
-The proof of the unsafe side builds in about one minute.  `check.sh` uses `LEAN_NUM_THREADS=1`, so that lake builds one module at a
+The proof of the unsafe side of Theorem 25 and the whole of Theorem 5 build in about two minutes.  `check.sh` uses `LEAN_NUM_THREADS=1`, so that lake builds one module at a
 time; with two heavy modules in parallel the build ran out of 15 GB.
 
 ## Use of AI
