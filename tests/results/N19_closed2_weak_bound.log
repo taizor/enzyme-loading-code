@@ -1,4 +1,0 @@
-tests/negative23/N19_closed2_weak_bound.lean:4:74: error: Tactic `decide` proved that the proposition
-  EL.allNonneg (EL.Short.val2G [(1, [])] 0 1 3 26 1) = true
-is false
-[memtime] exit=1 wall=3.5s user=2.5s sys=0.9s maxrss=6495MB

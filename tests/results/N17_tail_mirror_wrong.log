@@ -1,4 +1,0 @@
-tests/negative21/N17_tail_mirror_wrong.lean:3:45: error: Tactic `decide` proved that the proposition
-  EL.FF.tailMir 474 850 = true
-is false
-[memtime] exit=1 wall=4.5s user=3.3s sys=1.2s maxrss=6590MB

@@ -1,5 +1,0 @@
-false
-tests/negative2/Q12_zero_denominator.lean:8:34: error: Tactic `decide` proved that the proposition
-  bad = true
-is false
-[memtime] exit=1 wall=2.5s user=1.7s sys=0.8s maxrss=3322MB

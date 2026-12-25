@@ -1,4 +1,0 @@
-tests/negative19/N14_multiplier_wrong_class.lean:3:61: error: Tactic `decide` proved that the proposition
-  EL.ULowM.uclsM 870 EL.UConeBase.mc404 = true
-is false
-[memtime] exit=1 wall=6.2s user=4.9s sys=1.3s maxrss=6686MB

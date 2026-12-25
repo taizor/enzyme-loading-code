@@ -1,6 +1,0 @@
-old_id	u_class	index	family_v2.31	variables	max_terms_per_test	crude	sided	lean_result	time	memory	note
-U001	215	214	multipliers	5 (B,C,Xq,R,V)	67	fail	fail	uclsOK = false (pilot_u)	<0.5 s (pilot of 5 in ~4.8 s incl. import)	5.3 GB (Mathlib import)	still certified through the 44 (C1U_44)
-U049	943	942	free (crude)	5	227	pass	pass	uclsOK = true; C1U (M02)	<1 s	5.3 GB	out of memory in Phase 02
-crude example	2	1	free (crude)	5	67	pass	pass	uclsOK = true	<0.5 s	5.3 GB	-
-non-crude free	25	24	free (non-crude)	5	67	fail	pass	uclsOK = true (sided)	<0.5 s	5.3 GB	-
-rational multipliers	1	0	multipliers	5	67	fail	fail	uclsOK = false (L03)	<0.5 s	5.3 GB	needs multipliers; open

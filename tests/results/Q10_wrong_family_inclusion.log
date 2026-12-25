@@ -1,5 +1,0 @@
-false
-tests/negative2/Q10_wrong_family_inclusion.lean:8:34: error: Tactic `decide` proved that the proposition
-  bad = true
-is false
-[memtime] exit=1 wall=2.7s user=2.1s sys=0.7s maxrss=3354MB

@@ -1,5 +1,0 @@
-false
-tests/negative/N3_den_zero.lean:7:40: error: Tactic `decide` proved that the proposition
-  bad.check = true
-is false
-[memtime] exit=1 wall=2.3s user=1.6s sys=0.7s maxrss=3318MB
