@@ -6,9 +6,9 @@ authors:
     given-names: Shigeo
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
-version: "1.1.0"
+version: "1.2.0"
 license: MIT
-repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-long-paths"
+repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-light"
 keywords:
   - Lean 4
   - formal proof

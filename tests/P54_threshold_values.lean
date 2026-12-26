@@ -1,6 +1,6 @@
 -- Positive: values that the paper states: 2 (single, single, shared phosphatase), 7 (dual, dual), 2 and 7 (shared kinase),
 -- (1 + √13)/2 (both shared, two single cycles).
-import EnzymeLoadingLean.Corollaries
+import EnzymeLoadingLean.Statement
 open EL.Gen
 theorem positive1 : W18 1 1 = 2 := by
   unfold W18 root

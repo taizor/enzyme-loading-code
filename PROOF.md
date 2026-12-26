@@ -18,18 +18,18 @@ when (-1)^r e_r(J) > 0.  This is necessary, not sufficient, for local exponentia
 `A.Exact W`: W > 0, A is safe at 1/W, and for every lam > 1/W some positive steady state with all loadings <= lam has a positive real
 eigenvalue.
 
-| theorem of the paper | Lean | statement |
+| theorem of the paper | statement in `Statement.lean` | content |
 |---|---|---|
-| 5 | `Theorem5` | n-site cycle, n >= 2: `Exact (n - 1)` |
-| 7 | `Theorem7` | forest, every external enzyme on one tier: `Safe (1/W)` if W > 0 and W >= n_t - 1 for all t |
-| 18 | `Theorem18` | two tiers, one phosphatase on both: `Exact (max (a, W_rr))` |
-| 19 | `Theorem19` | three tiers, one phosphatase on all: `Exact (max (F1, F2, F3, F4))` |
-| 20 | `Theorem20` | T >= 2 tiers, one phosphatase on all |
-| 21 | `Theorem21` | two tiers, one kinase on both |
-| 22 | `TwoK.Theorem22` | T tiers, one kinase on the tiers a < b |
-| 23 | `AllK.Theorem23` | T >= 2 tiers, one kinase on all |
-| 24 | `Theorem24` | two tiers, both enzymes on both |
-| 25 | `Theorem25` | T >= 3 tiers, both enzymes on all |
+| 5 | `T5` | n-site cycle, n >= 2: `Exact (n - 1)` |
+| 7 | `T7` | forest, every external enzyme on one tier: `Safe (1/W)` if W > 0 and W >= n_t - 1 for all t |
+| 18 | `T18` | two tiers, one phosphatase on both: `Exact (max (a, W_rr))` |
+| 19 | `T19` | three tiers, one phosphatase on all: `Exact (max (F1, F2, F3, F4))` |
+| 20 | `T20` | T >= 2 tiers, one phosphatase on all |
+| 21 | `T21` | two tiers, one kinase on both |
+| 22 | `T22` | T tiers, one kinase on the tiers a < b |
+| 23 | `T23` | T >= 2 tiers, one kinase on all |
+| 24 | `T24` | two tiers, both enzymes on both |
+| 25 | `T25` | T >= 3 tiers, both enzymes on all |
 
 Theorem 7 is proved for any number of enzymes per tier and per step.  The hypotheses are satisfiable (`exists_state`).
 
@@ -176,8 +176,11 @@ wrong, and the four rows explain where the forms come from.
 
 ## 6. Theorems 20 and 23: the right sign and the wrong sign
 
+All networks of Theorems 18 to 23 are paths with one shared enzyme (`shared` in `Statement.lean`): it acts on the tiers in a set S; the tiers in a set O have an own
+enzyme; tier 0 may have one more.  What these theorems have in common is proved once, in `Shared.lean`.
+
 Theorem 20 (`OnePSafe.lean`, `OneP.lean`): P has z = 1.  Theorem 23 (`AllKSafe.lean`, `AllK.lean`): K has z = 1.  This enzyme acts on all tiers 0, ..., L and must be
-explained by a tier with lo <= -omega.  We follow the size of the top form from tier to tier.  N is the number of sites of the next tier,
+explained by a tier with lo <= -omega (`NT.rules`).  We follow the size of the top form from tier to tier.  N is the number of sites of the next tier,
 -x a negative and y a positive top form.
 
 | step | P on every tier | K on every tier, own phosphatases |
@@ -202,11 +205,11 @@ first tier with both signs hold, and these are the forms of the paper:
 - Theorem 23: the forms K_i, with the factor omega/(omega - n_i), hence quadratic, exactly for an even number of tiers and even i.
 
 The order between the forms is never needed.  Conversely, if one bound fails, alternation from that tier gives sizes above omega; every step takes place with
-strict inequalities (`Reach.step`), and the resulting z forces all laws (`unsafeP`, `unsafe23`).
+strict inequalities (`Reach.step`), and the resulting z forces all laws (`cfg_span`, `unsafe_shared`).
 
 Theorems 18 and 19 are the cases of two and three tiers of Theorem 20 (`Corollaries.lean`, `Theorem19`).
 
-## 7. Theorem 22: K on two tiers a < b (`TwoKSafe.lean`, `TwoK.lean`)
+## 7. Theorem 22: K on two tiers a < b (`Shared.lean`, `TwoKSafe.lean`, `TwoK.lean`)
 
 *7.1 Tiers outside a .. b can be removed* (`NT.drop_last`, `NT.drop_first`; n_t <= omega is all that is needed).  Take the last tier t > b.  If it has both signs and
 explains its driving form, it explains all its enzymes, so it is 0 by the argument of section 3, and so is that form (`own_zero`).  Hence the last tier explains nothing

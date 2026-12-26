@@ -1,4 +1,4 @@
 -- Refutation: in Theorem 23 the phosphatase of tier 0 does not act on tier 1.
-import EnzymeLoadingLean.AllK
+import EnzymeLoadingLean.Statement
 open EL.Gen
-theorem refute : ¬ decide (some 0 ∈ AllK.ext23 1 1) = true := by decide +kernel
+theorem refute : ¬ (.inr (.inl ⟨0, trivial⟩) ∈ extS 2 (fun _ => True) (fun _ => True) False 1) := by simp [extS]

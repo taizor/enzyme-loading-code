@@ -1,3 +1,5 @@
 .lake/
 __pycache__/
 build.log
+main.export
+main.export.xz

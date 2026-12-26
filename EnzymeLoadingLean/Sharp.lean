@@ -133,13 +133,6 @@ theorem WSI_split (L a : ℕ) (s : ℝ) (hs : s * (-1) ^ (L - 1 + a) = 1) (p : �
   refine Finset.sum_congr rfl (fun j _ => ?_)
   beta_reduce
   rw [cs_split L a s hs]; split_ifs <;> ring
-
-theorem WSI_tot (L u v : ℕ) (h : u ≤ v) : WSI n (fun j => if j % 2 = (L - 1) % 2 then n j else 0) u v +
-      WSI n (fun j => if j % 2 = (L - 1) % 2 then 0 else n j) u v = prI n u v - 1 := by
-  rw [← WSI_add, prI_telescope n u v h]
-  have : (fun j => (if j % 2 = (L - 1) % 2 then n j else 0) + (if j % 2 = (L - 1) % 2 then 0 else n j)) = n := by
-    ext j; split_ifs <;> ring
-  rw [this]; ring
 end
 
 /-! ### the four constructions -/

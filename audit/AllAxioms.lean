@@ -35,17 +35,4 @@ run_cmd do
   if bad.length > 0 then throwError "forbidden axioms: {bad}"
   logInfo m!"{mine.length} declarations of this development, {seen.toList.length} with their dependencies; axioms used: {ax}"
 
-#print axioms EL.Gen.Theorem5
-#print axioms EL.Gen.Theorem7
-#print axioms EL.Gen.Theorem18
-#print axioms EL.Gen.Theorem19
-#print axioms EL.Gen.Theorem20
-#print axioms EL.Gen.Theorem21
-#print axioms EL.Gen.TwoK.Theorem22
-#print axioms EL.Gen.AllK.Theorem23
-#print axioms EL.Gen.Theorem24
-#print axioms EL.Gen.Theorem25
-#print axioms EL.Gen.safe_of
-#print axioms EL.Gen.unsafe_of
-#print axioms EL.Gen.exists_state
-#print axioms EL.Gen.cascade_own
+#print axioms EL.main

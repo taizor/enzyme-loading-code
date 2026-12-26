@@ -1,4 +1,4 @@
--- Refutation: in Theorem 18 the external kinase does not act on tier 1.
-import EnzymeLoadingLean.TwoThresholds
+-- Refutation: in Theorems 18 to 20 the kinase of tier 0 does not act on tier 1.
+import EnzymeLoadingLean.Statement
 open EL.Gen
-theorem refute : ¬ decide (Sum.inl 1 ∈ pathAct 2 (fun _ => 1) ext18 1) = true := by decide +kernel
+theorem refute : ¬ (.inr (.inr ⟨(), trivial⟩) ∈ extS 2 (fun _ => True) (fun _ => False) True 1) := by simp [extS]
