@@ -54,6 +54,8 @@ The build output is in `build.log`.  `NOFETCH=1 bash check.sh` skips the downloa
 It checks `EL.main` and everything it uses, Mathlib included, with [nanoda](https://github.com/ammkrn/nanoda_lib), a kernel written independently in Rust.  `nanoda_bin` is
 looked for in the search path and in the Lean toolchain (Lean 4.36 contains it).  This shows that the exported proof is right; that the exported definitions are
 those of `Statement.lean` is shown by the first way, which makes the export itself.
+The first way reproduces `main.export` byte for byte; its SHA-256 is
+`04ddf487e57cc293cce9cca551c7da218d437d546d569a2721037adea8e2590d`.
 
 ## Time and size
 
@@ -62,7 +64,7 @@ those of `Statement.lean` is shown by the first way, which makes the export itse
 | download of the used part of Mathlib | 2,749 files, 170 MB (all of Mathlib: 9,117 files, 458 MB) |
 | disk space with Mathlib | 2.7 GB (all of Mathlib: 7.3 GB) |
 | build, 28 modules, about 7,700 lines | 3 minutes, at most 3.3 GB of memory for one process |
-| `check.sh` without the download | 4 to 5 minutes |
+| `check.sh` on a new clone, download included | 5 minutes |
 | `second_kernel.sh` | 20 seconds |
 
 ## Use of AI
