@@ -46,6 +46,9 @@ instance : DecidableEq A.Sp := fun a b => by
 
 /-- 0: E + low → C, 1: C → E + low, 2: C → E + high, 3: E + high → C -/
 abbrev Arch.Re : Type := A.Cpx × Fin 4
+instance : DecidableEq A.Re := fun a b => by
+  haveI h2 : DecidableEq A.Cpx := inferInstance
+  exact instDecidableEqProd a b
 def Arch.lhs (r : A.Re) : List A.Sp := ![[.inl (A.enz r.1), .inl (A.low r.1)], [.inr r.1], [.inr r.1], [.inl (A.enz r.1), .inl (A.high r.1)]] r.2
 def Arch.rhs (r : A.Re) : List A.Sp := ![[.inr r.1], [.inl (A.enz r.1), .inl (A.low r.1)], [.inl (A.enz r.1), .inl (A.high r.1)], [.inr r.1]] r.2
 /-- **the network** -/
