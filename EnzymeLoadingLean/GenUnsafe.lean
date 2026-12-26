@@ -1,6 +1,6 @@
 /-
   **The general criterion, unsafe side.**  `Forced`: the laws that are forced to have the coefficient 0 by the strict rules (M), (E), (S);
-  on every tier each enzyme uses one of the rules (E), (S) only (d).
+  on every tier each enzyme uses one of the rules (E), (S) only (d), at a form of a step on which it acts.
 
   `unsafe_of`: if z satisfies the kinematic condition and every law is forced, then some positive steady state with all loadings < 1/W has
   the wrong sign, provided the network is safe at some small loading.  The proof is the dual of `propagate`: if no state x with x z in
@@ -22,9 +22,9 @@ def Arch.Om (W : ℝ) : Set (A.Sp → ℝ) := {x | (∀ s, 0 < x s) ∧ ∀ f, W
 /-- the laws forced by the strict rules -/
 inductive Arch.Forced (A : Arch τ ε) (W : ℝ) (z : A.Free → ℝ) (d : τ → A.Free → Prop) : ε ⊕ τ → Prop
   | m (t : τ) (k k' : Fin (A.n t + 1)) : z (.inr ⟨t, k⟩) * z (.inr ⟨t, k'⟩) < 0 → Arch.Forced A W z d (.inr t)
-  | e (t : τ) (e : A.Free) (k k' : Fin (A.n t + 1)) : e ∈ A.act t → d t e → Arch.Forced A W z d (A.lw e) →
+  | e (t : τ) (e : A.Free) (i : Fin (A.n t)) (k k' : Fin (A.n t + 1)) : e ∈ A.act t i → (k = i.castSucc ∨ k = i.succ) → d t e → Arch.Forced A W z d (A.lw e) →
       (z (.inr ⟨t, k⟩) + z e) * z (.inr ⟨t, k'⟩) < 0 → Arch.Forced A W z d (.inr t)
-  | s (t : τ) (e : A.Free) (k : Fin (A.n t + 1)) : e ∈ A.act t → ¬ d t e → Arch.Forced A W z d (.inr t) →
+  | s (t : τ) (e : A.Free) (i : Fin (A.n t)) (k : Fin (A.n t + 1)) : e ∈ A.act t i → (k = i.castSucc ∨ k = i.succ) → ¬ d t e → Arch.Forced A W z d (.inr t) →
       (z (.inr ⟨t, k⟩) + (W + 1) * z e) * z e < 0 → Arch.Forced A W z d (A.lw e)
 
 theorem Om_open (W : ℝ) : IsOpen (A.Om W) := by
@@ -97,7 +97,7 @@ theorem ann_forms (ψ : (A.Sp → ℝ) →ₗ[ℝ] ℝ) (h : ∀ v ∈ A.Rg, ψ 
   | zero => rfl
   | succ k ih =>
     rw [← ih]
-    obtain ⟨e, he⟩ := A.hact t
+    obtain ⟨e, he⟩ := A.hact t k
     obtain ⟨a, b⟩ := ann ψ h ⟨t, k, ⟨e, he⟩⟩
     exact (add_left_cancel (a.symm.trans b)).symm
 
@@ -139,14 +139,14 @@ theorem dir_cpx (W : ℝ) (hW : 0 < W) (z : A.Sp → ℝ) (ψ : (A.Sp → ℝ) �
 /-! ### fluxes with a given tangent vector -/
 
 theorem bal_of (g : A.Re → ℝ) (G : A.Cpx → ℝ) (h0 : ∀ c, g (c, 0) - g (c, 1) = G c) (h2 : ∀ c, g (c, 2) - g (c, 3) = G c)
-    (hs : ∀ t i, ∑ e : A.act t, G ⟨t, i, e⟩ = 0) (s : A.Sp) : ∑ r, A.net.stoich s r * g r = 0 := by
+    (hs : ∀ t i, ∑ e : A.act t i, G ⟨t, i, e⟩ = 0) (s : A.Sp) : ∑ r, A.net.stoich s r * g r = 0 := by
   have h := test_sum A (fun s' => if s' = s then 1 else 0) g
   have e1 : ∑ s', (if s' = s then (1 : ℝ) else 0) * ∑ r, A.net.stoich s' r * g r = ∑ r, A.net.stoich s r * g r := by simp
   rw [e1] at h; rw [h, Fintype.sum_sigma]
   refine Finset.sum_eq_zero (fun t _ => ?_)
-  rw [Fintype.sum_prod_type]
+  rw [Fintype.sum_sigma]
   refine Finset.sum_eq_zero (fun i _ => ?_)
-  have e2 : ∀ (ψ : A.Sp → ℝ) (e : A.act t), (g (⟨t, i, e⟩, 0) - g (⟨t, i, e⟩, 1)) * (ψ (.inr ⟨t, i, e⟩) - ψ (.inl (A.enz ⟨t, i, e⟩)) - ψ (.inl (A.low ⟨t, i, e⟩))) +
+  have e2 : ∀ (ψ : A.Sp → ℝ) (e : A.act t i), (g (⟨t, i, e⟩, 0) - g (⟨t, i, e⟩, 1)) * (ψ (.inr ⟨t, i, e⟩) - ψ (.inl (A.enz ⟨t, i, e⟩)) - ψ (.inl (A.low ⟨t, i, e⟩))) +
       (g (⟨t, i, e⟩, 2) - g (⟨t, i, e⟩, 3)) * (ψ (.inl (A.enz ⟨t, i, e⟩)) + ψ (.inl (A.high ⟨t, i, e⟩)) - ψ (.inr ⟨t, i, e⟩)) =
       G ⟨t, i, e⟩ * (ψ (.inl (.inr ⟨t, i.succ⟩)) - ψ (.inl (.inr ⟨t, i.castSucc⟩))) := fun ψ e => by
     rw [h0, h2]; unfold Arch.low Arch.high; ring
@@ -242,18 +242,13 @@ theorem near (u v e d : ℝ) (h : (u + e) * d < 0) : ∃ θ : ℝ, 0 < θ ∧ θ
   have e3 : 0 < θ * -((u + e) * d) := mul_pos h0 (by linarith)
   nlinarith
 
-/-- a complex near the form k -/
-theorem near_form (z : A.Free → ℝ) (t : τ) (k : Fin (A.n t + 1)) (e d : ℝ) (h : (z (.inr ⟨t, k⟩) + e) * d < 0) :
-    ∃ (i : Fin (A.n t)) (θ : ℝ), 0 < θ ∧ θ < 1 ∧ ((1 - θ) * z (.inr ⟨t, i.castSucc⟩) + θ * z (.inr ⟨t, i.succ⟩) + e) * d < 0 := by
-  rcases Fin.eq_castSucc_or_eq_last k with ⟨i, rfl⟩ | rfl
-  · obtain ⟨θ, h1, h2, h3⟩ := near _ (z (.inr ⟨t, i.succ⟩)) _ _ h
-    exact ⟨i, θ, h1, h2, h3⟩
-  · have hn := A.hn t
-    let i : Fin (A.n t) := ⟨A.n t - 1, by omega⟩
-    have hi : i.succ = Fin.last (A.n t) := by ext; simp [i]; omega
-    rw [← hi] at h
-    obtain ⟨θ, h1, h2, h3⟩ := near _ (z (.inr ⟨t, i.castSucc⟩)) _ _ h
-    exact ⟨i, 1 - θ, by linarith, by linarith, by convert h3 using 2; ring⟩
+/-- a complex of the step i near one of its two forms -/
+theorem near_form (z : A.Free → ℝ) (t : τ) (i : Fin (A.n t)) (k : Fin (A.n t + 1)) (hk : k = i.castSucc ∨ k = i.succ) (e d : ℝ) (h : (z (.inr ⟨t, k⟩) + e) * d < 0) :
+    ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ((1 - θ) * z (.inr ⟨t, i.castSucc⟩) + θ * z (.inr ⟨t, i.succ⟩) + e) * d < 0 := by
+  rcases hk with rfl | rfl
+  · exact near _ (z (.inr ⟨t, i.succ⟩)) _ _ h
+  · obtain ⟨θ, h1, h2, h3⟩ := near _ (z (.inr ⟨t, i.castSucc⟩)) _ _ h
+    exact ⟨1 - θ, by linarith, by linarith, by convert h3 using 2; ring⟩
 
 theorem two_zero (y a b : ℝ) (h1 : y * a ≤ 0) (h2 : y * b ≤ 0) (h : a * b < 0) : y = 0 := by
   rcases mul_neg_iff.1 h with ⟨ha, hb⟩ | ⟨ha, hb⟩
@@ -267,30 +262,30 @@ theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d 
     (W0 : ℝ) (hW0 : 0 < W0) (hsafe : A.Safe (1 / W0)) :
     ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ x ∈ A.Om W ∧ (-1 : ℝ) ^ A.net.rank * er (A.net.jac k x) A.net.rank < 0 := by
   classical
-  -- the position of the one critical complex of a tier and an enzyme
-  have hpos : ∀ t (e : A.Free), ∃ (i : Fin (A.n t)) (θ : ℝ), 0 < θ ∧ θ < 1 ∧
-      (d t e → (∃ k k' : Fin (A.n t + 1), (z (.inr ⟨t, k⟩) + z e) * z (.inr ⟨t, k'⟩) < 0) →
+  -- the position of the critical complexes
+  have hpos : ∀ t (i : Fin (A.n t)) (e : A.Free), ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧
+      (d t e → (∃ k k' : Fin (A.n t + 1), (k = i.castSucc ∨ k = i.succ) ∧ (z (.inr ⟨t, k⟩) + z e) * z (.inr ⟨t, k'⟩) < 0) →
         ∃ k' : Fin (A.n t + 1), ((1 - θ) * z (.inr ⟨t, i.castSucc⟩) + θ * z (.inr ⟨t, i.succ⟩) + z e) * z (.inr ⟨t, k'⟩) < 0) ∧
-      (¬ d t e → (∃ k : Fin (A.n t + 1), (z (.inr ⟨t, k⟩) + (W + 1) * z e) * z e < 0) →
+      (¬ d t e → (∃ k : Fin (A.n t + 1), (k = i.castSucc ∨ k = i.succ) ∧ (z (.inr ⟨t, k⟩) + (W + 1) * z e) * z e < 0) →
         ((1 - θ) * z (.inr ⟨t, i.castSucc⟩) + θ * z (.inr ⟨t, i.succ⟩) + (W + 1) * z e) * z e < 0) := by
-    intro t e
+    intro t i e
     by_cases hd : d t e
-    · by_cases h : ∃ k k' : Fin (A.n t + 1), (z (.inr ⟨t, k⟩) + z e) * z (.inr ⟨t, k'⟩) < 0
-      · obtain ⟨k, k', h⟩ := h
-        obtain ⟨i, θ, h1, h2, h3⟩ := near_form z t k _ _ h
-        exact ⟨i, θ, h1, h2, fun _ _ => ⟨k', h3⟩, fun h' => absurd hd h'⟩
-      · exact ⟨⟨0, A.hn t⟩, 1 / 2, by norm_num, by norm_num, fun _ h' => absurd h' h, fun h' => absurd hd h'⟩
-    · by_cases h : ∃ k : Fin (A.n t + 1), (z (.inr ⟨t, k⟩) + (W + 1) * z e) * z e < 0
-      · obtain ⟨k, h⟩ := h
-        obtain ⟨i, θ, h1, h2, h3⟩ := near_form z t k _ _ h
-        exact ⟨i, θ, h1, h2, fun h' => absurd h' hd, fun _ _ => h3⟩
-      · exact ⟨⟨0, A.hn t⟩, 1 / 2, by norm_num, by norm_num, fun h' => absurd h' hd, fun _ h' => absurd h' h⟩
-  choose i0 θ0 t1 t2 pE pS using hpos
-  let θ : A.Cpx → ℝ := fun c => if c.2.1 = i0 c.1 (A.enz c) then θ0 c.1 (A.enz c) else 1 / 2
-  have hθ0 : ∀ c, 0 < θ c := fun c => by simp only [θ]; split_ifs <;> [exact t1 _ _; norm_num]
-  have hθ1 : ∀ c, θ c < 1 := fun c => by simp only [θ]; split_ifs <;> [exact t2 _ _; norm_num]
+    · by_cases h : ∃ k k' : Fin (A.n t + 1), (k = i.castSucc ∨ k = i.succ) ∧ (z (.inr ⟨t, k⟩) + z e) * z (.inr ⟨t, k'⟩) < 0
+      · obtain ⟨k, k', hk, h⟩ := h
+        obtain ⟨θ, h1, h2, h3⟩ := near_form z t i k hk _ _ h
+        exact ⟨θ, h1, h2, fun _ _ => ⟨k', h3⟩, fun h' => absurd hd h'⟩
+      · exact ⟨1 / 2, by norm_num, by norm_num, fun _ h' => absurd h' h, fun h' => absurd hd h'⟩
+    · by_cases h : ∃ k : Fin (A.n t + 1), (k = i.castSucc ∨ k = i.succ) ∧ (z (.inr ⟨t, k⟩) + (W + 1) * z e) * z e < 0
+      · obtain ⟨k, hk, h⟩ := h
+        obtain ⟨θ, h1, h2, h3⟩ := near_form z t i k hk _ _ h
+        exact ⟨θ, h1, h2, fun h' => absurd h' hd, fun _ _ => h3⟩
+      · exact ⟨1 / 2, by norm_num, by norm_num, fun h' => absurd h' hd, fun _ h' => absurd h' h⟩
+  choose θ0 t1 t2 pE pS using hpos
+  let θ : A.Cpx → ℝ := fun c => θ0 c.1 c.2.1 (A.enz c)
+  have hθ0 : ∀ c, 0 < θ c := fun c => t1 _ _ _
+  have hθ1 : ∀ c, θ c < 1 := fun c => t2 _ _ _
   -- the fluxes
-  have hflux := fun t (i : Fin (A.n t)) => flux (A.act t).attach (Finset.attach_nonempty_iff.2 (A.hact t)) (fun e => z e.1) (z (.inr ⟨t, i.castSucc⟩)) (z (.inr ⟨t, i.succ⟩))
+  have hflux := fun t (i : Fin (A.n t)) => flux (A.act t i).attach (Finset.attach_nonempty_iff.2 (A.hact t i)) (fun e => z e.1) (z (.inr ⟨t, i.castSucc⟩)) (z (.inr ⟨t, i.succ⟩))
     (fun u v huv h => hz t i u v huv (fun e he => h ⟨e, he⟩ (mem_attach _ _)))
   choose φ β hφ hβ sJ sz using hflux
   have hfl : ∀ c : A.Cpx, _ := fun c => route_flux (φ c.1 c.2.1 c.2.2) (β c.1 c.2.1 c.2.2) (θ c) (z (A.enz c)) (z (A.low c)) (z (A.high c)) (hφ _ _ _) (hβ _ _ _) (hθ0 c) (hθ1 c)
@@ -332,23 +327,21 @@ theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d 
       intro l
       induction hF l with
       | m t k k' h => exact two_zero _ _ _ (fF (.inr ⟨t, k⟩)) (fF (.inr ⟨t, k'⟩)) h
-      | e t e k k' he hd _ h ih =>
-        obtain ⟨k', h'⟩ := pE t e hd ⟨k, k', h⟩
-        have hc := fC ⟨t, i0 t e, ⟨e, he⟩⟩
-        have e1 : θ ⟨t, i0 t e, ⟨e, he⟩⟩ = θ0 t e := by simp only [θ]; exact ite_eq_left rfl
-        rw [e1] at hc
-        have e2 : A.enz ⟨t, i0 t e, ⟨e, he⟩⟩ = e := rfl
+      | e t e i k k' he hk hd _ h ih =>
+        obtain ⟨k', h'⟩ := pE t i e hd ⟨k, k', hk, h⟩
+        have hc := fC ⟨t, i, ⟨e, he⟩⟩
+        have e2 : A.enz ⟨t, i, ⟨e, he⟩⟩ = e := rfl
         rw [e2, ih] at hc
         refine two_zero _ _ _ ?_ (fF (.inr ⟨t, k'⟩)) h'
+        simp only [θ, e2] at hc
         unfold Arch.low Arch.high at hc; linarith
-      | s t e k he hd _ h ih =>
-        have h' := pS t e hd ⟨k, h⟩
-        have hc := fC ⟨t, i0 t e, ⟨e, he⟩⟩
-        have e1 : θ ⟨t, i0 t e, ⟨e, he⟩⟩ = θ0 t e := by simp only [θ]; exact ite_eq_left rfl
-        rw [e1] at hc
-        have e2 : A.enz ⟨t, i0 t e, ⟨e, he⟩⟩ = e := rfl
+      | s t e i k he hk hd _ h ih =>
+        have h' := pS t i e hd ⟨k, hk, h⟩
+        have hc := fC ⟨t, i, ⟨e, he⟩⟩
+        have e2 : A.enz ⟨t, i, ⟨e, he⟩⟩ = e := rfl
         rw [e2] at hc; simp only [ih] at hc
         refine two_zero _ _ _ ?_ (fF e) h'
+        simp only [θ, e2] at hc
         unfold Arch.low Arch.high at hc; linarith
     have hall' : ∀ s, ψ (Pi.single s 1) = 0 := by
       rintro (f | c)

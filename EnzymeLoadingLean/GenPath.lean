@@ -37,8 +37,8 @@ theorem mem_pathAct (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (t : F
 def path (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (hn : ∀ t, 1 ≤ n t) (h0 : (ext 0).Nonempty) (hext : ∀ e, ∃ t < T, e ∈ ext t) : Arch (Fin T) ε where
   n t := n t
   hn t := hn t
-  act t := pathAct T n ext t
-  hact t := by
+  act t _ := pathAct T n ext t
+  hact t _ := by
     by_cases h : 0 < t.1
     · exact ⟨_, (mem_pathAct T n ext t _).2 (Or.inr ⟨h, rfl⟩)⟩
     · have : t.1 = 0 := by omega
@@ -46,7 +46,7 @@ def path (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (hn : ∀ t, 1 �
       exact ⟨_, (mem_pathAct T n ext t _).2 (Or.inl ⟨e, by rw [this]; exact he, rfl⟩)⟩
   hext e := by
     obtain ⟨t, ht, he⟩ := hext e
-    exact ⟨⟨t, ht⟩, (mem_pathAct T n ext ⟨t, ht⟩ _).2 (Or.inl ⟨e, he, rfl⟩)⟩
+    exact ⟨⟨t, ht⟩, ⟨0, hn t⟩, (mem_pathAct T n ext ⟨t, ht⟩ _).2 (Or.inl ⟨e, he, rfl⟩)⟩
 
 /-- the numbers of a tangent vector on a path -/
 structure PData (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (v : ε → ℝ) (lo hi a : ℕ → ℝ) : Prop where
@@ -64,7 +64,7 @@ structure PClosed (T : ℕ) (ext : ℕ → Finset ε) (W : ℝ) (v : ε → ℝ)
 section
 variable {T : ℕ} {n : ℕ → ℕ} {ext : ℕ → Finset ε} {hn : ∀ t, 1 ≤ n t} {h0 : (ext 0).Nonempty} {hext : ∀ e, ∃ t < T, e ∈ ext t}
 
-theorem mem_act (t : Fin T) (f : (path T n ext hn h0 hext).Free) : f ∈ (path T n ext hn h0 hext).act t ↔
+theorem mem_act (t : Fin T) (i) (f : (path T n ext hn h0 hext).Free) : f ∈ (path T n ext hn h0 hext).act t i ↔
     (∃ e ∈ ext t, f = .inl e) ∨ ∃ h : 0 < t.1, f = .inr ⟨⟨t.1 - 1, by omega⟩, Fin.last _⟩ :=
   mem_pathAct T n ext t f
 
@@ -89,7 +89,7 @@ theorem path_safe (W : ℝ) (hW : 0 < W)
       have eZ : ∀ j : Fin (n t + 1), Z j = z (.inr ⟨⟨t, ht⟩, j⟩) := fun j => dite_eq_left j.2
       have := EL.Propag.path_lt Z (n t) (hn t) (w - u) (by linarith) (fun i hi => by
         have h3 := hK ⟨t, ht⟩ ⟨i, hi⟩ u w huw (fun e he => by
-          rcases (mem_act _ _).1 he with ⟨e', he', rfl⟩ | ⟨h, rfl⟩
+          rcases (mem_act _ _ _).1 he with ⟨e', he', rfl⟩ | ⟨h, rfl⟩
           · exact h1 e' he'
           · have := h2 h; rwa [eA (t - 1) (by omega)] at this)
         have e3 := eZ (Fin.succ ⟨i, hi⟩); have e4 := eZ (Fin.castSucc ⟨i, hi⟩)
@@ -99,14 +99,14 @@ theorem path_safe (W : ℝ) (hW : 0 < W)
       have e6 : Z k' = hi ⟨t, ht⟩ := (eZ k').trans e2.symm
       rw [e5, e6] at this; exact this
   obtain ⟨r1, r2⟩ := H (fun e => z (.inl e)) lo' hi' a' hdat (fun cE cT hc => by
-    have := hC (Sum.elim cE (fun t => cT t.1)) ⟨fun t h1 h2 => hc.m t.1 t.2 (by rw [eL t.1 t.2]; exact h1) (by rw [eH t.1 t.2]; exact h2), fun t e he h1 h2 => ?_, fun t e he h1 h2 => ?_⟩
+    have := hC (Sum.elim cE (fun t => cT t.1)) ⟨fun t h1 h2 => hc.m t.1 t.2 (by rw [eL t.1 t.2]; exact h1) (by rw [eH t.1 t.2]; exact h2), fun t _ e he h1 h2 => ?_, fun t _ e he h1 h2 => ?_⟩
     · exact ⟨fun e => this (.inl e), fun t ht => this (.inr ⟨t, ht⟩)⟩
-    · rcases (mem_act _ _).1 he with ⟨e', he', rfl⟩ | ⟨h, rfl⟩
+    · rcases (mem_act _ _ _).1 he with ⟨e', he', rfl⟩ | ⟨h, rfl⟩
       · exact hc.e t.1 t.2 e' he' h1 (by rw [eL t.1 t.2, eH t.1 t.2]; exact h2)
       · have h3 := hc.eU (t.1 - 1) (by omega) h1
         rw [show t.1 - 1 + 1 = t.1 by omega] at h3
         exact h3 (by rw [eL t.1 t.2, eH t.1 t.2, eA (t.1 - 1) (by omega)]; exact h2)
-    · rcases (mem_act _ _).1 he with ⟨e', he', rfl⟩ | ⟨h, rfl⟩
+    · rcases (mem_act _ _ _).1 he with ⟨e', he', rfl⟩ | ⟨h, rfl⟩
       · exact hc.s t.1 t.2 e' he' h1 (by rw [eL t.1 t.2, eH t.1 t.2]; exact h2)
       · have h3 := hc.sU (t.1 - 1) (by omega)
         rw [show t.1 - 1 + 1 = t.1 by omega] at h3
@@ -141,28 +141,34 @@ theorem path_unsafe (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) 
     have := (hnR t).ne'
     show l t + ((n t : ℕ) : ℝ) * ((h t - l t) / n t) = h t
     field_simp; ring
+  -- the first and the last step
+  let f0 : ∀ t : Fin T, Fin (A.n t) := fun t => ⟨0, A.hn t⟩
+  let f1 : ∀ t : Fin T, Fin (A.n t) := fun t => ⟨A.n t - 1, by have := A.hn t; omega⟩
+  have k0 : ∀ t, (0 : Fin (A.n t + 1)) = (f0 t).castSucc ∨ (0 : Fin (A.n t + 1)) = (f0 t).succ := fun t => Or.inl rfl
+  have k1 : ∀ t, Fin.last (A.n t) = (f1 t).castSucc ∨ Fin.last (A.n t) = (f1 t).succ := fun t => Or.inr (by
+    have := A.hn t; ext; simp [f1]; omega)
   have hF' : ∀ L, A.Forced W z d' L := by
     have := hF (fun e => A.Forced W z d' (.inl e)) (fun t => ∀ ht : t < T, A.Forced W z d' (.inr ⟨t, ht⟩)) ⟨fun t ht h1 _ => ?_, fun t ht e he hd h1 h2 _ => ?_, fun t ht e he hd h1 h2 => ?_, fun t ht h1 h2 _ => ?_⟩
     · rintro (e | t)
       exacts [this.1 e, this.2 t.1 t.2 t.2]
     · exact Arch.Forced.m (⟨t, ht⟩ : Fin T) 0 (Fin.last _) (by rw [z0, zn]; exact h1)
-    · have hm : (Sum.inl e : A.Free) ∈ A.act ⟨t, ht⟩ := (mem_act _ _).2 (Or.inl ⟨e, he, rfl⟩)
+    · have hm : ∀ i, (Sum.inl e : A.Free) ∈ A.act ⟨t, ht⟩ i := fun i => (mem_act _ _ _).2 (Or.inl ⟨e, he, rfl⟩)
       rcases h2 with h2 | h2
-      · exact Arch.Forced.e (⟨t, ht⟩ : Fin T) (.inl e) 0 (Fin.last _) hm (show _ from hd) h1 (by rw [z0, zn]; exact h2)
-      · exact Arch.Forced.e (⟨t, ht⟩ : Fin T) (.inl e) (Fin.last _) 0 hm (show _ from hd) h1 (by rw [z0, zn]; exact h2)
-    · have hm : (Sum.inl e : A.Free) ∈ A.act ⟨t, ht⟩ := (mem_act _ _).2 (Or.inl ⟨e, he, rfl⟩)
+      · exact Arch.Forced.e (⟨t, ht⟩ : Fin T) (.inl e) (f0 _) 0 (Fin.last _) (hm _) (k0 _) (show _ from hd) h1 (by rw [z0, zn]; exact h2)
+      · exact Arch.Forced.e (⟨t, ht⟩ : Fin T) (.inl e) (f1 _) (Fin.last _) 0 (hm _) (k1 _) (show _ from hd) h1 (by rw [z0, zn]; exact h2)
+    · have hm : ∀ i, (Sum.inl e : A.Free) ∈ A.act ⟨t, ht⟩ i := fun i => (mem_act _ _ _).2 (Or.inl ⟨e, he, rfl⟩)
       rcases h2 with h2 | h2
-      · exact Arch.Forced.s (⟨t, ht⟩ : Fin T) (.inl e) 0 hm (show _ from hd) (h1 ht) (by rw [z0]; exact h2)
-      · exact Arch.Forced.s (⟨t, ht⟩ : Fin T) (.inl e) (Fin.last _) hm (show _ from hd) (h1 ht) (by rw [zn]; exact h2)
+      · exact Arch.Forced.s (⟨t, ht⟩ : Fin T) (.inl e) (f0 _) 0 (hm _) (k0 _) (show _ from hd) (h1 ht) (by rw [z0]; exact h2)
+      · exact Arch.Forced.s (⟨t, ht⟩ : Fin T) (.inl e) (f1 _) (Fin.last _) (hm _) (k1 _) (show _ from hd) (h1 ht) (by rw [zn]; exact h2)
     · let f : A.Free := .inr ⟨⟨t, by omega⟩, Fin.last _⟩
-      have hm : f ∈ A.act ⟨t + 1, ht⟩ := (mem_act _ _).2 (Or.inr ⟨Nat.succ_pos t, rfl⟩)
+      have hm : ∀ i, f ∈ A.act ⟨t + 1, ht⟩ i := fun i => (mem_act _ _ _).2 (Or.inr ⟨Nat.succ_pos t, rfl⟩)
       have hf : z f = h t := zn ⟨t, by omega⟩
       rcases h2 with h2 | h2
-      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f 0 (Fin.last _) hm trivial (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
-      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f (Fin.last _) 0 hm trivial (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
+      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f (f0 _) 0 (Fin.last _) (hm _) (k0 _) trivial (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
+      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f (f1 _) (Fin.last _) 0 (hm _) (k1 _) trivial (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
   refine ⟨z, d', fun t i u w huw hE => ?_, hF', ?_⟩
-  · have h1 := hw t.1 t.2 u w huw (fun e he => hE (.inl e) ((mem_act _ _).2 (Or.inl ⟨e, he, rfl⟩))) (fun ht => by
-      have := hE (.inr ⟨⟨t.1 - 1, by omega⟩, Fin.last _⟩) ((mem_act _ _).2 (Or.inr ⟨ht, rfl⟩))
+  · have h1 := hw t.1 t.2 u w huw (fun e he => hE (.inl e) ((mem_act _ _ _).2 (Or.inl ⟨e, he, rfl⟩))) (fun ht => by
+      have := hE (.inr ⟨⟨t.1 - 1, by omega⟩, Fin.last _⟩) ((mem_act _ _ _).2 (Or.inr ⟨ht, rfl⟩))
       rwa [zn] at this)
     have e1 : z (.inr ⟨t, i.succ⟩) - z (.inr ⟨t, i.castSucc⟩) = (h t - l t) / n t := by
       simp only [z, Sum.elim_inr, Fin.val_succ, Fin.val_castSucc]; push_cast; ring
@@ -173,8 +179,8 @@ theorem path_unsafe (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) 
       intro L hL
       induction hL with
       | m t k k' h => rw [hne] at h; simp at h
-      | e t e k k' _ _ _ h _ => rw [hne (.inr ⟨t, k'⟩)] at h; simp at h
-      | s t e k _ _ _ h _ => rw [hne e] at h; simp at h
+      | e t e i k k' _ _ _ _ h _ => rw [hne (.inr ⟨t, k'⟩)] at h; simp at h
+      | s t e i k _ _ _ _ h _ => rw [hne e] at h; simp at h
     exact this (.inr ⟨0, hT⟩) (hF' _)
 end
 end EL.Gen
