@@ -115,31 +115,6 @@ variable (l : ℕ) (hl : 1 ≤ l) (N : ℕ → ℕ) (hN : ∀ u, 1 ≤ N u) (W :
   (hK : xK * zK + ∑ t ∈ range (l + 1 + 1), ∑ i ∈ range (N t), xC t i 1 * zC t i 1 = 0)
   (hP : xP * zP + ∑ t ∈ range (l + 1 + 1), ∑ i ∈ range (N t), xC t i 2 * zC t i 2 = 0)
 
-/-- a tier of n rungs is less than n steps wide -/
-theorem path_lt (z : ℕ → ℝ) (n : ℕ) (hn : 1 ≤ n) (S : ℝ) (hS : 0 < S) (h : ∀ i < n, |z (i + 1) - z i| < S) (j k : ℕ) (hj : j ≤ n) (hk : k ≤ n) : z k - z j < n * S := by
-  have key : ∀ j k, j ≤ k → k ≤ n → |z k - z j| ≤ ((k : ℝ) - j) * S ∧ (j < k → |z k - z j| < ((k : ℝ) - j) * S) := by
-    intro j k hjk
-    induction k, hjk using Nat.le_induction with
-    | base => intro _; simp
-    | succ k hjk ih =>
-      intro hk
-      have a := (ih (by omega)).1
-      have b := h k (by omega)
-      have c : |z (k + 1) - z j| < ((k + 1 : ℕ) - (j : ℝ)) * S := by
-        have := abs_add_le (z (k + 1) - z k) (z k - z j)
-        rw [sub_add_sub_cancel] at this; push_cast; linarith
-      exact ⟨c.le, fun _ => c⟩
-  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  have bound : ∀ j k, j < k → k ≤ n → |z k - z j| < n * S := fun j k h1 h2 => by
-    refine ((key j k h1.le h2).2 h1).trans_le (mul_le_mul_of_nonneg_right ?_ hS.le)
-    have : (k : ℝ) ≤ n := by exact_mod_cast h2
-    have : (0 : ℝ) ≤ j := Nat.cast_nonneg j
-    linarith
-  rcases lt_trichotomy j k with h' | rfl | h'
-  · exact (le_abs_self _).trans_lt (bound j k h' hk)
-  · rw [sub_self]; positivity
-  · have := (neg_abs_le (z j - z k)); have := bound k j h' hj; linarith
-
 include hl hN hW hF hxF hxC hstep hcpx hlU hlK hlP hT hK hP in
 /-- **the tangent vector is zero** -/
 theorem kernel : zK = 0 ∧ zP = 0 ∧ (∀ t ≤ l + 1, ∀ k ≤ N t, zF t k = 0) ∧
