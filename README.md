@@ -461,3 +461,8 @@ The threshold theorems for paths of any length, both sides, without transfer mat
 
 Same theorems; one file with all definitions and statements, only the used part of Mathlib, a second kernel: branch `lean-light` (bbb0fe967141c7338ba64ad9738fc1c302d622ff).
 Report: `FEASIBILITY_REPORT_PHASE50_JA.md` (Japanese).
+
+## Phase 51 (all numbered statements)
+
+Branch `lean-all` (19acb9b): Theorems 1, 12 to 14, Corollaries 6, 26, 27, Propositions 4 (exact part), 11 and 15 to 17 in addition to Theorems 5, 7 and 18 to 25.
+Composition at one common species, extension of the unsafe side to connected networks, flux directions.  Report (Japanese): `FEASIBILITY_REPORT_PHASE51_JA.md`.
