@@ -170,19 +170,22 @@ theorem assembled_cert {W : ℝ} {M : Finset τ → Prop} (hM : ∀ T, M T → A
   | module h => exact hM _ h
   | join _ _ _ hJ h1 h2 => exact glue W _ _ _ hJ h1 h2
 
-/-- **a certificate for all tiers makes the network safe** -/
-theorem safe_of_cert [Fintype τ] [Fintype ε] (W : ℝ) (hW : 0 < W) (h : A.Cert W univ) : A.Safe (1 / W) := by
-  refine safe_of W hW (fun z lo hi hK hlh hatt hC f => ?_)
-  have onall : ∀ f : A.Free, A.On univ f := by
-    rintro (e | ⟨t, k⟩)
-    · obtain ⟨t, i, h⟩ := A.hext e; exact on_act _ (mem_univ t) h
-    · exact on_form _ (mem_univ t) k
-  refine h z lo hi (fun t _ => hK t) (fun t _ => ⟨hlh t, hatt t⟩) (fun C H f _ => ?_) f (onall f)
+theorem on_all (f : A.Free) [Fintype τ] : A.On univ f := by
+  rcases f with e | ⟨t, k⟩
+  · obtain ⟨t, i, h⟩ := A.hext e; exact on_act _ (mem_univ t) h
+  · exact on_form _ (mem_univ t) k
+
+/-- the rules on all tiers, in the two forms -/
+theorem closedOn_all [Fintype τ] (W : ℝ) (z : A.Free → ℝ) (lo hi : τ → ℝ) (hC : ∀ C, A.Closed W lo hi z C → ∀ l, C l) (C : A.Free → Prop) (H : A.ClosedOn W univ lo hi z C) (f : A.Free) : C f := by
   have hw : ∀ e : A.Free, Sum.elim (fun e => C (.inl e)) (fun t => ∀ k, C (.inr ⟨t, k⟩)) (A.lw e) ↔ C e := by
     rintro (e | ⟨t, k⟩); exacts [Iff.rfl, ⟨fun h => h k, fun h k' => H.same t (mem_univ t) k k' h⟩]
   have := hC (Sum.elim (fun e => C (.inl e)) (fun t => ∀ k, C (.inr ⟨t, k⟩))) ⟨fun t => H.m t (mem_univ t), fun t i e he h1 h2 => H.e t (mem_univ t) i e he ((hw e).1 h1) h2,
     fun t i e he h1 h2 => (hw e).2 (H.s t (mem_univ t) i e he h1 h2)⟩
   exact (hw f).1 (this _)
+
+/-- **a certificate for all tiers makes the network safe** -/
+theorem safe_of_cert [Fintype τ] [Fintype ε] (W : ℝ) (hW : 0 < W) (h : A.Cert W univ) : A.Safe (1 / W) :=
+  safe_of W hW fun z lo hi hK hlh hatt hC f => h z lo hi (fun t _ => hK t) (fun t _ => ⟨hlh t, hatt t⟩) (fun C H f _ => closedOn_all W z lo hi hC C H f) f (on_all f)
 
 /-- **Theorem 12 of the paper** -/
 theorem Theorem12 [Fintype τ] [Fintype ε] (W : ℝ) (hW : 0 < W) (h : A.Assembled (A.Cert W) univ) : A.Safe (1 / W) := safe_of_cert W hW (assembled_cert (fun _ h => h) h)

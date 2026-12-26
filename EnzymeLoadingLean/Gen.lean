@@ -157,11 +157,17 @@ structure Arch.Closed (W : ℝ) (lo hi : τ → ℝ) (z : A.Free → ℝ) (C : �
   e : ∀ t i, ∀ e ∈ A.act t i, C (A.lw e) → ((hi t < 0 ∧ 0 < z e ∧ -hi t ≤ z e) ∨ (0 < lo t ∧ z e < 0 ∧ lo t ≤ -z e)) → C (.inr t)
   s : ∀ t i, ∀ e ∈ A.act t i, C (.inr t) → ((0 ≤ z e ∧ lo t ≤ -((W + 1) * z e)) ∨ (z e ≤ 0 ∧ -((W + 1) * z e) ≤ hi t)) → C (A.lw e)
 
+/-- the same with the rule (S) for each complex: q c is the value of the substrate part of the complex c -/
+structure Arch.ClosedC (W : ℝ) (lo hi : τ → ℝ) (z : A.Free → ℝ) (q : A.Cpx → ℝ) (C : ε ⊕ τ → Prop) : Prop where
+  m : ∀ t, lo t ≤ 0 → 0 ≤ hi t → C (.inr t)
+  e : ∀ t i, ∀ e ∈ A.act t i, C (A.lw e) → ((hi t < 0 ∧ 0 < z e ∧ -hi t ≤ z e) ∨ (0 < lo t ∧ z e < 0 ∧ lo t ≤ -z e)) → C (.inr t)
+  s : ∀ c, C (.inr c.1) → ((0 ≤ z (A.enz c) ∧ q c ≤ -((W + 1) * z (A.enz c))) ∨ (z (A.enz c) ≤ 0 ∧ -((W + 1) * z (A.enz c)) ≤ q c)) → C (A.lw (A.enz c))
+
 theorem packet_pos (W lo hi s zE yE yt : ℝ) (cE cT : Prop) (hW : 0 < W) (h1 : lo ≤ s) (h2 : s ≤ hi)
     (hE : (cE ∧ yE = 0) ∨ (¬ cE ∧ ((0 < zE ∧ yE = 1) ∨ (zE < 0 ∧ yE = -1) ∨ (zE = 0 ∧ yE = 0))))
     (ht : (cT ∧ yt = 0) ∨ (¬ cT ∧ ((0 < lo ∧ yt = 1) ∨ (hi < 0 ∧ yt = -1))))
     (rE : cE → ((hi < 0 ∧ 0 < zE ∧ -hi ≤ zE) ∨ (0 < lo ∧ zE < 0 ∧ lo ≤ -zE)) → cT)
-    (rS : cT → ((0 ≤ zE ∧ lo ≤ -((W + 1) * zE)) ∨ (zE ≤ 0 ∧ -((W + 1) * zE) ≤ hi)) → cE) (hn : ¬ (cE ∧ cT)) :
+    (rS : cT → ((0 ≤ zE ∧ s ≤ -((W + 1) * zE)) ∨ (zE ≤ 0 ∧ -((W + 1) * zE) ≤ s)) → cE) (hn : ¬ (cE ∧ cT)) :
     0 < (yE + yt) * (s + zE) + W * (yE * zE) := by
   rcases hE with ⟨a, rfl⟩ | ⟨a, ⟨a1, rfl⟩ | ⟨a1, rfl⟩ | ⟨rfl, rfl⟩⟩ <;> rcases ht with ⟨b, rfl⟩ | ⟨b, ⟨b1, rfl⟩ | ⟨b1, rfl⟩⟩
   · exact absurd ⟨a, b⟩ hn
@@ -182,11 +188,11 @@ theorem packet_pos (W lo hi s zE yE yt : ℝ) (cE cT : Prop) (hW : 0 < W) (h1 : 
 variable {A}
 
 /-- **the propagation theorem**: x z satisfies all laws and every enzyme is loaded at most 1/W: a closed set of laws is everything -/
-theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s) (z : A.Free → ℝ) (zC : A.Cpx → ℝ) (lo hi : τ → ℝ)
+theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s) (z : A.Free → ℝ) (qC : A.Cpx → ℝ) (lo hi : τ → ℝ)
     (hlo : ∀ t k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t)
-    (hcpx : ∀ c, ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ zC c = (1 - θ) * z (A.low c) + θ * z (A.high c) + z (A.enz c))
+    (hcpx : ∀ c, ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ qC c = (1 - θ) * z (A.low c) + θ * z (A.high c))
     (hl : ∀ f, W * ∑ c with A.enz c = f, x (.inr c) ≤ x (.inl f))
-    (hlaw : ∀ y, ∑ s, A.psi y s * (x s * Sum.elim z zC s) = 0) (C : ε ⊕ τ → Prop) (H : A.Closed W lo hi z C) : ∀ l, C l := by
+    (hlaw : ∀ y, ∑ s, A.psi y s * (x s * Sum.elim z (fun c => qC c + z (A.enz c)) s) = 0) (C : ε ⊕ τ → Prop) (H : A.ClosedC W lo hi z qC C) : ∀ l, C l := by
   let y : ε ⊕ τ → ℝ := Sum.elim (fun e => yS (C (.inl e)) (z (.inl e))) (fun t => yS (C (.inr t)) (z (.inr ⟨t, 0⟩)))
   have hty : ∀ t, (C (.inr t) ∧ y (.inr t) = 0) ∨ (¬ C (.inr t) ∧ ((0 < lo t ∧ y (.inr t) = 1) ∨ (hi t < 0 ∧ y (.inr t) = -1))) := by
     intro t
@@ -209,7 +215,7 @@ theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s
       · exact Or.inr ⟨h, Or.inr (Or.inl ⟨by linarith, e⟩)⟩
   have hf0 : ∀ f, 0 ≤ y (A.lw f) * z f := fun f => by
     rcases hfy f with ⟨_, e⟩ | ⟨_, ⟨p, e⟩ | ⟨p, e⟩ | ⟨p, e⟩⟩ <;> rw [e] <;> linarith
-  let q : A.Cpx → ℝ := fun c => (y (A.lw (A.enz c)) + y (.inr c.1)) * zC c + W * (y (A.lw (A.enz c)) * z (A.enz c))
+  let q : A.Cpx → ℝ := fun c => (y (A.lw (A.enz c)) + y (.inr c.1)) * (qC c + z (A.enz c)) + W * (y (A.lw (A.enz c)) * z (A.enz c))
   have hq : ∀ c : A.Cpx, ¬ (C (A.lw (A.enz c)) ∧ C (.inr c.1)) → 0 < q c := by
     intro c hc
     obtain ⟨θ, a, b, e⟩ := hcpx c
@@ -220,9 +226,9 @@ theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s
       have := mul_le_mul_of_nonneg_left p1 b'; have := mul_le_mul_of_nonneg_left q1 a; unfold Arch.low Arch.high; linarith
     have hs2 : (1 - θ) * z (A.low c) + θ * z (A.high c) ≤ hi c.1 := by
       have := mul_le_mul_of_nonneg_left p2 b'; have := mul_le_mul_of_nonneg_left q2 a; unfold Arch.low Arch.high; linarith
-    have := packet_pos W (lo c.1) (hi c.1) _ (z (A.enz c)) _ (y (.inr c.1)) _ (C (.inr c.1)) hW hs1 hs2 (hfy (A.enz c)) (hty c.1)
-      (H.e c.1 _ _ c.2.2.2) (H.s c.1 _ _ c.2.2.2) hc
-    rw [← e] at this; exact this
+    rw [← e] at hs1 hs2
+    exact packet_pos W (lo c.1) (hi c.1) _ (z (A.enz c)) _ (y (.inr c.1)) _ (C (.inr c.1)) hW hs1 hs2 (hfy (A.enz c)) (hty c.1)
+      (H.e c.1 _ _ c.2.2.2) (H.s c) hc
   have hq0 : ∀ c, 0 ≤ q c := fun c => by
     by_cases hc : C (A.lw (A.enz c)) ∧ C (.inr c.1)
     · have e1 : y (A.lw (A.enz c)) = 0 := by rcases hfy (A.enz c) with h | h; exacts [h.2, absurd hc.1 h.1]
@@ -239,7 +245,7 @@ theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s
       calc _ = ∑ c with A.enz c = f, x (.inr c) * (W * (y (A.lw f) * z f)) := Finset.sum_congr rfl (fun c hc => by rw [(mem_filter.1 hc).2])
         _ = y (A.lw f) * z f * (W * ∑ c with A.enz c = f, x (.inr c)) := by rw [← Finset.sum_mul]; ring
         _ ≤ _ := h2.trans (le_of_eq (by simp only [Arch.psi]; ring))
-    have h3 : ∑ c, x (.inr c) * q c = ∑ c, A.psi y (.inr c) * (x (.inr c) * zC c) + ∑ c, x (.inr c) * (W * (y (A.lw (A.enz c)) * z (A.enz c))) := by
+    have h3 : ∑ c, x (.inr c) * q c = ∑ c, A.psi y (.inr c) * (x (.inr c) * (qC c + z (A.enz c))) + ∑ c, x (.inr c) * (W * (y (A.lw (A.enz c)) * z (A.enz c))) := by
       rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl (fun c _ => by simp only [q, Arch.psi]; ring)
     rw [h3]; simp only [Sum.elim_inl, Sum.elim_inr] at h; linarith
   have hall : ∀ c : A.Cpx, C (A.lw (A.enz c)) ∧ C (.inr c.1) := fun c => by
@@ -282,61 +288,101 @@ theorem step_lt {ι : Type*} (I : Finset ι) (hI : I.Nonempty) (φ β E : ι →
 /-- a route with one-way fluxes f1, b1 (binding of the low form) and f2, b2 (release of the high form) -/
 theorem route_step (f1 b1 f2 b2 E z z' C : ℝ) (h1 : 0 < f1) (h2 : 0 < b1) (h3 : 0 < f2) (h4 : 0 < b2) (hs : f1 - b1 = f2 - b2)
     (hC : f1 * (E + z) - b1 * C = f2 * C - b2 * (E + z')) :
-    (∃ φ β : ℝ, 0 < φ ∧ 0 < β ∧ f1 - b1 = φ - β ∧ f1 * (E + z) - b1 * C = (φ - β) * E + φ * z - β * z') ∧
-      ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ C = (1 - θ) * z + θ * z' + E := by
+    f1 - b1 = f1 * f2 / (b1 + f2) - b1 * b2 / (b1 + f2) ∧
+      f1 * (E + z) - b1 * C = (f1 * f2 / (b1 + f2) - b1 * b2 / (b1 + f2)) * E + f1 * f2 / (b1 + f2) * z - b1 * b2 / (b1 + f2) * z' ∧
+      0 < b2 / (b1 + f2) ∧ b2 / (b1 + f2) < 1 ∧ C - E = (1 - b2 / (b1 + f2)) * z + b2 / (b1 + f2) * z' := by
   have hd : 0 < b1 + f2 := by linarith
   have e1 : f1 = b1 + f2 - b2 := by linarith
   have eC : C = E + (f1 * z + b2 * z') / (b1 + f2) := by
     field_simp; rw [e1] at hC ⊢; linear_combination -hC
-  refine ⟨⟨f1 * f2 / (b1 + f2), b1 * b2 / (b1 + f2), by positivity, by positivity, ?_, ?_⟩, b2 / (b1 + f2), by positivity, ?_, ?_⟩
+  refine ⟨?_, ?_, by positivity, ?_, ?_⟩
   · field_simp; rw [e1]; ring
   · rw [eC]; field_simp; rw [e1]; ring
-  · rw [div_le_one hd]; linarith
+  · rw [div_lt_one hd]; linarith
   · rw [eC]; field_simp; rw [e1]; ring
 
-/-- **the general criterion, safe side** -/
-theorem safe_of (W : ℝ) (hW : 0 < W)
-    (hno : ∀ (z : A.Free → ℝ) (lo hi : τ → ℝ), A.Kin z → (∀ t k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t) →
-      (∀ t, ∃ k k', lo t = z (.inr ⟨t, k⟩) ∧ hi t = z (.inr ⟨t, k'⟩)) →
-      (∀ C, A.Closed W lo hi z C → ∀ l, C l) → ∀ f, z f = 0) : A.Safe (1 / W) := by
-  rintro k x ⟨hk, hx, hst⟩ hload
+/-- the effective one-way fluxes of a route, up and down -/
+noncomputable def Arch.up (A : Arch τ ε) (w : A.Re → ℝ) (c : A.Cpx) : ℝ := w (c, 0) * w (c, 2) / (w (c, 1) + w (c, 2))
+noncomputable def Arch.down (A : Arch τ ε) (w : A.Re → ℝ) (c : A.Cpx) : ℝ := w (c, 1) * w (c, 3) / (w (c, 1) + w (c, 2))
+
+/-- a tangent vector at the one-way fluxes w: z on the free species, q on the substrate parts of the complexes -/
+structure Tan (w : A.Re → ℝ) (z : A.Free → ℝ) (q : A.Cpx → ℝ) : Prop where
+  pos : ∀ r, 0 < w r
+  net : ∀ c, w (c, 0) - w (c, 1) = A.up w c - A.down w c ∧ w (c, 2) - w (c, 3) = w (c, 0) - w (c, 1)
+  bal : ∀ t i, ∑ e : A.act t i, (A.up w ⟨t, i, e⟩ - A.down w ⟨t, i, e⟩) = 0
+  step : ∀ t i, ∑ e : A.act t i, ((A.up w ⟨t, i, e⟩ - A.down w ⟨t, i, e⟩) * z e.1 + A.up w ⟨t, i, e⟩ * z (.inr ⟨t, i.castSucc⟩) - A.down w ⟨t, i, e⟩ * z (.inr ⟨t, i.succ⟩)) = 0
+  mid : ∀ c, ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ q c = (1 - θ) * z (A.low c) + θ * z (A.high c)
+
+theorem Tan.kin {w : A.Re → ℝ} {z : A.Free → ℝ} {q : A.Cpx → ℝ} (H : Tan w z q) : A.Kin z := by
+  have p := H.pos
+  intro t i u v huv hE
+  exact step_lt univ ⟨⟨_, (A.hact t i).choose_spec⟩, mem_univ _⟩ (fun e : A.act t i => A.up w ⟨t, i, e⟩) (fun e => A.down w ⟨t, i, e⟩) (fun e => z e.1) u v _ _
+    (fun e _ => div_pos (mul_pos (p _) (p _)) (add_pos (p _) (p _))) (fun e _ => div_pos (mul_pos (p _) (p _)) (add_pos (p _) (p _))) huv (fun e _ => hE e.1 e.2) (H.bal t i) (H.step t i)
+
+/-- **the general criterion, safe side, for a class Q of fluxes** that contains with w all fluxes with the same means and smaller net fluxes -/
+theorem safe_class (Q : (A.Re → ℝ) → Prop) (hQ : ∀ w, (∀ r, 0 < w r) → (∀ s, ∑ r, A.net.stoich s r * w r = 0) → Q w → ∀ τ', 0 ≤ τ' → τ' ≤ 1 → Q (shrink A.rev w τ')) (W : ℝ) (hW : 0 < W)
+    (hno : ∀ (w : A.Re → ℝ) (z : A.Free → ℝ) (q : A.Cpx → ℝ) (lo hi : τ → ℝ), Q w → Tan w z q → (∀ t k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t) →
+      (∀ t, ∃ k k', lo t = z (.inr ⟨t, k⟩) ∧ hi t = z (.inr ⟨t, k'⟩)) → (∀ C, A.ClosedC W lo hi z q C → ∀ l, C l) → ∀ f, z f = 0)
+    (k : A.Re → ℝ) (x : A.Sp → ℝ) (hst : A.net.PosSteadyState k x) (hload : A.LoadLE x (1 / W)) (hq : Q (A.net.rate k x)) : StableSign (A.net.jac k x) A.net.rank := by
+  obtain ⟨hk, hx, hst⟩ := hst
+  have hrp : ∀ r, 0 < A.net.rate k x r := fun r => mul_pos (hk r) (Finset.prod_pos (fun s _ => pow_pos (hx s) _))
   rw [jac_eq]
-  refine stable_of_kernel A.net A.rev A.rev_rev A.lhs_rev x hx _ (fun r => mul_pos (hk r) (Finset.prod_pos (fun s _ => pow_pos (hx s) _))) hst ?_
-  intro w hw hws z y h1 h2
+  refine stable_of_kernel A.net A.rev A.rev_rev A.lhs_rev x hx _ hrp hst ?_
+  rintro w ⟨τ', τ0, τ1, rfl⟩ hw hws z y h1 h2
+  have hQw := hQ _ hrp hst hq τ' τ0 τ1
+  set w := shrink A.rev (A.net.rate k x) τ'
   set g : A.Re → ℝ := fun r => w r * ∑ t, (A.net.reactant r t : ℝ) * z t with hg
   have hgv : ∀ r, g r = w r * ((A.lhs r).map z).sum := by
     intro r; rw [← sum_count]; simp only [hg]; congr 1
     exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
-  have hr : ∀ c : A.Cpx, _ ∧ _ := fun c => route_step (w (c, 0)) (w (c, 1)) (w (c, 2)) (w (c, 3)) (z (.inl (A.enz c))) (z (.inl (A.low c))) (z (.inl (A.high c))) (z (.inr c))
+  have hr : ∀ c : A.Cpx, _ := fun c => route_step (w (c, 0)) (w (c, 1)) (w (c, 2)) (w (c, 3)) (z (.inl (A.enz c))) (z (.inl (A.low c))) (z (.inl (A.high c))) (z (.inr c))
     (hw _) (hw _) (hw _) (hw _) (bal_cpx A w hws c) (by have := bal_cpx A g h1 c; simp only [hgv] at this; simpa [Arch.lhs] using this)
   have hmin : ∀ t, ∃ k, ∀ j, z (.inl (.inr ⟨t, k⟩)) ≤ z (.inl (.inr ⟨t, j⟩)) := fun t => Finite.exists_min (fun k => z (.inl (.inr ⟨t, k⟩)))
   have hmax : ∀ t, ∃ k, ∀ j, z (.inl (.inr ⟨t, j⟩)) ≤ z (.inl (.inr ⟨t, k⟩)) := fun t => Finite.exists_max (fun k => z (.inl (.inr ⟨t, k⟩)))
   choose kl hkl using hmin
   choose kh hkh using hmax
-  have hf := hno (fun f => z (.inl f)) (fun t => z (.inl (.inr ⟨t, kl t⟩))) (fun t => z (.inl (.inr ⟨t, kh t⟩))) ?_ (fun t k => ⟨hkl t k, hkh t k⟩) (fun t => ⟨_, _, rfl, rfl⟩) ?_
-  · rintro (f | c)
-    · exact hf f
-    · obtain ⟨θ, _, _, e⟩ := (hr c).2
-      have a := hf (A.enz c); have b := hf (A.low c); have d := hf (A.high c)
-      rw [e, a, b, d]; ring
-  · intro t i u v huv hE
-    choose φ β p q s1 s2 using fun c => (hr c).1
-    refine step_lt univ ⟨⟨_, (A.hact t i).choose_spec⟩, mem_univ _⟩ (fun e : A.act t i => φ ⟨t, i, e⟩) (fun e => β ⟨t, i, e⟩) (fun e => z (.inl e.1)) u v _ _
-      (fun e _ => p _) (fun e _ => q _) huv (fun e _ => hE e.1 e.2) ?_ ?_
-    · rw [← bal_rung A w hws t i]; exact Finset.sum_congr rfl (fun e _ => (s1 _).symm)
+  have hT : Tan w (fun f => z (.inl f)) (fun c => z (.inr c) - z (.inl (A.enz c))) := by
+    refine ⟨hw, fun c => ⟨(hr c).1, (bal_cpx A w hws c).symm⟩, fun t i => ?_, fun t i => ?_, fun c => ⟨_, (hr c).2.2⟩⟩
+    · rw [← bal_rung A w hws t i]; exact Finset.sum_congr rfl (fun e _ => (hr _).1.symm)
     · rw [← bal_rung A g h1 t i]
       refine Finset.sum_congr rfl (fun e _ => ?_)
-      have := s2 ⟨t, i, e⟩
+      have := (hr ⟨t, i, e⟩).2.1
       refine Eq.trans this.symm ?_
       rw [hgv, hgv]; simp [Arch.lhs]
+  have hf := hno w (fun f => z (.inl f)) (fun c => z (.inr c) - z (.inl (A.enz c))) (fun t => z (.inl (.inr ⟨t, kl t⟩))) (fun t => z (.inl (.inr ⟨t, kh t⟩))) hQw hT (fun t k => ⟨hkl t k, hkh t k⟩) (fun t => ⟨_, _, rfl, rfl⟩) ?_
+  · rintro (f | c)
+    · exact hf f
+    · obtain ⟨θ, _, _, e⟩ := hT.mid c
+      have a := hf (A.enz c); have b := hf (A.low c); have d := hf (A.high c)
+      simp only [a, b, d] at e; linarith
   · intro C hC
-    refine propagate W hW x hx (fun f => z (.inl f)) (fun c => z (.inr c)) _ _ (fun t k => ⟨hkl t k, hkh t k⟩) (fun c => (hr c).2) (fun f => ?_) (fun y' => ?_) C hC
+    refine propagate W hW x hx (fun f => z (.inl f)) (fun c => z (.inr c) - z (.inl (A.enz c))) _ _ (fun t k => ⟨hkl t k, hkh t k⟩) (fun c => ?_) (fun f => ?_) (fun y' => ?_) C hC
+    · obtain ⟨θ, a, b, e⟩ := hT.mid c; exact ⟨θ, a.le, b.le, e⟩
     · have h := hload f
       unfold loading Arch.cat at h
       rw [Finset.sum_image (fun a _ b _ h => by injection h), div_le_div_iff₀ (hx _) hW] at h
       linarith
     · have := law A y' (fun s => x s * z s) y h2
       rw [← this]; refine Finset.sum_congr rfl (fun s _ => ?_)
-      cases s <;> rfl
+      cases s <;> simp
+
+/-- the rules for tiers imply the rules for complexes -/
+theorem Tan.closed {w : A.Re → ℝ} {z : A.Free → ℝ} {q : A.Cpx → ℝ} (T : Tan w z q) {W : ℝ} {lo hi : τ → ℝ} (h1 : ∀ t k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t)
+    {C : ε ⊕ τ → Prop} (hC : A.Closed W lo hi z C) : A.ClosedC W lo hi z q C := ⟨hC.m, hC.e, fun c h h' => by
+  obtain ⟨θ, a, b, e⟩ := T.mid c
+  have p := h1 c.1 c.2.1.castSucc; have r := h1 c.1 c.2.1.succ
+  have b' : 0 ≤ 1 - θ := by linarith
+  have s1 : lo c.1 ≤ q c := by
+    rw [e]; have := mul_le_mul_of_nonneg_left p.1 b'; have := mul_le_mul_of_nonneg_left r.1 a.le; unfold Arch.low Arch.high; linarith
+  have s2 : q c ≤ hi c.1 := by
+    rw [e]; have := mul_le_mul_of_nonneg_left p.2 b'; have := mul_le_mul_of_nonneg_left r.2 a.le; unfold Arch.low Arch.high; linarith
+  exact hC.s c.1 _ _ c.2.2.2 h (h'.imp (fun h => ⟨h.1, s1.trans h.2⟩) (fun h => ⟨h.1, h.2.trans s2⟩))⟩
+
+/-- **the general criterion, safe side** -/
+theorem safe_of (W : ℝ) (hW : 0 < W)
+    (hno : ∀ (z : A.Free → ℝ) (lo hi : τ → ℝ), A.Kin z → (∀ t k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t) →
+      (∀ t, ∃ k k', lo t = z (.inr ⟨t, k⟩) ∧ hi t = z (.inr ⟨t, k'⟩)) →
+      (∀ C, A.Closed W lo hi z C → ∀ l, C l) → ∀ f, z f = 0) : A.Safe (1 / W) := fun k x hst hl =>
+  safe_class (fun _ => True) (fun _ _ _ _ _ _ _ => trivial) W hW (fun _ z _ lo hi _ T h1 h2 h3 => hno z lo hi T.kin h1 h2 fun C hC => h3 C (T.closed h1 hC)) k x hst hl trivial
 end
 end EL.Gen

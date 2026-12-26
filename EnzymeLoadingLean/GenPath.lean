@@ -39,11 +39,14 @@ section
 variable {τ ε' : Type} [DecidableEq τ] [DecidableEq ε'] {A : Arch τ ε'} {T : ℕ} {n : ℕ → ℕ} {ext : ℕ → Finset ε} {s : Fin T → τ} {x : ε → A.Free}
 
 omit [Fintype ε] [DecidableEq ε] in
-/-- **the certificate of a path in a network** -/
-theorem path_cert (P : PathIn A T n ext s x) (W : ℝ)
-    (H : ∀ (v : ε → ℝ) (lo hi a : ℕ → ℝ), PData T n ext v lo hi a →
-      (∀ cE cT, PClosed T ext W v lo hi a cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) → (∀ e, v e = 0) ∧ ∀ t < T, lo t = 0 ∧ hi t = 0) : A.Cert W (univ.image s) := by
-  intro z lo hi hK hlh hC
+/-- the numbers of a path in a network -/
+theorem path_num (P : PathIn A T n ext s x) (W : ℝ) (z : A.Free → ℝ) (lo hi : τ → ℝ)
+    (hK : ∀ t ∈ univ.image s, ∀ (i : Fin (A.n t)) (u v : ℝ), u < v → (∀ e ∈ A.act t i, u ≤ z e ∧ z e ≤ v) → |z (.inr ⟨t, i.succ⟩) - z (.inr ⟨t, i.castSucc⟩)| < v - u)
+    (hlh : ∀ t ∈ univ.image s, (∀ k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t) ∧ ∃ k k', lo t = z (.inr ⟨t, k⟩) ∧ hi t = z (.inr ⟨t, k'⟩))
+    (hC : ∀ C, A.ClosedOn W (univ.image s) lo hi z C → ∀ f, A.On (univ.image s) f → C f)
+    (H : ∀ (lo' hi' a' : ℕ → ℝ), (∀ t (h : t < T), lo' t = lo (s ⟨t, h⟩) ∧ hi' t = hi (s ⟨t, h⟩) ∧ a' t = z (.inr ⟨s ⟨t, h⟩, Fin.last _⟩)) → PData T n ext (fun e => z (x e)) lo' hi' a' →
+      (∀ cE cT, PClosed T ext W (fun e => z (x e)) lo' hi' a' cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) → (∀ e, z (x e) = 0) ∧ ∀ t < T, lo' t = 0 ∧ hi' t = 0) :
+    ∀ f, A.On (univ.image s) f → z f = 0 := by
   have ms : ∀ t, s t ∈ univ.image s := fun t => mem_image_of_mem _ (mem_univ t)
   let lo' : ℕ → ℝ := fun t => if h : t < T then lo (s ⟨t, h⟩) else 0
   let hi' : ℕ → ℝ := fun t => if h : t < T then hi (s ⟨t, h⟩) else 0
@@ -87,7 +90,7 @@ theorem path_cert (P : PathIn A T n ext s x) (W : ℝ)
       · have h3 := hc.sU (t - 1) (by omega)
         rw [show t.1 - 1 + 1 = t.1 by omega] at h3
         exact (cs _ _).2 (h3 h (by rw [eL t t.2, eH t t.2, eA (t - 1) (by omega)]; exact h'))
-  obtain ⟨r1, r2⟩ := H _ lo' hi' a' hdat key
+  obtain ⟨r1, r2⟩ := H lo' hi' a' (fun t h => ⟨eL t h, eH t h, eA t h⟩) hdat key
   have zs : ∀ (t : Fin T) k, z (.inr ⟨s t, k⟩) = 0 := fun t k => by
     obtain ⟨p, q⟩ := r2 t t.2
     rw [eL t t.2] at p; rw [eH t t.2] at q
@@ -98,6 +101,13 @@ theorem path_cert (P : PathIn A T n ext s x) (W : ℝ)
   · exact zs t k
   · rcases (P.act _ _ _).1 he with ⟨e', he', rfl⟩ | ⟨h0, rfl⟩
     exacts [r1 e', zs _ _]
+
+omit [Fintype ε] [DecidableEq ε] in
+/-- **the certificate of a path in a network** -/
+theorem path_cert (P : PathIn A T n ext s x) (W : ℝ)
+    (H : ∀ (v : ε → ℝ) (lo hi a : ℕ → ℝ), PData T n ext v lo hi a →
+      (∀ cE cT, PClosed T ext W v lo hi a cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) → (∀ e, v e = 0) ∧ ∀ t < T, lo t = 0 ∧ hi t = 0) : A.Cert W (univ.image s) :=
+  fun z lo hi hK hlh hC => path_num P W z lo hi hK hlh hC (fun lo' hi' a' _ => H _ lo' hi' a')
 end
 
 section
@@ -165,9 +175,10 @@ theorem lines (s : Fin T → τ) (hs : Function.Injective s) (x : ε → A.Free)
 omit [Fintype τ] [Fintype ε'] [Fintype ε] [DecidableEq ε] in
 open Classical in
 /-- **a witness on a path in a network**: the forms of tier t lie on a line from l t to h t -/
-theorem path_wit (P : PathIn A T n ext s x) (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) (d : ℕ → ε → Prop) (dU : ℕ → Prop)
+theorem path_wit_full (P : PathIn A T n ext s x) (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) (d : ℕ → ε → Prop) (dU : ℕ → Prop)
     (hw : ∀ t < T, ∀ u w : ℝ, u < w → (∀ e ∈ ext t, u ≤ v e ∧ v e ≤ w) → (0 < t → u ≤ h (t - 1) ∧ h (t - 1) ≤ w) → |h t - l t| < n t * (w - u))
-    (hF : ∀ cE cT, PStrictU T ext W v l h d dU cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) : ∃ z d, Wit A W (univ.image s) z d := by
+    (hF : ∀ cE cT, PStrictU T ext W v l h d dU cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) :
+    ∃ z d, Wit A W (univ.image s) z d ∧ (∀ (t : Fin T) k, z (.inr ⟨s t, k⟩) = l t + k * ((h t - l t) / A.n (s t))) ∧ ∀ e, z (x e) = v e := by
   have ms : ∀ t, s t ∈ univ.image s := fun t => mem_image_of_mem _ (mem_univ t)
   have hnR : ∀ t, (0 : ℝ) < A.n t := fun t => by exact_mod_cast A.hn t
   obtain ⟨z, zs, zx, zo⟩ := lines s P.inj x P.xi P.xs v l h
@@ -181,7 +192,7 @@ theorem path_wit (P : PathIn A T n ext s x) (hT : 0 < T) (W : ℝ) (v : ε → �
   have k0 : ∀ t, (0 : Fin (A.n t + 1)) = (f0 t).castSucc ∨ (0 : Fin (A.n t + 1)) = (f0 t).succ := fun t => Or.inl rfl
   have k1 : ∀ t, Fin.last (A.n t) = (f1 t).castSucc ∨ Fin.last (A.n t) = (f1 t).succ := fun t => Or.inr (by
     have := A.hn t; ext; simp [f1]; omega)
-  refine ⟨z, fun t f => (∃ j e, s j = t ∧ f = x e ∧ d j e) ∨ ∃ j j', s j = t ∧ A.lw f = .inr (s j') ∧ dU j, ⟨⟨s ⟨0, hT⟩, ms _⟩, fun t ht i => ?_, fun t ht k k' => ?_, fun C hC => ?_⟩⟩
+  refine ⟨z, fun t f => (∃ j e, s j = t ∧ f = x e ∧ d j e) ∨ ∃ j j', s j = t ∧ A.lw f = .inr (s j') ∧ dU j, ⟨⟨s ⟨0, hT⟩, ms _⟩, fun t ht i => ?_, fun t ht k k' => ?_, fun C hC => ?_⟩, zs, zx⟩
   · obtain ⟨t, -, rfl⟩ := mem_image.1 ht
     have e1 : z (.inr ⟨s t, i.succ⟩) - z (.inr ⟨s t, i.castSucc⟩) = (h t - l t) / A.n (s t) := by
       rw [zs, zs]; simp only [Fin.val_succ, Fin.val_castSucc]; push_cast; ring
@@ -246,6 +257,12 @@ theorem path_wit (P : PathIn A T n ext s x) (hT : 0 < T) (W : ℝ) (v : ε → �
       rcases h2 with h2 | h2
       · exact hC.s _ (f0 _) 0 _ (hm _) (k0 _) (fun hh => hd ((du ⟨t + 1, ht⟩ t' _).1 hh)) (Lt _) (Lt t') (h1 ht) (by rw [z0, zn]; exact h2)
       · exact hC.s _ (f1 _) (Fin.last _) _ (hm _) (k1 _) (fun hh => hd ((du ⟨t + 1, ht⟩ t' _).1 hh)) (Lt _) (Lt t') (h1 ht) (by rw [zn, zn]; exact h2)
+
+omit [Fintype τ] [Fintype ε'] [Fintype ε] [DecidableEq ε] in
+theorem path_wit (P : PathIn A T n ext s x) (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) (d : ℕ → ε → Prop) (dU : ℕ → Prop)
+    (hw : ∀ t < T, ∀ u w : ℝ, u < w → (∀ e ∈ ext t, u ≤ v e ∧ v e ≤ w) → (0 < t → u ≤ h (t - 1) ∧ h (t - 1) ≤ w) → |h t - l t| < n t * (w - u))
+    (hF : ∀ cE cT, PStrictU T ext W v l h d dU cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) : ∃ z d, Wit A W (univ.image s) z d := by
+  obtain ⟨z, d, H, _⟩ := path_wit_full P hT W v l h d dU hw hF; exact ⟨z, d, H⟩
 end
 
 section

@@ -242,16 +242,10 @@ theorem facts (hT : 0 < T) (h0 : E ∨ O 0) (Kz : Prop) (v : Enz T O E → ℝ) 
       · obtain rfl := ((mem t).2.1 s).1 he; exact h1
       · obtain rfl := ((mem t).2.2 x).1 he; exact h1
 
-/-- **safe side**: it is enough to exclude the numbers with K = 1 -/
-theorem shared_test (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hE : E ∨ O 0) (hω : ∀ t < T, (n t : ℝ) ≤ W + 1)
-    (H : ∀ y e lo hi c, NT T (fun t => (n t : ℝ)) (W + 1) S O False 1 y e lo hi c → (¬ E → y = e 0) → (∃ t < T, lo t ≤ 0 ∧ 0 ≤ hi t) → False)
-    (v : Enz T O E → ℝ) (lo hi c : ℕ → ℝ) (H1 : PTest T n (extS T S O E) W v lo hi c) : (∀ e, v e = 0) ∧ ∀ t < T, lo t = 0 ∧ hi t = 0 := by
+/-- if K = 0, everything is 0 -/
+theorem shared_zero (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hE : E ∨ O 0) (hω : ∀ t < T, (n t : ℝ) ≤ W + 1)
+    (v : Enz T O E → ℝ) (lo hi c : ℕ → ℝ) (H1 : PTest T n (extS T S O E) W v lo hi c) (v0 : v (.inl ()) = 0) : (∀ e, v e = 0) ∧ ∀ t < T, lo t = 0 ∧ hi t = 0 := by
   have hN : ∀ t, (1 : ℝ) ≤ n t := fun t => by exact_mod_cast hn t
-  have v0 : v (.inl ()) = 0 := by
-    refine normalize n W (fun _ => True) (.inl ()) (fun v lo hi c H1 hv _ => ?_) (fun _ _ _ h => h) v lo hi c H1 trivial
-    have F := facts n T S O E W hT hE False v lo hi c H1
-    rw [hv] at F
-    exact H _ _ _ _ _ F (fun h => dite_eq_right h) (H1.mixed hT)
   obtain ⟨T', rfl⟩ : ∃ T', T = T' + 1 := ⟨T - 1, by omega⟩
   obtain ⟨z1, z2⟩ := NT.zero hN T' hω trivial v0 (facts n (T' + 1) S O E W hT hE True v lo hi c H1)
   refine ⟨fun e => ?_, fun t ht => ⟨(z2 t ht).1, (z2 t ht).2.1⟩⟩
@@ -259,6 +253,17 @@ theorem shared_test (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hE : E ∨ O 0) (hω :
   · exact v0
   · have := (z2 s.1.1 s.1.2).2.2 s.2; rwa [show ph (T' + 1) O E v s.1.1 = v (.inr (.inl s)) from dite_eq_left ⟨s.1.2, s.2⟩] at this
   · rwa [show k0 (T' + 1) O E v = v (.inr (.inr x)) from dite_eq_left x.2] at z1
+
+/-- **safe side**: it is enough to exclude the numbers with K = 1 -/
+theorem shared_test (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hE : E ∨ O 0) (hω : ∀ t < T, (n t : ℝ) ≤ W + 1)
+    (H : ∀ y e lo hi c, NT T (fun t => (n t : ℝ)) (W + 1) S O False 1 y e lo hi c → (¬ E → y = e 0) → (∃ t < T, lo t ≤ 0 ∧ 0 ≤ hi t) → False)
+    (v : Enz T O E → ℝ) (lo hi c : ℕ → ℝ) (H1 : PTest T n (extS T S O E) W v lo hi c) : (∀ e, v e = 0) ∧ ∀ t < T, lo t = 0 ∧ hi t = 0 := by
+  have v0 : v (.inl ()) = 0 := by
+    refine normalize n W (fun _ => True) (.inl ()) (fun v lo hi c H1 hv _ => ?_) (fun _ _ _ h => h) v lo hi c H1 trivial
+    have F := facts n T S O E W hT hE False v lo hi c H1
+    rw [hv] at F
+    exact H _ _ _ _ _ F (fun h => dite_eq_right h) (H1.mixed hT)
+  exact shared_zero n T S O E W hn hT hE hω v lo hi c H1 v0
 
 theorem shared_safe (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hS : ∃ t < T, S t) (h0 : S 0 ∨ O 0) (hE : E ∨ O 0) (hW : 0 < W) (hω : ∀ t < T, (n t : ℝ) ≤ W + 1)
     (H : ∀ y e lo hi c, NT T (fun t => (n t : ℝ)) (W + 1) S O False 1 y e lo hi c → (¬ E → y = e 0) → (∃ t < T, lo t ≤ 0 ∧ 0 ≤ hi t) → False) : (shared T S O E n hn hT hS h0).Safe (1 / W) :=

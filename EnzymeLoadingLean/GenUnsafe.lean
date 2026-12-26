@@ -154,12 +154,12 @@ theorem bal_of (g : A.Re → ℝ) (G : A.Cpx → ℝ) (h0 : ∀ c, g (c, 0) - g 
 
 /-- one-way fluxes of a route with net flux J, exchange g > |J| and the ratio θ -/
 theorem route_flux (φ β θ E z z' : ℝ) (hφ : 0 < φ) (hβ : 0 < β) (h0 : 0 < θ) (h1 : θ < 1) :
-    ∃ f1 b1 f2 b2 : ℝ, 0 < f1 ∧ 0 < b1 ∧ 0 < f2 ∧ 0 < b2 ∧ f1 - b1 = φ - β ∧ f2 - b2 = φ - β ∧
+    ∃ f1 b1 f2 b2 : ℝ, 0 < f1 ∧ 0 < b1 ∧ 0 < f2 ∧ 0 < b2 ∧ f1 * f2 * β = b1 * b2 * φ ∧ f1 - b1 = φ - β ∧ f2 - b2 = φ - β ∧
       f1 * (E + z) - b1 * (E + ((1 - θ) * z + θ * z')) = (φ - β) * E + φ * z - β * z' ∧
       f2 * (E + ((1 - θ) * z + θ * z')) - b2 * (E + z') = (φ - β) * E + φ * z - β * z' := by
   have h1' : 0 < 1 - θ := by linarith
   refine ⟨(1 - θ) * (β / θ + φ / (1 - θ)), β / θ, φ / (1 - θ), θ * (β / θ + φ / (1 - θ)),
-    by positivity, by positivity, by positivity, by positivity, ?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+    by positivity, by positivity, by positivity, by positivity, by field_simp, ?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
 
 /-- the kinematic condition is sufficient for the fluxes of a step -/
 theorem flux {ι : Type*} [DecidableEq ι] (I : Finset ι) (hI : I.Nonempty) (E : ι → ℝ) (z z' : ℝ) (h : ∀ u v, u < v → (∀ e ∈ I, u ≤ E e ∧ E e ≤ v) → |z' - z| < v - u) :
@@ -257,10 +257,12 @@ theorem two_zero (y a b : ℝ) (h1 : y * a ≤ 0) (h2 : y * b ≤ 0) (h : a * b 
   · have := nonpos_of_mul_nonpos_left h2 hb
     have := nonneg_of_mul_nonpos_left h1 ha; linarith
 
-/-- **the general criterion, unsafe side** -/
-theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d : τ → A.Free → Prop) (hF : ∀ l, A.Forced W z d l) (hne : ∃ f, z f ≠ 0)
+/-- **the general criterion, unsafe side, with given effective fluxes φ (up) and β (down)** -/
+theorem unsafe_flux (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (φ β : A.Cpx → ℝ) (hφ : ∀ c, 0 < φ c) (hβ : ∀ c, 0 < β c) (sJ : ∀ t i, ∑ e ∈ (A.act t i).attach, (φ ⟨t, i, e⟩ - β ⟨t, i, e⟩) = 0)
+    (sz : ∀ t i, ∑ e ∈ (A.act t i).attach, ((φ ⟨t, i, e⟩ - β ⟨t, i, e⟩) * z e.1 + φ ⟨t, i, e⟩ * z (.inr ⟨t, i.castSucc⟩) - β ⟨t, i, e⟩ * z (.inr ⟨t, i.succ⟩)) = 0) (d : τ → A.Free → Prop) (hF : ∀ l, A.Forced W z d l) (hne : ∃ f, z f ≠ 0)
     (W0 : ℝ) (hW0 : 0 < W0) (hsafe : A.Safe (1 / W0)) :
-    ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ x ∈ A.Om W ∧ (-1 : ℝ) ^ A.net.rank * er (A.net.jac k x) A.net.rank < 0 := by
+    ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ x ∈ A.Om W ∧ (-1 : ℝ) ^ A.net.rank * er (A.net.jac k x) A.net.rank < 0 ∧
+      ∀ c, A.net.rate k x (c, 0) - A.net.rate k x (c, 1) = φ c - β c ∧ A.net.rate k x (c, 0) * A.net.rate k x (c, 2) * β c = A.net.rate k x (c, 1) * A.net.rate k x (c, 3) * φ c := by
   classical
   -- the position of the critical complexes
   have hpos : ∀ t (i : Fin (A.n t)) (e : A.Free), ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧
@@ -285,11 +287,8 @@ theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d 
   have hθ0 : ∀ c, 0 < θ c := fun c => t1 _ _ _
   have hθ1 : ∀ c, θ c < 1 := fun c => t2 _ _ _
   -- the fluxes
-  have hflux := fun t (i : Fin (A.n t)) => flux (A.act t i).attach (Finset.attach_nonempty_iff.2 (A.hact t i)) (fun e => z e.1) (z (.inr ⟨t, i.castSucc⟩)) (z (.inr ⟨t, i.succ⟩))
-    (fun u v huv h => hz t i u v huv (fun e he => h ⟨e, he⟩ (mem_attach _ _)))
-  choose φ β hφ hβ sJ sz using hflux
-  have hfl : ∀ c : A.Cpx, _ := fun c => route_flux (φ c.1 c.2.1 c.2.2) (β c.1 c.2.1 c.2.2) (θ c) (z (A.enz c)) (z (A.low c)) (z (A.high c)) (hφ _ _ _) (hβ _ _ _) (hθ0 c) (hθ1 c)
-  choose f1 b1 f2 b2 p1 q1 p2 q2 s1 s2 u1 u2 using hfl
+  have hfl : ∀ c : A.Cpx, _ := fun c => route_flux (φ c) (β c) (θ c) (z (A.enz c)) (z (A.low c)) (z (A.high c)) (hφ _) (hβ _) (hθ0 c) (hθ1 c)
+  choose f1 b1 f2 b2 p1 q1 p2 q2 rt s1 s2 u1 u2 using hfl
   let w : A.Re → ℝ := fun r => ![f1 r.1, b1 r.1, f2 r.1, b2 r.1] r.2
   have hw : ∀ r, 0 < w r := by
     rintro ⟨c, j⟩
@@ -300,13 +299,13 @@ theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d 
     · exact q2 c
   let Z : A.Sp → ℝ := Sum.elim z (fun c => z (A.enz c) + ((1 - θ c) * z (A.low c) + θ c * z (A.high c)))
   have hws : ∀ s, ∑ r, A.net.stoich s r * w r = 0 :=
-    bal_of w (fun c => φ c.1 c.2.1 c.2.2 - β c.1 c.2.1 c.2.2) (fun c => s1 c) (fun c => s2 c) (fun t i => sJ t i)
+    bal_of w (fun c => φ c - β c) (fun c => s1 c) (fun c => s2 c) (fun t i => sJ t i)
   have hz1 : ∀ s, ∑ r, A.net.stoich s r * (w r * ∑ t, (A.net.reactant r t : ℝ) * Z t) = 0 := by
     have hgv : ∀ r, w r * ∑ t, (A.net.reactant r t : ℝ) * Z t = w r * ((A.lhs r).map Z).sum := by
       intro r; rw [← sum_count]; congr 1
       exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
     simp only [hgv]
-    refine bal_of _ (fun c => (φ c.1 c.2.1 c.2.2 - β c.1 c.2.1 c.2.2) * z (A.enz c) + φ c.1 c.2.1 c.2.2 * z (A.low c) - β c.1 c.2.1 c.2.2 * z (A.high c)) (fun c => ?_) (fun c => ?_) (fun t i => sz t i)
+    refine bal_of _ (fun c => (φ c - β c) * z (A.enz c) + φ c * z (A.low c) - β c * z (A.high c)) (fun c => ?_) (fun c => ?_) (fun t i => sz t i)
     · rw [← u1 c]; simp [Arch.lhs, w, Z]
     · rw [← u2 c]; simp [Arch.lhs, w, Z]
   -- a state in the cone
@@ -369,11 +368,29 @@ theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d 
   obtain ⟨x, hxO, hxp, hxn⟩ := exists_negative A.net w x1 st1 (A.Om W) (Om_open A W) x0 hx0 hx0.1 Z y0 hz1
     (fun s => (congrFun hy0 s).symm) ⟨.inl f, hf⟩
   obtain ⟨k, hk, hr⟩ := hrate x hxp
-  exact ⟨k, x, ⟨hk, hxp, by rw [hr]; exact hws⟩, hxO, by rw [jac_eq, hr]; exact hxn⟩
+  exact ⟨k, x, ⟨hk, hxp, by rw [hr]; exact hws⟩, hxO, by rw [jac_eq, hr]; exact hxn, fun c => by rw [hr]; exact ⟨s1 c, rt c⟩⟩
 
-variable (A)
+/-- **the general criterion, unsafe side** -/
+theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d : τ → A.Free → Prop) (hF : ∀ l, A.Forced W z d l) (hne : ∃ f, z f ≠ 0)
+    (W0 : ℝ) (hW0 : 0 < W0) (hsafe : A.Safe (1 / W0)) :
+    ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ x ∈ A.Om W ∧ (-1 : ℝ) ^ A.net.rank * er (A.net.jac k x) A.net.rank < 0 := by
+  have hflux := fun t (i : Fin (A.n t)) => flux (A.act t i).attach (Finset.attach_nonempty_iff.2 (A.hact t i)) (fun e => z e.1) (z (.inr ⟨t, i.castSucc⟩)) (z (.inr ⟨t, i.succ⟩))
+    (fun u v huv h => hz t i u v huv (fun e he => h ⟨e, he⟩ (mem_attach _ _)))
+  choose φ β hφ hβ sJ sz using hflux
+  obtain ⟨k, x, a, b, c, _⟩ := unsafe_flux W hW z (fun c => φ c.1 c.2.1 c.2.2) (fun c => β c.1 c.2.1 c.2.2) (fun _ => hφ _ _ _) (fun _ => hβ _ _ _) sJ sz d hF hne W0 hW0 hsafe
+  exact ⟨k, x, a, b, c⟩
 
-variable {A}
+/-- the state of `unsafe_flux` in the words of `Exact` -/
+theorem unstable_state {W lam : ℝ} (hlam : 1 < W * lam) (hl : 0 < lam) {k : A.Re → ℝ} {x : A.Sp → ℝ} (b : x ∈ A.Om W) (c : (-1 : ℝ) ^ A.net.rank * er (A.net.jac k x) A.net.rank < 0) :
+    A.LoadLE x lam ∧ ∃ μ : ℝ, 0 < μ ∧ ∃ v : A.Sp → ℝ, v ≠ 0 ∧ (A.net.jac k x).mulVec v = μ • v := by
+  refine ⟨fun f => ?_, ?_⟩
+  · have b1 := b.2 f
+    have b2 : 0 ≤ ∑ c with A.enz c = f, x (.inr c) := Finset.sum_nonneg (fun s _ => (b.1 _).le)
+    unfold loading Arch.cat
+    rw [Finset.sum_image (fun a _ b _ h => by injection h), div_le_iff₀ (b.1 _)]
+    nlinarith [mul_le_mul_of_nonneg_left b1.le hl.le, mul_le_mul_of_nonneg_right hlam.le b2]
+  · rw [jac_eq] at c ⊢
+    exact unstable_of_neg A.net _ x c
 
 /-- **the criterion for an exact threshold** -/
 theorem exact_of (Ws : ℝ) (hWs : 0 < Ws) (hsafe : A.Safe (1 / Ws))
@@ -384,13 +401,5 @@ theorem exact_of (Ws : ℝ) (hWs : 0 < Ws) (hsafe : A.Safe (1 / Ws))
   have hW : 0 < W := (one_div_pos.2 hl).trans w1
   obtain ⟨z, d, h1, h2, h3⟩ := hun W hW w2
   obtain ⟨k, x, a, b, c⟩ := unsafe_of W hW z h1 d h2 h3 Ws hWs hsafe
-  refine ⟨k, x, a, fun f => ?_, ?_⟩
-  · have b1 := b.2 f
-    have b2 : 0 ≤ ∑ c with A.enz c = f, x (.inr c) := Finset.sum_nonneg (fun s _ => (b.1 _).le)
-    unfold loading Arch.cat
-    rw [Finset.sum_image (fun a _ b _ h => by injection h), div_le_iff₀ (b.1 _)]
-    have c1 : 1 < W * lam := by rw [div_lt_iff₀ hl] at w1; exact w1
-    nlinarith [mul_le_mul_of_nonneg_left b1.le hl.le, mul_le_mul_of_nonneg_right c1.le b2]
-  · rw [jac_eq] at c ⊢
-    exact unstable_of_neg A.net _ x c
+  exact ⟨k, x, a, unstable_state (by rwa [div_lt_iff₀ hl] at w1) hl b c⟩
 end EL.Gen

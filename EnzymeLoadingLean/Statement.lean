@@ -5,6 +5,7 @@
   1. mass-action networks, Jacobian, stable sign, loading        2. enzymatic networks: tiers of reversible steps
   3. paths of tiers and the two families of networks             4. the thresholds W*                          5. the statements
 -/
+import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -251,6 +252,12 @@ noncomputable abbrev net23 (T : ℕ) (hT : 0 < T) (n : ℕ → ℕ) (hn : ∀ t,
 def extKP : ℕ → Finset (Fin 2) := fun _ => {0, 1}
 def netKP (T : ℕ) (hT : 0 < T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) := path T n extKP hn ⟨0, by simp [extKP]⟩ (fun e => ⟨0, hT, by fin_cases e <;> simp [extKP]⟩)
 
+/-- Theorem 13: the kinases of the two tiers of `net20 2` -/
+noncomputable def kin2 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) : Fin 2 → (net20 2 two_pos n hn).Free := fun t => if t = 0 then .inl (.inr (.inr ⟨(), trivial⟩)) else .inr ⟨(0 : Fin 2), Fin.last _⟩
+/-- the shared phosphatase -/
+noncomputable def pho2 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) : Fin 2 → (net20 2 two_pos n hn).Free := fun _ => .inl (.inl ())
+
+
 /-! ## 4. The thresholds
 
   n 0, n 1, ... are the numbers of sites, L = T - 1 is the last tier. -/
@@ -287,6 +294,21 @@ alt (L - t) t (pv t - 1); for odd L (an even number of tiers) also the root R_T 
 K = alt L 0 (n₀ - 1).  In the words of the paper: pv t is the value of the best word in (f | g m)*(f | g f₀), then d, then (m | ε)(g m)*. -/
 noncomputable def W20 (n : ℕ → ℝ) (L : ℕ) : ℝ :=
   max ((range (L + 1)).sup' ⟨0, by simp⟩ (fun t => alt n (L - t) t (pv n t - 1))) (if L % 2 = 1 then root2 (alt n L 0 (n 0 - 1)) (n 0 - 1) (n 0 ^ 2 * pr n L 0) else 0)
+
+/-! ### Flux directions and affinities, for networks with two enzymes per tier: the kinase K t and the phosphatase F t -/
+
+section
+variable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε)
+
+/-- no net flux of a kinase runs backwards (the complexes with the kinase of their tier: binding of the low form is at least as fast as its release) -/
+def Arch.NonnegFlux (K : τ → A.Free) (k : A.Re → ℝ) (x : A.Sp → ℝ) : Prop := ∀ c : A.Cpx, A.enz c = K c.1 → A.net.rate k x (c, 1) ≤ A.net.rate k x (c, 0)
+/-- all net fluxes of the kinases run forward -/
+def Arch.PosFlux (K : τ → A.Free) (k : A.Re → ℝ) (x : A.Sp → ℝ) : Prop := ∀ c : A.Cpx, A.enz c = K c.1 → A.net.rate k x (c, 1) < A.net.rate k x (c, 0)
+/-- every step has the affinity η: around the cycle low form -kinase-> high form -phosphatase-> low form the product of the rate constants forward is
+e^η times the product backward -/
+def Arch.Affinity (K F : τ → A.Free) (η : ℝ) (k : A.Re → ℝ) : Prop := ∀ c c' : A.Cpx, A.enz c = K c.1 → A.enz c' = F c'.1 → A.low c = A.low c' →
+  k (c, 0) * k (c, 2) * (k (c', 1) * k (c', 3)) = Real.exp η * (k (c, 1) * k (c, 3) * (k (c', 0) * k (c', 2)))
+end
 
 /-! ### Three kinds of modules -/
 

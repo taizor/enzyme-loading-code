@@ -142,10 +142,13 @@ theorem er_balanced (w : ρ → ℝ) (hw : ∀ r, 0 < w r) (hb : ∀ r, w (rev r
   simp only [mul_neg, mul_one, neg_neg, one_pow, one_mul]
   exact mul_nonneg hP.det_nonneg (Finset.prod_nonneg (fun i _ => (inv_pos.2 (hx i)).le))
 
-/-- **the stable sign from the kernel condition**: x > 0, w > 0 steady; for every positive steady flux w' at the same x the
+/-- the net fluxes of w times τ, the means of each reversible pair unchanged -/
+noncomputable def shrink {ρ : Type} (rev : ρ → ρ) (w : ρ → ℝ) (τ : ℝ) : ρ → ℝ := fun r => (w r + w (rev r)) / 2 + τ * ((w r - w (rev r)) / 2)
+
+/-- **the stable sign from the kernel condition**: x > 0, w > 0 steady; for every flux w' = shrink w τ, 0 ≤ τ ≤ 1, at the same x the
 only z with S diag(w') ν z = 0 and x z in the range of S is z = 0 -/
 theorem stable_of_kernel (x : σ → ℝ) (hx : ∀ s, 0 < x s) (w : ρ → ℝ) (hw : ∀ r, 0 < w r) (hs : ∀ s, ∑ r, N.stoich s r * w r = 0)
-    (hker : ∀ w' : ρ → ℝ, (∀ r, 0 < w' r) → (∀ s, ∑ r, N.stoich s r * w' r = 0) →
+    (hker : ∀ w' : ρ → ℝ, (∃ τ, 0 ≤ τ ∧ τ ≤ 1 ∧ w' = shrink rev w τ) → (∀ r, 0 < w' r) → (∀ s, ∑ r, N.stoich s r * w' r = 0) →
       ∀ (z : σ → ℝ) (y : ρ → ℝ), (∀ s, ∑ r, N.stoich s r * (w' r * ∑ t, (N.reactant r t : ℝ) * z t) = 0) →
         (∀ s, x s * z s = ∑ r, N.stoich s r * y r) → ∀ s, z s = 0) :
     StableSign (N.jacV w x) N.rank := by
@@ -182,7 +185,7 @@ theorem stable_of_kernel (x : σ → ℝ) (hx : ∀ s, 0 < x s) (w : ρ → ℝ)
     rw [eJ]
     refine er_ne_zero N.stoich B (fun y hy => ?_)
     let z : σ → ℝ := fun s => (N.stoich *ᵥ y) s / x s
-    have hz := hker (wt τ) (hwt τ h0 h1) (hst τ) z y (fun s => ?_) (fun s => ?_)
+    have hz := hker (wt τ) ⟨τ, h0, h1, rfl⟩ (hwt τ h0 h1) (hst τ) z y (fun s => ?_) (fun s => ?_)
     · funext s
       have := hz s
       simp only [z] at this
