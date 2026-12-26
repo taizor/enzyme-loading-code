@@ -12,42 +12,6 @@ open Finset EL.Network
 
 variable {ε : Type} [Fintype ε] [DecidableEq ε]
 
-/-- the enzymes of tier t of a path -/
-def pathAct (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (t : Fin T) : Finset (ε ⊕ (Σ t : Fin T, Fin (n t + 1))) :=
-  (ext t).image Sum.inl ∪ if h : 0 < t.1 then {Sum.inr ⟨⟨t.1 - 1, by omega⟩, Fin.last _⟩} else ∅
-
-theorem mem_pathAct (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (t : Fin T) (f : ε ⊕ (Σ t : Fin T, Fin (n t + 1))) : f ∈ pathAct T n ext t ↔
-    (∃ e ∈ ext t, f = .inl e) ∨ ∃ h : 0 < t.1, f = .inr ⟨⟨t.1 - 1, by omega⟩, Fin.last _⟩ := by
-  unfold pathAct
-  by_cases h : 0 < t.1
-  · rw [dite_eq_left h, mem_union, mem_singleton, mem_image]
-    constructor
-    · rintro (⟨e, he, rfl⟩ | h')
-      exacts [Or.inl ⟨e, he, rfl⟩, Or.inr ⟨h, h'⟩]
-    · rintro (⟨e, he, rfl⟩ | ⟨_, h'⟩)
-      exacts [Or.inl ⟨e, he, rfl⟩, Or.inr h']
-  · rw [dite_eq_right h, union_empty, mem_image]
-    constructor
-    · rintro ⟨e, he, rfl⟩
-      exact Or.inl ⟨e, he, rfl⟩
-    · rintro (⟨e, he, rfl⟩ | ⟨h', _⟩)
-      exacts [⟨e, he, rfl⟩, absurd h' h]
-
-/-- the path -/
-def path (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (hn : ∀ t, 1 ≤ n t) (h0 : (ext 0).Nonempty) (hext : ∀ e, ∃ t < T, e ∈ ext t) : Arch (Fin T) ε where
-  n t := n t
-  hn t := hn t
-  act t _ := pathAct T n ext t
-  hact t _ := by
-    by_cases h : 0 < t.1
-    · exact ⟨_, (mem_pathAct T n ext t _).2 (Or.inr ⟨h, rfl⟩)⟩
-    · have : t.1 = 0 := by omega
-      obtain ⟨e, he⟩ := h0
-      exact ⟨_, (mem_pathAct T n ext t _).2 (Or.inl ⟨e, by rw [this]; exact he, rfl⟩)⟩
-  hext e := by
-    obtain ⟨t, ht, he⟩ := hext e
-    exact ⟨⟨t, ht⟩, ⟨0, hn t⟩, (mem_pathAct T n ext ⟨t, ht⟩ _).2 (Or.inl ⟨e, he, rfl⟩)⟩
-
 /-- the numbers of a tangent vector on a path -/
 structure PData (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (v : ε → ℝ) (lo hi a : ℕ → ℝ) : Prop where
   mem : ∀ t < T, lo t ≤ a t ∧ a t ≤ hi t

@@ -373,10 +373,6 @@ theorem unsafe_of (W : ℝ) (hW : 0 < W) (z : A.Free → ℝ) (hz : A.Kin z) (d 
 
 variable (A)
 
-/-- **the safe loading is exactly 1/Ws**: safe at 1/Ws, and at every larger loading some state has a positive real eigenvalue -/
-def Arch.Exact (Ws : ℝ) : Prop := 0 < Ws ∧ A.Safe (1 / Ws) ∧ ∀ lam, 1 / Ws < lam →
-  ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ A.LoadLE x lam ∧ ∃ μ : ℝ, 0 < μ ∧ ∃ v : A.Sp → ℝ, v ≠ 0 ∧ (A.net.jac k x).mulVec v = μ • v
-
 variable {A}
 
 /-- **the criterion for an exact threshold** -/

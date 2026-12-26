@@ -8,154 +8,12 @@
      θ = ω n / ((ω - n)(n + 1)) if it does not.  All that is needed is that two such tiers never help: θ_i θ_j R ≤ ω for i ≠ j (`Dat`).
 -/
 import EnzymeLoadingLean.AllKSafe
+import EnzymeLoadingLean.Shared
 
 set_option Elab.async false
 
 namespace EL.Gen.TwoK
 open Finset
-
-/-! ### the test, with the enzymes of one tier removed -/
-
-/-- the closed sets of laws; the shared kinase K acts on the tiers in S; Kz: K may be taken for granted -/
-structure NC (T : ℕ) (ω : ℝ) (S : ℕ → Prop) (Kz : Prop) (k : ℝ) (lo hi a : ℕ → ℝ) (cK : Prop) (cT : ℕ → Prop) : Prop where
-  kz : Kz → cK
-  m : ∀ t < T, lo t ≤ 0 → 0 ≤ hi t → cT t
-  eK : ∀ t < T, S t → cK → Er (lo t) (hi t) k → cT t
-  sK : ∀ t < T, S t → cT t → Sr ω (lo t) (hi t) k → cK
-  eU : ∀ t, t + 1 < T → cT t → Er (lo (t + 1)) (hi (t + 1)) (a t) → cT (t + 1)
-  sU : ∀ t, t + 1 < T → cT (t + 1) → Sr ω (lo (t + 1)) (hi (t + 1)) (a t) → cT t
-
-/-- the numbers of the test: k is the value of K, y the one of the other kinase of tier 0, e t the one of the phosphatase of tier t -/
-structure NT (T : ℕ) (n : ℕ → ℝ) (ω : ℝ) (S : ℕ → Prop) (Kz : Prop) (k y : ℝ) (e lo hi a : ℕ → ℝ) : Prop where
-  mem : ∀ t < T, lo t ≤ a t ∧ a t ≤ hi t
-  w0 : ∀ u w : ℝ, u < w → (u ≤ y ∧ y ≤ w) → (u ≤ e 0 ∧ e 0 ≤ w) → (S 0 → u ≤ k ∧ k ≤ w) → hi 0 - lo 0 < n 0 * (w - u)
-  w : ∀ t, t + 1 < T → ∀ u w : ℝ, u < w → (u ≤ a t ∧ a t ≤ w) → (u ≤ e (t + 1) ∧ e (t + 1) ≤ w) → (S (t + 1) → u ≤ k ∧ k ≤ w) → hi (t + 1) - lo (t + 1) < n (t + 1) * (w - u)
-  he : ∀ t < T, Sr ω (lo t) (hi t) (e t)
-  hy : Sr ω (lo 0) (hi 0) y
-  cl : ∀ cK cT, NC T ω S Kz k lo hi a cK cT → cK ∧ ∀ t < T, cT t
-
-/-- a tier with both signs that explains all its enzymes is 0 -/
-theorem own_zero (N ω l h y e : ℝ) (hN : 1 ≤ N) (hω : N ≤ ω) (hl : l ≤ 0) (hh : 0 ≤ h) (hy : Sr ω l h y) (he : Sr ω l h e)
-    (w : ∀ u w : ℝ, u < w → (u ≤ y ∧ y ≤ w) → (u ≤ e ∧ e ≤ w) → (u ≤ 0 ∧ 0 ≤ w) → h - l < N * (w - u)) : l = 0 ∧ h = 0 ∧ y = 0 ∧ e = 0 := by
-  have ω0 : 0 < ω := by linarith
-  have mem : ∀ x, Sr ω l h x → -h / ω ≤ x ∧ x ≤ -l / ω := fun x hx => by
-    rw [div_le_iff₀ ω0, le_div_iff₀ ω0]
-    rcases hx with ⟨a, b⟩ | ⟨a, b⟩
-    · have := mul_nonneg ω0.le a; constructor <;> linarith
-    · have := mul_nonneg ω0.le (neg_nonneg.2 a); constructor <;> linarith
-  have hd : h - l ≤ 0 := by
-    by_contra hc; push Not at hc
-    have h1 := w (-h / ω) (-l / ω) (by rw [div_lt_div_iff_of_pos_right ω0]; linarith) (mem y hy) (mem e he)
-      ⟨div_nonpos_of_nonpos_of_nonneg (by linarith) ω0.le, div_nonneg (by linarith) ω0.le⟩
-    have h2 : N * (-l / ω - -h / ω) ≤ ω * (-l / ω - -h / ω) := mul_le_mul_of_nonneg_right hω (by rw [← sub_div]; exact div_nonneg (by linarith) ω0.le)
-    rw [← sub_div, mul_div_cancel₀ _ ω0.ne'] at h2; rw [← sub_div] at h1; linarith
-  obtain rfl : l = 0 := by linarith
-  obtain rfl : h = 0 := by linarith
-  have z : ∀ x, Sr ω 0 0 x → x = 0 := fun x hx => by have := mem x hx; simp at this; linarith
-  exact ⟨rfl, rfl, z y hy, z e he⟩
-
-theorem Sr_zero {ω l h : ℝ} (hlh : l ≤ h) : Sr ω l h 0 := by
-  rcases le_total l 0 with hl | hl
-  · exact Or.inl ⟨le_rfl, by linarith⟩
-  · exact Or.inr ⟨le_rfl, by linarith⟩
-theorem not_Er_zero {l h : ℝ} : ¬ Er l h 0 := by rintro (h | h) <;> linarith [h.2.1]
-
-section
-variable {T : ℕ} {n : ℕ → ℝ} {ω : ℝ} {S : ℕ → Prop} {Kz : Prop} {k y : ℝ} {e lo hi a : ℕ → ℝ}
-
-/-- **the last tier can be removed** (if K does not act on it or is 0) -/
-theorem NT.drop_last (H : NT (T + 2) n ω S Kz k y e lo hi a) (hN : 1 ≤ n (T + 1)) (hω : n (T + 1) ≤ ω) (hS : S (T + 1) → Kz ∧ k = 0) : NT (T + 1) n ω S Kz k y e lo hi a := by
-  refine ⟨fun t ht => H.mem t (by omega), H.w0, fun t ht => H.w t (by omega), fun t ht => H.he t (by omega), H.hy, fun cK cT C => ?_⟩
-  have key : lo (T + 1) ≤ 0 → 0 ≤ hi (T + 1) → Sr ω (lo (T + 1)) (hi (T + 1)) (a T) → a T = 0 := fun h1 h2 h3 =>
-    (own_zero _ ω _ _ _ _ hN hω h1 h2 h3 (H.he (T + 1) (by omega)) (fun u w huw a1 a2 a3 => H.w T (by omega) u w huw a1 a2 (fun hs => by rw [(hS hs).2]; exact a3))).2.2.1
-  have r := H.cl cK (fun t => (t ≤ T ∧ cT t) ∨ (t = T + 1 ∧ (cT T ∨ (lo t ≤ 0 ∧ 0 ≤ hi t)))) ⟨C.kz, fun t ht h1 h2 => ?_, fun t ht hs hK h => ?_, fun t ht hs hT h => ?_, fun t ht hT h => ?_, fun t ht hT h => ?_⟩
-  · refine ⟨r.1, fun t ht => ?_⟩
-    rcases r.2 t (by omega) with h | h
-    · exact h.2
-    · omega
-  · rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.1 ht) with h' | rfl
-    · exact Or.inl ⟨by omega, C.m t (by omega) h1 h2⟩
-    · exact Or.inr ⟨rfl, Or.inr ⟨h1, h2⟩⟩
-  · rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.1 ht) with h' | rfl
-    · exact Or.inl ⟨by omega, C.eK t (by omega) hs hK h⟩
-    · rw [(hS hs).2] at h; exact absurd h not_Er_zero
-  · rcases hT with ⟨h', hT⟩ | ⟨rfl, _⟩
-    · exact C.sK t (by omega) hs hT h
-    · exact C.kz (hS hs).1
-  · rcases hT with ⟨h', hT⟩ | ⟨rfl, _⟩
-    · rcases Nat.lt_or_eq_of_le h' with h'' | rfl
-      · exact Or.inl ⟨by omega, C.eU t (by omega) hT h⟩
-      · exact Or.inr ⟨rfl, Or.inl hT⟩
-    · omega
-  · rcases hT with ⟨h', hT⟩ | ⟨h', hT⟩
-    · exact Or.inl ⟨by omega, C.sU t (by omega) hT h⟩
-    · obtain rfl : t = T := by omega
-      rcases hT with hT | ⟨h1, h2⟩
-      · exact Or.inl ⟨le_rfl, hT⟩
-      · have m := H.mem t (by omega); rw [key h1 h2 h] at m
-        exact Or.inl ⟨le_rfl, C.m t (by omega) m.1 m.2⟩
-
-/-- **the first tier can be removed** (if K does not act on it); its top form becomes the kinase of the next tier -/
-theorem NT.drop_first (H : NT (T + 2) n ω S Kz k y e lo hi a) (hN : 1 ≤ n 0) (hω : n 0 ≤ ω) (hS : ¬ S 0) :
-    NT (T + 1) (fun t => n (t + 1)) ω (fun t => S (t + 1)) Kz k (a 0) (fun t => e (t + 1)) (fun t => lo (t + 1)) (fun t => hi (t + 1)) (fun t => a (t + 1)) := by
-  have key : lo 0 ≤ 0 → 0 ≤ hi 0 → a 0 = 0 := fun h1 h2 => by
-    have h := own_zero _ ω _ _ _ _ hN hω h1 h2 H.hy (H.he 0 (by omega)) (fun u w huw a1 a2 _ => H.w0 u w huw a1 a2 (fun hs => absurd hs hS))
-    have m := H.mem 0 (by omega); rw [h.1, h.2.1] at m; exact le_antisymm m.2 m.1
-  have s1 : Sr ω (lo 1) (hi 1) 0 := Sr_zero (by have := H.mem 1 (by omega); linarith)
-  refine ⟨fun t ht => H.mem (t + 1) (by omega), H.w 0 (by omega), fun t ht => H.w (t + 1) (by omega), fun t ht => H.he (t + 1) (by omega), ?_, fun cK cT C => ?_⟩
-  · refine (H.cl True (fun t => t = 0 → Sr ω (lo 1) (hi 1) (a 0)) ⟨fun _ => trivial, fun t ht h1 h2 h => ?_, fun t ht hs _ _ h => ?_, fun _ _ _ _ _ => trivial, fun t ht _ _ h => by omega, fun t ht _ h h' => ?_⟩).2 0 (by omega) rfl
-    · subst h; rw [key h1 h2]; exact s1
-    · subst h; exact absurd hs hS
-    · subst h'; exact h
-  · have r := H.cl cK (fun t => (t = 0 ∧ ((lo 0 ≤ 0 ∧ 0 ≤ hi 0) ∨ cT 0)) ∨ (∃ s, t = s + 1 ∧ cT s)) ⟨C.kz, fun t ht h1 h2 => ?_, fun t ht hs hK h => ?_, fun t ht hs hT h => ?_, fun t ht hT h => ?_, fun t ht hT h => ?_⟩
-    · refine ⟨r.1, fun t ht => ?_⟩
-      rcases r.2 (t + 1) (by omega) with h | ⟨s, h, h'⟩
-      · omega
-      · obtain rfl : t = s := by omega
-        exact h'
-    · rcases t with _ | s
-      · exact Or.inl ⟨rfl, Or.inl ⟨h1, h2⟩⟩
-      · exact Or.inr ⟨s, rfl, C.m s (by omega) h1 h2⟩
-    · rcases t with _ | s
-      · exact absurd hs hS
-      · exact Or.inr ⟨s, rfl, C.eK s (by omega) hs hK h⟩
-    · rcases hT with ⟨rfl, _⟩ | ⟨s, rfl, hT⟩
-      · exact absurd hs hS
-      · exact C.sK s (by omega) hs hT h
-    · rcases hT with ⟨rfl, hT | hT⟩ | ⟨s, rfl, hT⟩
-      · rw [key hT.1 hT.2] at h; exact absurd h not_Er_zero
-      · exact Or.inr ⟨0, rfl, hT⟩
-      · exact Or.inr ⟨s + 1, rfl, C.eU s (by omega) hT h⟩
-    · rcases hT with ⟨h', _⟩ | ⟨s, h', hT⟩
-      · omega
-      · obtain rfl : t = s := by omega
-        rcases t with _ | s
-        · exact Or.inl ⟨rfl, Or.inr hT⟩
-        · exact Or.inr ⟨s, rfl, C.sU s (by omega) hT h⟩
-
-/-- **K = 0: everything is 0**, by removing the tiers -/
-theorem NT.zero (hn : ∀ t, 1 ≤ n t) (T : ℕ) (hω : ∀ t < T + 1, n t ≤ ω) (hK : Kz) (hk : k = 0) (H : NT (T + 1) n ω S Kz k y e lo hi a) :
-    y = 0 ∧ ∀ t < T + 1, lo t = 0 ∧ hi t = 0 ∧ e t = 0 := by
-  subst hk
-  induction T with
-  | zero =>
-    have c := (H.cl True (fun t => lo t ≤ 0 ∧ 0 ≤ hi t) ⟨fun _ => trivial, fun t _ h1 h2 => ⟨h1, h2⟩, fun t _ _ _ h => absurd h not_Er_zero, fun _ _ _ _ _ => trivial, fun t ht => by omega, fun t ht => by omega⟩).2 0 one_pos
-    have h := own_zero _ ω _ _ _ _ (hn 0) (hω 0 one_pos) c.1 c.2 H.hy (H.he 0 one_pos) (fun u w huw a1 a2 a3 => H.w0 u w huw a1 a2 (fun _ => a3))
-    refine ⟨h.2.2.1, fun t ht => ?_⟩
-    obtain rfl : t = 0 := by omega
-    exact ⟨h.1, h.2.1, h.2.2.2⟩
-  | succ T ih =>
-    obtain ⟨h1, h2⟩ := ih (fun t ht => hω t (by omega)) (H.drop_last (hn _) (hω _ (by omega)) (fun _ => ⟨hK, rfl⟩))
-    have aT : a T = 0 := by have m := H.mem T (by omega); obtain ⟨p, q, _⟩ := h2 T (by omega); rw [p, q] at m; exact le_antisymm m.2 m.1
-    have c := (H.cl True (fun t => t = T + 1 → lo t ≤ 0 ∧ 0 ≤ hi t) ⟨fun _ => trivial, fun t _ h1 h2 _ => ⟨h1, h2⟩, fun t _ _ _ h => absurd h not_Er_zero, fun _ _ _ _ _ => trivial, fun t ht _ h h' => by
-      obtain rfl : t = T := by omega
-      rw [aT] at h; exact absurd h not_Er_zero, fun t ht _ _ h => by omega⟩).2 (T + 1) (by omega) rfl
-    have h := own_zero _ ω _ _ _ _ (hn _) (hω _ (by omega)) c.1 c.2 (Sr_zero (by linarith [c.1, c.2])) (H.he _ (by omega)) (fun u w huw a1 a2 a3 => H.w T (by omega) u w huw (by rw [aT]; exact a1) a2 (fun _ => a3))
-    refine ⟨h1, fun t ht => ?_⟩
-    rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.1 ht) with h' | rfl
-    · exact h2 t h'
-    · exact ⟨h.1, h.2.1, h.2.2.2⟩
-end
 
 /-! ### the span -/
 
@@ -252,13 +110,13 @@ structure Dat (n : ℕ → ℝ) (L : ℕ) (ω : ℝ) (Q θ : ℕ → ℝ) (R G :
 section
 variable {n : ℕ → ℝ} {L : ℕ} {ω : ℝ} {S : ℕ → Prop} {y : ℝ} {e lo hi a : ℕ → ℝ}
 
-theorem NT.small (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t ↔ t = 0 ∨ t = L) (hL : 1 ≤ L) (hn : ∀ u, 1 ≤ n u) (hω : ∀ t ≤ L, 2 * n t + 1 ≤ ω)
+theorem _root_.EL.Gen.NT.small (H : NT (L + 1) n ω S (fun _ => True) False 1 y e lo hi a) (hS : ∀ t, S t ↔ t = 0 ∨ t = L) (hL : 1 ≤ L) (hn : ∀ u, 1 ≤ n u) (hω : ∀ t ≤ L, 2 * n t + 1 ≤ ω)
     (cl : ∀ t ≤ L, (lo t ≤ 0 ∧ 0 ≤ hi t) ∨ (S t ∧ hi t < 0 ∧ -hi t ≤ 1) ∨ (∃ u, t = u + 1 ∧ Er (lo t) (hi t) (a u)) ∨ (t < L ∧ Sr ω (lo (t + 1)) (hi (t + 1)) (a t))) (k : ℕ) :
     ∀ t, t + k + 1 = L → Sr ω (lo (t + 1)) (hi (t + 1)) (a t) → -1 < a t ∧ a t < 1 := by
   induction k with
   | zero =>
     intro t ht h
-    refine AllK.small_e (n (t + 1)) ω (a t) _ _ _ _ (hn _) (hω _ (by omega)) (H.mem (t + 1) (by omega)) h (H.he _ (by omega)) ?_ (fun u w huw h1 h2 h3 => H.w t (by omega) u w huw h2 h3 (fun _ => h1))
+    refine AllK.small_e (n (t + 1)) ω (a t) _ _ _ _ (hn _) (hω _ (by omega)) (H.mem (t + 1) (by omega)) h (H.he _ (by omega) trivial) ?_ (fun u w huw h1 h2 h3 => H.w t (by omega) u w huw h2 (fun _ => h3) (fun _ => h1))
     rcases cl (t + 1) (by omega) with h | h | ⟨u, hu, h⟩ | ⟨h, _⟩
     · exact Or.inl h
     · exact Or.inr (Or.inl h.2)
@@ -268,7 +126,7 @@ theorem NT.small (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t �
   | succ k ih =>
     intro t ht h
     have m := H.mem (t + 1) (by omega)
-    refine AllK.small_e (n (t + 1)) ω (a t) _ _ _ _ (hn _) (hω _ (by omega)) m h (H.he _ (by omega)) ?_ (fun u w huw h1 h2 h3 => H.w t (by omega) u w huw h2 h3 (fun _ => h1))
+    refine AllK.small_e (n (t + 1)) ω (a t) _ _ _ _ (hn _) (hω _ (by omega)) m h (H.he _ (by omega) trivial) ?_ (fun u w huw h1 h2 h3 => H.w t (by omega) u w huw h2 (fun _ => h3) (fun _ => h1))
     rcases cl (t + 1) (by omega) with h | h | ⟨u, hu, h⟩ | ⟨_, h⟩
     · exact Or.inl h
     · exact Or.inr (Or.inl h.2)
@@ -289,7 +147,7 @@ theorem sg_succ (t : ℕ) (ht : t < L) : sg L (t + 1) = -sg L t := by
 
 set_option maxHeartbeats 1000000 in
 /-- **the safe side of Theorem 22 on the span** -/
-theorem core (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t ↔ t = 0 ∨ t = L) (hL : 1 ≤ L) (hn : ∀ u, 1 ≤ n u) {Q θ : ℕ → ℝ} {R G : ℝ} {g : Prop} (D : Dat n L ω Q θ R G g) : False := by
+theorem core (H : NT (L + 1) n ω S (fun _ => True) False 1 y e lo hi a) (hS : ∀ t, S t ↔ t = 0 ∨ t = L) (hL : 1 ≤ L) (hn : ∀ u, 1 ≤ n u) {Q θ : ℕ → ℝ} {R G : ℝ} {g : Prop} (D : Dat n L ω Q θ R G g) : False := by
   have hω := D.hω
   have ω0 : 0 < ω := by linarith [hω 0 (Nat.zero_le _), hn 0]
   have R0 : 0 < R := by linarith [D.Rω]
@@ -342,7 +200,7 @@ theorem core (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t ↔ t 
       have e1 : ω * (-hi 0 / ω) = -hi 0 := mul_div_cancel₀ _ ω0.ne'
       have e2 : ω * (-lo 0 / ω) = -lo 0 := mul_div_cancel₀ _ ω0.ne'
       rcases le_total (-lo 0 / ω) 1 with h | h
-      · have := H.w0 (-hi 0 / ω) 1 (by linarith) ⟨(hu y H.hy).1, (hu y H.hy).2.trans h⟩ ⟨(hu _ (H.he 0 (by omega))).1, (hu _ (H.he 0 (by omega))).2.trans h⟩ (fun _ => ⟨by linarith, le_rfl⟩)
+      · have := H.w0 (-hi 0 / ω) 1 (by linarith) ⟨(hu y H.hy).1, (hu y H.hy).2.trans h⟩ (fun _ => ⟨(hu _ (H.he 0 (by omega) trivial)).1, (hu _ (H.he 0 (by omega) trivial)).2.trans h⟩) (fun _ => ⟨by linarith, le_rfl⟩)
         generalize -hi 0 / ω = u at *
         have k := mul_nonpos_of_nonneg_of_nonpos (by linarith : 0 ≤ ω - n 0) u0
         have k2 : ω * (hi 0 - lo 0) < ω * (n 0 * (1 - u)) := mul_lt_mul_of_pos_left this ω0
@@ -350,7 +208,7 @@ theorem core (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t ↔ t 
         have k4 : ω * (n 0 * (1 - u)) = ω * n 0 + n 0 * hi 0 := by linear_combination (-n 0) * e1
         exact ⟨by linarith, by linarith⟩
       · exfalso
-        have := H.w0 (-hi 0 / ω) (-lo 0 / ω) (by linarith) (hu y H.hy) (hu _ (H.he 0 (by omega))) (fun _ => ⟨by linarith, h⟩)
+        have := H.w0 (-hi 0 / ω) (-lo 0 / ω) (by linarith) (hu y H.hy) (fun _ => (hu _ (H.he 0 (by omega) trivial))) (fun _ => ⟨by linarith, h⟩)
         have k := mul_le_mul_of_nonneg_right (by linarith : n 0 ≤ ω) (by linarith : 0 ≤ -lo 0 / ω - -hi 0 / ω)
         linarith
     · intro h1 h2
@@ -360,10 +218,10 @@ theorem core (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t ↔ t 
         exacts [⟨by by_contra hc; push Not at hc; have := mul_neg_of_pos_of_neg ω0 hc; linarith [h.1], by linarith [h.2]⟩, ⟨h.2.1, by linarith [h.2.2]⟩, by linarith [m0.1, m0.2]]
       have e2 : ω * (-lo 0 / ω) = -lo 0 := mul_div_cancel₀ _ ω0.ne'
       rcases le_total (-lo 0 / ω) 1 with h | h
-      · have := H.w0 0 1 one_pos ⟨(hu y H.hy).1, (hu y H.hy).2.trans h⟩ ⟨(hu _ (H.he 0 (by omega))).1, (hu _ (H.he 0 (by omega))).2.trans h⟩ (fun _ => ⟨zero_le_one, le_rfl⟩)
+      · have := H.w0 0 1 one_pos ⟨(hu y H.hy).1, (hu y H.hy).2.trans h⟩ (fun _ => ⟨(hu _ (H.he 0 (by omega) trivial)).1, (hu _ (H.he 0 (by omega) trivial)).2.trans h⟩) (fun _ => ⟨zero_le_one, le_rfl⟩)
         linarith
       · exfalso
-        have := H.w0 0 (-lo 0 / ω) (by linarith) (hu y H.hy) (hu _ (H.he 0 (by omega))) (fun _ => ⟨zero_le_one, h⟩)
+        have := H.w0 0 (-lo 0 / ω) (by linarith) (hu y H.hy) (fun _ => (hu _ (H.he 0 (by omega) trivial))) (fun _ => ⟨zero_le_one, h⟩)
         generalize -lo 0 / ω = u at *
         have k := mul_le_mul_of_nonneg_left h (by linarith : 0 ≤ ω - n 0)
         linarith [hn 0]
@@ -442,10 +300,10 @@ theorem core (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t ↔ t 
       have hN := hn (t + 1); have hω1 := hω (t + 1) (by omega); have R1 := D.R1 (t + 1) (by omega); have Rω := D.Rω
       have hκ := hκ (t + 1) (by omega)
       have m := H.mem (t + 1) (by omega)
-      have he := H.he (t + 1) (by omega)
+      have he := H.he (t + 1) (by omega) trivial
       have ss := sg_succ t (by omega : t < L)
       have hw : ∀ u w : ℝ, u < w → (u ≤ a t ∧ a t ≤ w) → (u ≤ e (t + 1) ∧ e (t + 1) ≤ w) → hi (t + 1) - lo (t + 1) < n (t + 1) * (w - u) := fun u w huw h1 h2 =>
-        H.w t (by omega) u w huw h1 h2 (fun hs => by rcases (hS _).1 hs with h | h <;> omega)
+        H.w t (by omega) u w huw h1 (fun _ => h2) (fun hs => by rcases (hS _).1 hs with h | h <;> omega)
       have st := fun X Y h1 h2 h3 h4 => mid' (n (t + 1)) ω (a t) _ _ (a (t + 1)) _ X Y (sg L t) (sg_cases L t) hN (by linarith) m h1 h2 h3 h4 he hw
       have x1 : ∀ Z, (n (t + 1) + 1) * (Z / Q t) * Q (t + 1) = Z := fun Z => by rw [qs]; field_simp
       have x2 : ∀ Z, n (t + 1) * (Z / Q t) * Q (t + 1) * (n (t + 1) + 1) = n (t + 1) * Z := fun Z => by rw [qs]; field_simp
@@ -515,8 +373,8 @@ theorem core (H : NT (L + 1) n ω S False 1 y e lo hi a) (hS : ∀ t, S t ↔ t 
     have hN := hn (t + 1); have hω1 := hω (t + 1) le_rfl; have R1 := D.R1 (t + 1) le_rfl
     rw [e, qs] at i1 i2' i3
     have m := H.mem (t + 1) (Nat.lt_succ_self _)
-    have he := H.he (t + 1) (Nat.lt_succ_self _)
-    have st := fun x y h1 h2 h3 h4 c => AllK.step (n (t + 1)) ω (a t) _ _ (a (t + 1)) _ x y hN h1 h2 h3 m h4 hω1 (fun u w huw h1 h2 h3 => H.w t (Nat.lt_succ_self _) u w huw h2 h3 (fun _ => h1)) he c
+    have he := H.he (t + 1) (Nat.lt_succ_self _) trivial
+    have st := fun x y h1 h2 h3 h4 c => AllK.step (n (t + 1)) ω (a t) _ _ (a (t + 1)) _ x y hN h1 h2 h3 m h4 hω1 (fun u w huw h1 h2 h3 => H.w t (Nat.lt_succ_self _) u w huw h2 (fun _ => h3) (fun _ => h1)) he c
     rcases hF with h | ⟨h, hF⟩
     · -- both signs
       have hx : n (t + 1) * (max 1 (W / (n (t + 1) + 1)) + 1) ≤ ω := by

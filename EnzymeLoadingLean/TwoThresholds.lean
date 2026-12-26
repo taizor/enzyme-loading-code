@@ -1,28 +1,12 @@
 /-
   **Theorem 24 of the paper** (`Theorem24`): the exact safe loading of two tiers with n₀ and n₁ sites, where tier 1 is driven by the top
-  form of tier 0 and a kinase and a phosphatase act on both tiers.  The network and the threshold of Theorem 18 are defined here, too;
-  its proof is the case of two tiers of Theorem 20 (Corollaries.lean).
--/
+  form of tier 0 and a kinase and a phosphatase act on both tiers.  -/
 import EnzymeLoadingLean.TwoTiers
 
 set_option Elab.async false
 
 namespace EL.Gen
 open Finset
-
-/-- Theorem 18: 0 = the phosphatase P (both tiers), 1 = the kinase E1 of tier 0 -/
-def ext18 : ℕ → Finset (Fin 2) := fun t => if t = 0 then {0, 1} else {0}
-/-- Theorem 24: 0 = K, 1 = P, both on both tiers -/
-def ext24 : ℕ → Finset (Fin 2) := fun _ => {0, 1}
-
-def net18 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) := path 2 n ext18 hn ⟨0, by simp [ext18]⟩ (fun e => ⟨0, by norm_num, by fin_cases e <;> simp [ext18]⟩)
-def net24 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) := path 2 n ext24 hn ⟨0, by simp [ext24]⟩ (fun e => ⟨0, by norm_num, by fin_cases e <;> simp [ext24]⟩)
-
-/-- W* of Theorem 18: max (a, W_rr), a = n_down (n_up + 2) - 1, W_rr the largest root of
-W² - (n_up - 1)(n_down + 2) W - (2 n_up - 1)(n_down + 1) -/
-noncomputable def W18 (nu nd : ℝ) : ℝ := max (nd * (nu + 2) - 1) (root ((nu - 1) * (nd + 2)) ((2 * nu - 1) * (nd + 1)))
-/-- W* of Theorem 24: W_q is the largest root of W² - (n₀(n₁ + 2) - 2) W - (2 n₀(n₁ + 1) - 1) -/
-noncomputable def W24 (n0 n1 : ℝ) : ℝ := max (n1 * (n0 + 2) - 1) (root (n0 * (n1 + 2) - 2) (2 * n0 * (n1 + 1) - 1))
 
 /-- Sr for a positive value -/
 theorem Sr_neg {ω l h y : ℝ} (H : Sr ω l h y) : Sr ω (-h) (-l) (-y) := by
@@ -106,7 +90,7 @@ variable (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (W : ℝ)
 
 
 
-theorem facts24 (v : Fin 2 → ℝ) (lo hi a : ℕ → ℝ) (H : PTest 2 n ext24 W v lo hi a) :
+theorem facts24 (v : Fin 2 → ℝ) (lo hi a : ℕ → ℝ) (H : PTest 2 n extKP W v lo hi a) :
     (∀ u w : ℝ, u < w → (u ≤ v 0 ∧ v 0 ≤ w) → (u ≤ v 1 ∧ v 1 ≤ w) → hi 0 - lo 0 < n 0 * (w - u)) ∧
     (∀ u w : ℝ, u < w → (u ≤ v 0 ∧ v 0 ≤ w) → (u ≤ a 0 ∧ a 0 ≤ w) → (u ≤ v 1 ∧ v 1 ≤ w) → hi 1 - lo 1 < n 1 * (w - u)) ∧
     ((lo 0 ≤ 0 ∧ 0 ≤ hi 0) ∨ (Er (lo 0) (hi 0) (v 0) ∨ Er (lo 0) (hi 0) (v 1)) ∨ Sr (W + 1) (lo 1) (hi 1) (a 0)) ∧
@@ -181,7 +165,7 @@ include hn
 
 set_option maxHeartbeats 1000000 in
 /-- **Theorem 24 of the paper** -/
-theorem Theorem24 : (net24 n hn).Exact (W24 (n 0) (n 1)) := by
+theorem Theorem24 : (netKP 2 two_pos n hn).Exact (W24 (n 0) (n 1)) := by
   have N0 : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
   have N1 : (1 : ℝ) ≤ n 1 := by exact_mod_cast hn 1
   have hC : 0 < 2 * (n 0 : ℝ) * (n 1 + 1) - 1 := by nlinarith
@@ -191,7 +175,7 @@ theorem Theorem24 : (net24 n hn).Exact (W24 (n 0) (n 1)) := by
     have hQ := root_ge _ _ _ hC.le (le_max_right ((n 1 : ℝ) * (n 0 + 2) - 1) (root (n 0 * (n 1 + 2) - 2) (2 * n 0 * (n 1 + 1) - 1)))
     change 0 ≤ (W24 (n 0) (n 1)) ^ 2 - _ * (W24 (n 0) (n 1)) - _ at hQ
     generalize W24 (n 0) (n 1) = W at *
-    have H : PTest 2 n ext24 W v lo hi a := ⟨hd, hc⟩
+    have H : PTest 2 n extKP W v lo hi a := ⟨hd, hc⟩
     -- the enzyme with the larger value is taken as 1
     have key : ∀ i j : Fin 2, i ≠ j → |v j| ≤ |v i| → v i = 0 := fun i j hij hv => by
       refine normalize n W (fun v => |v j| ≤ |v i|) i (fun v lo hi a H hv1 h1 => ?_) (fun v c _ h => by simp only [abs_mul]; exact mul_le_mul_of_nonneg_left h (abs_nonneg _)) v lo hi a H hv
@@ -243,7 +227,7 @@ theorem Theorem24 : (net24 n hn).Exact (W24 (n 0) (n 1)) := by
     rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl
     exacts [⟨r2, r3⟩, ⟨r4, r5⟩]
   · by_cases h : W + 1 < n 1 * (n 0 + 2)
-    · exact unsafe_two n hn ext24 _ _ 0 1 (by decide) (by simp [ext24]) (fun e he => by simpa [ext24] using he) (by simp [ext24]) W hW 1 (Or.inl h)
+    · exact unsafe_two n hn extKP _ _ 0 1 (by decide) (by simp [extKP]) (fun e he => by simpa [extKP] using he) (by simp [extKP]) W hW 1 (Or.inl h)
     · push Not at h
       have h1 : W < root (n 0 * (n 1 + 2) - 2) (2 * n 0 * (n 1 + 1) - 1) := by
         rcases lt_max_iff.1 hlt with h' | h'; exacts [by linarith, h']
@@ -258,7 +242,7 @@ theorem Theorem24 : (net24 n hn).Exact (W24 (n 0) (n 1)) := by
       have s4 := (le_max_right _ _).trans_lt s1
       rw [lt_div_iff₀ hd] at s2
       rw [div_lt_iff₀ hB] at s3
-      exact unsafe_two n hn ext24 _ _ 0 1 (by decide) (by simp [ext24]) (fun e he => by simpa [ext24] using he) (by simp [ext24]) W hW (-s)
-        (Or.inr ⟨s, s4, by linarith, by nlinarith, by nlinarith, Or.inr (Or.inr ⟨rfl, by simp [ext24]⟩)⟩)
+      exact unsafe_two n hn extKP _ _ 0 1 (by decide) (by simp [extKP]) (fun e he => by simpa [extKP] using he) (by simp [extKP]) W hW (-s)
+        (Or.inr ⟨s, s4, by linarith, by nlinarith, by nlinarith, Or.inr (Or.inr ⟨rfl, by simp [extKP]⟩)⟩)
 end
 end EL.Gen

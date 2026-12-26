@@ -6,25 +6,13 @@
     prI a b = ∏_{a ≤ u < b} (n_u + 1)          (the paper's pr(a, b - 1); empty product 1)
     WSI f a b = Σ_{a ≤ j < b} f j * prI (j+1) b  (weighted suffix sum)
 -/
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
+import EnzymeLoadingLean.Statement
 
 namespace EL.Path
 open Finset
 
 variable (n : ℕ → ℝ)
 
-def prI (a b : ℕ) : ℝ := ∏ u ∈ Ico a b, (n u + 1)
 
 def WSI (f : ℕ → ℝ) (a b : ℕ) : ℝ := ∑ j ∈ Ico a b, f j * prI n (j + 1) b
 
@@ -72,16 +60,8 @@ theorem prI_ge_one (hn : ∀ u, 0 ≤ n u) (a b : ℕ) : 1 ≤ prI n a b := by
 
 /-! ## The sequences d and c of Theorem 25 -/
 
-/-- Π_i = pr(0, i - 1) -/
-def Pi (i : ℕ) : ℝ := prI n 0 i
 
-/-- d_0 = 0, d_{i+1} = (n_i + 1) d_i + (-1)^i -/
-def d : ℕ → ℝ
-  | 0 => 0
-  | i + 1 => (n i + 1) * d i + (-1) ^ i
 
-/-- c_i = Π_i - d_i -/
-def c (i : ℕ) : ℝ := Pi n i - d n i
 
 theorem c_succ (i : ℕ) : c n (i + 1) = (n i + 1) * c n i - (-1) ^ i := by
   simp only [c, Pi, d, prI_succ n 0 i (Nat.zero_le i)]; ring
@@ -110,11 +90,7 @@ theorem d_nonneg (hn : ∀ u, 1 ≤ n u) (i : ℕ) : 0 ≤ d n i := by
 
 def Q (β δ W : ℝ) : ℝ := (W + 1) ^ 2 - β * (W + 2) + δ
 
-/-- the largest root in z = W + 1 of z^2 - β z + (δ - β) (the real part when there is no real root) -/
-noncomputable def zstar (β δ : ℝ) : ℝ := (β + Real.sqrt (β ^ 2 + 4 * β - 4 * δ)) / 2
 
-/-- the largest root W of Q -/
-noncomputable def Wstar (β δ : ℝ) : ℝ := zstar β δ - 1
 
 theorem Q_nonneg_of_ge (β δ W : ℝ) (h : Wstar β δ ≤ W) : 0 ≤ Q β δ W := by
   unfold Wstar zstar at h; unfold Q
@@ -141,9 +117,6 @@ theorem z_ge_beta_of_ge (β δ W : ℝ) (hδ : δ ≤ β) (h : Wstar β δ ≤ W
   have := le_abs_self β
   linarith
 
-/-- W* of a nonempty family of forms: the largest of their largest roots -/
-noncomputable def WstarL (f0 : ℝ × ℝ) (fs : List (ℝ × ℝ)) : ℝ :=
-  fs.foldr (fun f m => max (Wstar f.1 f.2) m) (Wstar f0.1 f0.2)
 
 theorem le_WstarL (f0 : ℝ × ℝ) (fs : List (ℝ × ℝ)) : ∀ f ∈ f0 :: fs, Wstar f.1 f.2 ≤ WstarL f0 fs := by
   induction fs with
@@ -167,5 +140,7 @@ theorem WstarL_le (f0 : ℝ × ℝ) (fs : List (ℝ × ℝ)) (X : ℝ) (h : ∀ 
     rcases List.mem_cons.1 hf with rfl | hf
     · exact List.mem_cons_self
     · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hf)
+
+theorem P_eq (L j : ℕ) (hj : j ≤ L) : P n L j = prI n j L * (n L + 1) := prI_succ n j L hj
 
 end EL.Path

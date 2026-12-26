@@ -67,7 +67,6 @@ end
 
 /-! ### the largest root of W² - B W - C -/
 
-noncomputable def root (B C : ℝ) : ℝ := (B + Real.sqrt (B ^ 2 + 4 * C)) / 2
 theorem root_ge (B C W : ℝ) (hC : 0 ≤ C) (h : root B C ≤ W) : 0 ≤ W ^ 2 - B * W - C := by
   have hD : 0 ≤ B ^ 2 + 4 * C := by positivity
   have h1 := Real.sq_sqrt hD; have h2 := Real.sqrt_nonneg (B ^ 2 + 4 * C)

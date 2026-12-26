@@ -98,9 +98,6 @@ end EL.Env
 namespace EL.Gen
 open Finset EL.Env
 
-/-- 0 = K, 1 = P, both on every tier -/
-def extKP : ℕ → Finset (Fin 2) := fun _ => {0, 1}
-
 /-- **a tangent vector that passes the test is zero** -/
 theorem zero25 (l : ℕ) (hl : 1 ≤ l) (N : ℕ → ℕ) (hN : ∀ u, 1 ≤ N u) (W : ℝ) (hF : Forms (fun u => (N u : ℝ)) l (W + 1))
     (v : Fin 2 → ℝ) (lo hi a : ℕ → ℝ) (H : PTest (l + 2) N extKP W v lo hi a) : (∀ e, v e = 0) ∧ ∀ t < l + 2, lo t = 0 ∧ hi t = 0 := by
@@ -205,9 +202,6 @@ theorem zero25 (l : ℕ) (hl : 1 ≤ l) (N : ℕ → ℕ) (hN : ∀ u, 1 ≤ N u
       · rw [ha h] at q; linarith
       · linarith
   exact ⟨fun e => by fin_cases e; exacts [zK0, zP0], fun t ht => hall t (by omega)⟩
-
-/-- the network: K and P on every tier of a path of T tiers -/
-def netKP (T : ℕ) (hT : 0 < T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) := path T n extKP hn ⟨0, by simp [extKP]⟩ (fun e => ⟨0, hT, by fin_cases e <;> simp [extKP]⟩)
 
 /-- **the safe side of Theorem 25** -/
 theorem safe25 (l : ℕ) (hl : 1 ≤ l) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) :

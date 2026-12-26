@@ -11,7 +11,7 @@
       right sign: ≤ R t,       wrong sign: ≤ R t (positive), ≤ R t - 2 (negative), or below the bound without a tier of both signs,
   and this is preserved by every step (`invariant`).  No comparison of the paths is needed.
 -/
-import EnzymeLoadingLean.TwoThresholds
+import EnzymeLoadingLean.Shared
 
 set_option Elab.async false
 
@@ -369,31 +369,6 @@ theorem core20 (H : Num20 n L ω lo hi a e) (hn : ∀ u, 1 ≤ n u) (hω : ∀ t
 end
 
 /-! ### the threshold -/
-
-/-- q t, pp t: the largest s (negative) and u (positive) before a tier with both signs -/
-noncomputable def qp (n : ℕ → ℝ) : ℕ → ℝ × ℝ
-  | 0 => (n 0, 0)
-  | t + 1 => (max (n (t + 1) * ((qp n t).1 + 2)) ((n (t + 1) + 1) * (qp n t).2), (n (t + 1) + 1) * (qp n t).1 + 2 * n (t + 1))
-/-- the value at the first tier with both signs, plus 1 -/
-noncomputable def pv (n : ℕ → ℝ) : ℕ → ℝ
-  | 0 => n 0
-  | t + 1 => max (n (t + 1) * ((qp n t).1 + 2)) (n (t + 1) * (qp n t).2)
-/-- alternating signs through the last k tiers, from the value x of the right sign at tier t -/
-noncomputable def alt (n : ℕ → ℝ) : ℕ → ℕ → ℝ → ℝ
-  | 0, _, x => x
-  | k + 1, t, x => alt n k (t + 1) ((n (t + 1) + 1) * x + if k % 2 = 1 then 2 * n (t + 1) else 0)
-/-- ∏ (n_j + 1) over the k tiers after tier t -/
-noncomputable def pr (n : ℕ → ℝ) : ℕ → ℕ → ℝ
-  | 0, _ => 1
-  | k + 1, t => (n (t + 1) + 1) * pr n k (t + 1)
-/-- the largest root of (W - K)(W - e) = D -/
-noncomputable def root2 (K e D : ℝ) : ℝ := (K + e + Real.sqrt ((K - e) ^ 2 + 4 * D)) / 2
-
-/-- **W\* of Theorem 20** for the tiers 0 .. L: the maximum over the tier t of the first tier with both signs of the linear form
-alt (L - t) t (pv t - 1); for odd L (an even number of tiers) also the root R_T of (W - K)(W - n₀ + 1) = n₀² ∏ (n_j + 1),
-K = alt L 0 (n₀ - 1).  In the words of the paper: pv t is the value of the best word in (f | g m)*(f | g f₀), then d, then (m | ε)(g m)*. -/
-noncomputable def W20 (n : ℕ → ℝ) (L : ℕ) : ℝ :=
-  max ((range (L + 1)).sup' ⟨0, by simp⟩ (fun t => alt n (L - t) t (pv n t - 1))) (if L % 2 = 1 then root2 (alt n L 0 (n 0 - 1)) (n 0 - 1) (n 0 ^ 2 * pr n L 0) else 0)
 
 theorem root2_ge (K e D W : ℝ) (hD : 0 ≤ D) (h : root2 K e D ≤ W) : K ≤ W ∧ e ≤ W ∧ D ≤ (W - K) * (W - e) := by
   have h0 : 0 ≤ (K - e) ^ 2 + 4 * D := by positivity

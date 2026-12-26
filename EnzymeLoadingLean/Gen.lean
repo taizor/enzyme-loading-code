@@ -53,55 +53,14 @@ theorem yS_spec (c : Prop) (z : ℝ) :
     · right; right; simp [a]
     · left; simp [h, a]
 
-/-- tiers τ, external enzymes ε -/
-structure Arch (τ ε : Type) where
-  n : τ → ℕ
-  hn : ∀ t, 1 ≤ n t
-  /-- the enzymes of a step of a tier: external ones, or forms of tiers -/
-  act : (t : τ) → Fin (n t) → Finset (ε ⊕ (Σ t : τ, Fin (n t + 1)))
-  hact : ∀ t i, (act t i).Nonempty
-  hext : ∀ e, ∃ t i, Sum.inl e ∈ act t i
-
 variable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε]
-
-/-- free species: external enzymes and forms -/
-abbrev Arch.Free (A : Arch τ ε) : Type := ε ⊕ (Σ t : τ, Fin (A.n t + 1))
-/-- complexes: tier, step, enzyme -/
-abbrev Arch.Cpx (A : Arch τ ε) : Type := Σ (t : τ) (i : Fin (A.n t)), A.act t i
-abbrev Arch.Sp (A : Arch τ ε) : Type := A.Free ⊕ A.Cpx
 
 section
 variable (A : Arch τ ε)
 
-def Arch.enz (c : A.Cpx) : A.Free := c.2.2.1
-def Arch.low (c : A.Cpx) : A.Free := .inr ⟨c.1, c.2.1.castSucc⟩
-def Arch.high (c : A.Cpx) : A.Free := .inr ⟨c.1, c.2.1.succ⟩
-
-instance : DecidableEq A.Sp := fun a b => by
-  haveI h1 : DecidableEq A.Free := inferInstance
-  haveI h2 : DecidableEq A.Cpx := inferInstance
-  exact instDecidableEqSum a b
-
-/-- 0: E + low → C, 1: C → E + low, 2: C → E + high, 3: E + high → C -/
-abbrev Arch.Re : Type := A.Cpx × Fin 4
-instance : DecidableEq A.Re := fun a b => by
-  haveI h2 : DecidableEq A.Cpx := inferInstance
-  exact instDecidableEqProd a b
-def Arch.lhs (r : A.Re) : List A.Sp := ![[.inl (A.enz r.1), .inl (A.low r.1)], [.inr r.1], [.inr r.1], [.inl (A.enz r.1), .inl (A.high r.1)]] r.2
-def Arch.rhs (r : A.Re) : List A.Sp := ![[.inr r.1], [.inl (A.enz r.1), .inl (A.low r.1)], [.inl (A.enz r.1), .inl (A.high r.1)], [.inr r.1]] r.2
-/-- **the network** -/
-def Arch.net : RNetwork A.Sp A.Re := ⟨fun r s => (A.lhs r).count s, fun r s => (A.rhs r).count s⟩
 def Arch.rev (r : A.Re) : A.Re := (r.1, ![1, 0, 3, 2] r.2)
 theorem Arch.rev_rev (r : A.Re) : A.rev (A.rev r) = r := by obtain ⟨c, j⟩ := r; fin_cases j <;> rfl
 theorem Arch.lhs_rev (r : A.Re) : A.net.reactant (A.rev r) = A.net.product r := by obtain ⟨c, j⟩ := r; fin_cases j <;> rfl
-
-/-- the complexes in which the free species f is the enzyme -/
-def Arch.cat (f : A.Free) : Finset A.Sp := (univ.filter (fun c => A.enz c = f)).image .inr
-/-- every loading is ≤ lam (a species that is no enzyme has loading 0) -/
-def Arch.LoadLE (x : A.Sp → ℝ) (lam : ℝ) : Prop := ∀ f : A.Free, loading x (.inl f) (A.cat f) ≤ lam
-
-/-- **safe at loading lam** -/
-def Arch.Safe (lam : ℝ) : Prop := ∀ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x → A.LoadLE x lam → StableSign (A.net.jac k x) A.net.rank
 
 theorem sum_count (ψ : A.Sp → ℝ) (l : List A.Sp) : ∑ s, ψ s * (l.count s : ℝ) = (l.map ψ).sum := by
   induction l with

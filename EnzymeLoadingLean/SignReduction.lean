@@ -10,7 +10,7 @@
   Hence the stable sign holds at w when, for every positive steady flux at the same x, the only tangent vector z with
   x z in the range of S is 0.  No kernel basis, no compound matrix and no sign of a constant κ is needed.
 -/
-import EnzymeLoadingLean.Network
+import EnzymeLoadingLean.Statement
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff

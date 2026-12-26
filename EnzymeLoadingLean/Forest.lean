@@ -20,19 +20,6 @@ open Finset EL.Network
 
 variable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε)
 
-/-- the form k of tier u drives tier t -/
-def Arch.Drives (u : τ) (k : Fin (A.n u + 1)) (t : τ) : Prop := ∃ i, Sum.inr ⟨u, k⟩ ∈ A.act t i
-
-/-- a link: (⟨u, k⟩, t) with the form k of u driving t -/
-abbrev Arch.Link (A : Arch τ ε) : Type := (Σ u : τ, Fin (A.n u + 1)) × τ
-def Arch.IsLink (l : A.Link) : Prop := A.Drives l.1.1 l.1.2 l.2
-
-/-- the graph of the tiers is a forest -/
-structure Arch.Forest : Prop where
-  self : ∀ u k, ¬ A.Drives u k u
-  leaf : ∀ S : Finset τ, S.Nonempty → ∃ t ∈ S, ∀ l l' : A.Link, A.IsLink l → A.IsLink l' → l.1.1 ∈ S → l.2 ∈ S → l'.1.1 ∈ S → l'.2 ∈ S →
-    (l.1.1 = t ∨ l.2 = t) → (l'.1.1 = t ∨ l'.2 = t) → l = l'
-
 /-- a map of a finite set to itself has a nonempty set on which it is onto -/
 theorem exists_onto {α : Type*} [DecidableEq α] (S : Finset α) (f : α → α) (hS : S.Nonempty) (h : ∀ a ∈ S, f a ∈ S) : ∃ R ⊆ S, R.Nonempty ∧ R.image f = R := by
   induction S using Finset.strongInduction with
