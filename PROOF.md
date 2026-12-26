@@ -246,5 +246,5 @@ Theorem 21 is the case T = 2 (`Corollaries.lean`).
 
 ## 9. Not proved here
 
-Theorems 12 to 14, Corollary 6, the Propositions 4, 11, 15 to 17, the MAPK example, and the results of Online Resource 1 on other placements (for example Theorems S2, S3, S26,
+Theorems 1 and 12 to 14, Corollaries 6, 26 (the MAPK example) and 27, Propositions 4, 11 and 15 to 17, and the results of Online Resource 1 on other placements (for example Theorems S2, S3, S26,
 S48 and Proposition S9).  The safe sides are statements about the sign of e_r(J), as in the paper; they do not say that the states are stable.
