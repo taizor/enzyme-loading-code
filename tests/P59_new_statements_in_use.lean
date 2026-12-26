@@ -3,8 +3,9 @@ import EnzymeLoadingLean.Core
 open EL.Gen EL.Statement
 -- 3-site -> single, forward fluxes: loading 1/4 is safe (Table 1)
 example (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (h0 : n 0 = 3) (h1 : n 1 = 1) : Stable (net20 2 two_pos n hn) (1 / 4) ((net20 2 two_pos n hn).NonnegFlux (kin2 n hn)) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, h, -⟩ := EL.main
-  have := (h n hn).1; rw [h0, h1] at this; norm_num at this ⊢; exact this
+  intro k x hs hf hl
+  refine fwd_safe n hn k x hs ?_ hf
+  rw [h0, h1]; norm_num at hl ⊢; exact hl
 -- siblings of single cycles: the threshold is loading 1 (Proposition 11)
 example (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (h : ∀ t, n t = 1) : (netSib n hn).Exact 1 := by
   have := (Proposition11 n hn).2; rw [h, h, h] at this; norm_num at this; exact this

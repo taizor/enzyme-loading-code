@@ -39,7 +39,7 @@ and all flux directions are allowed unless a statement says otherwise.  Section 
 
 ## Read it: one file
 
-To know what is proved, read **`EnzymeLoadingLean/Statement.lean`** (about 620 lines) and nothing else.  It contains every definition that the statements use, except those of Mathlib, and the
+To know what is proved, read **`EnzymeLoadingLean/Statement.lean`** (about 600 lines) and nothing else.  It contains every definition that the statements use, except those of Mathlib, and the
 statements themselves; everything else is proof and is checked by the machine.  `T20W` connects the threshold `W20` with the words
 of Theorem 20 in the paper; `Sat` says that the hypotheses can be satisfied.
 
@@ -69,7 +69,7 @@ It checks `EL.main` and everything it uses, Mathlib included, with [nanoda](http
 looked for in the search path and in the Lean toolchain (Lean 4.36 contains it).  This shows that the exported proof is right; that the exported definitions are
 those of `Statement.lean` is shown by the first way, which makes the export itself.
 The first way reproduces `main.export` byte for byte; its SHA-256 is
-`aca2c3dd0baab886f940fb2eea23a0011fc86358c88be83d1f022467f5c171c3`.
+`b30ce68db8b3892fb9becc05db324f3efd320090d91c6402486f188e16c29c9f`.
 
 ## Time and size
 
@@ -77,8 +77,8 @@ The first way reproduces `main.export` byte for byte; its SHA-256 is
 |---|---|
 | download of the used part of Mathlib | 2,750 files, 170 MB (all of Mathlib: 9,117 files, 458 MB) |
 | disk space with Mathlib | 2.9 GB (all of Mathlib: 7.3 GB) |
-| build, 35 modules, about 9,800 lines | 4 minutes (memory for one process: 3.3 GB at most in the previous version, not measured again) |
-| `check.sh` on a new clone, download included | 6 minutes |
+| build, 37 modules, about 10,100 lines | 4 minutes (memory for one process: 3.3 GB at most in the previous version, not measured again) |
+| `check.sh` on a new clone, download included | 7 minutes |
 | `second_kernel.sh` | 20 seconds |
 
 ## Use of AI
