@@ -1,5 +1,5 @@
 /-
-  Phase 45: **how the sign becomes wrong** (tools for Theorem S54).
+  **how the sign becomes wrong** (tools for the unsafe side of Theorem 25).
 
   1. `flip`: a function on ℝ^σ that is affine in each coordinate, vanishes at h₀ and is ≥ 0 near h₀ vanishes near h₀ (reflect one
      coordinate at a time).  e_r of J₀ · diag(h) is such a function of h = 1/x.

@@ -1,5 +1,5 @@
 /-
-  Phase 45: **Theorem S54 (sharpness) and Theorem 25** for the cascade network.
+  **the unsafe side of Theorem 25 (sharpness) and Theorem 25** for the cascade network.
 
   The amplitudes mg of SharpChain are X + Y p.  Eliminating p from the two conditions gives a quadratic in z = W + 1:
     tier i ≤ L-1:       β = Y + (n_L + 1) X,                  δ = X + Y          (forms Q_i),
@@ -14,7 +14,7 @@ import EnzymeLoadingLean.FormsXY
 set_option Elab.async false
 
 namespace EL.Sharp
-open Finset EL EL.Path EL.Cascade EL.Network
+open Finset EL EL.Path EL.Gen
 
 /-! ### elimination of p -/
 
@@ -147,11 +147,6 @@ end
 section
 variable (L : ℕ) (n : ℕ → ℕ) (hn : ∀ u, 1 ≤ n u) (W : ℝ) (hW : 0 < W)
 
-/-- a state with every loading < 1/W and the wrong sign -/
-def Wrong (L : ℕ) (n : ℕ → ℕ) (W : ℝ) : Prop :=
-  ∃ (k : Reaction (L + 1) n → ℝ) (x : Species (L + 1) n → ℝ), (net (L + 1) n).PosSteadyState k x ∧ x ∈ Om (L + 1) n W ∧
-    (-1 : ℝ) ^ (net (L + 1) n).rank * er ((net (L + 1) n).jac k x) (net (L + 1) n).rank < 0
-
 /-- the last step: M = mg (L-1), the enzyme above is positive or negative -/
 theorem last_step (N : ℕ → ℝ) (i : ℕ) (si : ℝ) (b : ℕ → Prop) [DecidablePred b] (p : ℝ) (hL : 2 ≤ L) (hb : ¬ b L) :
     sg i si b L = (if L = i then si else -sg i si b (L - 1)) ∧
@@ -164,7 +159,7 @@ theorem last_step (N : ℕ → ℝ) (i : ℕ) (si : ℝ) (b : ℕ → Prop) [Dec
 include hn hW in
 set_option maxHeartbeats 1000000 in
 /-- **the forms Q_i, i ≤ L - 1** -/
-theorem wrong_mid (hL : 2 ≤ L) (i : ℕ) (hi : i < L) (h : W < Wstar (beta (fun u => (n u : ℝ)) L i) (delta (fun u => (n u : ℝ)) L i)) : Wrong L n W := by
+theorem wrong_mid (hL : 2 ≤ L) (i : ℕ) (hi : i < L) (h : W < Wstar (beta (fun u => (n u : ℝ)) L i) (delta (fun u => (n u : ℝ)) L i)) : Wrong L n hn W := by
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
   have hN0 : ∀ u, 0 ≤ N u := fun u => by linarith [hN1 u]
@@ -196,7 +191,7 @@ theorem wrong_mid (hL : 2 ≤ L) (i : ℕ) (hi : i < L) (h : W < Wstar (beta (fu
 include hn hW in
 set_option maxHeartbeats 1000000 in
 /-- **the form Q_L for odd T** -/
-theorem wrong_odd (hL : 2 ≤ L) (hpar : L % 2 = 0) (h : W < Wstar (betaLast (fun u => (n u : ℝ)) L) (deltaLast (fun u => (n u : ℝ)) L)) : Wrong L n W := by
+theorem wrong_odd (hL : 2 ≤ L) (hpar : L % 2 = 0) (h : W < Wstar (betaLast (fun u => (n u : ℝ)) L) (deltaLast (fun u => (n u : ℝ)) L)) : Wrong L n hn W := by
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
   have hN0 : ∀ u, 0 ≤ N u := fun u => by linarith [hN1 u]
@@ -228,7 +223,7 @@ theorem wrong_odd (hL : 2 ≤ L) (hpar : L % 2 = 0) (h : W < Wstar (betaLast (fu
 include hn hW in
 set_option maxHeartbeats 1000000 in
 /-- **the main form for even T** -/
-theorem wrong_main (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar (betaMain (fun u => (n u : ℝ)) L) (deltaMain (fun u => (n u : ℝ)) L)) : Wrong L n W := by
+theorem wrong_main (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar (betaMain (fun u => (n u : ℝ)) L) (deltaMain (fun u => (n u : ℝ)) L)) : Wrong L n hn W := by
   subst hL
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
@@ -273,7 +268,7 @@ theorem wrong_main (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar 
 include hn hW in
 set_option maxHeartbeats 1000000 in
 /-- **the additional form for even T**: K is the enzyme of the chain on tier 1 as well -/
-theorem wrong_extra (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar (betaExtra (fun u => (n u : ℝ)) L) (deltaExtra (fun u => (n u : ℝ)) L)) : Wrong L n W := by
+theorem wrong_extra (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar (betaExtra (fun u => (n u : ℝ)) L) (deltaExtra (fun u => (n u : ℝ)) L)) : Wrong L n hn W := by
   subst hL
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
@@ -319,9 +314,9 @@ theorem wrong_extra (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar
 include hn hW in
 set_option maxHeartbeats 1000000 in
 /-- **below W\* the sign can be wrong** -/
-theorem wrong_all (hL : 2 ≤ L) (h : W < Wst (L + 1) n) : Wrong L n W := by
+theorem wrong_all (hL : 2 ≤ L) (h : W < WstarT (fun u => (n u : ℝ)) (L + 1)) : Wrong L n hn W := by
   by_cases hT : Odd (L + 1)
-  · rw [Wst_odd _ _ hT, Nat.add_sub_cancel] at h
+  · unfold WstarT at h; rw [ite_eq_left hT, Nat.add_sub_cancel] at h
     unfold WstarOdd at h
     by_contra hcon
     refine absurd h (not_lt.2 (WstarL_le _ _ W (fun f hf => ?_)))
@@ -329,7 +324,7 @@ theorem wrong_all (hL : 2 ≤ L) (h : W < Wst (L + 1) n) : Wrong L n W := by
     · exact not_lt.1 (fun h' => hcon (wrong_odd L n hn W hW hL (by rw [Nat.odd_iff] at hT; omega) h'))
     · obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hf
       exact not_lt.1 (fun h' => hcon (wrong_mid L n hn W hW hL i (by simpa using hi) h'))
-  · rw [Wst_even _ _ hT, Nat.add_sub_cancel] at h
+  · unfold WstarT at h; rw [ite_eq_right hT, Nat.add_sub_cancel] at h
     unfold WstarEven at h
     rw [Nat.odd_iff] at hT
     by_contra hcon
@@ -342,33 +337,12 @@ theorem wrong_all (hL : 2 ≤ L) (h : W < Wst (L + 1) n) : Wrong L n W := by
         exact not_lt.1 (fun h' => hcon (wrong_mid L n hn W hW hL i (by simpa using hi) h'))
 end
 
-/-- **Theorem S54, written out**: for every λ > 1/W* some state with all loadings ≤ λ has the wrong sign -/
-theorem S54_net (T : ℕ) (n : ℕ → ℕ) (hT : 3 ≤ T) (hn : ∀ u, 1 ≤ n u) (lam : ℝ) (hlam : 1 / Wst T n < lam) :
-    ∃ (k : Reaction T n → ℝ) (x : Species T n → ℝ), (net T n).PosSteadyState k x ∧
-      (∀ E ∈ enzymes T n, loading x E ((univ.filter (fun c => enz c = E)).image .C) ≤ lam) ∧
-      (-1 : ℝ) ^ (net T n).rank * er ((net T n).jac k x) (net T n).rank < 0 := by
-  obtain ⟨L, rfl⟩ : ∃ L, T = L + 1 := ⟨T - 1, by omega⟩
-  have hW0 : 0 < Wst (L + 1) n := by
-    have h1 := Wst_ge (L + 1) n hT hn
-    have h2 : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
-    linarith
-  have hl : 0 < lam := (one_div_pos.2 hW0).trans hlam
-  obtain ⟨W, w1, w2⟩ := exists_between ((one_div_lt hW0 hl).1 hlam)
-  have hW : 0 < W := (one_div_pos.2 hl).trans w1
-  obtain ⟨k, x, h1, h2, h3⟩ := wrong_all L n hn W hW (by omega) w2
-  refine ⟨k, x, h1, fun E hE => ?_, h3⟩
-  have a := h2.2 E hE
-  have b : 0 ≤ ∑ s ∈ (univ.filter (fun c => enz c = E)).image .C, x s := Finset.sum_nonneg (fun s _ => (h2.1 s).le)
-  unfold loading
-  rw [div_le_iff₀ (h2.1 E)]
-  have c1 : 1 < W * lam := by rw [div_lt_iff₀ hl] at w1; exact w1
-  nlinarith [mul_le_mul_of_nonneg_left a.le hl.le, mul_le_mul_of_nonneg_right c1.le b]
 end EL.Sharp
 
-namespace EL.Cascade
-open EL.Network
-/-- **Theorem S54 for the cascade network** -/
-theorem S54 : S54Statement cascade := fun T n hT hn lam hlam => EL.Sharp.S54_net T n hT hn lam hlam
-/-- **Theorem 25 for the cascade network**: λ* = 1/W* -/
-theorem Theorem25 : Theorem25Statement cascade := ⟨S151, S54⟩
-end EL.Cascade
+namespace EL.Gen
+/-- **Theorem 25 of the paper**: K and P on every tier of a path of T ≥ 3 tiers: the safe loading is exactly 1/W* -/
+theorem Theorem25 (T : ℕ) (hT : 3 ≤ T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) : (netKP T (by omega) n hn).Exact (EL.Path.WstarT (fun u => (n u : ℝ)) T) := by
+  obtain ⟨l, rfl⟩ : ∃ l, T = l + 2 := ⟨T - 2, by omega⟩
+  obtain ⟨h1, h2⟩ := safe25 l (by omega) n hn
+  exact exact_of _ h1 h2 (fun W hW hlt => EL.Sharp.wrong_all (l + 1) n hn W hW (by omega) hlt)
+end EL.Gen

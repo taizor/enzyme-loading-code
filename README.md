@@ -1,59 +1,52 @@
-# Exact loading thresholds in Lean 4: Theorems 5 and 25 of the enzyme-loading paper
+# Exact loading thresholds in Lean 4: Theorems 5, 7, 18, 21, 24 and 25 of the enzyme-loading paper
 
 Paper: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant
-sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).  This branch contains the Lean proofs of two
-theorems of the paper and nothing else.  The published version v2.31 (tag `v2.31`) does not depend on it.
+sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).  This branch contains Lean proofs of six theorems of
+the paper and nothing else.  The published version v2.31 (tag `v2.31`) does not depend on it.
 
 The loading of an enzyme is the amount of its complexes divided by its free amount.  The Jacobian J at a positive steady state has the
 *stable sign* when (-1)^r e_r(J) > 0 (r: rank of the stoichiometric matrix).  This is necessary, not sufficient, for local
 exponential stability; the opposite sign gives a positive real eigenvalue, that is, an unstable state.
 
-**Theorem 5, the n-site cycle** (`EL.NSite.Theorem5`): for n >= 2 the safe loading is exactly 1/(n-1).
+**The general criterion** (`EL.Gen.safe_of`, `EL.Gen.unsafe_of`).  For every network of chains of reversible enzymatic steps, whatever enzymes act
+where, the question "which loading is safe" is reduced to a question about finitely many real numbers: a step bound and three rules.
 
-- every positive steady state with both loadings <= 1/(n-1) has the stable sign;
-- for every lambda > 1/(n-1) some positive steady state with both loadings <= lambda has a positive real eigenvalue.
+**The theorems.**
 
-`EL.NSite.Theorem5_clamped`: with the kinase held fixed, a phosphatase loading <= 1/(n-1) is enough.
+- `Theorem5`: the n-site cycle, n >= 2: the safe loading is exactly 1/(n-1).
+- `Theorem7`: a forest of cycles in which every external enzyme acts on one tier: loading <= 1/W is safe if W > 0 and W >= n_t - 1 for all t.
+- `Theorem18`, `Theorem21`, `Theorem24`: two tiers with a shared phosphatase, a shared kinase, or both: the exact safe loading.
+- `Theorem25`: K and P on every tier of a path of T >= 3 tiers: the exact safe loading 1/W*.
 
-**Theorem 25, both enzymes on every tier** (`EL.Cascade.Theorem25`): for a cascade of T >= 3 tiers of any sizes n_t >= 1 in which the
-kinase K and the phosphatase P act on every tier, the safe loading is exactly 1/W*, W* the largest root of explicit quadratic forms.
-
-- `EL.Cascade.S151`: every positive steady state with all loadings <= 1/W* has the stable sign;
-- `EL.Cascade.S54`: for every lambda > 1/W* some positive steady state with all loadings <= lambda has the opposite sign, and
-  (`EL.Cascade.S54_unstable`) some such state has a positive real eigenvalue.
-
-The hypotheses of S151 are satisfiable (`EL.Cascade.exists_state`).  All rates and all flux directions are allowed.
-The other theorems of the paper are not formalized here.
+"Exact" means: every positive steady state with all loadings <= 1/W* has the stable sign, and for every larger loading some positive steady state
+has a positive real eigenvalue.  All rates and all flux directions are allowed.  The other theorems of the paper are not formalized.
 
 ## Check it
 
     lake exe cache get      # compiled Mathlib
     bash check.sh           # build, axioms, tests
 
-`check.sh` writes the build output to `build.log`.  It fails if the build fails, if a forbidden word (sorry, admit, native_decide, axiom, ...) occurs, if any
-declaration uses an axiom other than propext, Classical.choice, Quot.sound, or if a test does not behave as expected.
+`check.sh` writes the build output to `build.log`.  It fails if the build fails, if a forbidden word (sorry, admit, native_decide, axiom, ...)
+occurs, if any declaration uses an axiom other than propext, Classical.choice, Quot.sound, or if a test does not behave as expected.
 
 ## Read it
 
-What the theorem says is fixed by a few short definitions.  Read these:
+What the theorems say is fixed by a few short definitions.  Read these:
 
-1. `Network.lean`: reaction network, Jacobian, e_r, loading, `S151Statement`, `S54Statement`, `Theorem25Statement`;
-2. `CascadeNet.lean`, up to `def cascade`: the species, reactions and enzymes of the cascade;
-3. `Path.lean` (the sequences and the root) and `Threshold.lean` (the forms and W*).
+1. `Network.lean`: reaction network, Jacobian, e_r, stable sign, loading;
+2. `Gen.lean`, up to `Arch.Safe`: the networks; `Arch.Exact` in `GenUnsafe.lean`;
+3. `pathAct` and `path` in `GenPath.lean`; `ext18`, `ext21`, `ext24`, `W18`, `W21`, `W24` in `TwoThresholds.lean`; `extKP`, `netKP` in `SafeSide.lean`;
+4. `Arch.Drives`, `Arch.Forest` in `Forest.lean`;
+5. `Path.lean` (the sequences and the root) and `Threshold.lean` (the forms and W* of Theorem 25).
 
-`tests/P46_network_by_hand.lean` compares the network for T = 3, n = 1 with a list written by hand, and
-`tests/P49_threshold_value.lean` proves W* = 3 + sqrt 19 for three single-site cycles.  `tests/P51_cycle_by_hand.lean` does the comparison for the 2-site cycle.
+`tests/P52` and `tests/P53` compare networks with lists written by hand; `tests/P54` and `tests/P56` compute thresholds that the paper states.
 
-For Theorem 5 the network is `net 1 (fun _ => n)` (one tier), and the statements are at the end of `NSiteNet.lean`.
-
-How it is proved: `PROOF.md`.  What each file contains: `MODULES.md`.
-
-There are no tables and no certificates; every inequality is proved in the text of the files.  An earlier proof of the safe side with
-about 230 modules of certificates is in the branch `lean-theorem25`; the reports of all phases are in `lean-phase01` to `lean-phase47`.
+How it is proved: `PROOF.md`.  What each file contains: `MODULES.md`.  There are no tables and no certificates.  Earlier proofs are in the branches
+`lean-theorem25-short` (Theorems 5 and 25, with the clamped case of Theorem 5) and `lean-theorem25` (with certificates).
 
 ## Time
 
-Building all 20 modules (about 4,500 lines) from zero, with compiled Mathlib present, takes about 3.5 minutes on a machine with 2 cores and
+Building all 21 modules (about 4,700 lines) from zero, with compiled Mathlib present, takes about 4 minutes on a machine with 2 cores and
 15 GB of memory (December 2026); the axiom audit and the tests take about one minute more.
 
 ## Use of AI

@@ -8,12 +8,50 @@
   the steps of the tiers, `Closed` contains the three rules (M), (E), (S).
 -/
 import EnzymeLoadingLean.SignReduction
-import EnzymeLoadingLean.Propagate
 
 set_option Elab.async false
 
 namespace EL.Gen
 open Finset EL.Network
+
+/-- a tier of n rungs is less than n steps wide -/
+theorem path_lt (z : ℕ → ℝ) (n : ℕ) (hn : 1 ≤ n) (S : ℝ) (hS : 0 < S) (h : ∀ i < n, |z (i + 1) - z i| < S) (j k : ℕ) (hj : j ≤ n) (hk : k ≤ n) : z k - z j < n * S := by
+  have key : ∀ j k, j ≤ k → k ≤ n → |z k - z j| ≤ ((k : ℝ) - j) * S ∧ (j < k → |z k - z j| < ((k : ℝ) - j) * S) := by
+    intro j k hjk
+    induction k, hjk using Nat.le_induction with
+    | base => intro _; simp
+    | succ k hjk ih =>
+      intro hk
+      have a := (ih (by omega)).1
+      have b := h k (by omega)
+      have c : |z (k + 1) - z j| < ((k + 1 : ℕ) - (j : ℝ)) * S := by
+        have := abs_add_le (z (k + 1) - z k) (z k - z j)
+        rw [sub_add_sub_cancel] at this; push_cast; linarith
+      exact ⟨c.le, fun _ => c⟩
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have bound : ∀ j k, j < k → k ≤ n → |z k - z j| < n * S := fun j k h1 h2 => by
+    refine ((key j k h1.le h2).2 h1).trans_le (mul_le_mul_of_nonneg_right ?_ hS.le)
+    have : (k : ℝ) ≤ n := by exact_mod_cast h2
+    have : (0 : ℝ) ≤ j := Nat.cast_nonneg j
+    linarith
+  rcases lt_trichotomy j k with h' | rfl | h'
+  · exact (le_abs_self _).trans_lt (bound j k h' hk)
+  · rw [sub_self]; positivity
+  · have := (neg_abs_le (z j - z k)); have := bound k j h' hj; linarith
+
+/-- the sign of an enzyme outside C -/
+noncomputable def yS (c : Prop) (z : ℝ) : ℝ := by classical exact if c then 0 else if 0 < z then 1 else if z < 0 then -1 else 0
+theorem yS_spec (c : Prop) (z : ℝ) :
+    (c ∧ yS c z = 0) ∨ (¬ c ∧ ((0 < z ∧ yS c z = 1) ∨ (z < 0 ∧ yS c z = -1) ∨ (z = 0 ∧ yS c z = 0))) := by
+  classical
+  unfold yS
+  by_cases h : c
+  · left; simp [h]
+  · right; refine ⟨h, ?_⟩
+    rcases lt_trichotomy z 0 with a | a | a
+    · right; left; simp [h, a, a.le]
+    · right; right; simp [a]
+    · left; simp [h, a]
 
 /-- tiers τ, external enzymes ε -/
 structure Arch (τ ε : Type) where
@@ -179,10 +217,10 @@ theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s
     (hcpx : ∀ c, ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ zC c = (1 - θ) * z (A.low c) + θ * z (A.high c) + z (A.enz c))
     (hl : ∀ f, W * ∑ c with A.enz c = f, x (.inr c) ≤ x (.inl f))
     (hlaw : ∀ y, ∑ s, A.psi y s * (x s * Sum.elim z zC s) = 0) (C : ε ⊕ τ → Prop) (H : A.Closed W lo hi z C) : ∀ l, C l := by
-  let y : ε ⊕ τ → ℝ := Sum.elim (fun e => EL.Propag.yS (C (.inl e)) (z (.inl e))) (fun t => EL.Propag.yS (C (.inr t)) (z (.inr ⟨t, 0⟩)))
+  let y : ε ⊕ τ → ℝ := Sum.elim (fun e => yS (C (.inl e)) (z (.inl e))) (fun t => yS (C (.inr t)) (z (.inr ⟨t, 0⟩)))
   have hty : ∀ t, (C (.inr t) ∧ y (.inr t) = 0) ∨ (¬ C (.inr t) ∧ ((0 < lo t ∧ y (.inr t) = 1) ∨ (hi t < 0 ∧ y (.inr t) = -1))) := by
     intro t
-    rcases EL.Propag.yS_spec (C (.inr t)) (z (.inr ⟨t, 0⟩)) with h | ⟨h, h'⟩
+    rcases yS_spec (C (.inr t)) (z (.inr ⟨t, 0⟩)) with h | ⟨h, h'⟩
     · exact Or.inl h
     · right; refine ⟨h, ?_⟩
       obtain ⟨a, b⟩ := hlo t 0
@@ -193,7 +231,7 @@ theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s
       · exact absurd (hm (by linarith) (by linarith)) id
   have hfy : ∀ f : A.Free, (C (A.lw f) ∧ y (A.lw f) = 0) ∨ (¬ C (A.lw f) ∧ ((0 < z f ∧ y (A.lw f) = 1) ∨ (z f < 0 ∧ y (A.lw f) = -1) ∨ (z f = 0 ∧ y (A.lw f) = 0))) := by
     rintro (e | ⟨t, k⟩)
-    · exact EL.Propag.yS_spec _ _
+    · exact yS_spec _ _
     · obtain ⟨a, b⟩ := hlo t k
       rcases hty t with h | ⟨h, ⟨p, e⟩ | ⟨p, e⟩⟩
       · exact Or.inl h

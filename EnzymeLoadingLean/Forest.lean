@@ -125,7 +125,7 @@ theorem Theorem7 (W : ℝ) (hW : 0 < W) (hn : ∀ t, (A.n t : ℝ) - 1 ≤ W) (h
       have hw : 0 < (hi t - lo t) / (W + 1) := div_pos hd hω
       let Z : ℕ → ℝ := fun j => if h : j < A.n t + 1 then z (.inr ⟨t, ⟨j, h⟩⟩) else 0
       have eZ : ∀ j : Fin (A.n t + 1), Z j = z (.inr ⟨t, j⟩) := fun j => dite_eq_left j.2
-      have := EL.Propag.path_lt Z (A.n t) (A.hn t) ((hi t - lo t) / (W + 1)) hw (fun i hi' => by
+      have := path_lt Z (A.n t) (A.hn t) ((hi t - lo t) / (W + 1)) hw (fun i hi' => by
         have h3 := hK t ⟨i, hi'⟩ (-hi t / (W + 1)) (-lo t / (W + 1)) (by rw [div_lt_div_iff_of_pos_right hω]; linarith) (hb ⟨i, hi'⟩)
         have e3 := eZ (Fin.succ ⟨i, hi'⟩); have e4 := eZ (Fin.castSucc ⟨i, hi'⟩)
         simp only [Fin.val_succ, Fin.val_castSucc] at e3 e4

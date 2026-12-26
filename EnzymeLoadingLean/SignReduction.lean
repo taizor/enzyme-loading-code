@@ -1,5 +1,5 @@
 /-
-  Phase 44: **the stable sign from a kernel condition** (replaces Theorem 1, Lemma 2 and Lemma 3 of the main text on the
+  **the stable sign from a kernel condition** (replaces Theorem 1, Lemma 2 and Lemma 3 of the main text on the
   route to Theorem S151).
 
   A reversible mass-action network, a positive state x and positive one-way fluxes w with S w = 0.  Shrink the net fluxes:

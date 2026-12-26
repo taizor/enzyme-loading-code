@@ -1,5 +1,5 @@
 /-
-  Phase 03: path products, weighted suffix sums and the threshold forms of Theorem 25 (main text), for paths of
+  path products, weighted suffix sums and the threshold forms of Theorem 25 (main text), for paths of
   any length.  Sizes are real numbers `n u` (u = tier), all >= 1 where needed; nothing is truncated.
 
   Notation (half-open, so that no natural-number subtraction is needed):

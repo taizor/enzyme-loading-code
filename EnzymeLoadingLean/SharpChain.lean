@@ -1,5 +1,5 @@
 /-
-  Phase 45: **the amplification along the cascade** (the numbers behind Theorem S54).
+  **The amplification along the cascade** (the unsafe side of Theorem 25).
 
   zK = 1, zP = -p.  The top form of tier t has the value ± mg t with
       mg t = E + n_t (|z of the enzyme above| + (p or 1)) ,
@@ -7,12 +7,12 @@
   Each tier multiplies by about n_t + 1.  `chain_unsafe`: if mg L > W + 1 and mg m > (W + 1) p, the sign is wrong at some
   state with loading < 1/W.
 -/
-import EnzymeLoadingLean.CascadeFlip
+import EnzymeLoadingLean.SafeSide
 
 set_option Elab.async false
 
 namespace EL.Sharp
-open Finset EL EL.Path EL.Cascade EL.Network
+open Finset EL EL.Path EL.Gen
 
 /-- the sign of the top form of tier t -/
 def sg (i : ℕ) (si : ℝ) (b : ℕ → Prop) [DecidablePred b] : ℕ → ℝ
@@ -68,26 +68,17 @@ theorem pick0 (s M D : ℝ) (hs : s = 1 ∨ s = -1) (h2 : M < D) (hM : 0 < M) : 
   · exact ⟨-((D - M) / 2), by nlinarith, abs_lt.2 ⟨by linarith, by linarith⟩⟩
   · exact ⟨(D - M) / 2, by nlinarith, abs_lt.2 ⟨by linarith, by linarith⟩⟩
 
-/-- a step of length < n D along a side of the hexagon -/
-theorem side (n h l a p s M : ℝ) (hn : 0 < n) (hs : s = 1 ∨ s = -1) (ha : a = s * M) (hM : 0 < M) (hp : 0 < p) (h1 : |h - l| < n * (M + cs p s)) :
-    ∃ c0 c1 : ℝ, |c0| < 1 ∧ |c1| < 1 ∧ |c0 + c1| < 1 ∧ h - l = n * (c0 * (a + p) + c1 * (1 + p)) := by
-  have hD : 0 < M + cs p s := add_pos hM (cs_pos p s hp)
-  set κ := (h - l) / (n * (M + cs p s)) with hκ
-  have k1 : |κ| < 1 := by rw [hκ, abs_div, abs_of_pos (mul_pos hn hD), div_lt_one (mul_pos hn hD)]; exact h1
-  have k2 : κ * (n * (M + cs p s)) = h - l := div_mul_cancel₀ _ (mul_pos hn hD).ne'
-  rcases hs with rfl | rfl
-  · refine ⟨κ, 0, k1, by simp, by simpa using k1, ?_⟩
-    rw [← k2, ha]; simp only [cs]; norm_num; ring
-  · refine ⟨-κ, κ, by rwa [abs_neg], k1, by simp, ?_⟩
-    rw [← k2, ha]; simp only [cs]; norm_num; ring
+/-- z passes the strict test at W on the path of L + 1 tiers with K and P on every tier -/
+def Wrong (L : ℕ) (n : ℕ → ℕ) (hn : ∀ u, 1 ≤ n u) (W : ℝ) : Prop :=
+  ∃ (z : (netKP (L + 1) (Nat.succ_pos L) n hn).Free → ℝ) (d : Fin (L + 1) → (netKP (L + 1) (Nat.succ_pos L) n hn).Free → Prop),
+    (netKP (L + 1) (Nat.succ_pos L) n hn).Kin z ∧ (∀ l, (netKP (L + 1) (Nat.succ_pos L) n hn).Forced W z d l) ∧ ∃ f, z f ≠ 0
 
 /-- **the chain gives a state with the wrong sign** -/
 theorem chain_unsafe (L : ℕ) (hL : 2 ≤ L) (n : ℕ → ℕ) (hn : ∀ u, 1 ≤ n u) (W p : ℝ) (hW : 0 < W) (hp : 0 < p)
     (i : ℕ) (hi : i ≤ L) (si : ℝ) (hs : si = 1 ∨ si = -1) (b : ℕ → Prop) [DecidablePred b] (hb0 : b 0) (hbi : ∀ t, i < t → ¬ b t)
     (hsL : sg i si b L = -1) (hML : W + 1 < mg (fun u => (n u : ℝ)) i si b p 0 L)
     (m : ℕ) (hm : m ≤ L) (hsm : sg i si b m = 1) (hMm : (W + 1) * p < mg (fun u => (n u : ℝ)) i si b p 0 m) :
-    ∃ (k : Reaction (L + 1) n → ℝ) (x : Species (L + 1) n → ℝ), (net (L + 1) n).PosSteadyState k x ∧ x ∈ Om (L + 1) n W ∧
-      (-1 : ℝ) ^ (net (L + 1) n).rank * er ((net (L + 1) n).jac k x) (net (L + 1) n).rank < 0 := by
+    Wrong L n hn W := by
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
   have hN0 : ∀ u, 0 < N u := fun u => lt_of_lt_of_le one_pos (hN1 u)
@@ -119,12 +110,12 @@ theorem chain_unsafe (L : ℕ) (hL : 2 ≤ L) (n : ℕ → ℕ) (hn : ∀ u, 1 �
   have hsg := sg_sq i si b hs
   let h : ℕ → ℝ := fun t => sg i si b t * mg N i si b p ε t
   -- the low forms and the steps
-  have key : ∀ t, ∃ l c0 c1 : ℝ, t ≤ L → |c0| < 1 ∧ |c1| < 1 ∧ |c0 + c1| < 1 ∧ (t = 0 → c0 = 0) ∧ h t - l = N t * (c0 * (h (t - 1) + p) + c1 * (1 + p)) ∧
+  have key : ∀ t, ∃ l : ℝ, t ≤ L → |h t - l| < N t * De ε t ∧
       (t = i → l * h t < 0) ∧ (t ≠ i → (l + if b t then 1 else h (t - 1)) * h t < 0) := by
     intro t
     by_cases ht : t ≤ L
     swap
-    · exact ⟨0, 0, 0, fun h => absurd h ht⟩
+    · exact ⟨0, fun h => absurd h ht⟩
     obtain ⟨a1, a2⟩ := h1 t (mem_range.2 (by omega))
     have hm1 := hmg ε t
     -- the low form
@@ -152,24 +143,55 @@ theorem chain_unsafe (L : ℕ) (hL : 2 ≤ L) (n : ℕ → ℕ) (hn : ∀ u, 1 �
           refine ⟨l, fun h => absurd h hti, fun _ => ?_, ?_⟩
           · rw [ite_eq_right hbt]; simp only [h, e2]; exact x1
           · simp only [h, e2]; exact x2
-    -- the step
+    exact ⟨l, fun _ => ⟨hl3, hl1, hl2⟩⟩
+  choose l hk using key
+  have hhL : h L + (W + 1) < 0 := by simp only [h, hsL]; linarith
+  have hhm : (W + 1) * p < h m := by simp only [h, hsm]; linarith
+  refine path_unsafe (Nat.succ_pos L) W (fun e => if e = 0 then 1 else -p) l h (fun t e => e = 0 ∧ t ≠ L) (fun t ht u w huw hE hU => ?_) (fun cE cT H => ?_)
+  · -- the widths
+    have e0 := hE 0 (by simp [extKP]); have e1 := hE 1 (by simp [extKP])
+    simp only [ite_true, one_ne_zero, ite_false] at e0 e1
+    refine (hk t (by omega)).1.trans_le (mul_le_mul_of_nonneg_left ?_ (hN0 t).le)
     rcases Nat.eq_zero_or_pos t with t0 | t0
-    · subst t0
-      have hD : 0 < N 0 * (1 + p) := mul_pos (hN0 0) (by linarith)
-      have e0 : De ε 0 = 1 + p := by simp [De]
-      rw [e0] at hl3
-      refine ⟨l, 0, (h 0 - l) / (N 0 * (1 + p)), fun _ => ⟨by simp, ?_, ?_, fun _ => rfl, ?_, hl1, hl2⟩⟩
-      · rw [abs_div, abs_of_pos hD, div_lt_one hD]; exact hl3
-      · rw [zero_add, abs_div, abs_of_pos hD, div_lt_one hD]; exact hl3
-      · have := (hN0 0).ne'; have : (1 + p) ≠ 0 := by linarith
-        field_simp; ring
-    · have e0 : De ε t = mg N i si b p ε (t - 1) + cs p (sg i si b (t - 1)) := by simp [De, t0.ne']
-      rw [e0] at hl3
-      obtain ⟨c0, c1, y1, y2, y3, y4⟩ := side (N t) (h t) l (h (t - 1)) p (sg i si b (t - 1)) (mg N i si b p ε (t - 1)) (hN0 t) (hsg _) rfl
-        (h1 (t - 1) (mem_range.2 (by omega))).2 hp hl3
-      exact ⟨l, c0, c1, fun _ => ⟨y1, y2, y3, fun h => absurd h t0.ne', y4, hl1, hl2⟩⟩
-  choose l c0 c1 hk using key
-  exact unsafe_of_data L hL n hn W p hW l h c0 c1 (fun t ht => (hk t ht).1) (fun t ht => (hk t ht).2.1) (fun t ht => (hk t ht).2.2.1)
-    ((hk 0 (by omega)).2.2.2.1 rfl) (fun t ht => (hk t ht).2.2.2.2.1) i hi ((hk i hi).2.2.2.2.2.1 rfl) b hb0 hbi
-    (fun t ht hti => (hk t ht).2.2.2.2.2.2 hti) (by simp only [h, hsL]; linarith) m hm (by simp only [h, hsm]; linarith) hp
+    · subst t0; simp only [De, ite_true]; linarith [e0.2, e1.1]
+    · have e2 := hU t0
+      simp only [De, t0.ne', ite_false, cs]
+      simp only [h] at e2
+      rcases hsg (t - 1) with q | q <;> rw [q] at e2 ⊢ <;> norm_num <;> linarith [e2.1, e2.2, e0.2, e1.1]
+  · -- the laws one after the other
+    have Ti : cT i := H.m i (by omega) ((hk i hi).2.1 rfl)
+    have up : ∀ t, i ≤ t → t ≤ L → cT t := by
+      intro t hit
+      induction t, hit using Nat.le_induction with
+      | base => intro _; exact Ti
+      | succ t hit ih =>
+        intro ht
+        refine H.eU t (by omega) (ih (by omega)) (Or.inl ?_)
+        have := (hk (t + 1) ht).2.2 (by omega)
+        rwa [ite_eq_right (hbi _ (by omega))] at this
+    have hK : cE 0 := H.s L (by omega) 0 (by simp [extKP]) (by simp) (up L hi le_rfl) (Or.inr (by simp only [ite_true]; linarith))
+    have all : ∀ t ≤ L, cT t := by
+      have byK : ∀ t ≤ L, t < i → b t → cT t := fun t ht hti hbt => by
+        refine H.e t (by omega) 0 (by simp [extKP]) ⟨rfl, by omega⟩ hK (Or.inl ?_)
+        have := (hk t ht).2.2 (by omega)
+        rw [ite_eq_left hbt] at this; simpa using this
+      intro t
+      induction t with
+      | zero =>
+        intro _
+        by_cases h' : i = 0
+        · rw [← h']; exact Ti
+        · exact byK 0 (by omega) (by omega) hb0
+      | succ t ih =>
+        intro ht
+        by_cases h' : i ≤ t + 1
+        · exact up _ h' ht
+        · by_cases hbt : b (t + 1)
+          · exact byK _ ht (by omega) hbt
+          · refine H.eU t (by omega) (ih (by omega)) (Or.inl ?_)
+            have := (hk (t + 1) ht).2.2 (by omega)
+            rwa [ite_eq_right hbt] at this
+    have hP : cE 1 := H.s m (by omega) 1 (by simp [extKP]) (by simp) (all m hm) (Or.inr (by
+      simp only [one_ne_zero, ite_false]; exact mul_neg_of_pos_of_neg (by linarith) (by linarith)))
+    exact ⟨fun e => by fin_cases e; exacts [hK, hP], fun t ht => all t (by omega)⟩
 end EL.Sharp

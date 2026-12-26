@@ -1,12 +1,13 @@
 /-
-  The theorems of this development and exactly what they need.
+  The theorems of this development.  `A.Exact W` : the safe loading of the network A is exactly 1/W (GenUnsafe.lean).
 
-  * `EL.Cascade.Theorem25` (Sharp.lean): K and P on every tier of a cascade of T >= 3 tiers, lambda* = 1/W*; its two halves are
-    `EL.Cascade.S151` (SafeSide.lean) and `EL.Cascade.S54` (Sharp.lean).
-  * `EL.Cascade.S54_unstable` (NSiteNet.lean): above the threshold some states have a positive real eigenvalue.
-  * `EL.NSite.Theorem5`, `EL.NSite.Theorem5_clamped` (NSiteNet.lean): the n-site cycle, lambda* = 1/(n-1).
-  * `EL.Cascade.exists_state` (CascadeExists.lean): the hypotheses of S151 are satisfiable.
+  * `EL.Gen.safe_of`, `EL.Gen.unsafe_of`, `EL.Gen.exact_of` : the general criterion.
+  * `EL.Gen.Theorem5`  (OneTier.lean)       : the n-site cycle.
+  * `EL.Gen.Theorem7`  (Forest.lean)        : forests of tiers with own enzymes.
+  * `EL.Gen.Theorem18`, `Theorem21`, `Theorem24` (TwoThresholds.lean) : two tiers with a shared phosphatase, a shared kinase, both.
+  * `EL.Gen.Theorem25` (Sharp.lean)         : K and P on every tier of T ≥ 3 tiers.
+  * `EL.Gen.exists_state` (OneTier.lean)    : the hypotheses of the safe sides are satisfiable.
 -/
 import EnzymeLoadingLean.Sharp
-import EnzymeLoadingLean.CascadeExists
-import EnzymeLoadingLean.NSiteNet
+import EnzymeLoadingLean.TwoThresholds
+import EnzymeLoadingLean.OneTier

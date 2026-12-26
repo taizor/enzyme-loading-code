@@ -4,23 +4,24 @@ In logical order.
 
 | file | lines | content |
 |---|---|---|
-| `Path` | 160 | path products, weighted sums, the sequences Pi, d, c, the largest root W*(beta, delta). |
-| `Threshold` | 53 | **definition of W***: the forms of Theorem 25 for odd and even T. |
-| `Network` | 108 | **definitions**: mass-action network, Jacobian, e_r, loading, the statements of Theorem 25. |
+| `Network` | 47 | **definitions**: mass-action network, Jacobian, e_r, stable sign, loading. |
 | `SignReduction` | 207 | the sign follows from a trivial kernel (`stable_of_kernel`). |
-| `CascadeNet` | 180 | **definition of the cascade**; one route (`route_step`) and the width of a rung (`rung_lt`). |
-| `Propagate` | 248 | the propagation of the conservation laws (`propagate`), PROOF 3.1. |
-| `CascadeBal` | 118 | balances and conservation laws of a tangent flux in the notation (tier, form, rung, route). |
-| `Envelope` | 220 | the envelope of the tiers (`env`, `env_mixed`), PROOF 3.3. |
-| `FormsXY` | 300 | the forms with the coefficients X, Y; `forms_of_ge`. |
-| `ShortCore` | 473 | the chain and the final cases (`chain`, `core`), PROOF 3.4 and 3.5. |
-| `SafeSide` | 463 | **the safe side of Theorem 25** (`EL.Cascade.S151`), PROOF 3.2. |
-| `CascadeExists` | 45 | the hypotheses of S151 are satisfiable. |
-| `SignFlip` | 201 | a zero of e_r gives a state with the wrong sign (`exists_negative`); the separation argument. |
-| `CascadeFlip` | 431 | strict inequalities give a state with the wrong sign (`unsafe_of_data`). |
-| `SharpChain` | 175 | the amplification along the cascade (`chain_unsafe`). |
-| `Sharp` | 374 | **the unsafe side and Theorem 25** (`EL.Cascade.S54`, `EL.Cascade.Theorem25`). |
+| `Gen` | 372 | **definition of the networks** (`Arch`, `Safe`); the criterion, safe side (`propagate`, `safe_of`). |
+| `SignFlip` | 201 | a zero of e_r gives a state with the wrong sign (`exists_negative`); separation. |
 | `Eigen` | 70 | a wrong sign gives a positive real eigenvalue. |
-| `NSite` | 224 | the kernel for the n-site cycle. |
-| `NSiteNet` | 473 | **Theorem 5** and `EL.Cascade.S54_unstable`. |
-| `Core` | 12 | imports the theorems. |
+| `GenUnsafe` | 400 | the criterion, unsafe side (`unsafe_of`); **`Exact`**, `exact_of`. |
+| `Forest` | 205 | **Theorem 7**. |
+| `GenPath` | 186 | **paths of tiers** (`path`); the criterion with functions on the natural numbers. |
+| `PathTest` | 94 | symmetry and scaling of the test, the largest root of a quadratic, small parameters. |
+| `TwoTiers` | 427 | the arithmetic of Theorems 18, 21, 24 and the unsafe tangent vectors. |
+| `TwoThresholds` | 440 | **Theorems 18, 21, 24**. |
+| `Path` | 160 | path products, weighted sums, the sequences Pi, d, c, the root W*(beta, delta). |
+| `Threshold` | 53 | **definition of W*** of Theorem 25. |
+| `FormsXY` | 300 | the forms of Theorem 25 with the coefficients X, Y; `forms_of_ge`. |
+| `Envelope` | 220 | the envelope of the tiers (PROOF 5.2). |
+| `ShortCore` | 473 | the chain and the final cases (PROOF 5.3, 5.4). |
+| `SafeSide` | 218 | the safe side of Theorem 25 (PROOF 5.1); **`netKP`**. |
+| `SharpChain` | 197 | the amplification along the path (PROOF 5.5). |
+| `Sharp` | 348 | **Theorem 25**. |
+| `OneTier` | 99 | **Theorem 5**; states exist (`exists_state`); a path with own enzymes is a forest (`cascade_own`). |
+| `Core` | 13 | imports the theorems. |

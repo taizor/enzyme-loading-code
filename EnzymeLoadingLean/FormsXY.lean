@@ -2,7 +2,7 @@
   **The four families of forms of Theorem 25 with two coefficients X, Y.**  Every form is z² - (Y + A) z + (Y A - B X), and the
   root condition W ≥ W* gives the inequalities `Forms` (`forms_of_ge`), which are all that the safe side uses.
 -/
-import EnzymeLoadingLean.Network
+import EnzymeLoadingLean.Threshold
 
 set_option Elab.async false
 

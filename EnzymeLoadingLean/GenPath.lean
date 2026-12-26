@@ -87,7 +87,7 @@ theorem path_safe (W : ℝ) (hW : 0 < W)
       obtain ⟨k, k', e1, e2⟩ := hatt ⟨t, ht⟩
       let Z : ℕ → ℝ := fun j => if h : j < n t + 1 then z (.inr ⟨⟨t, ht⟩, ⟨j, h⟩⟩) else 0
       have eZ : ∀ j : Fin (n t + 1), Z j = z (.inr ⟨⟨t, ht⟩, j⟩) := fun j => dite_eq_left j.2
-      have := EL.Propag.path_lt Z (n t) (hn t) (w - u) (by linarith) (fun i hi => by
+      have := path_lt Z (n t) (hn t) (w - u) (by linarith) (fun i hi => by
         have h3 := hK ⟨t, ht⟩ ⟨i, hi⟩ u w huw (fun e he => by
           rcases (mem_act _ _ _).1 he with ⟨e', he', rfl⟩ | ⟨h, rfl⟩
           · exact h1 e' he'

@@ -1,5 +1,5 @@
 /-
-  **the four forms exclude every pattern of signs** (`core`) (PROOF.md, 3.4 and 3.5).
+  **the four forms exclude every pattern of signs** (`core`) (PROOF.md, 5.3 and 5.4).
 
   ω = W + 1; the tiers are 0 .. l + 1 (so the last tier is l + 1, l ≥ 1).  `Forms` lists what is used of the four quadratic
   forms of Theorem 25.  `chain` follows the large values of the tiers downwards to the tier r where they start; the value
