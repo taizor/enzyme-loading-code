@@ -73,99 +73,125 @@ theorem reach_alt (hω : 0 < ω) (k : ℕ) : ∀ (t : ℕ) (b : Bool) (q : ℝ),
       exact ih (t + 1) true _ ⟨fun _ => rfl, fun _ => p⟩ (by linarith) (fun h => by cases h) (by convert (H.fromPK n hn trivial hω (by linarith)).1 using 1; ring)
 end
 
-set_option maxHeartbeats 1000000 in
-/-- **Theorem 20 of the paper**: one phosphatase on every tier of a path of L + 1 ≥ 2 tiers -/
-theorem Theorem20 (L : ℕ) (hL : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) : (net20 (L + 1) L.succ_pos n hn).Exact (W20 (fun u => (n u : ℝ)) L) := by
-  have hN : ∀ u, (1 : ℝ) ≤ n u := fun u => by exact_mod_cast hn u
-  obtain ⟨q, pp, R, P, δ, G, r1, r2, r3⟩ := tgt_of_ge (fun u => (n u : ℝ)) hN L hL _ le_rfl
-  -- W* is large
+/-- the thresholds are large -/
+theorem W20_big (n : ℕ → ℝ) (hN : ∀ u, 1 ≤ n u) (L : ℕ) (hL : 1 ≤ L) : n 0 + 1 ≤ W20 n L ∧ ∀ t < L, 3 * n (t + 1) - 1 ≤ W20 n L := by
+  obtain ⟨q, pp, R, P, δ, G, r1, r2, r3⟩ := tgt_of_ge n hN L hL _ le_rfl
   have mono : ∀ k t, t + k = L → R t ≤ R L := by
     intro k
     induction k with
     | zero => intro t h; rw [← h]; exact le_rfl
     | succ k ih => intro t h; have := G.Rpos hN t (by omega); have := ih (t + 1) (by omega); linarith
-  have big : ∀ t < L, 3 * (n (t + 1) : ℝ) - 1 ≤ W20 (fun u => (n u : ℝ)) L := fun t ht => by
-    have h1 := G.Rf t ht; have h2 := (G.q1 t).1; have h3 := mono (L - (t + 1)) (t + 1) (by omega); have := hN (t + 1)
-    rw [← r1]; nlinarith
-  have big0 : (n 0 : ℝ) + 1 ≤ W20 (fun u => (n u : ℝ)) L := by
-    have h1 := G.Rf 0 hL; have h3 := mono (L - 1) 1 (by omega); have := hN 0; have := hN (0 + 1)
+  refine ⟨?_, fun t ht => ?_⟩
+  · have h1 := G.Rf 0 hL; have h3 := mono (L - 1) 1 (by omega); have := hN 0; have := hN (0 + 1)
     rw [← r1]; rw [G.q0] at h1; simp only [zero_add] at *; nlinarith
-  have pW : 0 < W20 (fun u => (n u : ℝ)) L := by have := hN 0; linarith
-  have hω : ∀ t < L, 2 * (n (t + 1) : ℝ) + 1 ≤ W20 (fun u => (n u : ℝ)) L + 1 := fun t ht => by have := big t ht; have := hN (t + 1); linarith
-  refine exact_of _ pW (shared_safe n _ _ _ _ _ hn _ _ _ (.inl trivial) pW (fun t ht => ?_) fun y e lo hi a F _ mix => ?_) (fun W hW hlt => ?_)
-  · rcases Nat.eq_zero_or_pos t with h | h
-    · rw [h]; linarith
-    · obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
-      have := hω s (by omega); have := hN (s + 1); linarith
-  · exact core20 ⟨fun t ht => F.mem t (by omega), fun u w huw h1 h2 => F.w0 u w huw h2 False.elim (fun _ => h1), fun t ht u w huw h1 h2 => F.w t (by omega) u w huw h2 False.elim (fun _ => h1),
-      F.rules.1, F.rules.2, F.hy, mix.imp fun t h => ⟨by omega, h.2⟩⟩ hN hω (by linarith) hL G (by linarith) r2 r3
-  · -- the unsafe side
-    have hD : 0 < (n 0 : ℝ) ^ 2 * pr (fun u => (n u : ℝ)) L 0 := mul_pos (by have := hN 0; positivity) (pr_pos _ hN _ _)
-    have hω0 : 0 < W + 1 := by linarith
-    have fin : ∀ (t : ℕ) (b : Bool) (q : ℝ), t ≤ L → ((L - t) % 2 = 0 ↔ b = true) → 0 < 1 + q → (b = false → 0 < q) → Reach n (fun _ => True) (fun _ => False) (W + 1) t True b (1 + q) → W < alt (fun u => (n u : ℝ)) (L - t) t q →
-      ∃ (z : (net20 (L + 1) L.succ_pos n hn).Free → ℝ) (d : Fin (L + 1) → (net20 (L + 1) L.succ_pos n hn).Free → Prop), (net20 (L + 1) L.succ_pos n hn).Kin z ∧ (∀ l, (net20 (L + 1) L.succ_pos n hn).Forced W z d l) ∧ ∃ f, z f ≠ 0 := fun t b q ht h1 h2 h3 H h => by
-        have := reach_alt n hn hω0 (L - t) t b q h1 h2 h3 H
-        rw [show t + (L - t) = L by omega] at this
-        exact unsafe_shared _ _ _ _ n hn _ _ _ (.inl trivial) W hW 0 L (Nat.zero_le _) (Nat.lt_succ_self _) (cfg_span hn hL trivial trivial (1 + alt (fun u => (n u : ℝ)) (L - t) t q) (by linarith) (by simpa using this))
-    by_cases hlin : ∃ t ≤ L, (t = 0 → L % 2 = 0) ∧ W < alt (fun u => (n u : ℝ)) (L - t) t (pv (fun u => (n u : ℝ)) t - 1)
-    · obtain ⟨t, ht, h0, h⟩ := hlin
-      rcases Nat.eq_zero_or_pos t with h4 | h4
-      · subst h4
-        have := hN 0
-        exact fin 0 true _ ht ⟨fun _ => rfl, fun _ => h0 rfl⟩ (by simp only [pv]; linarith) (fun h => by cases h) (by convert (reach0 n hn hω0).2.1 using 1; simp only [pv]; ring) h
-      · obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
-        have p : 2 ≤ pv (fun u => (n u : ℝ)) (s + 1) := by
-          have := (qp_ge (fun u => (n u : ℝ)) hN s).1; have := hN (s + 1)
-          unfold pv; exact le_max_of_le_left (by nlinarith)
-        exact fin (s + 1) (decide ((L - (s + 1)) % 2 = 0)) _ ht (by simp) (by linarith) (fun _ => by linarith) (by convert reach_p n hn hω0 s _ using 1; ring) h
-    · push Not at hlin
-      -- an even number of tiers, and W is below the root R_T
-      have h1 := hlin 1 hL (fun h => by omega)
-      have h2 : pv (fun u => (n u : ℝ)) 1 - 1 ≤ W := by
-        have h3 := (alt_le_iff (fun u => (n u : ℝ)) hN W (L - 1) 1 _).1 h1
-        have : ∀ k t, 0 ≤ tg (fun u => (n u : ℝ)) W k t → tg (fun u => (n u : ℝ)) W k t ≤ W := by
-          intro k
-          induction k with
-          | zero => intro t _; exact le_rfl
-          | succ k ih =>
-            intro t h
-            have hp := hN (t + 1)
-            unfold tg at h ⊢
-            have h5 : 0 ≤ (if k % 2 = 1 then 2 * (n (t + 1) : ℝ) else 0) := by split_ifs <;> linarith
-            have h6 : 0 ≤ tg (fun u => (n u : ℝ)) W k (t + 1) := by
-              by_contra hc; push Not at hc
-              exact absurd h (not_le.2 (div_neg_of_neg_of_pos (by linarith) (by linarith)))
-            have h7 := ih (t + 1) h6
-            rw [div_le_iff₀ (by linarith)]; nlinarith
-        have p : 2 ≤ pv (fun u => (n u : ℝ)) 1 := by
-          have := hN 0; have := hN 1
-          simp only [pv, qp]; exact le_max_of_le_left (by nlinarith)
-        exact h3.trans (this _ _ (by linarith))
-      have he : (n 0 : ℝ) - 1 < W := by
-        have := hN 0; have := hN 1
-        have h4 : (n 1 : ℝ) * (n 0 + 2) ≤ pv (fun u => (n u : ℝ)) 1 := by simp only [pv, qp]; exact le_max_left _ _
-        nlinarith
-      have hodd : L % 2 = 1 ∧ W < root2 (alt (fun u => (n u : ℝ)) L 0 (n 0 - 1)) (n 0 - 1) ((n 0 : ℝ) ^ 2 * pr (fun u => (n u : ℝ)) L 0) := by
-        rcases lt_max_iff.1 hlt with h | h
-        · obtain ⟨t, ht, h⟩ := (Finset.lt_sup'_iff _).1 h
-          have ht := mem_range.1 ht
-          have h0 : t = 0 ∧ L % 2 = 1 := by
-            by_contra hc
-            exact absurd (hlin t (by omega) (fun h0 => by by_contra h'; exact hc ⟨h0, by omega⟩)) (not_le.2 h)
-          obtain ⟨rfl, hp⟩ := h0
-          exact ⟨hp, h.trans_le (root2_ge _ _ _ _ hD.le le_rfl).1⟩
-        · by_cases hp : L % 2 = 1
-          · rw [ite_eq_left hp] at h; exact ⟨hp, h⟩
-          · rw [ite_eq_right hp] at h; linarith
-      obtain ⟨hp, hr⟩ := hodd
-      have h3 := root2_lt _ _ _ _ hD he hr
-      have hd : 0 < W + 1 - n 0 := by linarith
-      have hq : 0 < (n 0 : ℝ) ^ 2 / (W + 1 - n 0) := div_pos (by have := hN 0; positivity) hd
+  · have h1 := G.Rf t ht; have h2 := (G.q1 t).1; have h3 := mono (L - (t + 1)) (t + 1) (by omega); have := hN (t + 1)
+    rw [← r1]; nlinarith
+
+theorem W20_size (n : ℕ → ℝ) (hN : ∀ u, 1 ≤ n u) (L : ℕ) (hL : 1 ≤ L) : 0 < W20 n L ∧ ∀ t ≤ L, n t ≤ W20 n L := by
+  obtain ⟨b0, b⟩ := W20_big n hN L hL
+  refine ⟨by have := hN 0; linarith, fun t ht => ?_⟩
+  rcases Nat.eq_zero_or_pos t with h | h
+  · rw [h]; linarith
+  · obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
+    have := b s (by omega); have := hN (s + 1); linarith
+
+/-- **the safe side**: tiers 0 .. L with the shared enzyme 1 and no enzyme of their own -/
+theorem nt20 {n : ℕ → ℝ} (hN : ∀ u, 1 ≤ n u) (L : ℕ) (hL : 1 ≤ L) {W : ℝ} (hW : W20 n L ≤ W) {S O : ℕ → Prop} (hS : ∀ t ≤ L, S t) (hO : ∀ t ≤ L, ¬ O t)
+    {y : ℝ} {e lo hi a : ℕ → ℝ} (F : NT (L + 1) n (W + 1) S O False 1 y e lo hi a) (mix : ∃ t < L + 1, lo t ≤ 0 ∧ 0 ≤ hi t) : False := by
+  obtain ⟨q, pp, R, P, δ, G, r1, r2, r3⟩ := tgt_of_ge n hN L hL W hW
+  obtain ⟨b0, b⟩ := W20_big n hN L hL
+  exact core20 ⟨fun t ht => F.mem t (by omega), fun u w huw h1 h2 => F.w0 u w huw h2 (fun h => absurd h (hO 0 (Nat.zero_le _))) (fun _ => h1),
+    fun t ht u w huw h1 h2 => F.w t (by omega) u w huw h2 (fun h => absurd h (hO _ ht)) (fun _ => h1), F.rules.1, F.rules.2, F.hy, mix.imp fun t h => ⟨by omega, h.2⟩⟩ hN
+    (fun t ht => by have := b t ht; have := hN (t + 1); linarith) (by linarith) hL G (by linarith) r2 r3
+
+/-- **the unsafe side**: below W* the last tier reaches a value above W + 1 -/
+theorem reach20 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (L : ℕ) (hL : 1 ≤ L) (W : ℝ) (hW : 0 < W) (hlt : W < W20 (fun u => (n u : ℝ)) L) :
+    ∃ q, W + 1 < q ∧ Reach n (fun _ => True) (fun _ => False) (W + 1) L True true q := by
+  have hN : ∀ u, (1 : ℝ) ≤ n u := fun u => by exact_mod_cast hn u
+  have hD : 0 < (n 0 : ℝ) ^ 2 * pr (fun u => (n u : ℝ)) L 0 := mul_pos (by have := hN 0; positivity) (pr_pos _ hN _ _)
+  have hω0 : 0 < W + 1 := by linarith
+  have fin : ∀ (t : ℕ) (b : Bool) (q : ℝ), t ≤ L → ((L - t) % 2 = 0 ↔ b = true) → 0 < 1 + q → (b = false → 0 < q) → Reach n (fun _ => True) (fun _ => False) (W + 1) t True b (1 + q) → W < alt (fun u => (n u : ℝ)) (L - t) t q →
+      ∃ q, W + 1 < q ∧ Reach n (fun _ => True) (fun _ => False) (W + 1) L True true q := fun t b q ht h1 h2 h3 H h => by
+    have := reach_alt n hn hω0 (L - t) t b q h1 h2 h3 H
+    rw [show t + (L - t) = L by omega] at this
+    exact ⟨_, by linarith, this⟩
+  by_cases hlin : ∃ t ≤ L, (t = 0 → L % 2 = 0) ∧ W < alt (fun u => (n u : ℝ)) (L - t) t (pv (fun u => (n u : ℝ)) t - 1)
+  · obtain ⟨t, ht, h0, h⟩ := hlin
+    rcases Nat.eq_zero_or_pos t with h4 | h4
+    · subst h4
       have := hN 0
-      refine fin 0 false (n 0 - 1 + (n 0 : ℝ) ^ 2 / (W + 1 - n 0)) (Nat.zero_le _) ⟨fun h => by omega, fun h => by cases h⟩ (by linarith) (fun _ => by linarith)
-        ((reach0 n hn hω0).2.2 _ (by linarith) (by rw [show 1 + ((n 0 : ℝ) - 1 + (n 0 : ℝ) ^ 2 / (W + 1 - n 0)) = n 0 + (n 0 : ℝ) ^ 2 / (W + 1 - n 0) by ring, mul_add, mul_div_cancel₀ _ hd.ne']; linarith)) ?_
-      rw [Nat.sub_zero, alt_affine _ L 0 _ (n 0 - 1), add_sub_cancel_left, ← mul_div_assoc, ← sub_lt_iff_lt_add', lt_div_iff₀ hd]
-      linarith
+      exact fin 0 true _ ht ⟨fun _ => rfl, fun _ => h0 rfl⟩ (by simp only [pv]; linarith) (fun h => by cases h) (by convert (reach0 n hn hω0).2.1 using 1; simp only [pv]; ring) h
+    · obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
+      have p : 2 ≤ pv (fun u => (n u : ℝ)) (s + 1) := by
+        have := (qp_ge (fun u => (n u : ℝ)) hN s).1; have := hN (s + 1)
+        unfold pv; exact le_max_of_le_left (by nlinarith)
+      exact fin (s + 1) (decide ((L - (s + 1)) % 2 = 0)) _ ht (by simp) (by linarith) (fun _ => by linarith) (by convert reach_p n hn hω0 s _ using 1; ring) h
+  · push Not at hlin
+    -- an even number of tiers, and W is below the root R_T
+    have h1 := hlin 1 hL (fun h => by omega)
+    have h2 : pv (fun u => (n u : ℝ)) 1 - 1 ≤ W := by
+      have h3 := (alt_le_iff (fun u => (n u : ℝ)) hN W (L - 1) 1 _).1 h1
+      have : ∀ k t, 0 ≤ tg (fun u => (n u : ℝ)) W k t → tg (fun u => (n u : ℝ)) W k t ≤ W := by
+        intro k
+        induction k with
+        | zero => intro t _; exact le_rfl
+        | succ k ih =>
+          intro t h
+          have hp := hN (t + 1)
+          unfold tg at h ⊢
+          have h5 : 0 ≤ (if k % 2 = 1 then 2 * (n (t + 1) : ℝ) else 0) := by split_ifs <;> linarith
+          have h6 : 0 ≤ tg (fun u => (n u : ℝ)) W k (t + 1) := by
+            by_contra hc; push Not at hc
+            exact absurd h (not_le.2 (div_neg_of_neg_of_pos (by linarith) (by linarith)))
+          have h7 := ih (t + 1) h6
+          rw [div_le_iff₀ (by linarith)]; nlinarith
+      have p : 2 ≤ pv (fun u => (n u : ℝ)) 1 := by
+        have := hN 0; have := hN 1
+        simp only [pv, qp]; exact le_max_of_le_left (by nlinarith)
+      exact h3.trans (this _ _ (by linarith))
+    have he : (n 0 : ℝ) - 1 < W := by
+      have := hN 0; have := hN 1
+      have h4 : (n 1 : ℝ) * (n 0 + 2) ≤ pv (fun u => (n u : ℝ)) 1 := by simp only [pv, qp]; exact le_max_left _ _
+      nlinarith
+    have hodd : L % 2 = 1 ∧ W < root2 (alt (fun u => (n u : ℝ)) L 0 (n 0 - 1)) (n 0 - 1) ((n 0 : ℝ) ^ 2 * pr (fun u => (n u : ℝ)) L 0) := by
+      rcases lt_max_iff.1 hlt with h | h
+      · obtain ⟨t, ht, h⟩ := (Finset.lt_sup'_iff _).1 h
+        have ht := mem_range.1 ht
+        have h0 : t = 0 ∧ L % 2 = 1 := by
+          by_contra hc
+          exact absurd (hlin t (by omega) (fun h0 => by by_contra h'; exact hc ⟨h0, by omega⟩)) (not_le.2 h)
+        obtain ⟨rfl, hp⟩ := h0
+        exact ⟨hp, h.trans_le (root2_ge _ _ _ _ hD.le le_rfl).1⟩
+      · by_cases hp : L % 2 = 1
+        · rw [ite_eq_left hp] at h; exact ⟨hp, h⟩
+        · rw [ite_eq_right hp] at h; linarith
+    obtain ⟨hp, hr⟩ := hodd
+    have h3 := root2_lt _ _ _ _ hD he hr
+    have hd : 0 < W + 1 - n 0 := by linarith
+    have hq : 0 < (n 0 : ℝ) ^ 2 / (W + 1 - n 0) := div_pos (by have := hN 0; positivity) hd
+    have := hN 0
+    refine fin 0 false (n 0 - 1 + (n 0 : ℝ) ^ 2 / (W + 1 - n 0)) (Nat.zero_le _) ⟨fun h => by omega, fun h => by cases h⟩ (by linarith) (fun _ => by linarith)
+      ((reach0 n hn hω0).2.2 _ (by linarith) (by rw [show 1 + ((n 0 : ℝ) - 1 + (n 0 : ℝ) ^ 2 / (W + 1 - n 0)) = n 0 + (n 0 : ℝ) ^ 2 / (W + 1 - n 0) by ring, mul_add, mul_div_cancel₀ _ hd.ne']; linarith)) ?_
+    rw [Nat.sub_zero, alt_affine _ L 0 _ (n 0 - 1), add_sub_cancel_left, ← mul_div_assoc, ← sub_lt_iff_lt_add', lt_div_iff₀ hd]
+    linarith
+
+/-- a run of tiers with one phosphatase anywhere in a path -/
+theorem cfg20 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (a L : ℕ) (hL : 1 ≤ L) {S O : ℕ → Prop} (E : Prop) (hS : ∀ t ≤ L, S (a + t)) (hO : ∀ t ≤ L, ¬ O (a + t)) (W : ℝ) (hW : 0 < W)
+    (hlt : W < W20 (fun u => (n (a + u) : ℝ)) L) : HasCfg n S O E (W + 1) a (a + L) := by
+  obtain ⟨q, h1, h2⟩ := reach20 (fun u => n (a + u)) (fun _ => hn _) L hL W hW hlt
+  refine cfg_span hn (a := a) (by omega) (by simpa only [Nat.add_zero] using hS 0 (Nat.zero_le _)) (hS L le_rfl) q h1 ?_
+  rw [Nat.add_sub_cancel_left]
+  exact h2.congr (fun u hu _ => hS u hu) (fun u hu => ⟨False.elim, hO u hu⟩)
+
+/-- **Theorem 20 of the paper**: one phosphatase on every tier of a path of L + 1 ≥ 2 tiers -/
+theorem Theorem20 (L : ℕ) (hL : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) : (net20 (L + 1) L.succ_pos n hn).Exact (W20 (fun u => (n u : ℝ)) L) := by
+  have hN : ∀ u, (1 : ℝ) ≤ n u := fun u => by exact_mod_cast hn u
+  obtain ⟨pW, b⟩ := W20_size (fun u => (n u : ℝ)) hN L hL
+  refine exact_of _ pW (shared_safe n _ _ _ _ _ hn _ _ _ (.inl trivial) pW (fun t ht => by have := b t (by omega); linarith)
+    fun y e lo hi a F _ mix => nt20 hN L hL le_rfl (fun _ _ => trivial) (fun _ _ => id) F mix) (fun W hW hlt => ?_)
+  have C := cfg20 n hn 0 L hL (S := fun _ => True) (O := fun _ => False) True (fun _ _ => trivial) (fun _ _ => id) W hW (by simpa only [Nat.zero_add] using hlt)
+  rw [Nat.zero_add] at C
+  exact unsafe_shared _ _ _ _ n hn _ _ _ (.inl trivial) W hW 0 L (Nat.zero_le _) (Nat.lt_succ_self _) C
 
 /-! ### the words of the paper -/
 

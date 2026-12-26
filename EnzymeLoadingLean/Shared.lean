@@ -242,14 +242,11 @@ theorem facts (hT : 0 < T) (h0 : E ∨ O 0) (Kz : Prop) (v : Enz T O E → ℝ) 
       · obtain rfl := ((mem t).2.1 s).1 he; exact h1
       · obtain rfl := ((mem t).2.2 x).1 he; exact h1
 
-variable (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hS : ∃ t < T, S t) (h0 : S 0 ∨ O 0)
-
 /-- **safe side**: it is enough to exclude the numbers with K = 1 -/
-theorem shared_safe (hE : E ∨ O 0) (hW : 0 < W) (hω : ∀ t < T, (n t : ℝ) ≤ W + 1)
-    (H : ∀ y e lo hi c, NT T (fun t => (n t : ℝ)) (W + 1) S O False 1 y e lo hi c → (¬ E → y = e 0) → (∃ t < T, lo t ≤ 0 ∧ 0 ≤ hi t) → False) : (shared T S O E n hn hT hS h0).Safe (1 / W) := by
+theorem shared_test (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hE : E ∨ O 0) (hω : ∀ t < T, (n t : ℝ) ≤ W + 1)
+    (H : ∀ y e lo hi c, NT T (fun t => (n t : ℝ)) (W + 1) S O False 1 y e lo hi c → (¬ E → y = e 0) → (∃ t < T, lo t ≤ 0 ∧ 0 ≤ hi t) → False)
+    (v : Enz T O E → ℝ) (lo hi c : ℕ → ℝ) (H1 : PTest T n (extS T S O E) W v lo hi c) : (∀ e, v e = 0) ∧ ∀ t < T, lo t = 0 ∧ hi t = 0 := by
   have hN : ∀ t, (1 : ℝ) ≤ n t := fun t => by exact_mod_cast hn t
-  refine path_safe _ hW (fun v lo hi c hd hc => ?_)
-  have H1 : PTest T n (extS T S O E) W v lo hi c := ⟨hd, hc⟩
   have v0 : v (.inl ()) = 0 := by
     refine normalize n W (fun _ => True) (.inl ()) (fun v lo hi c H1 hv _ => ?_) (fun _ _ _ h => h) v lo hi c H1 trivial
     have F := facts n T S O E W hT hE False v lo hi c H1
@@ -262,6 +259,10 @@ theorem shared_safe (hE : E ∨ O 0) (hW : 0 < W) (hω : ∀ t < T, (n t : ℝ) 
   · exact v0
   · have := (z2 s.1.1 s.1.2).2.2 s.2; rwa [show ph (T' + 1) O E v s.1.1 = v (.inr (.inl s)) from dite_eq_left ⟨s.1.2, s.2⟩] at this
   · rwa [show k0 (T' + 1) O E v = v (.inr (.inr x)) from dite_eq_left x.2] at z1
+
+theorem shared_safe (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hS : ∃ t < T, S t) (h0 : S 0 ∨ O 0) (hE : E ∨ O 0) (hW : 0 < W) (hω : ∀ t < T, (n t : ℝ) ≤ W + 1)
+    (H : ∀ y e lo hi c, NT T (fun t => (n t : ℝ)) (W + 1) S O False 1 y e lo hi c → (¬ E → y = e 0) → (∃ t < T, lo t ≤ 0 ∧ 0 ≤ hi t) → False) : (shared T S O E n hn hT hS h0).Safe (1 / W) :=
+  path_safe _ hW fun v lo hi c hd hc => shared_test n T S O E W hn hT hE hω H v lo hi c ⟨hd, hc⟩
 end
 
 /-- the rules in the form used on the paths where K = 1 acts on all tiers -/
@@ -397,20 +398,20 @@ theorem HasCfg.down {n : ℕ → ℕ} {S O : ℕ → Prop} {E : Prop} {ω : ℝ}
     · exact ⟨_, _, _, _, _, _, _, C.down' hn hω (by omega) (Or.inl hs)⟩
     · exact ⟨_, _, _, _, _, _, _, (C.free hs _ (fun _ => False)).down' hn hω (by omega) (Or.inr ⟨rfl, id⟩)⟩
 
-/-- **unsafe side**: values on some tiers give values on the network -/
-theorem unsafe_shared (T : ℕ) (S O : ℕ → Prop) (E : Prop) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hS : ∃ t < T, S t) (h0 : S 0 ∨ O 0) (hE : E ∨ O 0) (W : ℝ) (hW : 0 < W)
-    (p q : ℕ) (hpq : p ≤ q) (hq : q < T) (H : HasCfg n S O E (W + 1) p q) :
-    ∃ (z : (shared T S O E n hn hT hS h0).Free → ℝ) (d : Fin T → (shared T S O E n hn hT hS h0).Free → Prop),
-      (shared T S O E n hn hT hS h0).Kin z ∧ (∀ l, (shared T S O E n hn hT hS h0).Forced W z d l) ∧ ∃ f, z f ≠ 0 := by
+/-- **unsafe side**: values on some tiers give values on the path -/
+theorem shared_lines (T : ℕ) (S O : ℕ → Prop) (E : Prop) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hS : ∃ t < T, S t) (hE : E ∨ O 0) (W : ℝ) (hW : 0 < W)
+    (p q : ℕ) (hpq : p ≤ q) (hq : q < T) (H : HasCfg n S O E (W + 1) p q) : ∃ (v : Enz T O E → ℝ) (l h : ℕ → ℝ) (d : ℕ → Enz T O E → Prop) (dU : ℕ → Prop),
+      (∀ t < T, ∀ u w : ℝ, u < w → (∀ e ∈ extS T S O E t, u ≤ v e ∧ v e ≤ w) → (0 < t → u ≤ h (t - 1) ∧ h (t - 1) ≤ w) → |h t - l t| < n t * (w - u)) ∧
+      ∀ cE cT, PStrictU T (extS T S O E) W v l h d dU cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t := by
   have hω : 0 < W + 1 := by linarith
   have H1 := (H.up hn hω p hpq).down hn hω (Nat.zero_le q) (T - 1 - q)
   rw [show q + (T - 1 - q) = T - 1 by omega] at H1
   obtain ⟨k, y, dK, dU, l, h, e, C⟩ := H1
   have mem := mem_shared T S O E
-  refine path_unsafeU hT W (fun j => match j with
+  refine ⟨fun j => match j with
     | .inl _ => k
     | .inr (.inl s) => e s.1.1
-    | .inr (.inr _) => y) l h (fun t j => j = .inl () ∧ dK t) dU (fun t ht u w huw hE' hU => ?_) (fun cE cT N => ?_)
+    | .inr (.inr _) => y, l, h, fun t j => j = .inl () ∧ dK t, dU, fun t ht u w huw hE' hU => ?_, fun cE cT N => ?_⟩
   · have h2 : O t → u ≤ e t ∧ e t ≤ w := fun ho => hE' (.inr (.inl ⟨⟨t, ht⟩, ho⟩)) (((mem t).2.1 _).2 rfl)
     refine C.w t (Nat.zero_le _) (by omega) u w huw ?_ h2 (fun hs => hE' (.inl ()) ((mem t).1.2 hs))
     by_cases ht0 : t = 0
@@ -426,6 +427,14 @@ theorem unsafe_shared (T : ℕ) (S O : ℕ → Prop) (E : Prop) (n : ℕ → ℕ
     · obtain ⟨t, ht, h⟩ := hS; exact r.2 ⟨t, Nat.zero_le _, by omega, h⟩
     · exact N.s s.1.1 s.1.2 _ (((mem _).2.1 s).2 rfl) (by simp) (r.1 _ (Nat.zero_le _) (by omega)) (C.se _ (Nat.zero_le _) (by omega) s.2)
     · exact N.s 0 hT _ (((mem 0).2.2 x).2 rfl) (by simp) (r.1 _ (Nat.zero_le _) (by omega)) C.sy
+
+/-- the same on the network -/
+theorem unsafe_shared (T : ℕ) (S O : ℕ → Prop) (E : Prop) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (hT : 0 < T) (hS : ∃ t < T, S t) (h0 : S 0 ∨ O 0) (hE : E ∨ O 0) (W : ℝ) (hW : 0 < W)
+    (p q : ℕ) (hpq : p ≤ q) (hq : q < T) (H : HasCfg n S O E (W + 1) p q) :
+    ∃ (z : (shared T S O E n hn hT hS h0).Free → ℝ) (d : Fin T → (shared T S O E n hn hT hS h0).Free → Prop),
+      (shared T S O E n hn hT hS h0).Kin z ∧ (∀ l, (shared T S O E n hn hT hS h0).Forced W z d l) ∧ ∃ f, z f ≠ 0 := by
+  obtain ⟨v, l, h, d, dU, hw, hF⟩ := shared_lines T S O E n hn hT hS hE W hW p q hpq hq H
+  exact path_unsafeU hT W v l h d dU hw hF
 
 /-- a tier with more than W + 1 sites, outside the span -/
 theorem cfg_out {n : ℕ → ℕ} {S O : ℕ → Prop} {E : Prop} {ω : ℝ} (hω : 0 < ω) (t : ℕ) (hS : ¬ S t) (hO : O t) (ht : ¬ E → t ≠ 0) (h : ω < n t) : HasCfg n S O E ω t t := by
@@ -488,6 +497,12 @@ theorem Run.next {x : ℝ} {l h e : ℕ → ℝ} (H : Run n S O ω t r x l h e) 
 
 /-- the sizes of the negative (b = true) or positive top form that can be reached come above every number below q -/
 def Reach (S O : ℕ → Prop) (ω : ℝ) (t : ℕ) (r : Prop) (b : Bool) (q : ℝ) : Prop := ∀ y < q, ∃ x, y < x ∧ ∃ l h e, Run n S O ω t r (if b then -x else x) l h e
+
+theorem Reach.congr {n : ℕ → ℕ} {S O S' O' : ℕ → Prop} {ω : ℝ} {t : ℕ} {r : Prop} {b : Bool} {q : ℝ} (H : Reach n S O ω t r b q) (hS : ∀ u ≤ t, S u → S' u) (hO : ∀ u ≤ t, (O u ↔ O' u)) : Reach n S' O' ω t r b q := fun y hy => by
+  obtain ⟨x, hx, l, h, e, R⟩ := H y hy
+  refine ⟨x, hx, l, h, e, ⟨R.top, fun u hu h' => R.s u hu (h'.imp id (hO u hu).2), R.w0, fun u hu => ?_, R.c0, fun u hu => ?_, R.m⟩⟩
+  · exact (R.w u hu).imp (fun h' => ⟨hS _ hu h'.1, h'.2⟩) (fun h' => ⟨(hO _ hu).1 h'.1, h'.2⟩)
+  · exact (R.c u hu).imp id (Or.imp (fun h' => ⟨hS _ hu h'.1, h'.2⟩) id)
 
 /-- one step; π: the pivot, D: the width, as functions of the old size x; the new size M may be any number between π and π + D -/
 theorem Reach.step {b : Bool} {q : ℝ} (H : Reach n S O ω t r b q) (r' : Prop) (b' : Bool) (q' : ℝ) {c0 : ℝ} (hc0 : 0 ≤ c0) (hq : c0 < q) (hr : r → r') (D π : ℝ → ℝ) (hπ : ∀ x, c0 < x → 0 ≤ π x)

@@ -134,6 +134,47 @@ structure Arch.Forest : Prop where
     (l.1.1 = t ∨ l.2 = t) → (l'.1.1 = t ∨ l'.2 = t) → l = l'
 end
 
+/-! ### Modules (Theorem 12)
+
+  A module certificate is stated for numbers z on the free species (relative changes of the amounts at fixed one-way fluxes).  W: the inverse of the loading. -/
+
+section
+variable {τ ε : Type} [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε)
+
+/-- the law of a free species: an external enzyme, or a tier -/
+def Arch.lw (f : A.Free) : ε ⊕ τ := Sum.map id Sigma.fst f
+
+/-- the free species of a set of tiers T: their forms and their enzymes -/
+def Arch.On (T : Finset τ) (f : A.Free) : Prop := (∃ t ∈ T, ∃ k, f = .inr ⟨t, k⟩) ∨ ∃ t ∈ T, ∃ i, f ∈ A.act t i
+
+/-- a set C of conservation laws (a law is named by its enzyme, or by any form of its tier) that is closed under three rules on the tiers in T; lo t, hi t: the least
+and the greatest z of the forms of tier t.  (m) a tier with both signs is in C.  (e) a tier of one sign is in C if some enzyme in C has the opposite sign and is at least as
+large as the least |z| of the tier.  (s) an enzyme of a tier in C is in C if the tier reaches -(W + 1) z of the enzyme -/
+structure Arch.ClosedOn (W : ℝ) (T : Finset τ) (lo hi : τ → ℝ) (z : A.Free → ℝ) (C : A.Free → Prop) : Prop where
+  same : ∀ t ∈ T, ∀ k k', C (.inr ⟨t, k⟩) → C (.inr ⟨t, k'⟩)
+  m : ∀ t ∈ T, lo t ≤ 0 → 0 ≤ hi t → ∀ k, C (.inr ⟨t, k⟩)
+  e : ∀ t ∈ T, ∀ i, ∀ e ∈ A.act t i, C e → ((hi t < 0 ∧ 0 < z e ∧ -hi t ≤ z e) ∨ (0 < lo t ∧ z e < 0 ∧ lo t ≤ -z e)) → ∀ k, C (.inr ⟨t, k⟩)
+  s : ∀ t ∈ T, ∀ i, ∀ e ∈ A.act t i, (∀ k, C (.inr ⟨t, k⟩)) → ((0 ≤ z e ∧ lo t ≤ -((W + 1) * z e)) ∨ (z e ≤ 0 ∧ -((W + 1) * z e) ≤ hi t)) → C e
+
+/-- **the certificate of a module** T at loading 1/W: z = 0 is the only z for which every step is smaller than the spread of its enzymes and every closed set contains all
+laws.  Enzymes that are forms of other tiers count as enzymes with a law of their own -/
+def Arch.Cert (W : ℝ) (T : Finset τ) : Prop := ∀ (z : A.Free → ℝ) (lo hi : τ → ℝ),
+  (∀ t ∈ T, ∀ (i : Fin (A.n t)) (u v : ℝ), u < v → (∀ e ∈ A.act t i, u ≤ z e ∧ z e ≤ v) → |z (.inr ⟨t, i.succ⟩) - z (.inr ⟨t, i.castSucc⟩)| < v - u) →
+  (∀ t ∈ T, (∀ k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t) ∧ ∃ k k', lo t = z (.inr ⟨t, k⟩) ∧ hi t = z (.inr ⟨t, k'⟩)) →
+  (∀ C, A.ClosedOn W T lo hi z C → ∀ f, A.On T f → C f) → ∀ f, A.On T f → z f = 0
+
+/-- the parts T₁ and T₂ have only the free species f in common: a form of T₁ that drives T₂, or an external enzyme of both -/
+def Arch.Joint (T₁ T₂ : Finset τ) (f : A.Free) : Prop := A.On T₁ f ∧ (∀ g, A.On T₁ g → A.On T₂ g → g = f) ∧ ∀ t ∈ T₂, ∀ k, ¬ A.On T₁ (.inr ⟨t, k⟩)
+
+/-- the tiers in T are put together from modules, each time joined at one free species -/
+inductive Arch.Assembled (M : Finset τ → Prop) : Finset τ → Prop
+  | module {T} : M T → Arch.Assembled M T
+  | join {T₁ T₂ f} : Arch.Assembled M T₁ → Arch.Assembled M T₂ → Disjoint T₁ T₂ → A.Joint T₁ T₂ f → Arch.Assembled M (T₁ ∪ T₂)
+
+/-- the network does not fall into two parts without a common species: a set of laws that contains with a tier its enzymes, and with an enzyme its tiers, is everything -/
+def Arch.Connected : Prop := ∀ C : ε ⊕ τ → Prop, (∃ l, C l) → (∀ t i, ∀ e ∈ A.act t i, (C (.inr t) ↔ C (A.lw e))) → ∀ l, C l
+end
+
 /-! ## 3. Paths of tiers -/
 
 section
@@ -246,6 +287,40 @@ alt (L - t) t (pv t - 1); for odd L (an even number of tiers) also the root R_T 
 K = alt L 0 (n₀ - 1).  In the words of the paper: pv t is the value of the best word in (f | g m)*(f | g f₀), then d, then (m | ε)(g m)*. -/
 noncomputable def W20 (n : ℕ → ℝ) (L : ℕ) : ℝ :=
   max ((range (L + 1)).sup' ⟨0, by simp⟩ (fun t => alt n (L - t) t (pv n t - 1))) (if L % 2 = 1 then root2 (alt n L 0 (n 0 - 1)) (n 0 - 1) (n 0 ^ 2 * pr n L 0) else 0)
+
+/-! ### Three kinds of modules -/
+
+section
+variable {τ ε : Type} [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε)
+
+/-- two tiers with the same two enzymes e, p on every step -/
+structure Arch.Twins (t t' : τ) (e p : A.Free) : Prop where
+  ne : t ≠ t'
+  act : ∀ i, A.act t i = {e, p}
+  act' : ∀ i, A.act t' i = {e, p}
+  laws : A.lw e ≠ A.lw p
+  out : A.lw e ≠ .inr t ∧ A.lw e ≠ .inr t' ∧ A.lw p ≠ .inr t ∧ A.lw p ≠ .inr t'
+
+/-- a run of tiers s 0, .., s L with one phosphatase p: the kinase of s 0 is e, the kinase of s (t + 1) is the top form of s t -/
+structure Arch.SharedRun (L : ℕ) (s : ℕ → τ) (e p : A.Free) : Prop where
+  inj : ∀ t ≤ L, ∀ t' ≤ L, s t = s t' → t = t'
+  first : ∀ i, A.act (s 0) i = {e, p}
+  next : ∀ t < L, ∀ i, A.act (s (t + 1)) i = {.inr ⟨s t, Fin.last _⟩, p}
+  laws : A.lw e ≠ A.lw p
+  out : ∀ t ≤ L, A.lw e ≠ .inr (s t) ∧ A.lw p ≠ .inr (s t)
+
+/-- the modules that are safe at loading 1/W: a tier of at most W + 1 sites with any enzymes, twins with n + n' ≤ W + 1, a run with one phosphatase and W* ≤ W (Theorem 20) -/
+inductive Arch.Module (W : ℝ) : Finset τ → Prop
+  | tier (t) : (∀ i k, Sum.inr ⟨t, k⟩ ∉ A.act t i) → (A.n t : ℝ) - 1 ≤ W → Arch.Module W {t}
+  | twins (t t' e p) : A.Twins t t' e p → (A.n t : ℝ) + A.n t' - 1 ≤ W → Arch.Module W {t, t'}
+  | run (L s e p) : 1 ≤ L → A.SharedRun L s e p → W20 (fun t => A.n (s t)) L ≤ W → Arch.Module W ((range (L + 1)).image s)
+
+/-- some module has the threshold W -/
+inductive Arch.Attains (W : ℝ) : Prop
+  | tier (t e p) : (∀ i, A.act t i = {e, p}) → A.lw e ≠ A.lw p → A.lw e ≠ .inr t → A.lw p ≠ .inr t → (A.n t : ℝ) - 1 = W → Arch.Attains W
+  | twins (t t' e p) : A.Twins t t' e p → (A.n t : ℝ) + A.n t' - 1 = W → Arch.Attains W
+  | run (L s e p) : 1 ≤ L → A.SharedRun L s e p → W20 (fun t => A.n (s t)) L = W → Arch.Attains W
+end
 
 /-- W* of Theorem 21 -/
 noncomputable def W21 (nA nB : ℝ) : ℝ := max (nB * (nA + 2) - 1) (nA * (nB + 2) - 1)

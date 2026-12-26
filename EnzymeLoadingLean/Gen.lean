@@ -124,8 +124,6 @@ theorem bal_rung (g : A.Re → ℝ) (hg : ∀ s, ∑ r, A.net.stoich s r * g r =
 
 /-! ### the laws -/
 
-/-- the law of a free species: an external enzyme, or a tier -/
-def Arch.lw (f : A.Free) : ε ⊕ τ := Sum.map id Sigma.fst f
 /-- the conservation laws with the coefficients y -/
 def Arch.psi (y : ε ⊕ τ → ℝ) : A.Sp → ℝ
   | .inl f => y (A.lw f)
@@ -139,6 +137,19 @@ theorem law (y : ε ⊕ τ → ℝ) (u : A.Sp → ℝ) (g : A.Re → ℝ) (hu : 
 
 /-- **the kinematic condition**: a step of a tier is smaller than the spread of its enzymes -/
 def Arch.Kin (z : A.Free → ℝ) : Prop := ∀ t (i : Fin (A.n t)) (u v : ℝ), u < v → (∀ e ∈ A.act t i, u ≤ z e ∧ z e ≤ v) → |z (.inr ⟨t, i.succ⟩) - z (.inr ⟨t, i.castSucc⟩)| < v - u
+
+omit [Fintype τ] [Fintype ε] in
+/-- two forms of a tier differ by less than n times a bound for the steps -/
+theorem tier_lt {A : Arch τ ε} (z : A.Free → ℝ) (t : τ) (u w : ℝ) (huw : u < w) (h : ∀ i : Fin (A.n t), |z (.inr ⟨t, i.succ⟩) - z (.inr ⟨t, i.castSucc⟩)| < w - u) (k k' : Fin (A.n t + 1)) :
+    z (.inr ⟨t, k'⟩) - z (.inr ⟨t, k⟩) < A.n t * (w - u) := by
+  let Z : ℕ → ℝ := fun j => if h : j < A.n t + 1 then z (.inr ⟨t, ⟨j, h⟩⟩) else 0
+  have eZ : ∀ j : Fin (A.n t + 1), Z j = z (.inr ⟨t, j⟩) := fun j => dite_eq_left j.2
+  have := path_lt Z (A.n t) (A.hn t) (w - u) (by linarith) (fun i hi => by
+    have h3 := h ⟨i, hi⟩
+    have e3 := eZ (Fin.succ ⟨i, hi⟩); have e4 := eZ (Fin.castSucc ⟨i, hi⟩)
+    simp only [Fin.val_succ, Fin.val_castSucc] at e3 e4
+    rw [e3, e4]; exact h3) k k' (by have := k.2; omega) (by have := k'.2; omega)
+  rwa [eZ, eZ] at this
 
 /-- the rules (M), (E), (S) for a set of laws C; lo, hi: the extremes of the tiers -/
 structure Arch.Closed (W : ℝ) (lo hi : τ → ℝ) (z : A.Free → ℝ) (C : ε ⊕ τ → Prop) : Prop where
