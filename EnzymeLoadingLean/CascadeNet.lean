@@ -10,7 +10,6 @@
   F(t, i+1) to F(t, i) in the same four reactions.
 -/
 import EnzymeLoadingLean.SignReduction
-import EnzymeLoadingLean.Hull
 
 set_option Elab.async false
 
@@ -151,24 +150,31 @@ theorem route_step (f1 b1 f2 b2 E z z' C : ℝ) (h1 : 0 < f1) (h2 : 0 < b1) (h3 
   · rw [div_le_one hd]; linarith
   · rw [eC]; field_simp; rw [e1]; ring
 
-/-- **a step lies in the hexagon** -/
-theorem rung_step (φ0 β0 φ1 β1 φ2 β2 E0 E1 E2 z z' : ℝ) (h0 : 0 ≤ φ0) (h0' : 0 ≤ β0) (h1 : 0 ≤ φ1) (h1' : 0 ≤ β1) (h2 : 0 < φ2) (h2' : 0 < β2)
+/-- **the width of a rung**: if the enzymes lie in [-α, β] the step is less than α + β -/
+theorem rung_lt (φ0 β0 φ1 β1 φ2 β2 E0 E1 E2 z z' α β : ℝ) (h0 : 0 ≤ φ0) (h0' : 0 ≤ β0) (h1 : 0 ≤ φ1) (h1' : 0 ≤ β1) (h2 : 0 < φ2) (h2' : 0 < β2)
     (hs : (φ0 - β0) + (φ1 - β1) + (φ2 - β2) = 0)
-    (hz : ((φ0 - β0) * E0 + φ0 * z - β0 * z') + ((φ1 - β1) * E1 + φ1 * z - β1 * z') + ((φ2 - β2) * E2 + φ2 * z - β2 * z') = 0) :
-    ∃ v : EL.Support.Row, EL.Hull.hex v ∧ z' - z = v.1 * (E0 - E2) + v.2 * (E1 - E2) := by
+    (hz : ((φ0 - β0) * E0 + φ0 * z - β0 * z') + ((φ1 - β1) * E1 + φ1 * z - β1 * z') + ((φ2 - β2) * E2 + φ2 * z - β2 * z') = 0)
+    (hS : 0 < α + β) (e0 : -α ≤ E0 ∧ E0 ≤ β) (e1 : -α ≤ E1 ∧ E1 ≤ β) (e2 : -α ≤ E2 ∧ E2 ≤ β) : |z' - z| < α + β := by
   have hD : 0 < φ0 + φ1 + φ2 := by linarith
-  refine ⟨((φ0 - β0) / (φ0 + φ1 + φ2), (φ1 - β1) / (φ0 + φ1 + φ2)), ⟨?_, ?_, ?_⟩, ?_⟩
-  · rw [abs_le]; constructor
-    · rw [le_div_iff₀ hD]; linarith
-    · rw [div_le_one hD]; linarith
-  · rw [abs_le]; constructor
-    · rw [le_div_iff₀ hD]; linarith
-    · rw [div_le_one hD]; linarith
-  · simp only [← add_div]; rw [abs_le]; constructor
-    · rw [le_div_iff₀ hD]; linarith
-    · rw [div_le_one hD]; linarith
-  · field_simp
-    have e : φ2 = β0 + β1 + β2 - φ0 - φ1 := by linarith
-    subst e; linear_combination -hz
+  have key : ∀ φ b E, 0 ≤ φ → 0 ≤ b → -α ≤ E ∧ E ≤ β → (φ - b) * (E + α) ≤ φ * (α + β) ∧ -(b * (α + β)) ≤ (φ - b) * (E + α) := fun φ b E a1 a2 a3 => by
+    constructor <;> nlinarith [mul_nonneg a1 (by linarith [a3.2] : 0 ≤ β - E), mul_nonneg a2 (by linarith [a3.1] : 0 ≤ E + α),
+      mul_nonneg a2 (by linarith [a3.2] : 0 ≤ β - E), mul_nonneg a1 (by linarith [a3.1] : 0 ≤ E + α)]
+  have k0 := key φ0 β0 E0 h0 h0' e0
+  have k1 := key φ1 β1 E1 h1 h1' e1
+  have k2 : (φ2 - β2) * (E2 + α) < φ2 * (α + β) ∧ -(β2 * (α + β)) < (φ2 - β2) * (E2 + α) := by
+    rcases eq_or_lt_of_le e2.1 with h | h
+    · rw [← h]; constructor <;> nlinarith [mul_pos h2 hS, mul_pos h2' hS]
+    · constructor <;> nlinarith [mul_nonneg h2.le (by linarith [e2.2] : 0 ≤ β - E2), mul_pos h2' (by linarith : 0 < E2 + α),
+        mul_nonneg h2'.le (by linarith [e2.2] : 0 ≤ β - E2), mul_pos h2 (by linarith : 0 < E2 + α)]
+  have e : (φ0 + φ1 + φ2) * (z' - z) = (φ0 - β0) * (E0 + α) + (φ1 - β1) * (E1 + α) + (φ2 - β2) * (E2 + α) := by
+    have h : φ2 = β0 + β1 + β2 - φ0 - φ1 := by linarith
+    subst h; linear_combination -hz
+  have hb : β0 + β1 + β2 = φ0 + φ1 + φ2 := by linarith
+  rw [abs_lt]; constructor
+  · refine lt_of_mul_lt_mul_left (a := φ0 + φ1 + φ2) ?_ hD.le
+    have : (φ0 + φ1 + φ2) * -(α + β) = -(β0 * (α + β)) + -(β1 * (α + β)) + -(β2 * (α + β)) := by rw [← hb]; ring
+    rw [this, e]; linarith [k0.2, k1.2, k2.2]
+  · refine lt_of_mul_lt_mul_left (a := φ0 + φ1 + φ2) ?_ hD.le
+    rw [e]; linarith [k0.1, k1.1, k2.1]
 
 end EL.Cascade

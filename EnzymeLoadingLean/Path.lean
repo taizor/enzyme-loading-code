@@ -146,4 +146,15 @@ theorem le_WstarL (f0 : ℝ × ℝ) (fs : List (ℝ × ℝ)) : ∀ f ∈ f0 :: f
       · exact le_max_left _ _
       · exact le_trans (ih f (List.mem_cons_of_mem _ hf)) (le_max_right _ _)
 
+theorem WstarL_le (f0 : ℝ × ℝ) (fs : List (ℝ × ℝ)) (X : ℝ) (h : ∀ f ∈ f0 :: fs, Wstar f.1 f.2 ≤ X) :
+    WstarL f0 fs ≤ X := by
+  induction fs with
+  | nil => simpa [WstarL] using h f0 List.mem_cons_self
+  | cons g gs ih =>
+    simp only [WstarL, List.foldr_cons] at ih ⊢
+    refine max_le (h g (List.mem_cons_of_mem _ List.mem_cons_self)) (ih (fun f hf => h f ?_))
+    rcases List.mem_cons.1 hf with rfl | hf
+    · exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hf)
+
 end EL.Path

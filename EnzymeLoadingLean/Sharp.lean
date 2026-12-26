@@ -135,65 +135,7 @@ theorem WSI_tot (L u v : ℕ) (h : u ≤ v) : WSI n (fun j => if j % 2 = (L - 1)
   have : (fun j => (if j % 2 = (L - 1) % 2 then n j else 0) + (if j % 2 = (L - 1) % 2 then 0 else n j)) = n := by
     ext j; split_ifs <;> ring
   rw [this]; ring
-
-/-- the sums over the odd and the even tiers below k -/
-theorem sum_odd_even (k : ℕ) : WSI n (fun j => if j % 2 = 1 then n j else 0) 0 k = d n k - (if k % 2 = 1 then 1 else 0) ∧
-    WSI n (fun j => if j % 2 = 0 then n j else 0) 0 k = c n k - (if k % 2 = 0 then 1 else 0) := by
-  induction k with
-  | zero => simp [WSI_empty, d, c, Pi, prI_self]
-  | succ k ih =>
-    rw [WSI_succ n _ _ _ (Nat.zero_le _), WSI_succ n _ _ _ (Nat.zero_le _), ih.1, ih.2, c_succ]
-    have e : d n (k + 1) = (n k + 1) * d n k + (-1) ^ k := rfl
-    rw [e]
-    rcases Nat.mod_two_eq_zero_or_one k with h | h
-    · have h' : (k + 1) % 2 = 1 := by omega
-      rw [Even.neg_one_pow (Nat.even_iff.2 h)]; simp [h, h']; ring
-    · have h' : (k + 1) % 2 = 0 := by omega
-      rw [Odd.neg_one_pow (Nat.odd_iff.2 h)]; simp [h, h']; ring
 end
-
-/-! ### sums over the even or the odd tiers -/
-
-theorem filtE (f : ℕ → ℝ) (I : Finset ℕ) : ∑ j ∈ I.filter Even, f j = ∑ j ∈ I, if j % 2 = 0 then f j else 0 := by
-  rw [Finset.sum_filter]; simp only [Nat.even_iff]
-theorem filtO (f : ℕ → ℝ) (I : Finset ℕ) : ∑ j ∈ I.filter Odd, f j = ∑ j ∈ I, if j % 2 = 1 then f j else 0 := by
-  rw [Finset.sum_filter]; simp only [Nat.odd_iff]
-/-- a last term with the wrong parity is 0 -/
-theorem topE (f : ℕ → ℝ) (a m : ℕ) (h : a ≤ m) (hm : m % 2 = 1) :
-    ∑ j ∈ Ico a (m + 1), (if j % 2 = 0 then f j else 0) = ∑ j ∈ Ico a m, if j % 2 = 0 then f j else 0 := by
-  rw [Finset.sum_Ico_succ_top h, ite_eq_right (by omega), add_zero]
-theorem topO (f : ℕ → ℝ) (a m : ℕ) (h : a ≤ m) (hm : m % 2 = 0) :
-    ∑ j ∈ Ico a (m + 1), (if j % 2 = 1 then f j else 0) = ∑ j ∈ Ico a m, if j % 2 = 1 then f j else 0 := by
-  rw [Finset.sum_Ico_succ_top h, ite_eq_right (by omega), add_zero]
-theorem botE (f : ℕ → ℝ) (m : ℕ) (hm : 1 ≤ m) :
-    ∑ j ∈ Ico 0 m, (if j % 2 = 0 then f j else 0) = f 0 + ∑ j ∈ Ico 2 m, if j % 2 = 0 then f j else 0 := by
-  rw [Finset.sum_eq_sum_Ico_succ_bot (by omega)]
-  rcases Nat.eq_or_lt_of_le hm with h | h
-  · subst h; simp
-  · rw [Finset.sum_eq_sum_Ico_succ_bot (by omega)]; simp
-theorem botO (f : ℕ → ℝ) (m : ℕ) : ∑ j ∈ Ico 2 m, (if j % 2 = 1 then f j else 0) = ∑ j ∈ Ico 3 m, if j % 2 = 1 then f j else 0 := by
-  rcases Nat.lt_or_ge 2 m with h | h
-  · rw [Finset.sum_eq_sum_Ico_succ_bot h]; simp
-  · rw [Finset.Ico_eq_empty_of_le h, Finset.Ico_eq_empty_of_le (by omega)]
-/-- the weights of WSI outside -/
-theorem wsE (n : ℕ → ℝ) (a b : ℕ) : WSI n (fun j => if j % 2 = 0 then n j else 0) a b = ∑ j ∈ Ico a b, if j % 2 = 0 then n j * prI n (j + 1) b else 0 := by
-  unfold WSI; exact Finset.sum_congr rfl (fun j _ => by beta_reduce; split_ifs <;> ring)
-theorem wsO (n : ℕ → ℝ) (a b : ℕ) : WSI n (fun j => if j % 2 = 1 then n j else 0) a b = ∑ j ∈ Ico a b, if j % 2 = 1 then n j * prI n (j + 1) b else 0 := by
-  unfold WSI; exact Finset.sum_congr rfl (fun j _ => by beta_reduce; split_ifs <;> ring)
-/-- one more tier above: a factor n_b + 1 -/
-theorem upE (n : ℕ → ℝ) (r a b : ℕ) : ∑ j ∈ Ico a b, (if j % 2 = r then n j * prI n (j + 1) (b + 1) else 0) =
-    (n b + 1) * ∑ j ∈ Ico a b, if j % 2 = r then n j * prI n (j + 1) b else 0 := by
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl (fun j hj => ?_)
-  have := (Finset.mem_Ico.1 hj).2
-  rw [prI_succ n (j + 1) b (by omega)]; split_ifs <;> ring
-/-- P_{j+1} = (n_L + 1) pr(j+1, L-1) -/
-theorem sumP (n : ℕ → ℝ) (L r a b : ℕ) (hb : b ≤ L) : ∑ j ∈ Ico a b, (if j % 2 = r then n j * P n L (j + 1) else 0) =
-    (n L + 1) * ∑ j ∈ Ico a b, if j % 2 = r then n j * prI n (j + 1) L else 0 := by
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl (fun j hj => ?_)
-  have := (Finset.mem_Ico.1 hj).2
-  rw [P_eq n L (j + 1) (by omega)]; split_ifs <;> ring
 
 /-! ### the four constructions -/
 

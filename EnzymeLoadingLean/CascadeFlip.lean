@@ -7,13 +7,13 @@
   determined by one number per conservation law, and the inequalities force these numbers to be 0 one after the other.
 -/
 import EnzymeLoadingLean.SignFlip
-import EnzymeLoadingLean.CascadeMain
+import EnzymeLoadingLean.SafeSide
 
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
 namespace EL.Cascade
-open Finset EL.Network EL.Mn
+open Finset EL.Network EL.Propag
 
 section
 variable {T : ℕ} {n : ℕ → ℕ}

@@ -9,7 +9,7 @@
     E (not the total occupancy of the protein, not complexes where E is a substrate).
 -/
 import Mathlib
-import EnzymeLoadingLean.BothG
+import EnzymeLoadingLean.Threshold
 
 namespace EL.Network
 open Finset Matrix

@@ -14,7 +14,7 @@ set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
 namespace EL.NSite
-open Finset EL.Network EL.Cascade EL.Mn
+open Finset EL.Network EL.Cascade EL.Propag
 
 /-! ### the numbers -/
 

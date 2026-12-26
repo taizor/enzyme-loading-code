@@ -10,7 +10,7 @@ set_option linter.unusedSimpArgs false
 
 namespace EL.NSite
 open Finset EL.Network EL.Cascade
-open EL.Mn (zE)
+open EL.Propag (zE)
 
 section
 variable (n : ℕ)
