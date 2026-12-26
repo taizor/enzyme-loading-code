@@ -1,10 +1,14 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 46（2026-12-26）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 47（2026-12-26）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 47**：**定理25の安全側（S151）の短い証明を得た**（証明書なし、標準 3 公理）。伝播（`propagate`）→ 包絡（`env`）→ 鎖（`chain`）→ 4 種類の形式による矛盾（`core`）。定理5と定理25の全体が 20 モジュール、ビルド 3 分 28 秒。最終形はブランチ lean-theorem25-short（3cc2311e9ba80ae49586d1fa086ddc7034412e54）。このブランチ（lean-phase47）には途中の 3 ファイル（Envelope、Propagate、ShortCore）だけがある。報告は FEASIBILITY_REPORT_PHASE47_JA.md。公開（タグ、Release、Zenodo）は未承認。
+
+- **Phase 46**：定理5と、閾値の上での不安定性を証明した。報告は FEASIBILITY_REPORT_PHASE46_JA.md。テスト P50、P51。
 
 - **Phase 45**：**定理25の全体を証明した**（`EL.Cascade.S54`、`EL.Cascade.Theorem25`、標準 3 公理）。経路：`exists_negative`（e_r は各 1/x_s の 1 次式）→ `unsafe_of_data`（分離定理）→ `chain_unsafe`（段ごとの増幅）→ p の消去で全形式。S53、S22 は使わない。整理版はブランチ lean-theorem25。報告は FEASIBILITY_REPORT_PHASE45_JA.md。テスト R64、P48、P49。
 

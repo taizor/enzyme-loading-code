@@ -440,3 +440,9 @@ Tests R64, P48, P49; audit/AxiomAudit45.lean.
 `EL.NSite.Theorem5`, `Theorem5_clamped` (n-site cycles, safe loading exactly 1/(n-1)) and `EL.Cascade.S54_unstable` (a positive real
 eigenvalue above the threshold of Theorem 25).  Files Eigen, NSite, NSiteNet; no tables.  Tests P50 and P51 are in the branch
 `lean-theorem25`.
+
+## Phase 47 (a short proof of the safe side of Theorem 25)
+
+The safe side (Theorem S151) has a proof without certificates: propagation of the conservation laws (Propagate), the envelope of the
+tiers (Envelope), the chain and the final cases (ShortCore).  The complete development, 20 modules that build in about 3.5 minutes, is the
+branch `lean-theorem25-short`.  This branch contains only the first three files.
