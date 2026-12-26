@@ -1,8 +1,8 @@
-# Exact loading thresholds in Lean 4: Theorems 5, 7 and 18 to 25 of the enzyme-loading paper
+# Exact loading thresholds in Lean 4: the theorems of the enzyme-loading paper
 
 Paper: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant
-sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).  This branch contains Lean proofs of ten theorems of
-the paper and nothing else.  The published version v2.31 (tag `v2.31`) does not depend on it.
+sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).  This branch contains Lean proofs of the numbered
+theorems, propositions and corollaries of the main text that are statements about all networks of a kind, and nothing else.  The published version v2.31 (tag `v2.31`) does not depend on it.
 
 The loading of an enzyme is the amount of its complexes divided by its free amount.  The Jacobian J at a positive steady state has the
 *stable sign* when (-1)^r e_r(J) > 0 (r: rank of the stoichiometric matrix).  This is necessary, not sufficient, for local
@@ -11,7 +11,7 @@ exponential stability; the opposite sign gives a positive real eigenvalue, that 
 **The general criterion** (`EL.Gen.safe_of`, `EL.Gen.unsafe_of`).  For every network of chains of reversible enzymatic steps, whatever enzymes act
 where, the question "which loading is safe" is reduced to a question about finitely many real numbers: a step bound and three rules.
 
-**The theorems** are the ten statements `T5`, `T7`, `T18`, ..., `T25` at the end of `EnzymeLoadingLean/Statement.lean`; `EL.main` (`Core.lean`) proves all of them.
+**The theorems** are the 21 statements in section 5 at the end of `EnzymeLoadingLean/Statement.lean`; `EL.main` (`Core.lean`) proves all of them.
 
 - 5: the n-site cycle, n >= 2: the safe loading is exactly 1/(n-1).
 - 7: a forest of cycles in which every external enzyme acts on one tier: loading <= 1/W is safe if W > 0 and W >= n_t - 1 for all t.
@@ -21,17 +21,29 @@ where, the question "which loading is safe" is reduced to a question about finit
 - 23: one kinase on every tier of a path of T >= 2 tiers.
 - 25: one kinase and one phosphatase on every tier of a path of T >= 3 tiers.
 
+- 1: e_r(J) det X = kappa det(L X R) with kappa independent of the state (any network; the rank condition is a hypothesis).
+- Proposition 4: the dual and the 3-site cycle: exactly 1 and 1/2 (the numerical statements of the proposition are not included).
+- Corollary 6: the n-site cycle with the affinity eta on every step: exactly 1/(n tanh(eta/4) - 1), or every loading.
+- Proposition 11: a phosphatase shared by parallel cycles does not lower the threshold; for siblings W* = max(n_0 - 1, n_1 + n_2 - 1).  For all numbers of sites; the paper has single-site cycles.
+- 12: parts with a certificate at 1/W, joined one after the other at one species each time, are safe at 1/W; the threshold is exact, the largest one of a module, if the network is connected
+  (`T12M`; modules: one tier, twins, runs of tiers with one phosphatase).
+- 13: with forward fluxes the threshold of Theorem 18 is exactly 1/a, a = n_1 (n_0 + 2) - 1, for all numbers of sites (the paper proves the unsafe side for all sizes and the safe side for six motifs).
+- 14: wrong signs for every loading > 1/W_rev.
+- Propositions 15 to 17: the values of Tables 1 and 3.
+- Corollary 26: the MAPK cascade with one phosphatase on two tiers: exactly 1/7 (last two tiers) and 1/5 (first two).
+- Corollary 27: one phosphatase on a run of L + 1 >= 2 tiers anywhere in a path (the paper: a pair); for forests see `T12M`.
+
 Theorems 18 to 25 give the exact safe loading 1/W* for all numbers of sites and all lengths of the path.  "Exact" means: every positive steady
 state with all loadings <= 1/W* has the stable sign, and for every larger loading some positive steady state has a positive real eigenvalue.  All rates
-and all flux directions are allowed.  The other results of the paper (section 9 of `PROOF.md`) are not formalized.
+and all flux directions are allowed unless a statement says otherwise.  Section 12 of `PROOF.md` lists what is not formalized and where a statement differs from the one in the paper.
 
 ## Read it: one file
 
-To know what is proved, read **`EnzymeLoadingLean/Statement.lean`** (about 390 lines) and nothing else.  It contains every definition that the statements use, except those of Mathlib, and the
+To know what is proved, read **`EnzymeLoadingLean/Statement.lean`** (about 550 lines) and nothing else.  It contains every definition that the statements use, except those of Mathlib, and the
 statements themselves; everything else is proof and is checked by the machine.  `WordP` and `pv_word` in `OneP.lean` connect the threshold `W20` with the words
 of Theorem 20 in the paper.
 
-`tests/P52`, `P53` and `P57` compare networks with lists written by hand; `tests/P54`, `P56` and `P58` compute thresholds that the paper states.
+`tests/P52`, `P53`, `P57` and `P60` compare networks with lists written by hand; `tests/P54`, `P56`, `P58` and `P59` compute thresholds that the paper states.
 
 How it is proved: `PROOF.md`.  What each file contains: `MODULES.md`.  There are no tables and no certificates.
 

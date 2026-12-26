@@ -6,6 +6,8 @@
   invertible.  Its determinant is t^m (det A det(L X R) + O(t)); on the other side det(E + t X) = t^m det X (e_r(E X⁻¹) + O(t)).
 -/
 import EnzymeLoadingLean.Eigen
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 set_option Elab.async false
 
@@ -75,9 +77,66 @@ theorem Theorem1_matrix (r m : ℕ) (hr : r + m = Fintype.card σ) (E : Matrix �
   have dt : ∀ M : Matrix σ σ ℝ, U.det * M.det * V.det = (fromBlocks (Y * M * Zt) (Y * M * R) (L * M * Zt) (L * M * R)).det := fun M => by
     rw [← blk, det_mul, det_mul, det_submatrix_equiv_self]
   set A := Y * E * Zt
+  have e1 : fromBlocks (Y * E * Zt) (Y * E * R) (L * E * Zt) (L * E * R) = fromRows (1 : Matrix (Fin r) (Fin r) ℝ) (0 : Matrix (Fin m) (Fin r) ℝ) * (A * fromCols (1 : Matrix (Fin r) (Fin r) ℝ) (0 : Matrix (Fin r) (Fin m) ℝ)) := by
+    rw [show Y * E * R = 0 by rw [Matrix.mul_assoc, h2, Matrix.mul_zero], h1, Matrix.zero_mul, Matrix.zero_mul]
+    rw [mul_fromCols, fromRows_mul_fromCols]; simp [A]
   have hA : A.det ≠ 0 := by
-    sorry
+    -- the rank of A is r
+    have uU : IsUnit U.det := isUnit_iff_ne_zero.2 hU
+    have uV : IsUnit V.det := isUnit_iff_ne_zero.2 hV'
+    have e2 : E.submatrix e e = U⁻¹ * (fromRows (1 : Matrix (Fin r) (Fin r) ℝ) (0 : Matrix (Fin m) (Fin r) ℝ) * (A * fromCols (1 : Matrix (Fin r) (Fin r) ℝ) (0 : Matrix (Fin r) (Fin m) ℝ))) * V⁻¹ := by
+      rw [← e1, ← blk, ← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ uU, Matrix.one_mul, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ uV, Matrix.mul_one]
+    have k1 : r ≤ A.rank := by
+      refine hE.ge.trans ?_
+      rw [← Matrix.rank_submatrix E e e, e2]
+      exact (Matrix.rank_mul_le_left _ _).trans ((Matrix.rank_mul_le_right _ _).trans ((Matrix.rank_mul_le_right _ _).trans (Matrix.rank_mul_le_left _ _)))
+    have k2 : A.rank = Fintype.card (Fin r) := le_antisymm (Matrix.rank_le_card_width A) (by simpa using k1)
+    exact ((Matrix.isUnit_iff_isUnit_det _).1 (Matrix.mulVec_surjective_iff_isUnit.1 (Matrix.mulVec_surjective_iff_rank_eq_card.2 k2))).ne_zero
   refine ⟨A.det / (U.det * V.det), div_ne_zero hA (mul_ne_zero hU hV'), fun x hx h0 => ?_⟩
   obtain ⟨q, q0, hq⟩ := det_shift (E * diagonal (fun s => (x s)⁻¹)) r m hr h0
-  sorry
+  let P := Y * diagonal x * Zt
+  let Q := Y * diagonal x * R
+  let S := L * diagonal x * Zt
+  let T := L * diagonal x * R
+  let g : ℝ → ℝ := fun t => (fromBlocks (A + t • P) (t • Q) S T).det
+  have gc : Continuous g := by
+    refine Continuous.matrix_det (continuous_matrix fun i j => ?_)
+    rcases i with i | i <;> rcases j with j | j <;> simp [fromBlocks] <;> fun_prop
+  have key : (fun t => U.det * V.det * (∏ s, x s) * q.eval t) = g := by
+    refine Continuous.ext_on (dense_compl_singleton (0 : ℝ)) (continuous_const.mul q.continuous) gc (fun t ht => ?_)
+    have ht : t ≠ 0 := ht
+    have l : (E + t • diagonal x).det = t ^ m * q.eval t * ∏ s, x s := by
+      rw [← hq t, ← det_diagonal, ← det_mul]; congr 1
+      rw [Matrix.add_mul, smul_mul_assoc, Matrix.one_mul, Matrix.mul_assoc, diagonal_mul_diagonal, add_comm]
+      congr 1
+      rw [show (fun i => (x i)⁻¹ * x i) = fun _ => 1 from funext fun i => inv_mul_cancel₀ (hx i), diagonal_one, Matrix.mul_one]
+    have b := dt (E + t • diagonal x)
+    have b1 : fromBlocks (Y * (E + t • diagonal x) * Zt) (Y * (E + t • diagonal x) * R) (L * (E + t • diagonal x) * Zt) (L * (E + t • diagonal x) * R) =
+        fromBlocks 1 0 0 (t • 1) * fromBlocks (A + t • P) (t • Q) S T := by
+      rw [fromBlocks_multiply]
+      simp only [Matrix.mul_add, Matrix.add_mul, h1, Matrix.zero_mul, zero_add, Matrix.mul_assoc Y E R, h2, Matrix.mul_zero, Matrix.one_mul, add_zero, Matrix.mul_smul, Matrix.smul_mul, smul_zero, zero_add, A, P, Q, S, T]
+    rw [b1, det_mul, det_fromBlocks_zero₁₂, det_one, one_mul, det_smul, det_one, mul_one, Fintype.card_fin, l] at b
+    refine mul_left_cancel₀ (pow_ne_zero m ht) ?_
+    show t ^ m * (U.det * V.det * (∏ s, x s) * q.eval t) = t ^ m * g t
+    rw [← b]; ring
+  have k0 := congrFun key 0
+  have g0 : g 0 = A.det * T.det := by simp only [g, zero_smul, add_zero]; exact det_fromBlocks_zero₁₂ _ _ _
+  rw [g0] at k0; simp only [q0] at k0
+  rw [div_mul_eq_mul_div, eq_div_iff (mul_ne_zero hU hV'), ← k0]; ring
+
+/-- **Theorem 1 of the paper** -/
+theorem Theorem1 {σ ρ : Type} [Fintype σ] [Fintype ρ] [DecidableEq σ] (N : RNetwork σ ρ) (w : ρ → ℝ) (m : ℕ) (L : Matrix (Fin m) σ ℝ) (R : Matrix σ (Fin m) ℝ)
+    (hL : LinearIndependent ℝ L.row) (hR : LinearIndependent ℝ R.col) (h1 : L * N.stoich = 0) (h2 : N.stoich * (Matrix.of fun r t => w r * N.reactant r t) * R = 0)
+    (hE : (N.stoich * (Matrix.of fun r t => w r * N.reactant r t)).rank = N.rank) (hr : N.rank + m = Fintype.card σ) :
+    ∃ κ : ℝ, κ ≠ 0 ∧ ∀ (k : ρ → ℝ) (x : σ → ℝ), (∀ s, 0 < x s) → N.rate k x = w → er (N.jac k x) N.rank * ∏ s, x s = κ * (L * Matrix.diagonal x * R).det := by
+  classical
+  obtain ⟨κ, k0, H⟩ := Theorem1_matrix N.rank m hr _ L R hL hR (by rw [← Matrix.mul_assoc, h1, Matrix.zero_mul]) h2 hE
+  refine ⟨κ, k0, fun k x hx hw => ?_⟩
+  have e : N.jac k x = N.stoich * (Matrix.of fun r t => w r * N.reactant r t) * diagonal (fun s => (x s)⁻¹) := by
+    ext s t
+    rw [mul_diagonal, Matrix.mul_apply, Finset.sum_mul]
+    refine Finset.sum_congr rfl (fun r _ => ?_)
+    rw [hw]; simp only [of_apply]; ring
+  rw [e]
+  exact H x (fun s => (hx s).ne') (fun j hj _ => by rw [Matrix.mul_assoc]; exact er_zero_of_rank _ _ j hj)
 end EL.Network

@@ -30,6 +30,15 @@ eigenvalue.
 | 23 | `T23` | T >= 2 tiers, one kinase on all |
 | 24 | `T24` | two tiers, both enzymes on both |
 | 25 | `T25` | T >= 3 tiers, both enzymes on all |
+| 1 | `T1` | determinant factorization |
+| Prop. 4 | `P4` | n = 2, 3: `Exact 1`, `Exact 2` |
+| Cor. 6 | `C6` | n-site cycle at the affinity eta |
+| Prop. 11 | `P11` | a phosphatase shared by parallel cycles and by siblings |
+| 12 | `T12`, `T12M` | composition; exact thresholds of networks put together from modules |
+| 13 | `T13` | two tiers, one phosphatase, forward fluxes: exactly 1/a |
+| 14 | `T14` | W_rev |
+| Prop. 15 to 17 | `P17` | the values of the tables |
+| Cor. 26, 27 | `C26`, `C27` | a run of tiers with one phosphatase anywhere in a path |
 
 Theorem 7 is proved for any number of enzymes per tier and per step.  The hypotheses are satisfiable (`exists_state`).
 
@@ -61,6 +70,8 @@ The law of a form that acts as an enzyme is the law of its tier.
 (a) `stable_of_kernel`: at fixed x shrink the net fluxes to 0.  At detailed balance -J X is positive semidefinite, so the sign is right there.
 It can only change where J kills a nonzero vector of the range of S.  The loadings do not change along the way.
 
+The same holds for a smaller class of fluxes (section 8).
+
 (b) `propagate`: if x z satisfies all laws and all loadings are <= 1/W, every law is explained.  Multiply every unexplained law by the sign y
 of its tier or enzyme, every explained one by y = 0, and add.  The terms of the free species are y x z >= 0.  A free enzyme has
 x_e >= W sum(its complexes), so it can give W y_e z_e >= 0 to each of its complexes, which then has the coefficient
@@ -83,15 +94,34 @@ value (-1)^r e_r(J) < 0 at 0 and tends to infinity.
 So the threshold is the supremum of the W for which a nonzero z passes the test (up to strict or weak inequalities).  What remains of each theorem is a question about real numbers.
 On a path of tiers (`GenPath.lean`) these are the z of the external enzymes and lo_t, hi_t and a_t (the z of the top form) of each tier.
 
-## 3. Theorems 5 and 7: walks in a forest (`Forest.lean`)
+## 3. Composition (`Compose.lean`, `Connect.lean`, `Modules.lean`, `Forest.lean`)
 
-Let every law be explained and z != 0.
-- A nonzero tier t with both signs has a driving form y != 0 that t does not explain by (S).  Otherwise all enzymes of t lie in
-  [-hi/omega, -lo/omega], so t is less than n (hi - lo)/omega <= hi - lo wide.
-- Any other nonzero tier is explained by a neighbour that is explained earlier (an external enzyme is explained by its only tier, so it does not help).
+*3.1 Joining two parts at one species* (`glue`, Theorem 12).  A set T of tiers has a *certificate* at W (`Cert`) if z = 0 is the only z on the tiers of T and their enzymes that
+satisfies `Kin` on T and for which the rules of T explain every law of T.  An enzyme that is a form of a tier outside T counts as an enzyme with its own law.  Let T1 and T2 have only the species f
+in common, f being a form of T1 or an external enzyme, let both have a certificate, and let the rules of both together explain everything.  Look at the laws that T2 explains alone.
+- If f is one of them, T2 explains all its laws alone, so z = 0 on T2.  Then z_f = 0, and f explains nothing in T1 and is explained by itself; so z = 0 on T1.
+- If not, T2 does not help to explain f, so T1 explains all its laws alone, and z = 0 on T1.  Then z_f = 0, and T2 explains all its laws alone.
 
-Go from each nonzero tier to that neighbour.  The walk never returns along the link it came from, and it never stops.  This is impossible in a
-finite forest.  So z = 0.  The n-site cycle is the case of one tier; z_K = 1, z_P = -1 and forms from c to -c, W + 1 < c < n, give the unsafe side.
+No clamped certificates, no Schur complements and no determinants are needed.
+
+*3.2 One tier* (`tier_cert`), any enzymes, W >= n - 1.  The tier must have both signs, and it explains all its enzymes.  So they lie in [-hi/omega, -lo/omega], and the tier is less than
+n (hi - lo)/omega <= hi - lo wide unless it is 0.
+
+*3.3 Theorem 7* (`forest_cert`).  Remove the leaves of the forest one after the other.  A leaf has at most one species in common with the rest, the form that makes its link.
+
+*3.4 The unsafe side* (`extend`).  Let some values on a set T of tiers force all laws of T by the strict rules, and let the network be connected.  Move all forms of T by the same small
+amount so that no value is 0.  Then add one law after the other: a tier next to an enzyme e gets the constant value -z_e/2, an enzyme next to a tier t the value -z_t/(2 omega).  Each new law is forced by the
+old one, and a constant tier satisfies `Kin` for all values of its enzymes.  So the threshold of a connected network is not larger than the one of any part of it, and with 3.1 it is the
+largest threshold of a module (`Theorem12_modules`).
+
+*3.5 Twins*: two tiers with the same two enzymes (`twins_cert`, `twins_wit`), W* = n + n' - 1.  For enzymes a > 0 > -b one tier has to be more than omega a wide and one more than omega b.  Both are less
+than n (a + b) or n' (a + b) wide, so omega < n + n'.  In all other cases one tier alone would have to do it.
+
+*3.6 Proposition 11.*  Parallel cycles have one species in common, the phosphatase: 3.1.  Siblings have two, the kinase and the phosphatase: they are twins, joined to the upstream cycle at the kinase.
+
+*3.7 Theorem 5*: one tier; z_K = 1, z_P = -1 and forms from c to -c, W + 1 < c < n, give the unsafe side.
+
+*3.8 Corollaries 26 and 27* (`Applications.lean`): the tiers outside the run are removed as in 7.1, and the run is Theorem 20.
 
 ## 4. Theorem 24: two tiers (`TwoTiers.lean`, `TwoThresholds.lean`)
 
@@ -235,19 +265,53 @@ after it (`Cfg.down'`, `Cfg.up'`).
 
 Theorem 21 is the case T = 2 (`Corollaries.lean`).
 
-## 8. Relation to the paper
+## 8. Flux directions and affinities (`Direction.lean`, `Affinity.lean`)
 
-- Theorem 1, Lemma 2, Lemma 3 and the certificates of the modules are not used.
-- Theorem 7: the Schur complements and the certificates of the single modules are replaced by section 3.
+*8.1 The dictionary.*  Let a step have one kinase K and one phosphatase F and the net flux J.  The effective one-way fluxes of the two routes are a + J, a and b, b + J.  The tangent equation of the step
+is z' - z = c (z_K - z_F) with c = J/(a + b + J) (`step_two`).  All rates: -1 < c < 1.  Forward: 0 < c < 1.  Affinity eta, that is (a + J)(b + J) = e^eta a b: 0 < c <= T = tanh(eta/4), with equality for
+a = b (`flux_le`).  The safe criterion holds for every class of fluxes that is preserved when the net fluxes are made smaller (`safe_class`; the way to detailed balance in 2.3 (a) stays in the class).
+
+*8.2 Theorem 13* (`fwd_core`).  Let z_P = 1 and omega >= n_1 (n_0 + 2).  Some tier has lo <= -omega.  The forms of tier 0 move from a toward the side of z_K, so its top form a is an extreme of the tier.
+- z_K > 1: tier 0 lies below -n_0, only tier 1 could explain it, and then tier 1 is positive and unexplained.
+- z_K <= 1, a > 1: tier 0 is positive, only tier 1 could explain it, and then tier 1 lies below -1 and is unexplained.
+- z_K <= 1, a <= 1: if tier 0 lies below -1, the first argument applies.  If not, a >= -(n_0 + 1), and tier 1 is less than n_1 (1 - a) <= omega wide, so it does not reach -omega.
+
+The unsafe side has z_K = delta, tier 0 from -1 + delta down to almost -(n_0 + 1), tier 1 from delta down to almost -n_1 (n_0 + 2).
+
+*8.3 Corollary 6* (`aff_core`).  Let z_K > z_F.  The forms increase by at most n T (z_K - z_F) in all.  The substrate part of a complex lies inside its step, so it is less than n T (z_K - z_F) away from both
+ends of the tier.  To explain both enzymes the tier must reach omega (z_K - z_F).  So omega >= n T is safe.  The unsafe side has c = T on every step.
+
+## 9. Theorem 1 (`Linear.lean`)
+
+Complete L to an invertible U and R to an invertible V.  U (E + t X) V has the blocks A + O(t), O(t), O(t), t L X R with A invertible.  Its determinant is t^m (det A det(L X R) + O(t)).  On the other
+side det(E + t X) = det X det(t + E X^-1) = t^m det X (e_r(E X^-1) + O(t)).  So kappa = det A/(det U det V).  This is linear algebra; no other statement uses it.
+
+## 10. The tables, Theorem 14, Proposition 4
+
+Substitution in Theorems 18 and 5.  Theorem 14: W_rev <= W_rr because the quadratic polynomials satisfy c_rr <= c for W >= 0.
+
+## 11. Relation to the paper
+
+- Theorem 1, Lemma 2, Lemma 3 and the certificates of the modules are not used for the thresholds.
+- Theorems 7 and 12: the Schur complements, the four input modes and the polynomial certificates are replaced by section 3.
+- Proposition 11: the certificate with 31 million monomials is replaced by 3.5.
 - Theorems 18 to 21, 23: the universal formulas, the hull lemma, the transfer matrices, the word comparisons (Theorems S1, S21, S23, S25, S37, S46 and their lemmas) are
   replaced by section 6.
 - Theorem 22: Theorems S32, S33 and their lemmas are replaced by section 7.
 - Theorem 24: Theorem S47 is replaced by section 4.
 - Theorem 25: Theorem S151 with its lemmas and certificates, and Theorem S54, are replaced by section 5.
-- The statements are the same.  In Theorem 5 the paper also has the case of a clamped kinase; its Lean proof is in the branch
+- The statements are the same except for the points in section 12.  In Theorem 5 the paper also has the case of a clamped kinase; its Lean proof is in the branch
   `lean-theorem25-short` (`EL.NSite.Theorem5_clamped`).
 
-## 9. Not proved here
+## 12. Differences and what is not proved here
 
-Theorems 1 and 12 to 14, Corollaries 6, 26 (the MAPK example) and 27, Propositions 4, 11 and 15 to 17, and the results of Online Resource 1 on other placements (for example Theorems S2, S3, S26,
-S48 and Proposition S9).  The safe sides are statements about the sign of e_r(J), as in the paper; they do not say that the states are stable.
+- Theorem 1: the rank condition is a hypothesis; that it holds for every network of the paper is not proved here.
+- Proposition 4: only the exact part.  The states at the loadings 0.52, 0.80, ... are computations.
+- Theorem 12: the certificate of a part is `Cert`, a statement about the numbers z.  The paper assumes polynomial certificates, standalone and clamped.  That a polynomial certificate gives `Cert` is not proved.
+  `Cert` is proved for one tier, twins and runs of tiers with one phosphatase.  These include all modules that the paper uses; tiers with two kinases are tiers with any enzymes.
+- Theorem 14 is the statement about all flux directions.  That the states can be chosen with the upstream cycle reversed is not proved.
+- Corollary 27 is stated for paths (`C27`).  For forests use `T12M`; the hypothesis there is that the network is put together from the modules, each time at one species.
+- The limits along the families, the eigenvalues and all other computations, the MAPK switch of Section 7, and the results of Online Resource 1 on other placements (for example Theorems S2, S3, S26, S48 and
+  Proposition S9) are not formalized.
+
+The safe sides are statements about the sign of e_r(J), as in the paper; they do not say that the states are stable.
