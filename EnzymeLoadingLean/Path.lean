@@ -6,7 +6,18 @@
     prI a b = ∏_{a ≤ u < b} (n_u + 1)          (the paper's pr(a, b - 1); empty product 1)
     WSI f a b = Σ_{a ≤ j < b} f j * prI (j+1) b  (weighted suffix sum)
 -/
-import Mathlib
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
 
 namespace EL.Path
 open Finset

@@ -7,6 +7,7 @@
   3. `separate`: a linear map takes a value in a subspace on an open convex set, or a functional on the quotient is negative there.
 -/
 import EnzymeLoadingLean.SignReduction
+import Mathlib.Analysis.LocallyConvex.Separation
 
 set_option Elab.async false
 set_option linter.unusedSectionVars false

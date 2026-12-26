@@ -4,7 +4,19 @@
   * stable sign: (-1)^r e_r(J) > 0, a NECESSARY condition for local exponential stability on the stoichiometric class, not a sufficient one;
   * loading of an enzyme E: the amount of E in the complexes in which E is the enzyme, divided by the free amount of E.
 -/
-import Mathlib
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
 
 namespace EL.Network
 open Finset Matrix

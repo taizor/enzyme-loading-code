@@ -3,6 +3,8 @@
   The characteristic polynomial divided by λ^{N-r} is (-1)^r e_r(J) < 0 at 0 and tends to +∞ (r = rank S, e_k(J) = 0 for k > r).
 -/
 import EnzymeLoadingLean.SignFlip
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Topology.Algebra.Order.Polynomial
 
 set_option Elab.async false
 

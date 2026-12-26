@@ -11,6 +11,11 @@
   x z in the range of S is 0.  No kernel basis, no compound matrix and no sign of a constant κ is needed.
 -/
 import EnzymeLoadingLean.Network
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.Topology.Instances.Matrix
 
 set_option Elab.async false
 
