@@ -1,7 +1,7 @@
 /-
-  **Theorems 18, 21 and 24: two tiers with a shared phosphatase, a shared kinase, or both.**
+  **Theorem 24: two tiers with a shared kinase and a shared phosphatase**, and lemmas on one tier that all paths use.
 
-  In all three the number of the shared enzyme is normalized to 1.  Tier 0 then has a top value a < H₀ (or -a < 1 + n₀), and tier 1
+  The number of one shared enzyme is normalized to 1.  Tier 0 then has a top value a < H₀ (or -a < 1 + n₀), and tier 1
   cannot reach -ω = -(W + 1).
 -/
 import EnzymeLoadingLean.PathTest
@@ -11,7 +11,7 @@ set_option Elab.async false
 namespace EL.Gen
 open Finset
 
-/-! ### the unsafe side, common to the three theorems -/
+/-! ### the unsafe side, Theorem 24 -/
 
 set_option maxHeartbeats 1000000 in
 /-- the two families of tangent vectors.  Enzyme 0 is the shared one (z = 1); s is the value of the other enzyme of tier 0 -/
@@ -151,171 +151,6 @@ theorem small_a (N ω a l1 h1 b : ℝ) (hN : 1 ≤ N) (hω : 2 * N + 1 ≤ ω) (
   · have h2 : -(ω * a) ≤ h1 := by rcases h with h | h; exacts [by linarith [h.1], h.2]
     rcases c1 with h | ⟨h, _⟩ | ⟨h, _⟩ | ⟨_, h | ⟨_, h⟩⟩ <;> nlinarith
 
-/-- **the arithmetic of Theorem 18** -/
-theorem core18 (N0 N1 ω l0 h0 a l1 h1 e : ℝ) (hN0 : 1 ≤ N0) (hN1 : 1 ≤ N1) (A : N1 * (N0 + 2) ≤ ω) (Q : (N1 + 1) * N0 * ω ≤ (ω + N1) * (ω - N0))
-    (w0 : ∀ u w : ℝ, u < w → (u ≤ 1 ∧ 1 ≤ w) → (u ≤ e ∧ e ≤ w) → h0 - l0 < N0 * (w - u)) (he : Sr ω l0 h0 e)
-    (w1 : ∀ u w : ℝ, u < w → (u ≤ 1 ∧ 1 ≤ w) → (u ≤ a ∧ a ≤ w) → h1 - l1 < N1 * (w - u)) (H : Norm ω l0 h0 a l1 h1 False) : False := by
-  have hω : N0 + 2 ≤ ω := by nlinarith
-  have hω1 : 2 * N1 + 1 ≤ ω := by nlinarith
-  obtain ⟨p1, p2⟩ := tier0 N0 ω l0 h0 e hN0 (by linarith) w0 he
-  obtain ⟨⟨m1, m2⟩, m3, c0, c1, s, mix⟩ := H
-  have c0' : (l0 ≤ 0 ∧ 0 ≤ h0) ∨ (h0 < 0 ∧ -h0 ≤ 1) ∨ (0 < l0 ∧ a < 1) := by
-    rcases c0 with h | h | h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inl h)
-    · exact h.elim
-    · have := small_a N1 ω a l1 h1 1 hN1 hω1 zero_le_one le_rfl m3 h (fun x hx hax => by
-        have := abs_le.1 hax
-        right; have := w1 (-x) x (by linarith) ⟨by linarith, hx⟩ this; linarith) c1
-      rcases le_or_gt l0 0 with h2 | h2
-      · rcases le_or_gt 0 h0 with h3 | h3
-        · exact Or.inl ⟨h2, h3⟩
-        · exact Or.inr (Or.inl ⟨h3, by linarith⟩)
-      · exact Or.inr (Or.inr ⟨h2, this.2⟩)
-  have hs : l1 ≤ -ω := by
-    rcases s with h | h
-    · exfalso; rcases c0' with ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, _⟩
-      · linarith [(p1 h2 h3).1]
-      · linarith [p2 h2 h3]
-      · linarith
-    · exact h
-  rcases le_or_gt a 1 with a1 | a1
-  · rcases le_or_gt 0 a with a0 | a0
-    · have := w1 0 1 one_pos ⟨zero_le_one, le_rfl⟩ ⟨a0, a1⟩
-      rcases c1 with h | ⟨_, h⟩ | ⟨_, _, h⟩ | ⟨h, _⟩ <;> nlinarith
-    · have hw := w1 a 1 (by linarith) ⟨by linarith, le_rfl⟩ ⟨le_rfl, a1⟩
-      rcases c0' with ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, _⟩
-      · have := (p1 h2 h3).1
-        have : N1 * (1 - a) ≤ N1 * (1 + N0) := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-        rcases c1 with h | ⟨_, h⟩ | ⟨_, h, _⟩ | ⟨h, _⟩ <;> linarith
-      · have := p2 h2 h3
-        have : N1 * (1 - a) ≤ N1 * (2 + N0) := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-        rcases mix with h | h <;> linarith [h.2]
-      · linarith
-  · have hw := w1 1 a a1 ⟨le_rfl, a1.le⟩ ⟨a1.le, le_rfl⟩
-    rcases c0' with ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, h3⟩
-    · have h4 := (p1 h2 h3).2
-      have h5 : ω < a + N1 * (a - 1) := by rcases c1 with h | ⟨_, h⟩ | ⟨_, _, h⟩ | ⟨h, _⟩ <;> linarith
-      have h6 : (ω - N0) * a ≤ (ω - N0) * h0 := mul_le_mul_of_nonneg_left m2 (by linarith)
-      have h7 := mul_lt_mul_of_pos_right h5 (by linarith : 0 < ω - N0)
-      have h8 : (N1 + 1) * ((ω - N0) * a) < (N1 + 1) * (ω * N0) := mul_lt_mul_of_pos_left (by linarith) (by linarith)
-      linarith
-    · linarith
-    · linarith
-
-/-- tier 1 with an own phosphatase q: the bounds without it -/
-theorem own (N ω l h q u w : ℝ) (hN : 1 ≤ N) (hω : N + 1 ≤ ω) (hu : u ≤ 0) (hw1 : 1 ≤ w) (hq : Sr ω l h q)
-    (W : ∀ u' w' : ℝ, u' < w' → u' ≤ u → w ≤ w' → (u' ≤ q ∧ q ≤ w') → h - l < N * (w' - u')) :
-    (0 ≤ h → l ≤ 0 → -l < N * (w - u) ∨ (ω - N) * w < -(N * u)) ∧ (h < 0 → -h ≤ w → -l < w + N * (w - u) ∨ (ω - N) * w < w - N * u) := by
-  rcases le_or_gt 0 q with q0 | q0
-  · rcases le_or_gt q w with q1 | q1
-    · have := W u w (by linarith) le_rfl le_rfl ⟨by linarith, q1⟩
-      exact ⟨fun _ _ => Or.inl (by linarith), fun _ _ => Or.inl (by linarith)⟩
-    · have h1 := W u q (by linarith) le_rfl q1.le ⟨by linarith, le_rfl⟩
-      have h2 : l ≤ -(ω * q) := by rcases hq with h' | h'; exacts [h'.2, by linarith [h'.1]]
-      have h3 : (ω - N) * w ≤ (ω - N) * q := mul_le_mul_of_nonneg_left q1.le (by linarith)
-      exact ⟨fun _ _ => Or.inr (by linarith), fun _ _ => Or.inr (by linarith)⟩
-  · have h2 : -(ω * q) ≤ h := by rcases hq with h' | h'; exacts [by linarith [h'.1], h'.2]
-    have h3 : 0 < ω * -q := mul_pos (by linarith) (by linarith)
-    refine ⟨fun _ _ => Or.inl ?_, fun h' _ => by linarith⟩
-    rcases le_or_gt u q with q1 | q1
-    · have := W u w (by linarith) le_rfl le_rfl ⟨q1, by linarith⟩; linarith
-    · have h1 := W q w (by linarith) q1.le le_rfl ⟨le_rfl, by linarith⟩
-      have : (ω - N) * (u - q) ≥ 0 := mul_nonneg (by linarith) (by linarith)
-      have : ω * u ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) hu
-      linarith
-
-/-- **the arithmetic of Theorem 21** -/
-theorem core21 (N0 N1 ω l0 h0 a l1 h1 e q : ℝ) (hN0 : 1 ≤ N0) (hN1 : 1 ≤ N1) (A : N1 * (N0 + 2) ≤ ω) (Q : N0 * (N1 + 2) ≤ ω)
-    (w0 : ∀ u w : ℝ, u < w → (u ≤ 1 ∧ 1 ≤ w) → (u ≤ e ∧ e ≤ w) → h0 - l0 < N0 * (w - u)) (he : Sr ω l0 h0 e)
-    (w1 : ∀ u w : ℝ, u < w → (u ≤ 1 ∧ 1 ≤ w) → (u ≤ a ∧ a ≤ w) → (u ≤ q ∧ q ≤ w) → h1 - l1 < N1 * (w - u)) (hq : Sr ω l1 h1 q) (H : Norm ω l0 h0 a l1 h1 False) : False := by
-  have hω : N0 + 2 ≤ ω := by nlinarith
-  have hω1 : 3 * N1 ≤ ω := by nlinarith
-  obtain ⟨p1, p2⟩ := tier0 N0 ω l0 h0 e hN0 (by linarith) w0 he
-  obtain ⟨⟨m1, m2⟩, m3, c0, c1, s, mix⟩ := H
-  have small : Sr ω l1 h1 a → a < 1 ∧ -1 < a := fun h => by
-    constructor
-    · by_contra ha; push Not at ha
-      have h2 : l1 ≤ -(ω * a) := by rcases h with h | h; exacts [h.2, by linarith [h.1]]
-      have hO := own N1 ω l1 h1 q 0 a hN1 (by linarith) le_rfl ha hq (fun u' w' h1 h2 h3 h4 => w1 u' w' h1 ⟨by linarith, by linarith⟩ ⟨by linarith, h3⟩ h4)
-      rcases c1 with ⟨h3, h4⟩ | ⟨h3, h4⟩ | ⟨h3, _, h4⟩ | ⟨h3, _⟩
-      · rcases hO.1 h4 h3 with h | h <;> nlinarith
-      · rcases hO.2 h3 (by linarith) with h | h <;> nlinarith
-      · rcases hO.2 h3 h4 with h | h <;> nlinarith
-      · nlinarith
-    · by_contra ha; push Not at ha
-      have h2 : -(ω * a) ≤ h1 := by rcases h with h | h; exacts [by linarith [h.1], h.2]
-      -- the mirror image
-      have hO := own N1 ω (-h1) (-l1) (-q) (-1) (-a) hN1 (by linarith) (by norm_num) (by linarith) (by
-          rcases hq with ⟨x, y⟩ | ⟨x, y⟩
-          · right; exact ⟨by linarith, by linarith⟩
-          · left; exact ⟨by linarith, by linarith⟩) (fun u' w' h1 h2 h3 h4 => by
-          have := w1 (-w') (-u') (by linarith) ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith [h4.2], by linarith [h4.1]⟩
-          linarith)
-      rcases c1 with ⟨h3, h4⟩ | ⟨h3, h4⟩ | ⟨h3, h4, _⟩ | ⟨h3, h4⟩
-      · rcases hO.1 (by linarith) (by linarith) with h | h <;> nlinarith
-      · nlinarith
-      · linarith
-      · rcases hO.2 (by linarith) (by rcases h4 with h | h <;> linarith) with h | h <;> nlinarith
-  have c0' : (l0 ≤ 0 ∧ 0 ≤ h0) ∨ (h0 < 0 ∧ -h0 ≤ 1) ∨ (0 < l0 ∧ a < 1) := by
-    rcases c0 with h | h | h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inl h)
-    · exact h.elim
-    · have := small h
-      rcases le_or_gt l0 0 with h2 | h2
-      · rcases le_or_gt 0 h0 with h3 | h3
-        · exact Or.inl ⟨h2, h3⟩
-        · exact Or.inr (Or.inl ⟨h3, by linarith⟩)
-      · exact Or.inr (Or.inr ⟨h2, this.1⟩)
-  have hs : l1 ≤ -ω := by
-    rcases s with h | h
-    · exfalso; rcases c0' with ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, _⟩
-      · linarith [(p1 h2 h3).1]
-      · linarith [p2 h2 h3]
-      · linarith
-    · exact h
-  rcases le_or_gt a 1 with a1 | a1
-  · have hO := own N1 ω l1 h1 q (min a 0) 1 hN1 (by linarith) (min_le_right _ _) le_rfl hq (fun u' w' h1 h2 h3 h4 =>
-      w1 u' w' h1 ⟨by linarith [min_le_right a 0], h3⟩ ⟨h2.trans (min_le_left _ _), by linarith⟩ h4)
-    rcases le_or_gt 0 a with a0 | a0
-    · rw [min_eq_right a0] at hO
-      rcases c1 with ⟨h3, h4⟩ | ⟨h3, h4⟩ | ⟨h3, _, h4⟩ | ⟨h3, _⟩
-      · rcases hO.1 h4 h3 with h | h <;> nlinarith
-      · rcases hO.2 h3 h4 with h | h <;> nlinarith
-      · rcases hO.2 h3 (by linarith) with h | h <;> nlinarith
-      · linarith
-    · rw [min_eq_left a0.le] at hO
-      rcases c0' with ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, _⟩
-      · have := (p1 h2 h3).1
-        have k1 : N1 * -a ≤ N1 * N0 := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-        rcases c1 with ⟨h5, h6⟩ | ⟨h5, h6⟩ | ⟨_, h, _⟩ | ⟨h, _⟩
-        · rcases hO.1 h6 h5 with h | h <;> linarith
-        · rcases hO.2 h5 h6 with h | h <;> linarith
-        · linarith
-        · linarith
-      · have := p2 h2 h3
-        have k1 : N1 * -a ≤ N1 * (1 + N0) := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-        rcases mix with h | ⟨h5, h6⟩
-        · linarith [h.2]
-        · rcases hO.1 h6 h5 with h | h <;> linarith
-      · linarith
-  · have hO := own N1 ω l1 h1 q 0 a hN1 (by linarith) le_rfl a1.le hq (fun u' w' h1 h2 h3 h4 => w1 u' w' h1 ⟨by linarith, by linarith⟩ ⟨by linarith, h3⟩ h4)
-    rcases c0' with ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, h3⟩
-    · have h4 := (p1 h2 h3).2
-      have h5 : ω < a + N1 * a := by
-        rcases c1 with ⟨h5, h6⟩ | ⟨h5, h6⟩ | ⟨h5, _, h6⟩ | ⟨h5, _⟩
-        · rcases hO.1 h6 h5 with h | h <;> nlinarith
-        · rcases hO.2 h5 (by linarith) with h | h <;> nlinarith
-        · rcases hO.2 h5 h6 with h | h <;> nlinarith
-        · linarith
-      have h6 : (ω - N0) * a ≤ (ω - N0) * h0 := mul_le_mul_of_nonneg_left m2 (by linarith)
-      have h7 := mul_lt_mul_of_pos_right h5 (by linarith : 0 < ω - N0)
-      have h8 : (N1 + 1) * ((ω - N0) * a) < (N1 + 1) * (ω * N0) := mul_lt_mul_of_pos_left (by linarith) (by linarith)
-      have h9 := mul_le_mul_of_nonneg_left Q (by linarith : 0 ≤ ω)
-      nlinarith
-    · linarith
-    · linarith
 
 /-- **the arithmetic of Theorem 24**: both enzymes 1 and y ∈ [-1, 1] act on both tiers -/
 theorem core24 (N0 N1 ω l0 h0 a l1 h1 y : ℝ) (hN0 : 1 ≤ N0) (hN1 : 1 ≤ N1) (A : N1 * (N0 + 2) ≤ ω) (Q : N0 * (N1 + 2) * ω + N0 * N1 ≤ ω ^ 2) (hy : -1 ≤ y ∧ y ≤ 1)

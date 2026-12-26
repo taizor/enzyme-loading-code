@@ -1,8 +1,7 @@
 /-
-  **Theorems 18, 21 and 24 of the paper** for the networks (`Theorem18`, `Theorem21`, `Theorem24`): the exact safe loading of two
-  tiers with n₀ and n₁ sites, where tier 1 is driven by the top form of tier 0, and
-
-    18: one phosphatase acts on both tiers;            21: one kinase acts on both tiers;            24: both do.
+  **Theorem 24 of the paper** (`Theorem24`): the exact safe loading of two tiers with n₀ and n₁ sites, where tier 1 is driven by the top
+  form of tier 0 and a kinase and a phosphatase act on both tiers.  The network and the threshold of Theorem 18 are defined here, too;
+  its proof is the case of two tiers of Theorem 20 (Corollaries.lean).
 -/
 import EnzymeLoadingLean.TwoTiers
 
@@ -13,22 +12,15 @@ open Finset
 
 /-- Theorem 18: 0 = the phosphatase P (both tiers), 1 = the kinase E1 of tier 0 -/
 def ext18 : ℕ → Finset (Fin 2) := fun t => if t = 0 then {0, 1} else {0}
-/-- Theorem 21: 0 = the kinase K (both tiers), 1 and 2 = the phosphatases of tier 0 and tier 1 -/
-def ext21 : ℕ → Finset (Fin 3) := fun t => if t = 0 then {0, 1} else {0, 2}
 /-- Theorem 24: 0 = K, 1 = P, both on both tiers -/
 def ext24 : ℕ → Finset (Fin 2) := fun _ => {0, 1}
 
 def net18 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) := path 2 n ext18 hn ⟨0, by simp [ext18]⟩ (fun e => ⟨0, by norm_num, by fin_cases e <;> simp [ext18]⟩)
-def net21 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) := path 2 n ext21 hn ⟨0, by simp [ext21]⟩ (fun e => by
-  fin_cases e
-  exacts [⟨0, by norm_num, by simp [ext21]⟩, ⟨0, by norm_num, by simp [ext21]⟩, ⟨1, by norm_num, by simp [ext21]⟩])
 def net24 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) := path 2 n ext24 hn ⟨0, by simp [ext24]⟩ (fun e => ⟨0, by norm_num, by fin_cases e <;> simp [ext24]⟩)
 
 /-- W* of Theorem 18: max (a, W_rr), a = n_down (n_up + 2) - 1, W_rr the largest root of
 W² - (n_up - 1)(n_down + 2) W - (2 n_up - 1)(n_down + 1) -/
 noncomputable def W18 (nu nd : ℝ) : ℝ := max (nd * (nu + 2) - 1) (root ((nu - 1) * (nd + 2)) ((2 * nu - 1) * (nd + 1)))
-/-- W* of Theorem 21 -/
-noncomputable def W21 (nA nB : ℝ) : ℝ := max (nB * (nA + 2) - 1) (nA * (nB + 2) - 1)
 /-- W* of Theorem 24: W_q is the largest root of W² - (n₀(n₁ + 2) - 2) W - (2 n₀(n₁ + 1) - 1) -/
 noncomputable def W24 (n0 n1 : ℝ) : ℝ := max (n1 * (n0 + 2) - 1) (root (n0 * (n1 + 2) - 2) (2 * n0 * (n1 + 1) - 1))
 
@@ -112,79 +104,7 @@ def Er (l h v : ℝ) : Prop := (h < 0 ∧ 0 < v ∧ -h ≤ v) ∨ (0 < l ∧ v <
 section
 variable (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (W : ℝ)
 
-theorem facts18 (v : Fin 2 → ℝ) (lo hi a : ℕ → ℝ) (H : PTest 2 n ext18 W v lo hi a) :
-    (∀ u w : ℝ, u < w → (u ≤ v 0 ∧ v 0 ≤ w) → (u ≤ v 1 ∧ v 1 ≤ w) → hi 0 - lo 0 < n 0 * (w - u)) ∧
-    (∀ u w : ℝ, u < w → (u ≤ v 0 ∧ v 0 ≤ w) → (u ≤ a 0 ∧ a 0 ≤ w) → hi 1 - lo 1 < n 1 * (w - u)) ∧
-    ((lo 0 ≤ 0 ∧ 0 ≤ hi 0) ∨ Er (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (a 0)) ∧
-    ((lo 1 ≤ 0 ∧ 0 ≤ hi 1) ∨ Er (lo 1) (hi 1) (v 0) ∨ Er (lo 1) (hi 1) (a 0)) ∧
-    (Sr (W + 1) (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (v 0)) ∧ Sr (W + 1) (lo 0) (hi 0) (v 1) := by
-  refine ⟨fun u w huw h1 h2 => H.1.width 0 (by norm_num) u w huw (fun e he => by fin_cases e <;> assumption) (fun h => absurd h (lt_irrefl _)),
-    fun u w huw h1 h2 => H.1.width 1 (by norm_num) u w huw (fun e he => by
-      have : e = 0 := by simpa [ext18] using he
-      rw [this]; exact h1) (fun _ => h2), ?_⟩
-  let c0 := (lo 0 ≤ 0 ∧ 0 ≤ hi 0) ∨ Er (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (a 0)
-  let c1 := (lo 1 ≤ 0 ∧ 0 ≤ hi 1) ∨ Er (lo 1) (hi 1) (v 0) ∨ Er (lo 1) (hi 1) (a 0)
-  have r := H.2 (fun e => if e = 0 then Sr (W + 1) (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (v 0) else c0 ∧ Sr (W + 1) (lo 0) (hi 0) (v 1))
-    (fun t => if t = 0 then c0 else c1) ⟨fun t ht h1 h2 => ?_, fun t ht e he h1 h2 => ?_, fun t ht e he h1 h2 => ?_, fun t ht h1 h2 => ?_, fun t ht h1 h2 => ?_⟩
-  · obtain ⟨r1, r2⟩ := r
-    have a1 := r1 0; have a2 := r1 1; have a3 := r2 0 (by norm_num); have a4 := r2 1 (by norm_num)
-    simp at a1 a2 a3 a4
-    exact ⟨a3, a4, a1, a2.2⟩
-  · rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl <;> simp <;> exact Or.inl ⟨h1, h2⟩
-  · rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl
-    · fin_cases e
-      · simp; exact Or.inr (Or.inl h2)
-      · simp at h1 ⊢; exact h1.1
-    · have : e = 0 := by simpa [ext18] using he
-      subst this; simp; exact Or.inr (Or.inl h2)
-  · rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl
-    · fin_cases e
-      · simp; exact Or.inl h2
-      · simp at h1 ⊢; exact ⟨h1, h2⟩
-    · have : e = 0 := by simpa [ext18] using he
-      subst this; simp; exact Or.inr h2
-  · obtain rfl : t = 0 := by omega
-    simp; exact Or.inr (Or.inr h2)
-  · obtain rfl : t = 0 := by omega
-    simp only [ite_true]; exact Or.inr (Or.inr h2)
 
-theorem facts21 (v : Fin 3 → ℝ) (lo hi a : ℕ → ℝ) (H : PTest 2 n ext21 W v lo hi a) :
-    (∀ u w : ℝ, u < w → (u ≤ v 0 ∧ v 0 ≤ w) → (u ≤ v 1 ∧ v 1 ≤ w) → hi 0 - lo 0 < n 0 * (w - u)) ∧
-    (∀ u w : ℝ, u < w → (u ≤ v 0 ∧ v 0 ≤ w) → (u ≤ a 0 ∧ a 0 ≤ w) → (u ≤ v 2 ∧ v 2 ≤ w) → hi 1 - lo 1 < n 1 * (w - u)) ∧
-    ((lo 0 ≤ 0 ∧ 0 ≤ hi 0) ∨ Er (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (a 0)) ∧
-    ((lo 1 ≤ 0 ∧ 0 ≤ hi 1) ∨ Er (lo 1) (hi 1) (v 0) ∨ Er (lo 1) (hi 1) (a 0)) ∧
-    (Sr (W + 1) (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (v 0)) ∧ Sr (W + 1) (lo 0) (hi 0) (v 1) ∧ Sr (W + 1) (lo 1) (hi 1) (v 2) := by
-  have x0 : ∀ e ∈ ext21 0, e = 0 ∨ e = 1 := fun e he => by simpa [ext21] using he
-  have x1 : ∀ e ∈ ext21 1, e = 0 ∨ e = 2 := fun e he => by simpa [ext21] using he
-  refine ⟨fun u w huw h1 h2 => H.1.width 0 (by norm_num) u w huw (fun e he => by rcases x0 e he with rfl | rfl <;> assumption) (fun h => absurd h (lt_irrefl _)),
-    fun u w huw h1 h2 h3 => H.1.width 1 (by norm_num) u w huw (fun e he => by rcases x1 e he with rfl | rfl <;> assumption) (fun _ => h2), ?_⟩
-  let c0 := (lo 0 ≤ 0 ∧ 0 ≤ hi 0) ∨ Er (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (a 0)
-  let c1 := (lo 1 ≤ 0 ∧ 0 ≤ hi 1) ∨ Er (lo 1) (hi 1) (v 0) ∨ Er (lo 1) (hi 1) (a 0)
-  have r := H.2 (fun e => if e = 0 then Sr (W + 1) (lo 0) (hi 0) (v 0) ∨ Sr (W + 1) (lo 1) (hi 1) (v 0) else if e = 1 then c0 ∧ Sr (W + 1) (lo 0) (hi 0) (v 1) else c1 ∧ Sr (W + 1) (lo 1) (hi 1) (v 2))
-    (fun t => if t = 0 then c0 else c1) ⟨fun t ht h1 h2 => ?_, fun t ht e he h1 h2 => ?_, fun t ht e he h1 h2 => ?_, fun t ht h1 h2 => ?_, fun t ht h1 h2 => ?_⟩
-  · obtain ⟨r1, r2⟩ := r
-    have a1 := r1 0; have a2 := r1 1; have a5 := r1 2; have a3 := r2 0 (by norm_num); have a4 := r2 1 (by norm_num)
-    simp at a1 a2 a3 a4 a5
-    exact ⟨a3, a4, a1, a2.2, a5.2⟩
-  · rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl <;> simp <;> exact Or.inl ⟨h1, h2⟩
-  · rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl
-    · rcases x0 e he with rfl | rfl
-      · simp; exact Or.inr (Or.inl h2)
-      · simp at h1 ⊢; exact h1.1
-    · rcases x1 e he with rfl | rfl
-      · simp; exact Or.inr (Or.inl h2)
-      · simp at h1 ⊢; exact h1.1
-  · rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl
-    · rcases x0 e he with rfl | rfl
-      · simp; exact Or.inl h2
-      · simp at h1 ⊢; exact ⟨h1, h2⟩
-    · rcases x1 e he with rfl | rfl
-      · simp; exact Or.inr h2
-      · simp at h1 ⊢; exact ⟨h1, h2⟩
-  · obtain rfl : t = 0 := by omega
-    simp; exact Or.inr (Or.inr h2)
-  · obtain rfl : t = 0 := by omega
-    simp only [ite_true]; exact Or.inr (Or.inr h2)
 
 theorem facts24 (v : Fin 2 → ℝ) (lo hi a : ℕ → ℝ) (H : PTest 2 n ext24 W v lo hi a) :
     (∀ u w : ℝ, u < w → (u ≤ v 0 ∧ v 0 ≤ w) → (u ≤ v 1 ∧ v 1 ≤ w) → hi 0 - lo 0 < n 0 * (w - u)) ∧
@@ -257,103 +177,7 @@ theorem Norm_of (ω l0 h0 a l1 h1 v : ℝ) (E0 : Prop) (hv : v = 1) (m0 : l0 ≤
 
 include hn
 
-/-- **Theorem 18 of the paper** -/
-theorem Theorem18 : (net18 n hn).Exact (W18 (n 0) (n 1)) := by
-  have N0 : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
-  have N1 : (1 : ℝ) ≤ n 1 := by exact_mod_cast hn 1
-  have hC : 0 < (2 * (n 0 : ℝ) - 1) * (n 1 + 1) := mul_pos (by linarith) (by linarith)
-  have pW : 0 < W18 (n 0) (n 1) := lt_max_of_lt_left (by nlinarith)
-  refine exact_of _ pW (path_safe _ pW (fun v lo hi a hd hc => ?_)) (fun W hW hlt => ?_)
-  · have hA : (n 1 : ℝ) * (n 0 + 2) ≤ W18 (n 0) (n 1) + 1 := by have := le_max_left ((n 1 : ℝ) * (n 0 + 2) - 1) (root ((n 0 - 1) * (n 1 + 2)) ((2 * n 0 - 1) * (n 1 + 1))); unfold W18; linarith
-    have hQ := root_ge _ _ _ hC.le (le_max_right ((n 1 : ℝ) * (n 0 + 2) - 1) (root ((n 0 - 1) * (n 1 + 2)) ((2 * n 0 - 1) * (n 1 + 1))))
-    change 0 ≤ (W18 (n 0) (n 1)) ^ 2 - _ * (W18 (n 0) (n 1)) - _ at hQ
-    generalize W18 (n 0) (n 1) = W at *
-    have H : PTest 2 n ext18 W v lo hi a := ⟨hd, hc⟩
-    have v0 : v 0 = 0 := by
-      refine normalize n W (fun _ => True) 0 (fun v lo hi a H hv _ => ?_) (fun _ _ _ h => h) v lo hi a H trivial
-      obtain ⟨w0, w1, c0, c1, s, he⟩ := facts18 n W v lo hi a H
-      have m1 := H.1.mem 1 (by norm_num)
-      rw [hv] at w0 w1
-      refine core18 (n 0) (n 1) (W + 1) (lo 0) (hi 0) (a 0) (lo 1) (hi 1) (v 1) N0 N1 hA (by nlinarith) w0 he w1
-        (Norm_of _ _ _ _ _ _ (v 0) _ hv (H.1.mem 0 (by norm_num)) (m1.1.trans m1.2) (by tauto) (by tauto) s ?_)
-      obtain ⟨t, ht, h⟩ := H.mixed (by norm_num)
-      refine ⟨t, ht, ?_⟩
-      rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl <;> simpa using h
-    obtain ⟨w0, w1, c0, c1, s, he⟩ := facts18 n W v lo hi a H
-    have m1 := H.1.mem 1 (by norm_num)
-    have nE : ∀ l h, ¬ Er l h (v 0) := fun l h h' => by rw [v0] at h'; rcases h' with h' | h' <;> linarith [h'.2.1]
-    rw [v0] at w0 w1
-    obtain ⟨⟨r1, -⟩, ⟨r2, r3⟩, r4, r5⟩ := zero_two (n 0) (n 1) (W + 1) (lo 0) (hi 0) (a 0) (lo 1) (hi 1) (v 1) 0 N0 N1 (by nlinarith) (by nlinarith) (H.1.mem 0 (by norm_num)) (m1.1.trans m1.2)
-      w0 (fun u w huw x y _ => w1 u w huw x y) (by have := nE (lo 0) (hi 0); tauto) (by have := nE (lo 1) (hi 1); rcases c1 with h | h | h | h <;> tauto) he
-      (by unfold Sr; rcases le_total 0 (hi 1) with h | h; exacts [Or.inr ⟨le_rfl, by linarith⟩, Or.inl ⟨le_rfl, by linarith [m1.1, m1.2]⟩])
-    refine ⟨fun e => by fin_cases e <;> assumption, fun t ht => ?_⟩
-    rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl
-    exacts [⟨r2, r3⟩, ⟨r4, r5⟩]
-  · refine unsafe_two n hn ext18 _ _ 0 1 (by decide) (by simp [ext18]) (fun e he => by simpa [ext18] using he) (by simp [ext18]) W hW 1 ?_
-    by_cases h : W + 1 < n 1 * (n 0 + 2)
-    · exact Or.inl h
-    · right; push Not at h
-      have h1 : W < root ((n 0 - 1) * (n 1 + 2)) ((2 * n 0 - 1) * (n 1 + 1)) := by
-        rcases lt_max_iff.1 hlt with h' | h'; exacts [by linarith, h']
-      have h2 := root_lt _ _ _ hC hW h1
-      have hd : 0 < W + 1 - n 0 := by nlinarith
-      have h3 : (W + 1 + n 1) / ((n 1 + 1) * n 0) - 1 < n 0 / (W + 1 - n 0) := by
-        rw [sub_lt_iff_lt_add, div_lt_iff₀ (by positivity), div_add_one hd.ne', div_mul_eq_mul_div, lt_div_iff₀ hd]; nlinarith
-      have h4 : 0 < (n 0 : ℝ) / (W + 1 - n 0) := div_pos (by linarith) hd
-      obtain ⟨s, s1, s2⟩ := exists_between (max_lt h3 h4)
-      have s3 := (le_max_left _ _).trans_lt s1
-      have s4 := (le_max_right _ _).trans_lt s1
-      rw [lt_div_iff₀ hd] at s2
-      rw [sub_lt_iff_lt_add, div_lt_iff₀ (by positivity)] at s3
-      exact ⟨s, s4, by linarith, by nlinarith, by nlinarith, Or.inl rfl⟩
 
-/-- **Theorem 21 of the paper** -/
-theorem Theorem21 : (net21 n hn).Exact (W21 (n 0) (n 1)) := by
-  have N0 : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
-  have N1 : (1 : ℝ) ≤ n 1 := by exact_mod_cast hn 1
-  have pW : 0 < W21 (n 0) (n 1) := lt_max_of_lt_left (by nlinarith)
-  refine exact_of _ pW (path_safe _ pW (fun v lo hi a hd hc => ?_)) (fun W hW hlt => ?_)
-  · have hA : (n 1 : ℝ) * (n 0 + 2) ≤ W21 (n 0) (n 1) + 1 := by have := le_max_left ((n 1 : ℝ) * (n 0 + 2) - 1) (n 0 * (n 1 + 2) - 1); unfold W21; linarith
-    have hQ : (n 0 : ℝ) * (n 1 + 2) ≤ W21 (n 0) (n 1) + 1 := by have := le_max_right ((n 1 : ℝ) * (n 0 + 2) - 1) (n 0 * (n 1 + 2) - 1); unfold W21; linarith
-    generalize W21 (n 0) (n 1) = W at *
-    have H : PTest 2 n ext21 W v lo hi a := ⟨hd, hc⟩
-    have v0 : v 0 = 0 := by
-      refine normalize n W (fun _ => True) 0 (fun v lo hi a H hv _ => ?_) (fun _ _ _ h => h) v lo hi a H trivial
-      obtain ⟨w0, w1, c0, c1, s, he, hq⟩ := facts21 n W v lo hi a H
-      have m1 := H.1.mem 1 (by norm_num)
-      rw [hv] at w0 w1
-      refine core21 (n 0) (n 1) (W + 1) (lo 0) (hi 0) (a 0) (lo 1) (hi 1) (v 1) (v 2) N0 N1 hA hQ w0 he w1 hq
-        (Norm_of _ _ _ _ _ _ (v 0) _ hv (H.1.mem 0 (by norm_num)) (m1.1.trans m1.2) (by tauto) (by tauto) s ?_)
-      obtain ⟨t, ht, h⟩ := H.mixed (by norm_num)
-      refine ⟨t, ht, ?_⟩
-      rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl <;> simpa using h
-    obtain ⟨w0, w1, c0, c1, s, he, hq⟩ := facts21 n W v lo hi a H
-    have m1 := H.1.mem 1 (by norm_num)
-    have nE : ∀ l h, ¬ Er l h (v 0) := fun l h h' => by rw [v0] at h'; rcases h' with h' | h' <;> linarith [h'.2.1]
-    rw [v0] at w0 w1
-    obtain ⟨⟨r1, r6⟩, ⟨r2, r3⟩, r4, r5⟩ := zero_two (n 0) (n 1) (W + 1) (lo 0) (hi 0) (a 0) (lo 1) (hi 1) (v 1) (v 2) N0 N1 (by nlinarith) (by nlinarith) (H.1.mem 0 (by norm_num)) (m1.1.trans m1.2)
-      w0 w1 (by have := nE (lo 0) (hi 0); tauto) (by have := nE (lo 1) (hi 1); rcases c1 with h | h | h | h <;> tauto) he hq
-    refine ⟨fun e => by fin_cases e <;> assumption, fun t ht => ?_⟩
-    rcases (show t = 0 ∨ t = 1 by omega) with rfl | rfl
-    exacts [⟨r2, r3⟩, ⟨r4, r5⟩]
-  · refine unsafe_two n hn ext21 _ _ 0 1 (by decide) (by simp [ext21]) (fun e he => by simpa [ext21] using he) (by simp [ext21]) W hW 0 ?_
-    by_cases h : W + 1 < n 1 * (n 0 + 2)
-    · exact Or.inl h
-    · right; push Not at h
-      have h1 : W + 1 < n 0 * (n 1 + 2) := by
-        rcases lt_max_iff.1 hlt with h' | h' <;> linarith
-      have hd : 0 < W + 1 - n 0 := by nlinarith
-      have h3 : (W + 1) / ((n 1 + 1) * n 0) - 1 < n 0 / (W + 1 - n 0) := by
-        rw [sub_lt_iff_lt_add, div_lt_iff₀ (by positivity), div_add_one hd.ne', div_mul_eq_mul_div, lt_div_iff₀ hd]
-        have := mul_lt_mul_of_pos_left h1 (by linarith : 0 < W + 1)
-        nlinarith
-      have h4 : 0 < (n 0 : ℝ) / (W + 1 - n 0) := div_pos (by linarith) hd
-      obtain ⟨s, s1, s2⟩ := exists_between (max_lt h3 h4)
-      have s3 := (le_max_left _ _).trans_lt s1
-      have s4 := (le_max_right _ _).trans_lt s1
-      rw [lt_div_iff₀ hd] at s2
-      rw [sub_lt_iff_lt_add, div_lt_iff₀ (by positivity)] at s3
-      exact ⟨s, s4, by linarith, by nlinarith, by nlinarith, Or.inr (Or.inl ⟨rfl, 2, by simp [ext21], by decide, by decide⟩)⟩
 
 set_option maxHeartbeats 1000000 in
 /-- **Theorem 24 of the paper** -/

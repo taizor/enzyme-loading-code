@@ -23,7 +23,11 @@ eigenvalue.
 | 5 | `Theorem5` | n-site cycle, n >= 2: `Exact (n - 1)` |
 | 7 | `Theorem7` | forest, every external enzyme on one tier: `Safe (1/W)` if W > 0 and W >= n_t - 1 for all t |
 | 18 | `Theorem18` | two tiers, one phosphatase on both: `Exact (max (a, W_rr))` |
+| 19 | `Theorem19` | three tiers, one phosphatase on all: `Exact (max (F1, F2, F3, F4))` |
+| 20 | `Theorem20` | T >= 2 tiers, one phosphatase on all |
 | 21 | `Theorem21` | two tiers, one kinase on both |
+| 22 | `TwoK.Theorem22` | T tiers, one kinase on the tiers a < b |
+| 23 | `AllK.Theorem23` | T >= 2 tiers, one kinase on all |
 | 24 | `Theorem24` | two tiers, both enzymes on both |
 | 25 | `Theorem25` | T >= 3 tiers, both enzymes on all |
 
@@ -89,25 +93,16 @@ Let every law be explained and z != 0.
 Go from each nonzero tier to that neighbour.  The walk never returns along the link it came from, and it never stops.  This is impossible in a
 finite forest.  So z = 0.  The n-site cycle is the case of one tier; z_K = 1, z_P = -1 and forms from c to -c, W + 1 < c < n, give the unsafe side.
 
-## 4. Theorems 18, 21, 24: two tiers (`TwoTiers.lean`)
+## 4. Theorem 24: two tiers (`TwoTiers.lean`, `TwoThresholds.lean`)
 
-Let the shared enzyme have z = 1 (sign and scale are free; z = 0 gives z = 0 everywhere).  Write a for the top form of tier 0.  The shared
-enzyme must be explained, so some tier has lo <= -omega.
+Let one shared enzyme have z = 1 and let y be the number of the other one, |y| <= 1 (sign and scale are free; z = 0 gives z = 0 everywhere).  Write a for
+the top form of tier 0.  The enzyme with z = 1 must be explained, so some tier has lo <= -omega.
 
 *Tier 0* (`tier0`).  If it has both signs, -lo_0 < n_0 and (omega - n_0) hi_0 < omega n_0.  If it is negative, -lo_0 < 1 + n_0.  So lo_1 <= -omega.
 
-*Tier 1.*  If a < 0, tier 1 is less than n_1 (1 - a) wide, and omega < n_1 (n_0 + 2).  If a > 1, tier 1 starts at most a below 0, so omega < a + n_1 (a - r),
-where r is the least enzyme on tier 1: r = 1 in Theorem 18, r = 0 in Theorem 21, r = -p in Theorem 24 (p <= 1 the size of the other shared
-enzyme if it is negative; then also omega p <= hi_0).  With the bound of tier 0 these are
-
-| theorem | form 1 | form 2 |
-|---|---|---|
-| 18 | omega < n_1 (n_0 + 2) | (omega + n_1)(omega - n_0) < (n_1 + 1) n_0 omega |
-| 21 | omega < n_1 (n_0 + 2) | omega < n_0 (n_1 + 2) |
-| 24 | omega < n_1 (n_0 + 2) | omega^2 < n_0 (n_1 + 2) omega + n_0 n_1 |
-
-(`core18`, `core21`, `core24`).  In W = omega - 1 they are the forms of the paper.  If one of them holds, the same numbers give a z that forces all
-laws (`unsafe_two`).  An own phosphatase of a tier does not help (`own`).
+*Tier 1.*  If a < 0, tier 1 is less than n_1 (1 - a) wide, and omega < n_1 (n_0 + 2).  If a > 1, tier 1 starts at most a below 0, so omega < a + n_1 (a + p),
+where p = max(0, -y) and omega p <= hi_0.  With the bound of tier 0 this is omega^2 < n_0 (n_1 + 2) omega + n_0 n_1 (`core24`).  In W = omega - 1
+the two bounds are the forms of the paper.  If one of them holds, the same numbers give a z that forces all laws (`unsafe_two`).
 
 ## 5. Theorem 25
 
@@ -179,16 +174,77 @@ These are exactly the forms Q_i, Q_L and Q_{L+1} of Theorem 25.  So W* is attain
 wrong, and the four rows explain where the forms come from.
 
 
-## 6. Relation to the paper
+## 6. Theorems 20 and 23: the right sign and the wrong sign
+
+Theorem 20 (`OnePSafe.lean`, `OneP.lean`): P has z = 1.  Theorem 23 (`AllKSafe.lean`, `AllK.lean`): K has z = 1.  This enzyme acts on all tiers 0, ..., L and must be
+explained by a tier with lo <= -omega.  We follow the size of the top form from tier to tier.  N is the number of sites of the next tier,
+-x a negative and y a positive top form.
+
+| step | P on every tier | K on every tier, own phosphatases |
+|---|---|---|
+| negative to negative | 1 + N(x + 1) | 1 + N(x + 1) |
+| negative to positive | x + N(x + 1) | x + N(x + 1) |
+| positive to negative | y + N(y - 1) | y + N y |
+| tier with both signs, from negative | N(x + 1) | N(x + 1) |
+| tier with both signs, from positive | N(y - 1) | N y to negative, omega N y/(omega - N) to positive |
+
+(`step20`, `AllK.step`.)  A form that is explained by the next tier lies in (-1, 1) (`small_a`, `small_e`), so the rule (S) can be forgotten.  At least one tier has
+both signs.
+
+Call a sign at tier t *right* if alternating signs from t on give a negative form on tier L.  Let M_t be the largest size of the right sign from which
+alternation ends at omega; it is computed backwards from M_L = omega.  Claim: after the first tier with both signs, the right sign has size at most
+M_t, and the wrong sign at most M_t up to a small correction, or it is below the bound that holds without a tier of both signs.  One step preserves this
+(`invariant`); only the four cases right/wrong to right/wrong have to be looked at.  For Theorem 23, with Q_t = prod_{j > t} (n_j + 1), the wrong sign
+is bounded by M_t (1 + 2/Q_t) if it is positive and by (M_t - 1)(1 + 1/Q_t) if it is negative.  On tier L the claim says -lo_L < omega.  So no z exists if the bounds at the
+first tier with both signs hold, and these are the forms of the paper:
+- Theorem 20: p_t - 1 <= R_t for every t (R = M - 1), where p_t is the largest value of the words P of the paper (`pv_word`), and for an even number of tiers
+  the quadratic form Q_T for the kinase of tier 0;
+- Theorem 23: the forms K_i, with the factor omega/(omega - n_i), hence quadratic, exactly for an even number of tiers and even i.
+
+The order between the forms is never needed.  Conversely, if one bound fails, alternation from that tier gives sizes above omega; every step takes place with
+strict inequalities (`Reach.step`), and the resulting z forces all laws (`unsafeP`, `unsafe23`).
+
+Theorems 18 and 19 are the cases of two and three tiers of Theorem 20 (`Corollaries.lean`, `Theorem19`).
+
+## 7. Theorem 22: K on two tiers a < b (`TwoKSafe.lean`, `TwoK.lean`)
+
+*7.1 Tiers outside a .. b can be removed* (`NT.drop_last`, `NT.drop_first`; n_t <= omega is all that is needed).  Take the last tier t > b.  If it has both signs and
+explains its driving form, it explains all its enzymes, so it is 0 by the argument of section 3, and so is that form (`own_zero`).  Hence the last tier explains nothing
+that is not explained without it.  The first tier t < a is either 0, or its top form is explained by the next tier; then this form behaves like an own
+kinase of the next tier.  For z_K = 0 the same removal shows z = 0 (`NT.zero`).
+
+*7.2 The span*, tiers 0, ..., L with K = 1 on tier 0 and tier L.  Measure a top form a_t by |a_t| Q_t, Q_t = prod_{j > t} (n_j + 1).  A tier of one sign changes the sign and
+keeps this number at most.  A tier with both signs multiplies it by n/(n + 1) if the sign changes and by
+
+    theta = omega n / ((omega - n)(n + 1))
+
+if the sign stays (`mid'`; the factor omega/(omega - n) comes from its phosphatase).  Tier 0 starts with P = prod_j (n_j + 1), negative.  K must be explained by tier L, starting
+from a tier with both signs (`Fwd`).  With one such tier i this is possible only if n_i P/(n_i + 1) > omega for an odd, or theta_i P > omega for an even number of tiers, that is
+omega < n_i (prod_{j != i} (n_j + 1) + epsilon): the form K_i.  With several such tiers nothing is gained, because
+
+    theta_i theta_j R <= omega for i != j,
+
+where R = omega for an even and R = max(P, omega) for an odd number of tiers: two polynomial inequalities (`two`, `two'` in `dat`).  This replaces the ring of transfer matrices.
+
+*7.3 The unsafe side.*  If omega < n_i (...) the same path gives values on the span (`reach_K`).  A tier outside with n_t > omega gives values on that tier alone
+(`cfg_out`).  In both cases the values extend to all tiers: a new tier is constant, half the size and of opposite sign to the tier before it, or equal to the kinase of the tier
+after it (`Cfg.down'`, `Cfg.up'`).
+
+Theorem 21 is the case T = 2 (`Corollaries.lean`).
+
+## 8. Relation to the paper
 
 - Theorem 1, Lemma 2, Lemma 3 and the certificates of the modules are not used.
 - Theorem 7: the Schur complements and the certificates of the single modules are replaced by section 3.
-- Theorems 18, 21, 24: the universal formulas, the vertex values and Theorems S25, S47 are replaced by section 4.
+- Theorems 18 to 21, 23: the universal formulas, the hull lemma, the transfer matrices, the word comparisons (Theorems S1, S21, S23, S25, S37, S46 and their lemmas) are
+  replaced by section 6.
+- Theorem 22: Theorems S32, S33 and their lemmas are replaced by section 7.
+- Theorem 24: Theorem S47 is replaced by section 4.
 - Theorem 25: Theorem S151 with its lemmas and certificates, and Theorem S54, are replaced by section 5.
 - The statements are the same.  In Theorem 5 the paper also has the case of a clamped kinase; its Lean proof is in the branch
   `lean-theorem25-short` (`EL.NSite.Theorem5_clamped`).
 
-## 7. Not proved here
+## 9. Not proved here
 
-Theorems 12 to 14, 19, 20, 22, 23, Corollary 6, the Propositions 4, 11, 15 to 17 and the MAPK example.  The safe sides are statements about the sign
-of e_r(J), as in the paper; they do not say that the states are stable.
+Theorems 12 to 14, Corollary 6, the Propositions 4, 11, 15 to 17, the MAPK example, and the results of Online Resource 1 on other placements (for example Theorems S2, S3, S26,
+S48 and Proposition S9).  The safe sides are statements about the sign of e_r(J), as in the paper; they do not say that the states are stable.

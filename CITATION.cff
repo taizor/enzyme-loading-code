@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it and the paper."
-title: "Exact loading thresholds for enzymatic cascades: a Lean 4 formalization of six theorems"
+title: "Exact loading thresholds for enzymatic cascades: a Lean 4 formalization of ten theorems"
 authors:
   - family-names: Kaneko
     given-names: Shigeo
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
-version: "1.0.0"
+version: "1.1.0"
 license: MIT
-repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-general"
+repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-long-paths"
 keywords:
   - Lean 4
   - formal proof

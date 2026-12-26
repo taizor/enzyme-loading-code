@@ -5,7 +5,7 @@
      tier leaves its top form behind as the kinase of the next one.  Both need n ≤ ω = W + 1 only.
   2. *On the span* 0 .. L, with K = 1 on the tiers 0 and L: write |a_t| Q_t for the size of the top form, Q_t = ∏ (n_j + 1), j > t.  A step to the
      next tier changes the sign and keeps this number; a tier with both signs multiplies it by n/(n + 1) if the sign changes and by
-     θ = ω n / ((ω - n)(n + 1)) if it does not.  All that is needed is that two such tiers never help: θ_i θ_j ≤ 1 for i ≠ j (`Dat`).
+     θ = ω n / ((ω - n)(n + 1)) if it does not.  All that is needed is that two such tiers never help: θ_i θ_j R ≤ ω for i ≠ j (`Dat`).
 -/
 import EnzymeLoadingLean.AllKSafe
 

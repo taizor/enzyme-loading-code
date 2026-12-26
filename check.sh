@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Theorems 5 and 25, audit the axioms and run the tests.  Exit code 0 only if everything is as expected.
+# Build all theorems, audit the axioms and run the tests.  Exit code 0 only if everything is as expected.
 set -u
 cd "$(dirname "$0")"
 FAIL=0; : > build.log
