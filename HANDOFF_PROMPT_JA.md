@@ -10,7 +10,7 @@
    - コード、識別子、検証ログ、国際公開用の README は英語でかまいません。
 2. **公開版を変更しない。**
    - v2.31、main、タグ、Zenodo には触れません。
-   - 作業は lean-all（最新の整理版）から派生させた新しいブランチで行います。
+   - 作業は lean-final（最新の整理版）から派生させた新しいブランチで行います。
    - タグ、Release、Zenodo は、利用者の明示の承認があるまで作りません。
 3. **禁止事項**
    - sorry、admit、独自の公理、native_decide、ofReduceBool を使わない。
@@ -37,17 +37,13 @@
    - カーネル検査は、1 宣言あたりの計算量を小さく保ちます（Phase 12 では、1 類をまとめた検査がメモリ不足で 2 回落ちた。鍵ごと・項目ごとに分けて解決した）。
 6. **JMB 投稿を Lean 研究に依存させない。**
 
-## 最新の状態（Phase 51、2026-12-26）
+## 最新の状態（Phase 52、2026-12-26）
 
-- 最新の整理版はブランチ lean-all（19acb9baf7c7d74c5553d6aebc87f5a8595e281f）です。35 モジュール、ビルド約 4 分。
-- 本文の番号つきの定理・命題・系のうち、全サイズの網についての主張はすべて証明済みです（`EL.main`、21 主張）。論文との違いは PROOF.md の第12節にあります。
-- 定義と主張は Statement.lean だけにあります。新しい定理を加えるときは、主張を Statement.lean に加え、`All` に入れ、Core.lean で証明してください。
-- 主な道具：`glue`（1 つの種での接合）、`extend`（反例の拡張）、`Theorem12_modules`、`path_cert`・`path_wit_full`（網の中の経路）、`safe_class`・`unsafe_dir`（流束の向き）、Shared.lean。
-- 検査は `bash check.sh` です。証明を変えると main.export のハッシュが変わるので、README.md の値と main.export.xz を作り直してください。
-- 残りの候補：定理1の階数の条件、定理14で上流を逆向きにした状態、オンライン資料の他の配置。どれも閾値の証明には要りません。
-- 公開（タグ、Release、Zenodo）は未承認です。古い v1.0.0 用の公開資料は内容が古くなっています。
-- 定理5のキナーゼ固定の場合は lean-theorem25-short にあります。
-- 使用済みのテスト番号は R74、P60 までです。
+- 最新の整理版はブランチ lean-final（09c4c09c4db4c6bb2efd58b721c39e6913bf1695）です。37 モジュール、`EL.main` は 27 主張、ビルド約 4 分。
+- 論文の本文との差は PROOF.md の第12節だけです。新しい証明は要りません。
+- 次は公開です。手順：利用者が Zenodo で DOI を予約 → README.md と CITATION.cff に DOI を書く → 全検査 → タグ lean-v1.0.0 → GitHub Release（Latest にしない）→ 利用者が Zenodo を公開。DOI と明示の承認があるまで、タグ、Release、Zenodo は作りません。
+- 検査は `bash check.sh`、または GitHub の workflow `check` です。証明を変えると main.export のハッシュが変わるので、README.md の値を直してください。
+- 使用済みのテスト番号は R75、P61 までです。
 
 ## これまでの結果
 

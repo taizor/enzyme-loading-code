@@ -466,3 +466,7 @@ Report: `FEASIBILITY_REPORT_PHASE50_JA.md` (Japanese).
 
 Branch `lean-all` (19acb9b): Theorems 1, 12 to 14, Corollaries 6, 26, 27, Propositions 4 (exact part), 11 and 15 to 17 in addition to Theorems 5, 7 and 18 to 25.
 Composition at one common species, extension of the unsafe side to connected networks, flux directions.  Report (Japanese): `FEASIBILITY_REPORT_PHASE51_JA.md`.
+
+## Phase 52 (before publication)
+
+Branch `lean-final` (09c4c09): Theorem 5 with the kinase clamped, the crossover of Theorem 18, the rank condition of Theorem 1, forests of modules; workflow `check`.  Report (Japanese): `FEASIBILITY_REPORT_PHASE52_JA.md`.
