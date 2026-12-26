@@ -30,7 +30,6 @@ The other theorems of the paper are not formalized here.
     lake exe cache get      # compiled Mathlib
     bash check.sh           # build, axioms, tests
 
-Use a machine with 16 GB of memory or more; see "Time" below.
 `check.sh` writes the build output to `build.log`.  It fails if the build fails, if a forbidden word (sorry, admit, native_decide, axiom, ...) occurs, if any
 declaration uses an axiom other than propext, Classical.choice, Quot.sound, or if a test does not behave as expected.
 
@@ -40,7 +39,7 @@ What the theorem says is fixed by a few short definitions.  Read these:
 
 1. `Network.lean`: reaction network, Jacobian, e_r, loading, `S151Statement`, `S54Statement`, `Theorem25Statement`;
 2. `CascadeNet.lean`, up to `def cascade`: the species, reactions and enzymes of the cascade;
-3. `Path.lean`, `Theorem25Forms.lean`, `EvenForms.lean`, and `WstarT` in `BothG.lean`: the forms and W*.
+3. `Path.lean` (the sequences and the root) and `Threshold.lean` (the forms and W*).
 
 `tests/P46_network_by_hand.lean` compares the network for T = 3, n = 1 with a list written by hand, and
 `tests/P49_threshold_value.lean` proves W* = 3 + sqrt 19 for three single-site cycles.  `tests/P51_cycle_by_hand.lean` does the comparison for the 2-site cycle.
@@ -49,17 +48,13 @@ For Theorem 5 the network is `net 1 (fun _ => n)` (one tier), and the statements
 
 How it is proved: `PROOF.md`.  What each file contains: `MODULES.md`.
 
-The files with the names `...Data`, `...Cert...`, `...Check...` contain tables and their checks.  The tables were written by scripts;
-the scripts are not needed for the proof, because the kernel checks the inequalities that the tables claim.  The scripts, the
-earlier routes and the reports of all phases are in the branches `lean-phase01` to `lean-phase46`.
+There are no tables and no certificates; every inequality is proved in the text of the files.  An earlier proof of the safe side with
+about 230 modules of certificates is in the branch `lean-theorem25`; the reports of all phases are in `lean-phase01` to `lean-phase47`.
 
 ## Time
 
-Building all 241 modules from zero (compiled Mathlib present) takes about 4.3 hours, one module at a time on a machine with
-2 cores and 15 GB of memory (December 2026).  The twelve slowest modules take 124 minutes: Short3OK 20, S91UCert 15,
-S91UPieces 14, FFCheck1 13, FFCheck0 11, FFCheck4 9, Short3CK 8, VxCheck2 8, VxCheck4 7, S135RiseCheckT 7, S135RiseCheckF 7, KPCovB 6.
-The proof of the unsafe side of Theorem 25 and the whole of Theorem 5 build in about two minutes.  `check.sh` uses `LEAN_NUM_THREADS=1`, so that lake builds one module at a
-time; with two heavy modules in parallel the build ran out of 15 GB.
+Building all 20 modules (about 4,500 lines) from zero, with compiled Mathlib present, takes about 3.5 minutes on a machine with 2 cores and
+15 GB of memory (December 2026); the axiom audit and the tests take about one minute more.
 
 ## Use of AI
 

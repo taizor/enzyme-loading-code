@@ -18,8 +18,7 @@ W* is the largest root of the quadratic forms Q(W) = (W+1)^2 - beta (W+2) + delt
 (S151) If every loading is <= 1/W*, the sign is stable.
 (S54) For every lambda > 1/W* there are positive rates and a positive steady state with every loading <= lambda and the opposite sign.
 
-The definitions to read are in `Network.lean`, the first half of `CascadeNet.lean`, and `Path.lean`, `Theorem25Forms.lean`,
-`EvenForms.lean` (the forms).
+The definitions to read are in `Network.lean`, the first half of `CascadeNet.lean`, and `Path.lean`, `Threshold.lean` (the forms).
 
 ## 2. The common idea: relative tangent vectors
 
@@ -27,42 +26,84 @@ Fix the one-way fluxes w of a steady state and let x be the amounts.  Write a ta
 and only if S diag(w) R z = 0 (R: reactant exponents); this does not contain x.  The condition that x z lies in the
 range of S is that all conservation laws vanish on it: sum over the species of a law of x_s z_s = 0 (laws: K, P, and one per tier).
 
-On a tier, S diag(w) R z = 0 says (`route_step`, `rung_step`):
+On a tier, S diag(w) R z = 0 says (`route_step`, `rung_lt`):
 - z of a complex = z of its enzyme + a point between the z of the two forms of the rung;
-- z(t,i+1) - z(t,i) = v1 (z_U - z_P) + v2 (z_K - z_P), with (v1, v2) in the hexagon |v1|, |v2|, |v1+v2| <= 1
-  (U is the top form of the tier above).
-So z is determined by one number per tier, z_K, z_P and the *positions* (v1, v2 summed along the tier).
+- if the z of the enzymes of the tier lie in [-alpha, beta], alpha + beta > 0, then |z(t,i+1) - z(t,i)| < alpha + beta.
 
 ## 3. The safe side
 
-1. **Only the kernel matters** (`EL.Network.stable_of_kernel`).  At fixed x shrink the net fluxes to 0.  At detailed balance
-   -J X is positive semidefinite, so the sign is right there.  The sign can only change where e_r(J) = 0, that is, where J
-   kills a nonzero vector of the range of S.  The loadings do not change along the way.  It is enough to show that the laws
-   have only the solution z = 0.
-2. **Elimination tier by tier** (`EL.Mn.transfer_schur`, `chain_inj`).  Three numbers connect a tier with the next one: z_K, z_P and
-   the z of the top form.  Eliminating one variable maps the 20 minors (orders 0 to 3) of a 3 x 3 matrix linearly to the
-   20 minors after the tier.  The laws have only the zero solution if the pivots and the last minor are not 0.
-3. **The tier matrices are nonnegative combinations of local letters** (`EL.Mn.tier_cone`).  A tier is a sum of rank-one terms, one
-   per species, so its transfer is a sum over choices of species.  A free enzyme has at least W times the amount of its
-   complexes; this is where the loading enters.
-4. **Words of letters are >= 0 for W >= W*** (`EL.Safe.safe_transfer`).  This is the long part.  Lemma S55 moves the positions to the
-   vertices of a triangle, Proposition S58 reduces to connected words, and these are treated by the tiers on which they
-   rise:
+**Only the kernel matters** (`EL.Network.stable_of_kernel`).  At fixed x shrink the net fluxes to 0.  At detailed balance -J X is
+positive semidefinite, so the sign is right there.  The sign can only change where e_r(J) = 0, that is, where J kills a
+nonzero vector of the range of S.  The loadings do not change along the way.  So let z satisfy section 2 and all laws; we show
+z = 0 (`EL.Propag.kernel`).
 
-   | words | theorem |
-   |---|---|
-   | paths of one to three tiers | `closed2`, `open2`, `closed3`, `open3` (S150) |
-   | no rise | `S137_class` |
-   | rise on the first tier | `S139_class` |
-   | rise in the middle | `S135_word` |
-   | rise on tier L-2 | `S91_class_complete` |
-   | rise on tier L-1 | `S88_class` |
-   | bounce | `S98_bounce` |
-   | paths with an open start | `S149_raw`, `open_all` |
+Notation: omega = W + 1; lo_t, hi_t are the least and the greatest z of the forms of tier t; a_t is the z of its top form;
+L = T - 1 is the last tier.  The enzymes of tier t are the top form of tier t-1, K and P.  Every loading is <= 1/W.
 
-   The inequalities are checked by the kernel (`decide +kernel`) from tables.  How the tables were found does not matter.
-5. **Strict sign** (`EL.Mn.vec_pos0`, `vec_pos19`).  One product of letters is > 0, all others are >= 0.
-6. `EL.Mn.cascade_kernel` puts 2 to 5 together for the laws of a cascade; `EL.Cascade.S151` applies it to the network.
+### 3.1 Propagation (`propagate`)
+
+Let C be a set of laws (K, P, tiers) such that
+
+- (M) C contains every *mixed* tier: lo_t <= 0 <= hi_t;
+- (E) C contains a tier t of one sign if some enzyme e of t has its law in C, has the other sign, and |z_e| >= the least |z| of tier t;
+- (S) C contains the law of an enzyme e if e acts on some tier t of C with lo_t <= -omega z_e (z_e >= 0) or hi_t >= -omega z_e (z_e <= 0).
+
+*Then C contains all laws.*  Proof.  Multiply every law outside C by the sign y of its tier or enzyme, every law in C by y = 0, and
+add.  The terms of the forms are y_t x z >= 0.  A free enzyme has x_e >= W sum(its complexes), so the enzyme e can give
+W y_e z_e >= 0 to each of its complexes, which then has the coefficient (y_e + y_t)(s + z_e) + W y_e z_e, with s between lo_t and hi_t.  This
+is >= 0 in each case (`packet`): if both laws are in C it is 0; if only e is outside, it is y_e (s + omega z_e), and (S) fails; if only t is
+outside, it is y_t (s + z_e), and (E) fails; if both are outside, the signs agree, or it equals W |z_e|.  The sum is 0, so every
+term is 0; hence no tier is outside C, and then (S) puts K and P into C.
+
+Two choices of C are used.  C = empty: it satisfies (E) and (S), so there must be a **mixed tier**.  C = the laws that satisfy the
+conclusion of one of the rules in one step: so **every law is explained by one rule**.
+
+### 3.2 Two numbers alpha, beta
+
+Consider z_K, z_P and those a_t (t < L) that satisfy (S).  Let beta and -alpha be the largest and the smallest of them (and 0).  Then
+every tier is mixed, or
+- negative with -hi_t <= beta, or -hi_t <= a_{t-1}, or a_t >= -alpha;
+- positive with lo_t <= alpha, or lo_t <= -a_{t-1}, or a_t <= beta;
+
+some tier has lo <= -omega beta, and some tier has hi >= omega alpha.  Replacing z by -z and dividing (`Raw.flip`, `Raw.norm`) we may
+take beta = 1, alpha = p with 0 <= p <= 1, or alpha = beta = 0.  In the last case all widths are 0 and z = 0 follows from the first tier
+upwards.  It remains to exclude beta = 1 (`no_raw`, `core`).
+
+### 3.3 The envelope (`env`, `env_mixed`)
+
+Let Pi_t, d_t, c_t be the sequences of Theorem 25 and D_t = (Pi_t + d_t) + c_t p, so that D_0 = 1 + p and
+D_{t+1} = (n_t + 1) D_t + (-1)^t (1 - p).  By section 2 a tier is less than n_t (spread of its enzymes) wide.  By induction
+
+    -lo_t + 1 < D_{t+1},      hi_t + p < D_{t+1}   (and < D_{t+1} - (1 - p) for even t),
+
+and with D_{t+1} - 1 on the right for every t at or above a mixed tier.
+
+### 3.4 The chain (`chain`, `chain'`)
+
+Follow a large value downwards: |a_t| large forces the opposite extreme of tier t+1 below (1 + n_{t+1}) |a_t| + n_{t+1} (p or 1).  The chain
+stops at a tier r that starts by itself, with a value < n_r D_r.  Solving the recursion gives: if some tier <= L-1 is mixed and a_{L-1} > 1, then
+for some r <= L-1
+
+    a_{L-1} < X_r + Y_r p,      hi_u < X_r + Y_r p for all u <= L-1,
+
+where X_r, Y_r are the coefficients of the form Q_r (table in section 4).  If no tier <= L-1 is mixed, the start may add its own
+small value (p or 1), times the product of the n_j + 1 above r.
+
+### 3.5 The forms exclude everything (`core`)
+
+Each form of Theorem 25 is z^2 - (Y + A) z + (Y A - B X) (`FormsXY.lean`).  For omega > Y a nonnegative value contradicts
+
+    omega p <= X + Y p   and   omega < A + B p                                       (`noSol`).
+
+W >= W* gives a nonnegative value at omega for all forms (`forms_of_ge`).
+- The tier with lo <= -omega is the last one, because omega >= 2 Pi_L - 1 while the envelope gives -lo_t < 2 Pi_L - 1 for t < L.
+- *a_{L-1} > 1 and a mixed tier below L.*  Tier L gives omega < (n_L + 1) a_{L-1} + n_L p, and 3.4 gives the two inequalities for Q_r.
+- *Otherwise* omega < n_L D_L.  For even L this is the second inequality for the last form.  For odd L it is the one for the main form,
+  and the first one holds if the tier with hi >= omega p is at most L-2.  If it is L: omega (1 + p) < n_L D_L is impossible.
+  If it is L-1 and a_{L-1} <= 1: tier L-1 has both signs and its width is < n_{L-1} D_{L-1}, impossible.  If it is L-1 and a_{L-1} > 1: use the second
+  chain of 3.4; r = 1 gives exactly the extra form, the other r follow from Q_r or from the main form.
+
+So the forms of the theorem are not only sharp; each of them is what one pattern of signs needs.
 
 ## 4. The unsafe side
 
@@ -117,11 +158,12 @@ half of Theorem 5 and `EL.Cascade.S54_unstable`.
 
 ## 6. Differences from the paper
 
-- Theorem 1, Lemma 2, Lemma 3 (determinants on a kernel basis, the strict sign) are replaced by step 3.1 and 3.5.
-- Lemma S52 (a generalized Laplace expansion) is replaced by the elimination of one variable, step 3.2.
+- The safe side of Theorem 25 (Theorem S151 with Lemmas S52, S55, Proposition S58 and the classes of words, all with certificates) is
+  replaced by section 3, which uses no table and no computer search.
 - Theorem S53 and the depth weights of Lemma S22 in the proof of Theorem S54 are replaced by section 4.
 - The moment determinant and the case list in the proof of Theorem 5 are replaced by section 5.
-- Several certificates of the archive v2.31 are replaced by invariants; the statements are the same.
+- The statements are the same.  An earlier Lean proof that follows the certificates of the paper more closely is in the branch
+  `lean-theorem25` (241 modules).
 
 ## 7. Not proved here
 

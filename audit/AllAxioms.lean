@@ -30,7 +30,7 @@ run_cmd do
     | none => none)
   let (seen, ax) := walk env mine {} []
   let bad := ax.filter (fun a => !allowed.contains a)
-  if mine.length < 1000 then throwError "only {mine.length} declarations found"
+  if mine.length < 300 then throwError "only {mine.length} declarations found"
   if ax.length < 3 then throwError "the audit does not see the standard axioms: {ax}"
   if bad.length > 0 then throwError "forbidden axioms: {bad}"
   logInfo m!"{mine.length} declarations of this development, {seen.toList.length} with their dependencies; axioms used: {ax}"

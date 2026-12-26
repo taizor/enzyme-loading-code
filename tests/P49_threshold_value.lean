@@ -31,7 +31,7 @@ theorem positive : Wst 3 (fun _ => 1) = 3 + Real.sqrt 19 := by
   have low := le_WstarL (betaLast (fun _ => 1) 2, deltaLast (fun _ => 1) 2) _ _ (List.mem_cons_of_mem _ hmem)
   simp only [a1, a2, w0] at low
   rw [e]; unfold WstarOdd
-  refine le_antisymm (EL.H1.WstarL_le _ _ _ (fun f hf => ?_)) low
+  refine le_antisymm (WstarL_le _ _ _ (fun f hf => ?_)) low
   rcases List.mem_cons.1 hf with rfl | hf
   · rw [a5, a6]; exact w2
   · obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hf

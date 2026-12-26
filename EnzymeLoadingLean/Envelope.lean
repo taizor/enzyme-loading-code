@@ -1,5 +1,5 @@
 /-
-  Phase 47: **the envelope of the tiers** (first half of the short proof of the safe side of Theorem 25).
+  **the envelope of the tiers** (first half of the short proof of the safe side of Theorem 25).
 
   lo t, hi t: the smallest and the largest z of the forms of tier t; a t: z of its top form.  The values of the enzymes that are
   forced by their substrates lie in [-p, 1] with 0 ≤ p ≤ 1.  Every tier is of one of the following classes (`Cls`):

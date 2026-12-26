@@ -1,6 +1,6 @@
 /-
   Phase 03 (Priority E): definitions for the final theorems.  The statements are recorded as `Prop` definitions; `S151Statement` is
-  proved for the cascade network in CascadeMain.lean (`EL.Cascade.S151`), `S54Statement` and `Theorem25Statement` in
+  proved for the cascade network in SafeSide.lean (`EL.Cascade.S151`), `S54Statement` and `Theorem25Statement` in
   Sharp.lean (`EL.Cascade.S54`, `EL.Cascade.Theorem25`).
 
   * stable sign: (-1)^r e_r(J) > 0, a NECESSARY condition for local exponential stability on the stoichiometric

@@ -9,7 +9,7 @@
   These are the forms of Theorem 25, so every one of them is attained.
 -/
 import EnzymeLoadingLean.SharpChain
-import EnzymeLoadingLean.H1S59
+import EnzymeLoadingLean.FormsXY
 
 set_option Elab.async false
 
@@ -36,6 +36,11 @@ theorem elim (z X Y A B : ℝ) (hX : 0 < X) (hB : 0 < B) (h : Y < z → (z - Y) 
     refine ⟨p, p3, ?_, ?_⟩
     · have := (lt_div_iff₀ hd).1 p2; linarith
     · have := (div_lt_iff₀ hB).1 p4; linarith
+
+theorem zstar_root (β δ : ℝ) (hd : δ ≤ β) (hβ : 0 ≤ β) : zstar β δ ^ 2 - β * zstar β δ - (β - δ) = 0 := by
+  unfold zstar
+  have hD : 0 ≤ β ^ 2 + 4 * β - 4 * δ := by nlinarith
+  nlinarith [Real.sq_sqrt hD]
 
 /-- below the largest root the form is negative -/
 theorem neg_of_lt (β δ W : ℝ) (hd : δ ≤ β) (hβ : 0 ≤ β) (hW : 0 < W) (h : W < Wstar β δ) : (W + 1) ^ 2 - β * (W + 1) - (β - δ) < 0 := by
@@ -163,54 +168,28 @@ theorem wrong_mid (hL : 2 ≤ L) (i : ℕ) (hi : i < L) (h : W < Wstar (beta (fu
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
   have hN0 : ∀ u, 0 ≤ N u := fun u => by linarith [hN1 u]
-  let S1 := WSI N (fun j => if j % 2 = (L - 1) % 2 then N j else 0) (i + 1) L
-  let S2 := WSI N (fun j => if j % 2 = (L - 1) % 2 then 0 else N j) (i + 1) L
-  let R := prI N (i + 1) L
-  let X := N i * (Pi N i + d N i) * R + S1
-  let Y := N i * c N i * R + S2
-  have hS1 : 0 ≤ S1 := WSI_nonneg N hN0 _ (fun j => by split_ifs <;> simp [hN0]) _ _
-  have hS2 : 0 ≤ S2 := WSI_nonneg N hN0 _ (fun j => by split_ifs <;> simp [hN0]) _ _
-  have hR : 0 < R := prI_pos N hN0 _ _
-  have hPi : 0 < Pi N i := prI_pos N hN0 _ _
-  have hd := d_nonneg N hN1 i
-  have hc := (cd_bounds N hN1 i).1
-  have hNi := hN1 i; have hNL := hN1 L
-  have hX : 0 < X := by have : 0 < N i * (Pi N i + d N i) * R := by positivity
-                        simp only [X]; linarith
-  have hY : 0 ≤ Y := by have : 0 ≤ N i * c N i * R := by positivity
-                        simp only [Y]; linarith
-  have htot : S1 + S2 = R - 1 := WSI_tot N L (i + 1) L (by omega)
-  have hbeta : beta N L i = Y + (N L + 1) * X := by
-    have e1 : ∑ j ∈ Ico (i + 1) L, N j * (if j % 2 = (L - 1) % 2 then P N L (j + 1) else M N L j) = (N L + 1) * S1 + S2 := by
-      simp only [S1, S2, WSI]; rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl (fun j hj => ?_)
-      have := (Finset.mem_Ico.1 hj).2
-      rw [P_eq N L (j + 1) (by omega)]; unfold M; split_ifs <;> ring
-    unfold beta
-    rw [e1, P_eq N L (i + 1) (by omega)]
-    show N i * (c N i * R * (N L + 2) + 2 * d N i * (R * (N L + 1))) + _ = _
-    have : Pi N i = c N i + d N i := by unfold c; ring
-    simp only [X, Y, this]; ring
-  have hdelta : delta N L i = X + Y := by
-    show (2 * N i * Pi N i + 1) * R - 1 = _
-    have : Pi N i = c N i + d N i := by unfold c; ring
-    simp only [X, Y, this]; linear_combination -htot
-  have hq := neg_of_lt _ _ W (delta_le_beta N L hN1 i hi) (by rw [hbeta]; positivity) hW h
+  obtain ⟨l, rfl⟩ : ∃ l, L = l + 1 := ⟨L - 1, by omega⟩
+  obtain ⟨hbeta, hdelta⟩ := EL.Env.mid_XY N l i (by omega)
+  obtain ⟨hX, hY⟩ := EL.Env.XY_nonneg N l hN1 i (by omega)
+  have hNL := hN1 (l + 1)
+  have hq := neg_of_lt _ _ W ((EL.Env.delta_le N l hN1 (by omega)).1 i (by omega)) (by rw [hbeta]; positivity) hW h
   rw [hbeta, hdelta] at hq
-  obtain ⟨p, hp, p1, p2⟩ := elim (W + 1) X Y ((1 + N L) * X) ((1 + N L) * Y + N L) hX (by positivity) (fun _ => by nlinarith)
-  let si : ℝ := (-1) ^ (L - 1 + i)
+  set X := EL.Env.Xr N l i with hXdef
+  set Y := EL.Env.Yr N l i with hYdef
+  obtain ⟨p, hp, p1, p2⟩ := elim (W + 1) X Y ((1 + N (l + 1)) * X) ((1 + N (l + 1)) * Y + N (l + 1)) hX (by positivity) (fun _ => by nlinarith)
+  let si : ℝ := (-1) ^ ((l + 1) - 1 + i)
   have hsi : si = 1 ∨ si = -1 := neg_one_pow_eq_or ℝ _
   have hb : ∀ t, 1 ≤ t → ¬ t = 0 := fun t h => by omega
   obtain ⟨r1, r2⟩ := at_root N si (fun t => t = 0) i hb p
-  obtain ⟨q1, q2⟩ := post N si (fun t => t = 0) i i (fun t h => by omega) p (L - 1) (by omega) (fun u h1 h2 => by omega)
-  have hss : si * (-1) ^ (L - 1 + i) = 1 := by simp only [si]; rw [← pow_add, ← two_mul, pow_mul]; norm_num
+  obtain ⟨q1, q2⟩ := post N si (fun t => t = 0) i i (fun t h => by omega) p ((l + 1) - 1) (by omega) (fun u h1 h2 => by omega)
+  have hss : si * (-1) ^ ((l + 1) - 1 + i) = 1 := by simp only [si]; rw [← pow_add, ← two_mul, pow_mul]; norm_num
   rw [r1, hss] at q1
-  rw [r1, r2, show L - 1 + 1 = L by omega, WSI_split N L i si hss] at q2
-  have q3 : mg N i si (fun t => t = 0) p 0 (L - 1) = X + Y * p := by rw [q2]; simp only [X, Y, S1, S2, R]; ring
-  obtain ⟨l1, l2⟩ := last_step L N i si (fun t => t = 0) p hL (by omega)
-  rw [ite_eq_right (show ¬ L = i by omega), q1] at l1
-  rw [ite_eq_right (show ¬ L = i by omega), q1, q3] at l2
-  refine chain_unsafe L hL n hn W p hW hp i hi.le si hsi (fun t => t = 0) rfl (fun t h => by omega) l1 ?_ (L - 1) (by omega) q1 ?_
+  rw [r1, r2, show l + 1 - 1 + 1 = l + 1 by omega, WSI_split N (l + 1) i si hss] at q2
+  have q3 : mg N i si (fun t => t = 0) p 0 ((l + 1) - 1) = X + Y * p := by rw [q2]; rw [hXdef, hYdef]; unfold EL.Env.Xr EL.Env.Yr EL.Env.S1 EL.Env.S2 EL.Env.Rr; simp only [Nat.add_sub_cancel]; ring
+  obtain ⟨l1, l2⟩ := last_step (l + 1) N i si (fun t => t = 0) p hL (by omega)
+  rw [ite_eq_right (show ¬ (l + 1) = i by omega), q1] at l1
+  rw [ite_eq_right (show ¬ (l + 1) = i by omega), q1, q3] at l2
+  refine chain_unsafe (l + 1) hL n hn W p hW hp i hi.le si hsi (fun t => t = 0) rfl (fun t h => by omega) l1 ?_ ((l + 1) - 1) (by omega) q1 ?_
   · rw [l2]; simp only [cs]; norm_num; linarith
   · rw [q3]; exact p1
 
@@ -221,31 +200,19 @@ theorem wrong_odd (hL : 2 ≤ L) (hpar : L % 2 = 0) (h : W < Wstar (betaLast (fu
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
   have hN0 : ∀ u, 0 ≤ N u := fun u => by linarith [hN1 u]
-  obtain ⟨so, se⟩ := sum_odd_even N L
-  rw [ite_eq_right (by omega)] at so; rw [ite_eq_left hpar] at se
-  have hd := d_nonneg N hN1 L
-  have hc := (cd_bounds N hN1 L).1
-  have hNL := hN1 L
-  let X := Pi N L + d N L
-  let Y := c N L - 1
-  have hPi : Pi N L = c N L + d N L := by unfold c; ring
+  obtain ⟨m, rfl⟩ : ∃ m, L = m + 1 := ⟨L - 1, by omega⟩
+  obtain ⟨hbeta, hdelta⟩ := EL.Env.last_XY N m (by omega) hpar
+  have hd := d_nonneg N hN1 (m + 1)
+  have hc := (cd_bounds N hN1 (m + 1)).1
+  have hNL := hN1 (m + 1)
+  let X := Pi N (m + 1) + d N (m + 1)
+  let Y := c N (m + 1) - 1
+  have hPi : Pi N (m + 1) = c N (m + 1) + d N (m + 1) := by unfold c; ring
   have hX : 0 < X := by simp only [X, hPi]; linarith
   have hY : 0 ≤ Y := by simp only [Y]; linarith
-  have heL : eL N L = d N L := by
-    rw [← sub_zero (d N L), ← so, wsO]; unfold eL
-    rw [filtO, Finset.range_eq_Ico]
-  obtain ⟨m, rfl⟩ : ∃ m, L = m + 1 := ⟨L - 1, by omega⟩
-  have hbeta : betaLast N (m + 1) = Y + N (m + 1) * X := by
-    unfold betaLast; rw [heL, show m + 1 - 1 = m from rfl, filtE, sumP N (m + 1) 0 2 m (by omega), P_eq N (m + 1) 1 (by omega)]
-    rw [wsE, topE _ 0 m (by omega) (by omega), botE _ m (by omega)] at se
-    simp only [X, Y, hPi]; linear_combination (N (m + 1) + 1) * se
-  have hdelta : deltaLast N (m + 1) = Y := by
-    show _ = c N (m + 1) - 1
-    rw [← se, wsE, topE _ 0 m (by omega) (by omega), upE]; unfold deltaLast gL
-    rw [show m + 1 - 1 = m from rfl, filtE, Finset.range_eq_Ico]
-  have hq := neg_of_lt _ _ W (deltaLast_le_betaLast N (m + 1) hN1 hL) (by rw [hbeta]; positivity) hW h
+  have hq := neg_of_lt _ _ W ((EL.Env.delta_le N m hN1 (by omega)).2.1 hpar) (by rw [hbeta]; positivity) hW h
   rw [hbeta, hdelta] at hq
-  obtain ⟨p, hp, p1, p2⟩ := elim (W + 1) X Y (N (m + 1) * X) (N (m + 1) * (Y + 1)) hX (by positivity) (fun _ => by nlinarith)
+  obtain ⟨p, hp, p1, p2⟩ := elim (W + 1) X Y (N (m + 1) * X) (N (m + 1) * (Y + 1)) hX (by positivity) (fun _ => by simp only [X, Y]; nlinarith)
   obtain ⟨q1, q2⟩ := pre N (-1) (fun t => t = 0) (m + 1) (fun t h => by omega) p m (by omega)
   rw [Odd.neg_one_pow (Nat.odd_iff.2 (by omega)), neg_neg] at q1
   rw [q1] at q2
@@ -266,46 +233,27 @@ theorem wrong_main (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar 
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
   have hN0 : ∀ u, 0 ≤ N u := fun u => by linarith [hN1 u]
-  obtain ⟨so, se⟩ := sum_odd_even N (m + 2)
-  rw [ite_eq_right (by omega), sub_zero, wsO] at so; rw [ite_eq_left (by omega), wsE, topE _ 0 (m + 1) (by omega) (by omega)] at se
-  obtain ⟨so', se'⟩ := sum_odd_even N (m + 1)
-  rw [ite_eq_left (by omega), wsO, topO _ 0 m (by omega) hpar] at so'; rw [ite_eq_right (by omega), sub_zero, wsE] at se'
   have ev0 : (-1 : ℝ) ^ m = 1 := Even.neg_one_pow (Nat.even_iff.2 hpar)
   have ev1 : (-1 : ℝ) ^ (m + 1) = -1 := by rw [pow_succ, ev0]; ring
   have ev2 : (-1 : ℝ) ^ (m + 2) = 1 := by rw [pow_succ, ev1]; ring
-  have c2 : c N (m + 2) = (N (m + 1) + 1) * c N (m + 1) + 1 := by rw [c_succ, ev1]; ring
-  have d2 : d N (m + 2) = (N (m + 1) + 1) * d N (m + 1) - 1 := by
-    have : d N (m + 2) = (N (m + 1) + 1) * d N (m + 1) + (-1) ^ (m + 1) := rfl
-    rw [this, ev1]; ring
   have c3 : c N (m + 3) = (N (m + 2) + 1) * c N (m + 2) - 1 := by rw [c_succ, ev2]
   have d3 : d N (m + 3) = (N (m + 2) + 1) * d N (m + 2) + 1 := by
-    have : d N (m + 3) = (N (m + 2) + 1) * d N (m + 2) + (-1) ^ (m + 2) := rfl
-    rw [this, ev2]
+    rw [show d N (m + 3) = (N (m + 2) + 1) * d N (m + 2) + (-1) ^ (m + 2) from rfl, ev2]
   have hPi : ∀ k, Pi N k = c N k + d N k := fun k => by unfold c; ring
   have hd := d_nonneg N hN1 (m + 2)
   have hc := (cd_bounds N hN1 (m + 2)).1
   have hNL := hN1 (m + 3); have hN' := hN1 (m + 2)
-  have b1 : Ge N (m + 3) = c N (m + 2) - 1 := by unfold Ge; rw [filtE, Finset.range_eq_Ico]; exact se
-  have b2 : EL.Path.e1 N (m + 3) = (N (m + 2) + 1) * d N (m + 2) := by
-    unfold EL.Path.e1; rw [filtO, Finset.range_eq_Ico, ← so]; exact upE N 1 0 (m + 2)
-  have b3 : g1 N (m + 3) = c N (m + 1) := by unfold g1; rw [filtE, Finset.range_eq_Ico]; exact se'
-  have b4 : f1 N (m + 3) = d N (m + 1) := by
-    have : f1 N (m + 3) = 1 + (d N (m + 1) - 1) := by unfold f1; rw [filtO, Finset.range_eq_Ico, ← so']; rfl
-    rw [this]; ring
   let X := Pi N (m + 2) + d N (m + 2)
   let Y := c N (m + 2) - 1
   have hX : 0 < X := by simp only [X, hPi]; linarith
   have hY : 0 ≤ Y := by simp only [Y]; linarith
-  have hbeta : betaMain N (m + 3) = Y + N (m + 3) * (N (m + 2) + 1) * X + N (m + 3) := by
-    unfold betaMain hh; rw [b1, b2]
-    show _ * (N (m + 3) * (N (m + 2) + 1) + 1) + N (m + 3) * (_ + N (m + 2) + 2) = _
-    simp only [X, Y, hPi]; ring
-  have hdelta : deltaMain N (m + 3) = Y + N (m + 3) * X + N (m + 3) + N (m + 3) * Y := by
-    unfold deltaMain; rw [b3, b4]
-    show (N (m + 1) + 1) * _ = _
-    simp only [X, Y, hPi, c2, d2]; ring
-  have hq := neg_of_lt _ _ W (deltaMain_le_betaMain m (Nat.even_iff.2 hpar) hN1) (by rw [hbeta]; positivity) hW h
-  rw [hbeta, hdelta] at hq
+  have hXY := EL.Env.main_XY N (m + 2) (by omega) (by omega)
+  have hbeta : betaMain N (m + 3) = Y + N (m + 3) * ((N (m + 2) + 1) * X + 1) := hXY.1
+  have hdelta : betaMain N (m + 3) - deltaMain N (m + 3) = N (m + 3) * (N (m + 2) * X - Y) := hXY.2
+  have hq := neg_of_lt _ _ W ((EL.Env.delta_le N (m + 2) hN1 (by omega)).2.2 (by omega)).1 (by
+    show 0 ≤ betaMain N (m + 3)
+    rw [hbeta]; positivity) hW h
+  rw [hdelta, hbeta] at hq
   obtain ⟨p, hp, p1, p2⟩ := elim (W + 1) X Y (N (m + 3) * ((N (m + 2) + 1) * X + 1)) (N (m + 3) * ((N (m + 2) + 1) * Y + N (m + 2))) hX (by positivity) (fun _ => by nlinarith)
   obtain ⟨q1, q2⟩ := pre N (-1) (fun t => t = 0) (m + 3) (fun t h => by omega) p (m + 1) (by omega)
   obtain ⟨r1, r2⟩ := pre N (-1) (fun t => t = 0) (m + 3) (fun t h => by omega) p (m + 2) (by omega)
@@ -330,42 +278,19 @@ theorem wrong_extra (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar
   set N : ℕ → ℝ := fun u => (n u : ℝ) with hN
   have hN1 : ∀ u, 1 ≤ N u := fun u => by simp only [hN]; exact_mod_cast hn u
   have hN0 : ∀ u, 0 ≤ N u := fun u => by linarith [hN1 u]
-  let R := prI N 2 (m + 3)
-  let S1 := ∑ j ∈ Ico 2 (m + 3), if j % 2 = 0 then N j * prI N (j + 1) (m + 3) else 0
-  let S2 := ∑ j ∈ Ico 2 (m + 3), if j % 2 = 1 then N j * prI N (j + 1) (m + 3) else 0
-  have hR : 0 < R := prI_pos N hN0 _ _
-  have hpr : ∀ a b, 0 ≤ prI N a b := fun a b => (prI_pos N hN0 a b).le
-  have hS1 : 0 ≤ S1 := Finset.sum_nonneg (fun j _ => by split_ifs; exacts [mul_nonneg (hN0 _) (hpr _ _), le_rfl])
-  have hS2 : 0 ≤ S2 := Finset.sum_nonneg (fun j _ => by split_ifs; exacts [mul_nonneg (hN0 _) (hpr _ _), le_rfl])
-  have hS2' : S2 = (N (m + 2) + 1) * ∑ j ∈ Ico 3 (m + 2), if j % 2 = 1 then N j * prI N (j + 1) (m + 2) else 0 := by
-    rw [← upE]; simp only [S2]; rw [topO _ 2 (m + 2) (by omega) (by omega), botO]
-  have hS2'' : S2 = ∑ j ∈ Ico 3 (m + 2), if j % 2 = 1 then N j * prI N (j + 1) (m + 3) else 0 := by
-    simp only [S2]; rw [topO _ 2 (m + 2) (by omega) (by omega), botO]
-  have w1 : WSI N (fun j => if j % 2 = (m + 3 - 1) % 2 then N j else 0) 2 (m + 3) = S1 := by
-    simp only [show (m + 3 - 1) % 2 = 0 by omega]; exact wsE N 2 (m + 3)
-  have w2 : WSI N (fun j => if j % 2 = (m + 3 - 1) % 2 then 0 else N j) 2 (m + 3) = S2 := by
-    simp only [show (m + 3 - 1) % 2 = 0 by omega]
-    rw [show S2 = _ from (wsO N 2 (m + 3)).symm]
-    congr 1; ext j; rcases Nat.mod_two_eq_zero_or_one j with h | h <;> simp [h]
-  have htot : S1 + S2 = R - 1 := by rw [← w1, ← w2]; exact WSI_tot N (m + 3) 2 (m + 3) (by omega)
-  have h0 := hN1 0; have h1 := hN1 1; have hNL := hN1 (m + 3)
-  let X := (1 + N 1 * (N 0 + 2)) * R + S1
-  let Y := N 0 * N 1 * R + S2
-  have hX : 0 < X := by have : 0 < (1 + N 1 * (N 0 + 2)) * R := by positivity
-                        simp only [X]; linarith
-  have hY : 0 ≤ Y := by have : 0 ≤ N 0 * N 1 * R := by positivity
-                        simp only [Y]; linarith
-  have hbeta : betaExtra N (m + 3) = Y + N (m + 3) * X := by
-    unfold betaExtra EL.Path.e2
-    rw [filtE, filtO, P_eq N (m + 3) 2 (by omega), show m + 3 - 1 = m + 2 from rfl, sumP N (m + 3) 1 3 (m + 2) (by omega), ← hS2'']
-    show N 0 * N 1 * (R * (N (m + 3) + 1)) + N (m + 3) * (2 * (N 1 * R + S1) + 1) + _ = _
-    simp only [X, Y]; linear_combination (N (m + 3)) * htot
-  have hdelta : deltaExtra N (m + 3) = Y := by
-    unfold deltaExtra
-    rw [filtO, show m + 3 - 1 = m + 2 from rfl]
-    have e : R = prI N 2 (m + 2) * (N (m + 2) + 1) := prI_succ N 2 (m + 2) (by omega)
-    simp only [Y]; rw [hS2', e]; ring
-  have hq := neg_of_lt _ _ W (deltaExtra_le_betaExtra N (m + 3) hN1 (by omega)) (by rw [hbeta]; positivity) hW h
+  obtain ⟨hbeta, hdelta⟩ := EL.Env.extra_XY N (m + 2) (by omega) (by omega)
+  obtain ⟨hX', hY⟩ := EL.Env.XY_nonneg N (m + 2) hN1 1 (by omega)
+  have hR := (EL.Env.S_facts N (m + 2) hN1 1 (by omega)).2.2.2.1
+  have hNL := hN1 (m + 3)
+  let X := EL.Env.Xr N (m + 2) 1 + EL.Env.Rr N (m + 2) 1
+  let Y := EL.Env.Yr N (m + 2) 1
+  have hX : 0 < X := by simp only [X]; linarith
+  change 0 ≤ Y at hY
+  have hbeta : betaExtra N (m + 3) = Y + N (m + 3) * X := hbeta
+  have hdelta : deltaExtra N (m + 3) = Y := hdelta
+  have hq := neg_of_lt _ _ W ((EL.Env.delta_le N (m + 2) hN1 (by omega)).2.2 (by omega)).2 (by
+    show 0 ≤ betaExtra N (m + 3)
+    rw [hbeta]; positivity) hW h
   rw [hbeta, hdelta] at hq
   obtain ⟨p, hp, p1, p2⟩ := elim (W + 1) X Y (N (m + 3) * X) (N (m + 3) * (Y + 1)) hX (by positivity) (fun _ => by nlinarith)
   have hs1 : sg (m + 3) (-1) (fun t => t ≤ 1) 1 = -1 := by simp [sg]
@@ -378,7 +303,10 @@ theorem wrong_extra (m : ℕ) (hL : L = m + 3) (hpar : m % 2 = 0) (h : W < Wstar
   rw [show (-1 : ℝ) * (-1) ^ (m + 2 + 1) = 1 from hss] at q1
   rw [hs1, hm1, show m + 2 + 1 = m + 3 from rfl, WSI_split N (m + 3) 1 (-1) hss] at q2
   have q3 : mg N (m + 3) (-1) (fun t => t ≤ 1) p 0 (m + 2) = X + Y * p := by
-    rw [q2, show (1 + 1 : ℕ) = 2 from rfl, w1, w2]; simp only [X, Y, R]; ring
+    have p1 : Pi N 1 = N 0 + 1 := by simp [Pi, prI]
+    have d1 : d N 1 = 1 := by simp [d]
+    rw [q2]; simp only [X, Y]; unfold EL.Env.Xr EL.Env.Yr EL.Env.S1 EL.Env.S2 EL.Env.Rr c
+    rw [p1, d1, show m + 3 - 1 = m + 2 from rfl]; ring
   obtain ⟨l1, l2⟩ := last_step (m + 3) N (m + 3) (-1) (fun t => t ≤ 1) p (by omega) (by omega)
   rw [ite_eq_left rfl] at l1 l2
   rw [show m + 3 - 1 = m + 2 from rfl, q1, q3] at l2
@@ -396,7 +324,7 @@ theorem wrong_all (hL : 2 ≤ L) (h : W < Wst (L + 1) n) : Wrong L n W := by
   · rw [Wst_odd _ _ hT, Nat.add_sub_cancel] at h
     unfold WstarOdd at h
     by_contra hcon
-    refine absurd h (not_lt.2 (EL.H1.WstarL_le _ _ W (fun f hf => ?_)))
+    refine absurd h (not_lt.2 (WstarL_le _ _ W (fun f hf => ?_)))
     rcases List.mem_cons.1 hf with rfl | hf
     · exact not_lt.1 (fun h' => hcon (wrong_odd L n hn W hW hL (by rw [Nat.odd_iff] at hT; omega) h'))
     · obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hf
@@ -405,7 +333,7 @@ theorem wrong_all (hL : 2 ≤ L) (h : W < Wst (L + 1) n) : Wrong L n W := by
     unfold WstarEven at h
     rw [Nat.odd_iff] at hT
     by_contra hcon
-    refine absurd h (not_lt.2 (EL.H1.WstarL_le _ _ W (fun f hf => ?_)))
+    refine absurd h (not_lt.2 (WstarL_le _ _ W (fun f hf => ?_)))
     rcases List.mem_cons.1 hf with rfl | hf
     · exact not_lt.1 (fun h' => hcon (wrong_main L n hn W hW (L - 3) (by omega) (by omega) h'))
     · rcases List.mem_cons.1 hf with rfl | hf
@@ -421,7 +349,7 @@ theorem S54_net (T : ℕ) (n : ℕ → ℕ) (hT : 3 ≤ T) (hn : ∀ u, 1 ≤ n 
       (-1 : ℝ) ^ (net T n).rank * er ((net T n).jac k x) (net T n).rank < 0 := by
   obtain ⟨L, rfl⟩ : ∃ L, T = L + 1 := ⟨T - 1, by omega⟩
   have hW0 : 0 < Wst (L + 1) n := by
-    have h1 := Wst_ge (L + 1) n hT hn 0 (by omega)
+    have h1 := Wst_ge (L + 1) n hT hn
     have h2 : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
     linarith
   have hl : 0 < lam := (one_div_pos.2 hW0).trans hlam

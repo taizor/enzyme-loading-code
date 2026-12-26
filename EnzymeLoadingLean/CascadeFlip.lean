@@ -412,7 +412,7 @@ theorem unsafe_of_data (L : ℕ) (hL : 2 ≤ L) (n : ℕ → ℕ) (hn : ∀ u, 1
   obtain ⟨x1, hx1⟩ := Om_nonempty (T := L + 1) (n := n) (max (Wst (L + 1) n) 1) hWst
   obtain ⟨k1, hk1, hr1⟩ := hrate x1 hx1.1
   have hW0 : 0 < Wst (L + 1) n := by
-    have h1 := Wst_ge (L + 1) n (by omega) hn 0 (by omega)
+    have h1 := Wst_ge (L + 1) n (by omega) hn
     have h2 : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
     linarith
   have st1 := S151_net (L + 1) n (by omega) hn k1 x1 ⟨hk1, hx1.1, by rw [hr1]; exact hws⟩ (fun E hE => by

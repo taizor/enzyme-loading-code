@@ -1,245 +1,26 @@
 # Modules
 
-One line per file, taken from the comment at its beginning.  The order is alphabetical; `PROOF.md` gives the logical order.
+In logical order.
 
-- `ActualC1`: the bound of every piece of S88Forms.piece is a bound of the actual support function h_{L-2} (`piece_bound`), and the actual condition (C1) of Proposition S82.
-- `BothG`: region and G ≥ 0 for even T, the unified W* for every T ≥ 4 at the S88 cut, region_and_G for both parities.
-- `BothParities`: both parities.
-- `CascadeExists`: the hypotheses of Theorem S151 are satisfiable (`exists_state`): for every T, all sizes and every W > 0 there are positive rates and a positive steady state with every enzyme loaded at most 1/W.
-- `CascadeFlip`: **a tangent vector of straight tiers gives a state with the wrong sign** (`unsafe_of_data`).
-- `CascadeKernel`: **the law equations of a cascade at W ≥ W* have only the zero solution** (`cascade_kernel`), for data given by functions on ℕ (tier t, form k, rung i, route r), without the network.
-- `CascadeMain`: **Theorem S151 for the cascade network** (`S151`): for every T ≥ 3, all sizes n ≥ 1.
-- `CascadeNet`: **the cascade of Theorem 25 / Theorem S151 as a mass-action network.** T tiers; tier t has n t sites, hence the forms F(t, 0), …, F(t, n t).
-- `Chain2`: closed form of the carried value and concatenation over the segment (τ, t]. Segment quantities (`seg`): Λ = pr(τ+1..t), E_p = Σ_{τ<s≤t, t−s even} n_s pr(s+1..t), E_q = the same with t − s odd, by the recursion (Λ, E_p, E_q) ↦ ((n+1)Λ, n + (n+1) E_q, (n+1) E_p).
-- `ChainInj`: Lemma S52 without global determinants, part 6.
-- `ChainPos`: **the state vector of a cascade is positive** (`vec_pos`): at every inner cut the entry of state 0, and at the end the entry of the final state.
-- `Chain`: the exact chain decomposition of h along the carriers (VERTEX.md).
-- `ClosedAll`: **closed paths, T ≥ 4**: every connected word of a closed path has value ≥ 0 for W ≥ W* (`closed_all`).
-- `ConeCertAll`: all 686 generator-cone certificates of certificates/generator_cones.json (frozen v2.31 code ZIP, SHA-256 9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd).
-- `ConeCertData`: pilot generator-cone certificates from certificates/generator_cones.json of the frozen v2.31 code ZIP (SHA-256 9a507aef890d2b6c8160f5d4a1e2c702e3c1fb22e84ce87261cdeb0d1ed387bd).
-- `ConeCert`: the generator cones of Lemma S55 (cone part) as general theorems.
-- `Cones686.Cover`: GENERATOR-COVERAGE-1078-392.
-- `Cones686.First`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Last`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid0`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid1`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid2`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid3`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid4`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid5`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid6`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones686.Mid7`: kernel check of the generator-cone certificates, one chunk per module; the modules import each other in a chain so that only one heavy Lean process runs at a time.
-- `Cones`: the reduction to the 8 rays.
-- `Core`: Theorem 25 and exactly what it needs.
-- `Derivation`: H₀ and the 37 letter maps derived from the stored 20-state vertex letters of the exterior transfer (EL.TierDB, TIER_LETTER_DATABASE.json of v2.31).
-- `Eigen`: the wrong sign is an instability: (-1)^r e_r(J) < 0 gives J a positive real eigenvalue.
-- `EvenForms`: the last forms of an even-T path (Theorem 25, main text), literally.
-- `FFAll`: the obligation (hFF) of the S88 assembly, and S88 on integer paths.
-- `FFCheck0`: kernel checks of the first-family tails of FFData0 (one declaration per key, item or cover).
-- `FFCheck1`: kernel checks of the first-family tails of FFData1 (one declaration per key, item or cover).
-- `FFCheck4`: kernel checks of the first-family tails of FFData4 (one declaration per key, item or cover).
-- `FFClass`: the alive compensation and the value of a first-family tail.
-- `FFData0`: certificates of the first-family tails (untrusted data, generated by converter/ff_search.py and converter/gen_ff_lean.py from the Lean data of the repository; checked in the kernel by EL.FF.ffKeyOK).
-- `FFData1`: certificates of the first-family tails (untrusted data, generated by converter/ff_search.py and converter/gen_ff_lean.py from the Lean data of the repository; checked in the kernel by EL.FF.ffKeyOK).
-- `FFData4`: certificates of the first-family tails (untrusted data, generated by converter/ff_search.py and converter/gen_ff_lean.py from the Lean data of the repository; checked in the kernel by EL.FF.ffKeyOK).
-- `FFDead`: the dead words and their chain bound (v2.31 FIRSTFAM.md, FF-CLASS, FF-DOM).
-- `FFMirror`: **mirror symmetry of the class value**, and (hFF) for half of the first family.
-- `FFSem`: the dead-word chain certificates and the bound ⟨d, y⟩ ≤ s_f on the dead hull.
-- `GLink`: W ≥ W* on an actual odd-T path gives the region point with all coordinates ≥ 0 and all 11 constraints G of `forms` (S88Forms, cut parity todd = true) ≥ 0.
-- `GenRed2`: the class value on stored letters, the vanishing classes, and the transfer of S88 to letters in the generator cones.
-- `GenRed`: the class value of the class S88 on arbitrary 20 × 20 letters, its multilinearity, and the reduction from letters in the generator cones (Lemma S55) to the generator words.
-- `Glue`: the glue of Lemma S55 for the local letters.
-- `H1Comp`: every form of the path without its last tier, or without its first tier, lies below a form of the path, hence W* of the sub-path is at most W* of the path.
-- `H1Forms`: the even/odd weighted sums, the sequences c, d, Π in terms of them, the one-step shift of a path (dropping tier 0), and the closed forms of the last forms in terms of c and d.
-- `H1Mono`: the general lemma for H1 — monotonicity of the largest root of the threshold forms.
-- `H1Poly`: the polynomial core of the last-form comparisons.
-- `H1S59`: **Proposition S59** (sub-path monotonicity, (H1) of Prop S58) for every T ≥ 4.
-- `Hull`: the position hull lemma (POSITION_HULL_LEMMA.md), general part.
-- `KPCovA`: the K row test for the K classes 0..399 (20 per theorem.
-- `KPCovB`: the K row test for the K classes 400..799 (20 per theorem.
-- `KPCovC`: the K row test for the K classes 800..1177 (20 per theorem.
-- `KPCov`: the coefficient test of the K rows of the class S88 (rise at L - 1), in four variables.
-- `KPStep`: the K/P term of a single-variable prefix as a recurrence of triples, and its lower bound.
-- `KPolySem`: semantics of the packed polynomials of the letter generator.
-- `KronCN`: nonnegative coefficients by one evaluation at a Kronecker point.
-- `KronTree`: polynomial expressions for the Kronecker test.
-- `LGChunks.Collect`: the per-monomial checks collected (generated by converter/gen_lg_chunks.py).
-- `LGChunks.Defs`: what is checked per local monomial (one kernel theorem each, LGChunks/F, M0, M1, L).
-- `LGChunks.F`: per-monomial kernel checks, tier type 0, monomials 0..152 (generated by converter/gen_lg_chunks.py).
-- `LGChunks.L`: per-monomial kernel checks, tier type 2, monomials 0..99 (generated by converter/gen_lg_chunks.py).
-- `LGChunks.M0`: per-monomial kernel checks, tier type 1, monomials 0..72 (generated by converter/gen_lg_chunks.py).
-- `LGChunks.M1`: per-monomial kernel checks, tier type 1, monomials 73..144 (generated by converter/gen_lg_chunks.py).
-- `LetterData`: the 37 single-variable letter maps of Lemma S64 (36 named letters and uT).
-- `LetterGenCheck`: the generated letters (EL.LGen) against the stored letter database (EL.TierDB).
-- `LetterGenData`: hints for EL.LGenCheck, generated by converter/lettergen_hints.py from the frozen v2.31 code (lib/letters.py, research/TIER_LETTER_DATABASE.json).
-- `LetterGen`: an independent generator of the local tier letters of the 20-state exterior transfer, from the column templates (notes/POSITION_HULL_LEMMA.md, lib/letters.py of v2.31 re-implemented, nothing imported).
-- `LetterSem`: the real letter and the evaluation of the symbolic letter.
-- `LetterTensor`: Lemma S52 without global determinants, part 3.
-- `Letters`: the 296 letter-ray inequalities of Lemma S64 (37 letters × 8 rays), checked by the kernel on the integer data (every entry is affine in n), and their soundness for every real n ≥ 1 and.
-- `Minors`: Lemma S52 without global determinants, part 1.
-- `NSiteNet`: Theorem 5 for the network, and the unsafe side of Theorem 25 as an instability.
-- `NSite`: Theorem 5, the numbers: the kernel of an n-site cycle at loadings ≤ 1/(n-1) is zero, also with the kinase clamped.
-- `Network`: definitions for the final theorems.
-- `Path`: path products, weighted suffix sums and the threshold forms of Theorem 25 (main text), for paths of any length.
-- `PolyCert`: Enzyme Loading — Priority 8.
-- `PrefixKP`: the single-variable prefixes of the class S88 (rise at L - 1) at the cut L - 2, from the stored letters, and the K / P terms of every such prefix.
-- `RegionLink`: from an actual path and W ≥ W* to the region point and to G ≥ 0 (odd T; cut parity todd = true).
-- `S135Chain`: closed words that rise at 1 ≤ j ≤ L - 3, the chain letters of the rise (nine maps per block).
-- `S135Ineq`: closed words that rise at 1 ≤ j ≤ L - 3, the size bounds, part 2.
-- `S135Last`: closed words that rise at 1 ≤ j ≤ L - 3, the last letters.
-- `S135Lev2`: closed words that rise at 1 ≤ j ≤ L - 3, the level-2 rows after the rise.
-- `S135Prefix`: closed words that rise at 1 ≤ j ≤ L - 3, the level-1 prefix before the rise.
-- `S135RiseCheckF`: the kernel checks of the rise letters, j - 1 odd (728 middle letters, 219 of them rise), eight letters per theorem to keep the memory of the kernel small.
-- `S135RiseCheckT`: the kernel checks of the rise letters, j - 1 even (728 middle letters, 219 of them rise), eight letters per theorem to keep the memory of the kernel small.
-- `S135RiseDef`: closed words that rise at 1 ≤ j ≤ L - 3, the rise letter: the definitions of the kernel checks.
-- `S135RiseInv`: closed words that rise at 1 ≤ j ≤ L - 3, soundness of the rise checks, part 2.
-- `S135Rise`: closed words that rise at 1 ≤ j ≤ L - 3, soundness of the rise checks, part 1.
-- `S135Sums`: closed words that rise at 1 ≤ j ≤ L - 3 (Propositions S99 to S135), the size bounds, part 1.
-- `S135`: **Proposition S135** (closed words that rise at 1 ≤ j ≤ L - 3).
-- `S136`: Lemma S136 (c) (BOXE) and the rule bounds of Proposition S137 (notes/S137.md, S137-RULE, S136-BOXE).
-- `S137C1CertA`: kernel checks of the (C1) certificates at the cut L - 1 of the cone vectors 0..2 (S137C1Data).
-- `S137C1CertB`: kernel checks of the (C1) certificates at the cut L - 1 of the cone vectors 3..5 (S137C1Data).
-- `S137C1CertC`: kernel checks of the (C1) certificates at the cut L - 1 of the cone vectors 6..8 (S137C1Data).
-- `S137C1Data`: the 9 cone vectors of (C1) at the cut L - 1 for the level-1 last generators.
-- `S137C1`: the condition (C1) at the cut L - 1 (Proposition S137, the U parts of the level-1 last generators).
-- `S137Class`: Proposition S137 in full (closed words without a rise, level-1 last letters).
-- `S137Dead`: the stop coefficients at the cut L - 1 (dead words of Proposition S137).
-- `S137`: Proposition S137 (closed words without a rise), part 1: the class value and its K and P terms.
-- `S139Alive`: Proposition S139 for the special last generators, alive and dead words together.
-- `S139Class`: Proposition S139 for the last generators of Step 1 (all but 175, 181, 247, 255): the value of every closed word that rises at tier 0 is ≥ 0 (`S139_value`).
-- `S139DeadAlg`: the dead case of the special last generators 175, 181, 247, 255 of Proposition S139 (the algebra).
-- `S139DeadChain`: the dead case of the special lasts, the chain side (τ elimination for every stop tier τ ≤ m + 2).
-- `S139DeadData`: the per-pair data of the dead special pairs of Proposition S139 (kernel checks).
-- `S139DeadInv`: the chain invariant of the U rows of level-2 prefixes (the dead words of Proposition S139).
-- `S139DeadVal`: the dead value of the special pairs of Proposition S139 from the chain invariant.
-- `S139Dead`: Proposition S139 for the special last generators 175, 181, 247, 255, dead words.
-- `S139KP`: the KP row of the level-2 prefixes (Lemma S138 (d)) and the KP terms of Proposition S139 (Step 3).
-- `S139Lev2`: level-2 prefixes (closed words that rise at tier 0, Lemma S93 and Lemma S138 (b)).
-- `S139Special`: Proposition S139 for the special last generators (every word) and the class.
-- `S139Step1CertA`: kernel checks of the Step 1 certificates (cut L - 1, pieces without U-DIAG) of the cone vectors 0..2 of Proposition S139 (S139Step1Data).
-- `S139Step1CertB`: kernel checks of the Step 1 certificates (cut L - 1, pieces without U-DIAG) of the cone vectors 3..5 of Proposition S139 (S139Step1Data).
-- `S139Step1Data`: data of Step 1 of Proposition S139 (generated by converter/s139/gen_s139c1.py from the frozen v2.31 review directory; untrusted, every entry is checked by the kernel in S139Step1Check).
-- `S139Step1Def`: the checks of Step 1 of Proposition S139 (closed words that rise at tier 0, the non-KP terms).
-- `S139Step1`: Step 1 of Proposition S139 (closed words that rise at tier 0): for every start (23 two-variable first generators).
-- `S139U`: the U part of the words that rise at tier 0 (Proposition S139, Step 1) as a (C1) condition on the sided body at the cut L - 1.
-- `S140Check`: Proposition S140, the kernel checks over the stored letters (728 middle letters in the two roles of a level-2 letter and of a first letter 0 → 2, and 271 last letters).
-- `S140Def`: Proposition S140 (open start, three-variable first letter), the definitions and the kernel checks.
-- `S140`: **Proposition S140** (open start, three-variable first letter): every connected word of an open-start path whose first letter goes to level 2 has value ≥ 0.
-- `S149CheckRise`: the open-start paths (Propositions S140 to S149), the kernel check of the rises 1 → 2 of `S149Def`.
-- `S149Check`: the open-start paths (Propositions S140 to S149), the kernel checks of `S149Def` over the stored letters (the rises 1 → 2 are in `S149CheckRise`).
-- `S149Def`: the open-start paths (Propositions S140 to S149), the definitions and the kernel checks.
-- `S149`: **the open-start paths (Propositions S140 to S149)**: every connected word of an open-start path has value ≥ 0.
-- `S57`: **Lemma S57** (the open end), simplified.
-- `S58Inst`: the hypotheses (H0), (H1) of Proposition S58 for the threshold W* = EL.Path.WstarT, as far as they are proved.
-- `S58`: **Lemma S56** (levels, factorization at internal cuts of level 0 and 3) on words of the stored letters, and **Proposition S58** (reduction to connected words) with an abstract threshold.
-- `S64`: the reachable sets of an actual path and the concrete Lemma S64.
-- `S82`: Proposition S82 for the class S88 (rise at L - 1, cut L - 2) and the K / P terms of every word of the class.
-- `S88Asm`: the conditional assembly of Theorem S88 on the 20-state transfer (the class rising at L - 1), and the remaining obligations as Lean propositions.
-- `S88Batch`: batch certification of S88 U parts with the shared expansions.
-- `S88CacheData`: (data).
-- `S88Cache`: the shared expansions for each parity, proved equal by the kernel to the expansions of the hand transcription (S88Forms), and the facts on X2, Z2, P2 used by the crude family.
-- `S88Cover`: the 8 pieces cover every point.
-- `S88Fast`: the S88 (C1) statement with shared expansions (cached atoms), its connection to the statement `stmt`, and the crude family lemma.
-- `S88Forms`: The statement side for one U-part certificate of Theorem S88 (Online Resource 1, v2.31), written by hand.
-- `S88Paper`: Theorem S88 of the supplement (Section S3.5) in its own terms, without hypotheses.
-- `S88UPartData`: the U part (sf, s1, s2) of the key W**2 - W*c + 2*W - b**2 - b*c - c + 1|-W*b - W - b**2 - b*c - 2*b - c - 1|W*b + W - b**2 - b*c - c + 1.
-- `S88UPart`: Theorem S88, condition (C1) for one U part (v2.31, certificates/s88_cert.json.gz, mode base), kernel-checked.
-- `S91AliveCheck`: the kernel checks of the alive vectors of the 48 coupled tails (two sides, four signs, 14 U triangles).
-- `S91AliveData`: data of the alive words of the 48 coupled tails (generated by converter/s91_u/gen_alive.py; untrusted hints, every entry is checked by the kernel in S91Alive).
-- `S91AliveDef`: definitions for the alive words of the 48 coupled tails of the class that rises at L - 2 (Proposition S92, alive part).
-- `S91Alive`: Proposition S92, alive words: the value of a word whose tail is one of the 48 coupled tails is ≥ 0 when the prefix has f = 0, or a live K part, or a live P part.
-- `S91C1`: the condition (C1) at the cut L - 3 for the U parts of the class that rises at L - 2.
-- `S91KPCheck`: the kernel checks of the cone reduction of the K and P rows of the class that rises at L - 2.
-- `S91KPData`: data of the cone reduction of the K and P rows of the class that rises at L - 2 (generated by converter/s91_kp/gen_s91kp.py; untrusted hints, every item is checked in EnzymeLoadingLean/S91KPCheck*.lean).
-- `S91KPDef`: the K and P rows of the class that rises at L - 2 (Proposition S91, (C2) and (C3)), by the Kronecker test.
-- `S91KP`: Proposition S91, (C2) and (C3): the K and P terms of every word of the class that rises at L - 2 are ≥ 0.
-- `S91UBaseData`: the base U parts of the class that rises at L - 2 and their (C1) certificates (copied from certificates/u_parts_cert.json.gz of v2.31 by converter/s91_u/gen_base.py; untrusted, checked in S91UBase.lean).
-- `S91UCert`: the (C1) certificates of the 21 base U parts of the class that rises at L - 2 (about 45 s each).
-- `S91UCheck`: the base vectors are the certified U parts and their mirrors; all checks of the U cone reduction.
-- `S91UData`: data of the cone reduction of the U parts of the class that rises at L - 2 (generated by converter/s91_u/gen_s91u.py; untrusted hints, checked in S91UPieces.lean and S91UExc*.lean).
-- `S91UDef`: the cone reduction of the U parts of the class that rises at L - 2 (Proposition S91, (C1)): definitions and the boolean checks.
-- `S91UExc0`: the exceptional tails of the rises 18, 19, 21, 22, 24, 26, 30, 31, 40, 46, 48, 66, 72, 73 (U triangles of their U parts).
-- `S91UExc1`: the exceptional tails of the rises 74, 84, 85, 86, 89, 96, 97, 98, 99, 102, 103, 104, 105, 106, 107 (U triangles of their U parts).
-- `S91UExc`: the exceptional tails of the class that rises at L - 2: the U part of each of the 1,512 tails that use a bad piece with a nonzero coefficient is checked in its own U triangle (S91UExc0, S91UExc1).
-- `S91UPieces`: the kernel checks of the U triangles, the pieces, the zero numerators, the U blocks and the pieces route.
-- `S91U`: Proposition S91, (C1): the U term of the class that rises at L - 2, by the cone reduction of S91UDef.
-- `S92Chain`: the chain coefficients of the dead words (Proposition S92, notes/COUPLED.md §4 and the route of the paper, Proposition 109) and their link with the rule forms of Theorem 25.
-- `S92Check`: the kernel checks of the dead words of the coupled tails.
-- `S92Data`: data of the dead words of the 48 coupled tails (generated by converter/s91_u/gen_dead.py; untrusted hints, every entry is checked by the kernel in S92Check).
-- `S92Dead`: the dead words (Proposition S92): the chain bound of the U ratio of a dead prefix.
-- `S92Def`: definitions for the dead words of the 48 coupled tails (Proposition S92).
-- `S92`: **Proposition S92** (the dead words of the coupled tails) and the class that rises at L - 2 in full.
-- `S98Check`: Theorem S98, the kernel checks: every stored middle letter keeps the cones (728 letters, of which 28 + 28 have a block inside a level, 219 rise from level 1 to level 2 and one is the bounce).
-- `S98Cone`: Theorem S98, the four cones and the soundness of the pulled-back functionals.
-- `S98Def`: Theorem S98 (the bounce class), the definitions and the kernel checks.
-- `S98Step`: Theorem S98, one letter: every stored letter maps the cones of one cut into the cones of the next cut (left rows forward, right columns backward), and the size bounds of the checks.
-- `S98`: **Theorem S98** (the bounce class): for T = m + 4 ≥ 4 and W ≥ W*.
-- `SafePositions`: **the safe side for letters at actual positions** (Lemma S55 with `safe_transfer`).
-- `SafeTransfer`: **the safe side at the level of the transfer matrices** (M1).
-- `SharpChain`: **the amplification along the cascade** (the numbers behind Theorem S54). zK = 1, zP = -p.
-- `Sharp`: **Theorem S54 (sharpness) and Theorem 25** for the cascade network.
-- `Short2C`: the coefficient tests moved to Short2K): two-tier pieces.
-- `Short2K`: Proposition S150 for two tiers by the Kronecker test.
-- `Short2O`: the coefficient tests moved to Short2K): the bound of an open two-tier piece.
-- `Short3CK`: the kernel checks of the closed three-tier triples (four level blocks, chunks of first letters), and Proposition S150 for closed paths of three tiers.
-- `Short3C`: Proposition S150 for closed paths of three tiers, by the Kronecker test.
-- `Short3F`: the forms of the three-tier path, the Kronecker test at a point, and the zero triples.
-- `Short3OK`: the kernel checks of the open three-tier triples with extreme start rows, and Proposition S150 for open-start paths of three tiers.
-- `Short3O`: Proposition S150 for open-start paths of three tiers, by the Kronecker test.
-- `Short3`: three-tier pieces — the value through the cut levels, and the reduction to generator triples.
-- `ShortBase`: the small pieces of the induction of Proposition S58 (supplement S3.11, the proof of Theorem S151).
-- `ShortK`: the short paths by the Kronecker test (generic part).
-- `ShortRowData`: Generated by converter/short/gen_rowcerts.py: the extreme open start rows and the cone certificates (level, letter, support, den, nums) of the other start rows.
-- `ShortRow`: the open start rows reduce to 18 + 42 extreme rows.
-- `Sided`: consequences of the concrete Lemma S64 on an actual path.
-- `SignFlip`: **how the sign becomes wrong** (tools for Theorem S54).
-- `SignReduction`: **the stable sign from a kernel condition** (replaces Theorem 1, Lemma 2 and Lemma 3 of the main text on the route to Theorem S151).
-- `SupportFn`: the support function of a finite set of U rows, h(u) = max_{v ∈ H} ⟨u, v⟩, with general properties.
-- `TailClasses`: kernel checks of the tail set (TailClasses).
-- `TailCov`: the tail set of the class S88 as sets, in the kernel.
-- `TailData2`: hint for EL.TailCov.uses_p: for each K class j a class whose mirrored P row is j (untrusted).
-- `TailData`: hints for EL.TailCov (untrusted), generated by gen_taildata.py from the frozen DB; integers are stored as 2|z| + [z < 0] (decoded by EL.TailCov.decZ).
-- `TailKP`: the K rows and the mirrored P rows of the 2,907 tail classes, semantically.
-- `TailMisc`: kernel checks of the tail set (TailMisc).
-- `TailPart`: family label of each nonzero U class (index u = uOf - 1), generated by converter/upart_modes.py from review/certificates/s88_cert.json.gz (mode).
-- `TailRows`: kernel checks of the tail set (TailRows).
-- `TailSem`: semantics of the tail checks.
-- `Tails`: generator tails of the class S88 (rise at tier L - 1) and their U parts.
-- `Theorem25Forms`: the threshold forms of Theorem 25 (main text), literally, for a path with tiers 0..L (T = L + 1 tiers), and the general inequalities δ_i ≤ β_i (i ≤ L - 1) and, for odd T, δ_L ≤ β_L. Paper.
-- `TierCone`: Lemma S52 without global determinants, part 5: the selections of `TierExpand` are the local monomials of `EL.LGen.monomials` (one finite check over the words of at most four symbols).
-- `TierDBData`: the stored 20-state vertex letters of the exterior transfer (TIER_LETTER_DATABASE.json of the frozen v2.31 code ZIP, SHA-256 02911ba3e2ad9b48946b9ee551150cfd6dc67a13fe57a3beab779fb06845c0ca; convention "ours" = Lemma S52), generated by converter/tierdb_to_lean.
-- `TierElim`: Lemma S52 without global determinants, part 2.
-- `TierExpand`: Lemma S52 without global determinants, part 4.
-- `TierLink`: from the realizable positions of a tier (`EL.Hull.TierPos`, `Realizable`) to the slot variables of the local letters, and the translated form of Lemma S55 for single letters and for words.
-- `Transfer20`: the state space of the exterior transfer, the local exterior signs and the sign gauge.
-- `UAlign`: generic connection of a certified U part (a U part with (C1) on every piece) to the obligation (C1) of its U class, split off from U44 so that it does not depend on the batch.
-- `UBaseData`: data of the 2 base classes of the cone reduction that keep a batch certificate (U classes 870, 1439: the entries U043, U044 of the batch.
-- `UBase`: 2 entries).
-- `UConeAll`: mirror pairs, cover.
-- `UConeBase`: (C1) for the 28 base classes of the cone reduction (`EL.UConeData.baseIds`) and the U obligation of S88 for every U class outside the first family (`hU_cone`).
-- `UConeChecks`: the triangles and entries are checked by the Kronecker test in UConeK): the mirror pairs of the S88 U parts in groups of 40 and the cover in groups of 100; elaboration is sequential so that one check at a time is in memory).
-- `UConeData`: mirror pairs): data of the cone reduction of the S88 U parts (untrusted, generated by converter/s88_ucone/gencross.py and genlean.py from the tails of the repository.
-- `UConeK`: the cone reduction of the S88 U parts by the Kronecker test.
-- `UConeSound`: the entries by the Kronecker test.
-- `UCone`: the checks by the Kronecker test.
-- `ULowDom2`: the threshold forms z − b0 ≥ 0 and z − bL2 ≥ 0 (`formsG`, indices 5 and 2) in cut quantities.
-- `ULowDom`: domain constraints on the actual path at the cut t = m + 1, beyond the region of.
-- `ULowM2`: the multiplier certifier with the extended constraint list extras2 par = extras par ++ [b0 form, bL2 form] (`EL.ULowDom.b0_even`, `b0_odd`, `bL2_cut`).
-- `ULowM`: the multiplier low-dimensional certifier for U parts.
-- `ULow`: the U parts of the class S88 on a low-dimensional relaxed region.
-- `UMirror`: **mirror symmetry of the U obligation.** The reachable U ratios are mirror symmetric.
-- `VxCheck2`: kernel checks of the vertex classes of VxData2 (one declaration per key or item).
-- `VxCheck4`: kernel checks of the vertex classes of VxData4 (one declaration per key or item).
-- `VxClass`: the class theorem.
-- `VxD0m0`: certificates of the vertex classes at m = 0 (untrusted data, generated by converter/vx0_search.py and converter/gen_vx0_lean.py; checked in the kernel by EL.Vx.keyOK0).
-- `VxD0m1`: certificates of the vertex classes at m = 0 (untrusted data, generated by converter/vx0_search.py and converter/gen_vx0_lean.py; checked in the kernel by EL.Vx.keyOK0).
-- `VxData2`: certificates of the vertex classes (untrusted data, generated by converter/vx_search.py, converter/ulowm_search.py and converter/gen_vx_lean.py from the Lean data of the repository; checked in the kernel by EL.Vx.keyOK / itemOK).
-- `VxData4`: certificates of the vertex classes (untrusted data, generated by converter/vx_search.py, converter/ulowm_search.py and converter/gen_vx_lean.py from the Lean data of the repository; checked in the kernel by EL.Vx.keyOK / itemOK).
-- `VxDefs`: the statement side of the chain-stop certificates, written by hand (transcribed from review/lib/vertex.py, deadparts.py, uparts.py of v2.31 in the z-free form of converter/vx_search.py).
-- `VxM0`: the short path T = 0 (tiers n₀, a, b, c).
-- `VxSem1`: the stop-tier variables of region D and the forms of Theorem 25 in them.
-- `VxSem2`: the constraints of the regions U and D are nonnegative on the actual path.
-- `VxSem3`: the stop values.
-- `VxSem4`: coverage of the stops and the bound h_{m+1}(d) ≤ s_f for one key.
-- `VxSem5`: h_{m+1}(d) ≤ s_f on a key from a certified entry (`key_bound`).
-- `Words`: levels, level transitions and the classification of words of every length.
+| file | lines | content |
+|---|---|---|
+| `Path` | 160 | path products, weighted sums, the sequences Pi, d, c, the largest root W*(beta, delta). |
+| `Threshold` | 53 | **definition of W***: the forms of Theorem 25 for odd and even T. |
+| `Network` | 108 | **definitions**: mass-action network, Jacobian, e_r, loading, the statements of Theorem 25. |
+| `SignReduction` | 207 | the sign follows from a trivial kernel (`stable_of_kernel`). |
+| `CascadeNet` | 180 | **definition of the cascade**; one route (`route_step`) and the width of a rung (`rung_lt`). |
+| `Propagate` | 248 | the propagation of the conservation laws (`propagate`), PROOF 3.1. |
+| `CascadeBal` | 118 | balances and conservation laws of a tangent flux in the notation (tier, form, rung, route). |
+| `Envelope` | 220 | the envelope of the tiers (`env`, `env_mixed`), PROOF 3.3. |
+| `FormsXY` | 300 | the forms with the coefficients X, Y; `forms_of_ge`. |
+| `ShortCore` | 473 | the chain and the final cases (`chain`, `core`), PROOF 3.4 and 3.5. |
+| `SafeSide` | 463 | **the safe side of Theorem 25** (`EL.Cascade.S151`), PROOF 3.2. |
+| `CascadeExists` | 45 | the hypotheses of S151 are satisfiable. |
+| `SignFlip` | 201 | a zero of e_r gives a state with the wrong sign (`exists_negative`); the separation argument. |
+| `CascadeFlip` | 431 | strict inequalities give a state with the wrong sign (`unsafe_of_data`). |
+| `SharpChain` | 175 | the amplification along the cascade (`chain_unsafe`). |
+| `Sharp` | 374 | **the unsafe side and Theorem 25** (`EL.Cascade.S54`, `EL.Cascade.Theorem25`). |
+| `Eigen` | 70 | a wrong sign gives a positive real eigenvalue. |
+| `NSite` | 224 | the kernel for the n-site cycle. |
+| `NSiteNet` | 473 | **Theorem 5** and `EL.Cascade.S54_unstable`. |
+| `Core` | 12 | imports the theorems. |

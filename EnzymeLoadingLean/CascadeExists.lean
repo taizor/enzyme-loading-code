@@ -3,7 +3,7 @@
   positive rates and a positive steady state with every enzyme loaded at most 1/W.  The state is at detailed balance: free
   species at 1, complexes at a small ε, every one-way flux 1.
 -/
-import EnzymeLoadingLean.CascadeMain
+import EnzymeLoadingLean.SafeSide
 
 set_option Elab.async false
 

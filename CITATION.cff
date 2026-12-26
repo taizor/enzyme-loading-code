@@ -8,7 +8,7 @@ authors:
     email: taizor@msn.com
 version: "1.0.0"
 license: MIT
-repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-theorem25"
+repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-theorem25-short"
 keywords:
   - Lean 4
   - formal proof

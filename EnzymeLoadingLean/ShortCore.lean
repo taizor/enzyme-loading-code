@@ -1,5 +1,5 @@
 /-
-  Phase 47: **the four forms exclude every pattern of signs** (`core`), the last part of the short proof of the safe side.
+  **the four forms exclude every pattern of signs** (`core`) (PROOF.md, 3.4 and 3.5).
 
   ω = W + 1; the tiers are 0 .. l + 1 (so the last tier is l + 1, l ≥ 1).  `Forms` lists what is used of the four quadratic
   forms of Theorem 25.  `chain` follows the large values of the tiers downwards to the tier r where they start; the value

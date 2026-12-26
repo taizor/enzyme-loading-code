@@ -1,5 +1,5 @@
 /-
-  Phase 47: **the propagation of the conservation laws** (second half of the short proof of the safe side of Theorem 25).
+  **the propagation of the conservation laws** (second half of the short proof of the safe side of Theorem 25).
 
   The laws are K, P and one per tier.  Suppose the vector x z (x > 0) satisfies all of them, every complex has
   z = s + z_E with s between the extremes lo t, hi t of its tier, and every enzyme has loading ≤ 1/W.  Let C be a set of laws with
