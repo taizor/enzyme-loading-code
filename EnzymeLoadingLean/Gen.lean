@@ -1,0 +1,331 @@
+/-
+  **A general criterion, safe side.**  `Arch`: finitely many tiers (chains of n t ≥ 1 reversible enzymatic steps) and external
+  enzymes; on every tier an arbitrary nonempty set of enzymes acts, each an external enzyme or a form of any tier.  Cascades,
+  forests, shared enzymes and feedback loops are all of this kind.
+
+  `safe_of`: if for some W > 0 no nonzero z passes the test "every closed set of laws is everything", then every positive steady state
+  with all loadings ≤ 1/W has the stable sign.  The network is gone from the test: z is a function on the free species, `Kin` bounds
+  the steps of the tiers, `Closed` contains the three rules (M), (E), (S).
+-/
+import EnzymeLoadingLean.SignReduction
+import EnzymeLoadingLean.Propagate
+
+set_option Elab.async false
+
+namespace EL.Gen
+open Finset EL.Network
+
+/-- tiers τ, external enzymes ε -/
+structure Arch (τ ε : Type) where
+  n : τ → ℕ
+  hn : ∀ t, 1 ≤ n t
+  /-- the enzymes of a tier: external ones, or forms of tiers -/
+  act : τ → Finset (ε ⊕ (Σ t : τ, Fin (n t + 1)))
+  hact : ∀ t, (act t).Nonempty
+  hext : ∀ e, ∃ t, Sum.inl e ∈ act t
+
+variable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε]
+
+/-- free species: external enzymes and forms -/
+abbrev Arch.Free (A : Arch τ ε) : Type := ε ⊕ (Σ t : τ, Fin (A.n t + 1))
+/-- complexes: tier, step, enzyme -/
+abbrev Arch.Cpx (A : Arch τ ε) : Type := Σ t : τ, Fin (A.n t) × (A.act t)
+abbrev Arch.Sp (A : Arch τ ε) : Type := A.Free ⊕ A.Cpx
+
+section
+variable (A : Arch τ ε)
+
+def Arch.enz (c : A.Cpx) : A.Free := c.2.2.1
+def Arch.low (c : A.Cpx) : A.Free := .inr ⟨c.1, c.2.1.castSucc⟩
+def Arch.high (c : A.Cpx) : A.Free := .inr ⟨c.1, c.2.1.succ⟩
+
+instance : DecidableEq A.Sp := fun a b => by
+  haveI h1 : DecidableEq A.Free := inferInstance
+  haveI h2 : DecidableEq A.Cpx := inferInstance
+  exact instDecidableEqSum a b
+
+/-- 0: E + low → C, 1: C → E + low, 2: C → E + high, 3: E + high → C -/
+abbrev Arch.Re : Type := A.Cpx × Fin 4
+def Arch.lhs (r : A.Re) : List A.Sp := ![[.inl (A.enz r.1), .inl (A.low r.1)], [.inr r.1], [.inr r.1], [.inl (A.enz r.1), .inl (A.high r.1)]] r.2
+def Arch.rhs (r : A.Re) : List A.Sp := ![[.inr r.1], [.inl (A.enz r.1), .inl (A.low r.1)], [.inl (A.enz r.1), .inl (A.high r.1)], [.inr r.1]] r.2
+/-- **the network** -/
+def Arch.net : RNetwork A.Sp A.Re := ⟨fun r s => (A.lhs r).count s, fun r s => (A.rhs r).count s⟩
+def Arch.rev (r : A.Re) : A.Re := (r.1, ![1, 0, 3, 2] r.2)
+theorem Arch.rev_rev (r : A.Re) : A.rev (A.rev r) = r := by obtain ⟨c, j⟩ := r; fin_cases j <;> rfl
+theorem Arch.lhs_rev (r : A.Re) : A.net.reactant (A.rev r) = A.net.product r := by obtain ⟨c, j⟩ := r; fin_cases j <;> rfl
+
+/-- the complexes in which the free species f is the enzyme -/
+def Arch.cat (f : A.Free) : Finset A.Sp := (univ.filter (fun c => A.enz c = f)).image .inr
+/-- every loading is ≤ lam (a species that is no enzyme has loading 0) -/
+def Arch.LoadLE (x : A.Sp → ℝ) (lam : ℝ) : Prop := ∀ f : A.Free, loading x (.inl f) (A.cat f) ≤ lam
+
+/-- **safe at loading lam** -/
+def Arch.Safe (lam : ℝ) : Prop := ∀ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x → A.LoadLE x lam → StableSign (A.net.jac k x) A.net.rank
+
+theorem sum_count (ψ : A.Sp → ℝ) (l : List A.Sp) : ∑ s, ψ s * (l.count s : ℝ) = (l.map ψ).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.count_cons, Nat.cast_add, mul_add, Finset.sum_add_distrib, ih, List.map_cons, List.sum_cons]
+    have : ∑ s, ψ s * (((if (a == s) = true then 1 else 0 : ℕ)) : ℝ) = ψ a := by
+      rw [Finset.sum_congr rfl (g := fun s => if a = s then ψ s else 0) (fun s _ => by
+        by_cases h : a = s
+        · subst h; simp
+        · simp [h])]
+      simp
+    rw [this]; ring
+
+/-- a test function against a combination of reactions -/
+theorem test_sum (ψ : A.Sp → ℝ) (g : A.Re → ℝ) :
+    ∑ s, ψ s * ∑ r, A.net.stoich s r * g r =
+      ∑ c : A.Cpx, ((g (c, 0) - g (c, 1)) * (ψ (.inr c) - ψ (.inl (A.enz c)) - ψ (.inl (A.low c))) + (g (c, 2) - g (c, 3)) * (ψ (.inl (A.enz c)) + ψ (.inl (A.high c)) - ψ (.inr c))) := by
+  have test : ∀ r, ∑ s, ψ s * A.net.stoich s r = ((A.rhs r).map ψ).sum - ((A.lhs r).map ψ).sum := fun r => by
+    rw [← sum_count, ← sum_count, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun s _ => by simp [RNetwork.stoich, Arch.net]; ring)
+  have : ∑ s, ψ s * ∑ r, A.net.stoich s r * g r = ∑ r, g r * ∑ s, ψ s * A.net.stoich s r := by
+    simp only [Finset.mul_sum]; rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl (fun _ _ => Finset.sum_congr rfl (fun _ _ => by ring))
+  rw [this, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl (fun c _ => ?_)
+  simp only [Fin.sum_univ_four, test]
+  simp [Arch.lhs, Arch.rhs]; ring
+
+theorem bal_cpx (g : A.Re → ℝ) (hg : ∀ s, ∑ r, A.net.stoich s r * g r = 0) (c : A.Cpx) : g (c, 0) - g (c, 1) = g (c, 2) - g (c, 3) := by
+  have h := test_sum A (fun s => if s = .inr c then 1 else 0) g
+  simp only [hg, mul_zero, Finset.sum_const_zero] at h
+  rw [Finset.sum_eq_single c (fun c' _ hc => by simp [hc]) (fun h => absurd (mem_univ _) h)] at h
+  simp at h; linarith
+
+/-- **the balance of a step of a tier** -/
+theorem bal_rung (g : A.Re → ℝ) (hg : ∀ s, ∑ r, A.net.stoich s r * g r = 0) (t : τ) (i : Fin (A.n t)) :
+    ∑ e : A.act t, (g (⟨t, i, e⟩, 0) - g (⟨t, i, e⟩, 1)) = 0 := by
+  let ψ : A.Sp → ℝ := fun s => match s with
+    | .inl (.inr ⟨t', k⟩) => if t' = t ∧ k.1 ≤ i.1 then 1 else 0
+    | _ => 0
+  have h := test_sum A ψ g
+  simp only [hg, mul_zero, Finset.sum_const_zero] at h
+  have e : ∀ c : A.Cpx, (g (c, 0) - g (c, 1)) * (ψ (.inr c) - ψ (.inl (A.enz c)) - ψ (.inl (A.low c))) + (g (c, 2) - g (c, 3)) * (ψ (.inl (A.enz c)) + ψ (.inl (A.high c)) - ψ (.inr c)) =
+      (g (c, 0) - g (c, 1)) * (ψ (.inl (A.high c)) - ψ (.inl (A.low c))) := fun c => by rw [← bal_cpx A g hg c]; ring
+  rw [Finset.sum_congr rfl (fun c _ => e c), Fintype.sum_sigma, Finset.sum_eq_single t, Fintype.sum_prod_type, Finset.sum_eq_single i] at h
+  · have h1 : ∀ e : A.act t, ψ (.inl (A.high ⟨t, i, e⟩)) - ψ (.inl (A.low ⟨t, i, e⟩)) = -1 := fun e => by simp [ψ, Arch.high, Arch.low]
+    simp only [h1, mul_neg, mul_one, Finset.sum_neg_distrib] at h; linarith
+  · intro j _ hj
+    refine Finset.sum_eq_zero (fun e _ => ?_)
+    have : ψ (.inl (A.high ⟨t, j, e⟩)) = ψ (.inl (A.low ⟨t, j, e⟩)) := by
+      have hj' : j.1 ≠ i.1 := fun h => hj (Fin.ext h)
+      simp only [ψ, Arch.high, Arch.low, Fin.val_succ, Fin.val_castSucc, true_and]
+      exact if_congr (by omega) rfl rfl
+    rw [this]; ring
+  · intro h; exact absurd (mem_univ _) h
+  · intro t' _ ht'
+    refine Finset.sum_eq_zero (fun e _ => ?_)
+    simp [ψ, Arch.high, Arch.low, ht']
+  · intro h; exact absurd (mem_univ _) h
+
+/-! ### the laws -/
+
+/-- the law of a free species: an external enzyme, or a tier -/
+def Arch.lw (f : A.Free) : ε ⊕ τ := Sum.map id Sigma.fst f
+/-- the conservation laws with the coefficients y -/
+def Arch.psi (y : ε ⊕ τ → ℝ) : A.Sp → ℝ
+  | .inl f => y (A.lw f)
+  | .inr c => y (A.lw (A.enz c)) + y (.inr c.1)
+
+theorem law (y : ε ⊕ τ → ℝ) (u : A.Sp → ℝ) (g : A.Re → ℝ) (hu : ∀ s, u s = ∑ r, A.net.stoich s r * g r) : ∑ s, A.psi y s * u s = 0 := by
+  simp only [hu, test_sum]
+  exact Finset.sum_eq_zero (fun c _ => by simp [Arch.psi, Arch.lw, Arch.low, Arch.high])
+
+/-! ### the test -/
+
+/-- **the kinematic condition**: a step of a tier is smaller than the spread of its enzymes -/
+def Arch.Kin (z : A.Free → ℝ) : Prop := ∀ t (i : Fin (A.n t)) (u v : ℝ), u < v → (∀ e ∈ A.act t, u ≤ z e ∧ z e ≤ v) → |z (.inr ⟨t, i.succ⟩) - z (.inr ⟨t, i.castSucc⟩)| < v - u
+
+/-- the rules (M), (E), (S) for a set of laws C; lo, hi: the extremes of the tiers -/
+structure Arch.Closed (W : ℝ) (lo hi : τ → ℝ) (z : A.Free → ℝ) (C : ε ⊕ τ → Prop) : Prop where
+  m : ∀ t, lo t ≤ 0 → 0 ≤ hi t → C (.inr t)
+  e : ∀ t, ∀ e ∈ A.act t, C (A.lw e) → ((hi t < 0 ∧ 0 < z e ∧ -hi t ≤ z e) ∨ (0 < lo t ∧ z e < 0 ∧ lo t ≤ -z e)) → C (.inr t)
+  s : ∀ t, ∀ e ∈ A.act t, C (.inr t) → ((0 ≤ z e ∧ lo t ≤ -((W + 1) * z e)) ∨ (z e ≤ 0 ∧ -((W + 1) * z e) ≤ hi t)) → C (A.lw e)
+
+theorem packet_pos (W lo hi s zE yE yt : ℝ) (cE cT : Prop) (hW : 0 < W) (h1 : lo ≤ s) (h2 : s ≤ hi)
+    (hE : (cE ∧ yE = 0) ∨ (¬ cE ∧ ((0 < zE ∧ yE = 1) ∨ (zE < 0 ∧ yE = -1) ∨ (zE = 0 ∧ yE = 0))))
+    (ht : (cT ∧ yt = 0) ∨ (¬ cT ∧ ((0 < lo ∧ yt = 1) ∨ (hi < 0 ∧ yt = -1))))
+    (rE : cE → ((hi < 0 ∧ 0 < zE ∧ -hi ≤ zE) ∨ (0 < lo ∧ zE < 0 ∧ lo ≤ -zE)) → cT)
+    (rS : cT → ((0 ≤ zE ∧ lo ≤ -((W + 1) * zE)) ∨ (zE ≤ 0 ∧ -((W + 1) * zE) ≤ hi)) → cE) (hn : ¬ (cE ∧ cT)) :
+    0 < (yE + yt) * (s + zE) + W * (yE * zE) := by
+  rcases hE with ⟨a, rfl⟩ | ⟨a, ⟨a1, rfl⟩ | ⟨a1, rfl⟩ | ⟨rfl, rfl⟩⟩ <;> rcases ht with ⟨b, rfl⟩ | ⟨b, ⟨b1, rfl⟩ | ⟨b1, rfl⟩⟩
+  · exact absurd ⟨a, b⟩ hn
+  · by_contra h; exact b (rE a (Or.inr ⟨b1, by linarith, by linarith⟩))
+  · by_contra h; exact b (rE a (Or.inl ⟨b1, by linarith, by linarith⟩))
+  · by_contra h; exact a (rS b (Or.inl ⟨a1.le, by linarith⟩))
+  · nlinarith [mul_pos hW a1]
+  · nlinarith [mul_pos hW a1]
+  · by_contra h; exact a (rS b (Or.inr ⟨a1.le, by linarith⟩))
+  · nlinarith [mul_pos hW (neg_pos.2 a1)]
+  · nlinarith [mul_pos hW (neg_pos.2 a1)]
+  · exfalso; rcases le_total 0 s with h | h
+    · exact a (rS b (Or.inr ⟨le_rfl, by linarith⟩))
+    · exact a (rS b (Or.inl ⟨le_rfl, by linarith⟩))
+  · linarith
+  · linarith
+
+variable {A}
+
+/-- **the propagation theorem**: x z satisfies all laws and every enzyme is loaded at most 1/W: a closed set of laws is everything -/
+theorem propagate (W : ℝ) (hW : 0 < W) (x : A.Sp → ℝ) (hx : ∀ s, 0 < x s) (z : A.Free → ℝ) (zC : A.Cpx → ℝ) (lo hi : τ → ℝ)
+    (hlo : ∀ t k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t)
+    (hcpx : ∀ c, ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ zC c = (1 - θ) * z (A.low c) + θ * z (A.high c) + z (A.enz c))
+    (hl : ∀ f, W * ∑ c with A.enz c = f, x (.inr c) ≤ x (.inl f))
+    (hlaw : ∀ y, ∑ s, A.psi y s * (x s * Sum.elim z zC s) = 0) (C : ε ⊕ τ → Prop) (H : A.Closed W lo hi z C) : ∀ l, C l := by
+  let y : ε ⊕ τ → ℝ := Sum.elim (fun e => EL.Propag.yS (C (.inl e)) (z (.inl e))) (fun t => EL.Propag.yS (C (.inr t)) (z (.inr ⟨t, 0⟩)))
+  have hty : ∀ t, (C (.inr t) ∧ y (.inr t) = 0) ∨ (¬ C (.inr t) ∧ ((0 < lo t ∧ y (.inr t) = 1) ∨ (hi t < 0 ∧ y (.inr t) = -1))) := by
+    intro t
+    rcases EL.Propag.yS_spec (C (.inr t)) (z (.inr ⟨t, 0⟩)) with h | ⟨h, h'⟩
+    · exact Or.inl h
+    · right; refine ⟨h, ?_⟩
+      obtain ⟨a, b⟩ := hlo t 0
+      have hm := fun p q => h (H.m t p q)
+      rcases h' with ⟨p, e⟩ | ⟨p, e⟩ | ⟨p, e⟩
+      · left; refine ⟨?_, e⟩; by_contra q; exact hm (by linarith) (by linarith)
+      · right; refine ⟨?_, e⟩; by_contra q; exact hm (by linarith) (by linarith)
+      · exact absurd (hm (by linarith) (by linarith)) id
+  have hfy : ∀ f : A.Free, (C (A.lw f) ∧ y (A.lw f) = 0) ∨ (¬ C (A.lw f) ∧ ((0 < z f ∧ y (A.lw f) = 1) ∨ (z f < 0 ∧ y (A.lw f) = -1) ∨ (z f = 0 ∧ y (A.lw f) = 0))) := by
+    rintro (e | ⟨t, k⟩)
+    · exact EL.Propag.yS_spec _ _
+    · obtain ⟨a, b⟩ := hlo t k
+      rcases hty t with h | ⟨h, ⟨p, e⟩ | ⟨p, e⟩⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨h, Or.inl ⟨by linarith, e⟩⟩
+      · exact Or.inr ⟨h, Or.inr (Or.inl ⟨by linarith, e⟩)⟩
+  have hf0 : ∀ f, 0 ≤ y (A.lw f) * z f := fun f => by
+    rcases hfy f with ⟨_, e⟩ | ⟨_, ⟨p, e⟩ | ⟨p, e⟩ | ⟨p, e⟩⟩ <;> rw [e] <;> linarith
+  let q : A.Cpx → ℝ := fun c => (y (A.lw (A.enz c)) + y (.inr c.1)) * zC c + W * (y (A.lw (A.enz c)) * z (A.enz c))
+  have hq : ∀ c : A.Cpx, ¬ (C (A.lw (A.enz c)) ∧ C (.inr c.1)) → 0 < q c := by
+    intro c hc
+    obtain ⟨θ, a, b, e⟩ := hcpx c
+    obtain ⟨p1, p2⟩ := hlo c.1 c.2.1.castSucc
+    obtain ⟨q1, q2⟩ := hlo c.1 c.2.1.succ
+    have b' : 0 ≤ 1 - θ := by linarith
+    have hs1 : lo c.1 ≤ (1 - θ) * z (A.low c) + θ * z (A.high c) := by
+      have := mul_le_mul_of_nonneg_left p1 b'; have := mul_le_mul_of_nonneg_left q1 a; unfold Arch.low Arch.high; linarith
+    have hs2 : (1 - θ) * z (A.low c) + θ * z (A.high c) ≤ hi c.1 := by
+      have := mul_le_mul_of_nonneg_left p2 b'; have := mul_le_mul_of_nonneg_left q2 a; unfold Arch.low Arch.high; linarith
+    have := packet_pos W (lo c.1) (hi c.1) _ (z (A.enz c)) _ (y (.inr c.1)) _ (C (.inr c.1)) hW hs1 hs2 (hfy (A.enz c)) (hty c.1)
+      (H.e c.1 _ c.2.2.2) (H.s c.1 _ c.2.2.2) hc
+    rw [← e] at this; exact this
+  have hq0 : ∀ c, 0 ≤ q c := fun c => by
+    by_cases hc : C (A.lw (A.enz c)) ∧ C (.inr c.1)
+    · have e1 : y (A.lw (A.enz c)) = 0 := by rcases hfy (A.enz c) with h | h; exacts [h.2, absurd hc.1 h.1]
+      have e2 : y (.inr c.1) = 0 := by rcases hty c.1 with h | h; exacts [h.2, absurd hc.2 h.1]
+      simp [q, e1, e2]
+    · exact (hq c hc).le
+  have hsum : ∑ c, x (.inr c) * q c ≤ 0 := by
+    have h := hlaw y
+    rw [Fintype.sum_sum_type] at h
+    have h1 : ∑ c, x (.inr c) * (W * (y (A.lw (A.enz c)) * z (A.enz c))) ≤ ∑ f, A.psi y (.inl f) * (x (.inl f) * z f) := by
+      rw [← Finset.sum_fiberwise univ A.enz]
+      refine Finset.sum_le_sum (fun f _ => ?_)
+      have h2 := mul_le_mul_of_nonneg_left (hl f) (hf0 f)
+      calc _ = ∑ c with A.enz c = f, x (.inr c) * (W * (y (A.lw f) * z f)) := Finset.sum_congr rfl (fun c hc => by rw [(mem_filter.1 hc).2])
+        _ = y (A.lw f) * z f * (W * ∑ c with A.enz c = f, x (.inr c)) := by rw [← Finset.sum_mul]; ring
+        _ ≤ _ := h2.trans (le_of_eq (by simp only [Arch.psi]; ring))
+    have h3 : ∑ c, x (.inr c) * q c = ∑ c, A.psi y (.inr c) * (x (.inr c) * zC c) + ∑ c, x (.inr c) * (W * (y (A.lw (A.enz c)) * z (A.enz c))) := by
+      rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl (fun c _ => by simp only [q, Arch.psi]; ring)
+    rw [h3]; simp only [Sum.elim_inl, Sum.elim_inr] at h; linarith
+  have hall : ∀ c : A.Cpx, C (A.lw (A.enz c)) ∧ C (.inr c.1) := fun c => by
+    by_contra hc
+    have h1 := Finset.single_le_sum (f := fun c => x (.inr c) * q c) (fun c _ => mul_nonneg (hx _).le (hq0 c)) (mem_univ c)
+    have h2 := mul_pos (hx (.inr c)) (hq c hc)
+    linarith
+  rintro (e | t)
+  · obtain ⟨t, ht⟩ := A.hext e
+    exact (hall ⟨t, ⟨0, A.hn t⟩, ⟨_, ht⟩⟩).1
+  · obtain ⟨e, he⟩ := A.hact t
+    exact (hall ⟨t, ⟨0, A.hn t⟩, ⟨e, he⟩⟩).2
+
+/-- the width of a step, any number of enzymes -/
+theorem step_lt {ι : Type*} (I : Finset ι) (hI : I.Nonempty) (φ β E : ι → ℝ) (u v z z' : ℝ) (h1 : ∀ e ∈ I, 0 < φ e) (h2 : ∀ e ∈ I, 0 < β e) (huv : u < v)
+    (hE : ∀ e ∈ I, u ≤ E e ∧ E e ≤ v) (hs : ∑ e ∈ I, (φ e - β e) = 0) (hz : ∑ e ∈ I, ((φ e - β e) * E e + φ e * z - β e * z') = 0) : |z' - z| < v - u := by
+  have hD : 0 < ∑ e ∈ I, φ e := Finset.sum_pos h1 hI
+  have hb : ∑ e ∈ I, β e = ∑ e ∈ I, φ e := by rw [Finset.sum_sub_distrib] at hs; linarith
+  have e : (∑ e ∈ I, φ e) * (z' - z) = ∑ e ∈ I, (φ e - β e) * (E e - u) := by
+    have e1 : ∑ e ∈ I, (φ e - β e) * (E e - u) = ∑ e ∈ I, (φ e - β e) * E e - (∑ e ∈ I, (φ e - β e)) * u := by
+      rw [Finset.sum_mul, ← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl (fun _ _ => by ring)
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_mul, hb] at hz
+    rw [e1, hs]; linarith
+  have key : ∀ e ∈ I, (φ e - β e) * (E e - u) < φ e * (v - u) ∧ -(β e * (v - u)) < (φ e - β e) * (E e - u) := fun e he => by
+    obtain ⟨a, b⟩ := hE e he
+    have p := h1 e he; have q := h2 e he
+    have huv' : 0 < v - u := by linarith
+    rcases eq_or_lt_of_le a with h | h
+    · rw [← h]; constructor <;> nlinarith [mul_pos p huv', mul_pos q huv']
+    · constructor <;> nlinarith [mul_nonneg p.le (by linarith : 0 ≤ v - E e), mul_pos q (by linarith : 0 < E e - u), mul_nonneg q.le (by linarith : 0 ≤ v - E e), mul_pos p (by linarith : 0 < E e - u)]
+  have k1 := Finset.sum_lt_sum_of_nonempty hI (fun e he => (key e he).1)
+  have k2 := Finset.sum_lt_sum_of_nonempty hI (fun e he => (key e he).2)
+  rw [← Finset.sum_mul] at k1; rw [Finset.sum_neg_distrib, ← Finset.sum_mul, hb] at k2
+  rw [abs_lt]; constructor
+  · refine lt_of_mul_lt_mul_left (a := ∑ e ∈ I, φ e) ?_ hD.le
+    rw [e]; linarith
+  · refine lt_of_mul_lt_mul_left (a := ∑ e ∈ I, φ e) ?_ hD.le
+    rw [e]; exact k1
+
+/-- a route with one-way fluxes f1, b1 (binding of the low form) and f2, b2 (release of the high form) -/
+theorem route_step (f1 b1 f2 b2 E z z' C : ℝ) (h1 : 0 < f1) (h2 : 0 < b1) (h3 : 0 < f2) (h4 : 0 < b2) (hs : f1 - b1 = f2 - b2)
+    (hC : f1 * (E + z) - b1 * C = f2 * C - b2 * (E + z')) :
+    (∃ φ β : ℝ, 0 < φ ∧ 0 < β ∧ f1 - b1 = φ - β ∧ f1 * (E + z) - b1 * C = (φ - β) * E + φ * z - β * z') ∧
+      ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ C = (1 - θ) * z + θ * z' + E := by
+  have hd : 0 < b1 + f2 := by linarith
+  have e1 : f1 = b1 + f2 - b2 := by linarith
+  have eC : C = E + (f1 * z + b2 * z') / (b1 + f2) := by
+    field_simp; rw [e1] at hC ⊢; linear_combination -hC
+  refine ⟨⟨f1 * f2 / (b1 + f2), b1 * b2 / (b1 + f2), by positivity, by positivity, ?_, ?_⟩, b2 / (b1 + f2), by positivity, ?_, ?_⟩
+  · field_simp; rw [e1]; ring
+  · rw [eC]; field_simp; rw [e1]; ring
+  · rw [div_le_one hd]; linarith
+  · rw [eC]; field_simp; rw [e1]; ring
+
+/-- **the general criterion, safe side** -/
+theorem safe_of (W : ℝ) (hW : 0 < W)
+    (hno : ∀ (z : A.Free → ℝ) (lo hi : τ → ℝ), A.Kin z → (∀ t k, lo t ≤ z (.inr ⟨t, k⟩) ∧ z (.inr ⟨t, k⟩) ≤ hi t) →
+      (∀ t, ∃ k k', lo t = z (.inr ⟨t, k⟩) ∧ hi t = z (.inr ⟨t, k'⟩)) →
+      (∀ C, A.Closed W lo hi z C → ∀ l, C l) → ∀ f, z f = 0) : A.Safe (1 / W) := by
+  rintro k x ⟨hk, hx, hst⟩ hload
+  rw [jac_eq]
+  refine stable_of_kernel A.net A.rev A.rev_rev A.lhs_rev x hx _ (fun r => mul_pos (hk r) (Finset.prod_pos (fun s _ => pow_pos (hx s) _))) hst ?_
+  intro w hw hws z y h1 h2
+  set g : A.Re → ℝ := fun r => w r * ∑ t, (A.net.reactant r t : ℝ) * z t with hg
+  have hgv : ∀ r, g r = w r * ((A.lhs r).map z).sum := by
+    intro r; rw [← sum_count]; simp only [hg]; congr 1
+    exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
+  have hr : ∀ c : A.Cpx, _ ∧ _ := fun c => route_step (w (c, 0)) (w (c, 1)) (w (c, 2)) (w (c, 3)) (z (.inl (A.enz c))) (z (.inl (A.low c))) (z (.inl (A.high c))) (z (.inr c))
+    (hw _) (hw _) (hw _) (hw _) (bal_cpx A w hws c) (by have := bal_cpx A g h1 c; simp only [hgv] at this; simpa [Arch.lhs] using this)
+  have hmin : ∀ t, ∃ k, ∀ j, z (.inl (.inr ⟨t, k⟩)) ≤ z (.inl (.inr ⟨t, j⟩)) := fun t => Finite.exists_min (fun k => z (.inl (.inr ⟨t, k⟩)))
+  have hmax : ∀ t, ∃ k, ∀ j, z (.inl (.inr ⟨t, j⟩)) ≤ z (.inl (.inr ⟨t, k⟩)) := fun t => Finite.exists_max (fun k => z (.inl (.inr ⟨t, k⟩)))
+  choose kl hkl using hmin
+  choose kh hkh using hmax
+  have hf := hno (fun f => z (.inl f)) (fun t => z (.inl (.inr ⟨t, kl t⟩))) (fun t => z (.inl (.inr ⟨t, kh t⟩))) ?_ (fun t k => ⟨hkl t k, hkh t k⟩) (fun t => ⟨_, _, rfl, rfl⟩) ?_
+  · rintro (f | c)
+    · exact hf f
+    · obtain ⟨θ, _, _, e⟩ := (hr c).2
+      have a := hf (A.enz c); have b := hf (A.low c); have d := hf (A.high c)
+      rw [e, a, b, d]; ring
+  · intro t i u v huv hE
+    choose φ β p q s1 s2 using fun c => (hr c).1
+    refine step_lt univ ⟨⟨_, (A.hact t).choose_spec⟩, mem_univ _⟩ (fun e : A.act t => φ ⟨t, i, e⟩) (fun e => β ⟨t, i, e⟩) (fun e => z (.inl e.1)) u v _ _
+      (fun e _ => p _) (fun e _ => q _) huv (fun e _ => hE e.1 e.2) ?_ ?_
+    · rw [← bal_rung A w hws t i]; exact Finset.sum_congr rfl (fun e _ => (s1 _).symm)
+    · rw [← bal_rung A g h1 t i]
+      refine Finset.sum_congr rfl (fun e _ => ?_)
+      have := s2 ⟨t, i, e⟩
+      refine Eq.trans this.symm ?_
+      rw [hgv, hgv]; simp [Arch.lhs]
+  · intro C hC
+    refine propagate W hW x hx (fun f => z (.inl f)) (fun c => z (.inr c)) _ _ (fun t k => ⟨hkl t k, hkh t k⟩) (fun c => (hr c).2) (fun f => ?_) (fun y' => ?_) C hC
+    · have h := hload f
+      unfold loading Arch.cat at h
+      rw [Finset.sum_image (fun a _ b _ h => by injection h), div_le_div_iff₀ (hx _) hW] at h
+      linarith
+    · have := law A y' (fun s => x s * z s) y h2
+      rw [← this]; refine Finset.sum_congr rfl (fun s _ => ?_)
+      cases s <;> rfl
+end
+end EL.Gen
