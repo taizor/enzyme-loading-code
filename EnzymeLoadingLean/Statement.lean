@@ -375,6 +375,32 @@ noncomputable def KK (n : ℕ → ℝ) (L i : ℕ) : ℝ :=
 /-- **W\\* of Theorem 23** -/
 noncomputable def W23 (n : ℕ → ℝ) (L : ℕ) : ℝ := (range (L + 1)).sup' ⟨0, by simp⟩ (KK n L)
 
+/-- **W\\* of Corollary 27**: a run of tiers a .. a + L with one phosphatase in a path of T tiers; the other tiers t have the threshold n_t - 1 -/
+noncomputable def W27 (n : ℕ → ℝ) (T : ℕ) (hT : 0 < T) (a L : ℕ) : ℝ :=
+  (range T).sup' ⟨0, mem_range.2 hT⟩ (fun t => if a ≤ t ∧ t ≤ a + L then W20 (fun u => n (a + u)) L else n t - 1)
+/-- W_rev of Theorem 14: the largest root of W² - 3 (n - 1) W - 2 (2 n - 1) -/
+noncomputable def Wrev (n : ℝ) : ℝ := root (3 * (n - 1)) (2 * (2 * n - 1))
+
+/-- Corollary 27: the phosphatase is shared by the tiers a .. a + L of a path of T tiers; every other tier has its own one -/
+noncomputable abbrev net27 (T a L : ℕ) (h : a + L < T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) :=
+  shared T (fun t => a ≤ t ∧ t ≤ a + L) (fun t => ¬ (a ≤ t ∧ t ≤ a + L)) True n hn (by omega) ⟨a, by omega, le_rfl, Nat.le_add_right _ _⟩ (em _)
+
+/-- Proposition 11, parallel cycles: tier 0 has the enzymes 0, 2 and tier 1 the enzymes 1, 2 -/
+def netPar (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) : Arch (Fin 2) (Fin 3) where
+  n t := n t
+  hn t := hn t
+  act t _ := if t = 0 then {.inl 0, .inl 2} else {.inl 1, .inl 2}
+  hact t _ := by split_ifs <;> exact ⟨_, mem_insert_self _ _⟩
+  hext e := by fin_cases e <;> [exact ⟨0, ⟨0, hn 0⟩, by simp⟩; exact ⟨1, ⟨0, hn 1⟩, by simp⟩; exact ⟨0, ⟨0, hn 0⟩, by simp⟩]
+
+/-- Proposition 11, siblings: tier 0 has the enzymes 0, 1; its top form drives the tiers 1 and 2, which share the enzyme 2 -/
+def netSib (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) : Arch (Fin 3) (Fin 3) where
+  n t := n t
+  hn t := hn t
+  act t _ := if t = 0 then {.inl 0, .inl 1} else {.inr ⟨0, Fin.last _⟩, .inl 2}
+  hact t _ := by split_ifs <;> exact ⟨_, mem_insert_self _ _⟩
+  hext e := by fin_cases e <;> [exact ⟨0, ⟨0, hn 0⟩, by simp⟩; exact ⟨0, ⟨0, hn 0⟩, by simp⟩; exact ⟨1, ⟨0, hn 1⟩, by simp⟩]
+
 end EL.Gen
 
 /-! ### The forms of Theorem 25 -/
@@ -460,7 +486,7 @@ end EL.Path
   positive real eigenvalue. -/
 
 namespace EL.Statement
-open EL.Gen Finset
+open EL.Gen Finset EL.Network
 
 /-- the numbers of sites as real numbers -/
 abbrev r (n : ℕ → ℕ) : ℕ → ℝ := fun t => n t
@@ -481,6 +507,48 @@ def T23 : Prop := ∀ (L : ℕ) (_ : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 �
 def T24 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (netKP 2 two_pos n hn).Exact (W24 (n 0) (n 1))
 def T25 : Prop := ∀ (T : ℕ) (hT : 3 ≤ T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (netKP T (by omega) n hn).Exact (EL.Path.WstarT (r n) T)
 
+
+/-! ### Consequences and further statements of the paper -/
+
+/-- some positive steady state with all loadings ≤ lam, with the property P, has a positive real eigenvalue -/
+def Unstable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (lam : ℝ) (P : (A.Re → ℝ) → (A.Sp → ℝ) → Prop) : Prop :=
+  ∃ k x, A.net.PosSteadyState k x ∧ P k x ∧ A.LoadLE x lam ∧ ∃ μ : ℝ, 0 < μ ∧ ∃ v : A.Sp → ℝ, v ≠ 0 ∧ (A.net.jac k x).mulVec v = μ • v
+/-- every positive steady state with all loadings ≤ lam and the property P has the stable sign -/
+def Stable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (lam : ℝ) (P : (A.Re → ℝ) → (A.Sp → ℝ) → Prop) : Prop :=
+  ∀ k x, A.net.PosSteadyState k x → P k x → A.LoadLE x lam → StableSign (A.net.jac k x) A.net.rank
+
+/-- determinant factorization, for any network: w one-way fluxes, E = S diag(w) ν the matrix of the tangent equations, L independent laws, R independent solutions of
+E z = 0, as many as laws.  κ does not depend on the state x -/
+def T1 : Prop := ∀ (σ ρ : Type) [Fintype σ] [Fintype ρ] [DecidableEq σ] (N : RNetwork σ ρ) (w : ρ → ℝ) (m : ℕ) (L : Matrix (Fin m) σ ℝ) (R : Matrix σ (Fin m) ℝ),
+  LinearIndependent ℝ L.row → LinearIndependent ℝ R.col → L * N.stoich = 0 → N.stoich * (Matrix.of fun r t => w r * N.reactant r t) * R = 0 →
+  (N.stoich * (Matrix.of fun r t => w r * N.reactant r t)).rank = N.rank → N.rank + m = Fintype.card σ →
+  ∃ κ : ℝ, κ ≠ 0 ∧ ∀ (k : ρ → ℝ) (x : σ → ℝ), (∀ s, 0 < x s) → N.rate k x = w → er (N.jac k x) N.rank * ∏ s, x s = κ * (L * Matrix.diagonal x * R).det
+/-- the dual cycle and the 3-site cycle -/
+def P4 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (n 0 = 2 → (netKP 1 one_pos n hn).Exact 1) ∧ (n 0 = 3 → (netKP 1 one_pos n hn).Exact 2)
+/-- the n-site cycle with the affinity η on every step -/
+def C6 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (η : ℝ), 0 < η →
+  (1 < n 0 * Real.tanh (η / 4) → Stable (netKP 1 one_pos n hn) (1 / (n 0 * Real.tanh (η / 4) - 1)) (fun k _ => (netKP 1 one_pos n hn).Affinity (fun _ => .inl 0) (fun _ => .inl 1) η k) ∧
+    ∀ lam, 1 / (n 0 * Real.tanh (η / 4) - 1) < lam → Unstable (netKP 1 one_pos n hn) lam (fun k _ => (netKP 1 one_pos n hn).Affinity (fun _ => .inl 0) (fun _ => .inl 1) η k)) ∧
+  (n 0 * Real.tanh (η / 4) ≤ 1 → ∀ lam, 0 < lam → Stable (netKP 1 one_pos n hn) lam (fun k _ => (netKP 1 one_pos n hn).Affinity (fun _ => .inl 0) (fun _ => .inl 1) η k))
+/-- a phosphatase shared off a common path, cycles of any size: parallel cycles do not lower the threshold; for siblings it is max (n₀ - 1) (n₁ + n₂ - 1) -/
+def P11 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (∀ W : ℝ, 0 < W → (n 0 : ℝ) - 1 ≤ W → (n 1 : ℝ) - 1 ≤ W → (netPar n hn).Safe (1 / W)) ∧
+  (netSib n hn).Exact (max ((n 0 : ℝ) - 1) (n 1 + n 2 - 1))
+/-- composition: parts with a certificate at 1/W that are joined one after the other, each time at one species -/
+def T12 : Prop := ∀ (τ ε : Type) [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (W : ℝ), 0 < W → A.Assembled (A.Cert W) univ → A.Safe (1 / W)
+/-- composition of the modules above; the threshold is exact if the network is connected and W is the threshold of one module -/
+def T12M : Prop := ∀ (τ ε : Type) [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (W : ℝ), 0 < W → A.Assembled (A.Module W) univ →
+  A.Safe (1 / W) ∧ (A.Connected → A.Attains W → A.Exact W)
+/-- forward fluxes, all sizes: the threshold is exactly 1/a, a = n₁ (n₀ + 2) - 1 (the unsafe side is the theorem of the paper) -/
+def T13 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), Stable (net20 2 two_pos n hn) (1 / ((n 1 : ℝ) * (n 0 + 2) - 1)) ((net20 2 two_pos n hn).NonnegFlux (kin2 n hn)) ∧
+  ∀ lam, 1 / ((n 1 : ℝ) * (n 0 + 2) - 1) < lam → Unstable (net20 2 two_pos n hn) lam ((net20 2 two_pos n hn).PosFlux (kin2 n hn))
+def T14 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), ∀ lam, 1 / Wrev (n 0) < lam → Unstable (net20 2 two_pos n hn) lam (fun _ _ => True)
+/-- the thresholds of Propositions 15, 16 and 17 (Tables 1 and 3) -/
+def P17 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), ∀ p ∈ ([(1, 1, 2), (1, 2, 5), (1, 3, 8), (1, 4, 11), (2, 1, (3 + √33) / 2), (2, 2, 7), (2, 3, 11), (2, 4, 15), (3, 1, 3 + √19), (3, 2, 4 + √31), (3, 3, 14),
+  (4, 1, (9 + √137) / 2), (4, 2, 6 + √57), (5, 1, 6 + √54), (5, 2, 8 + √91)] : List (ℕ × ℕ × ℝ)), n 0 = p.1 → n 1 = p.2.1 → (net20 2 two_pos n hn).Exact p.2.2
+/-- the MAPK cascade 1, 2, 2: one phosphatase on the last two tiers, or on the first two -/
+def C26 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), n 0 = 1 → n 1 = 2 → n 2 = 2 → (net27 3 1 1 (by norm_num) n hn).Exact 7 ∧ (net27 3 0 1 (by norm_num) n hn).Exact 5
+def C27 : Prop := ∀ (T a L : ℕ) (_ : 1 ≤ L) (h : a + L < T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (net27 T a L h n hn).Exact (W27 (r n) T (by omega) a L)
+
 /-- **everything that is proved here** -/
-def All : Prop := T5 ∧ T7 ∧ T18 ∧ T19 ∧ T20 ∧ T21 ∧ T22 ∧ T23 ∧ T24 ∧ T25
+def All : Prop := T5 ∧ T7 ∧ T18 ∧ T19 ∧ T20 ∧ T21 ∧ T22 ∧ T23 ∧ T24 ∧ T25 ∧ T1 ∧ P4 ∧ C6 ∧ P11 ∧ T12 ∧ T12M ∧ T13 ∧ T14 ∧ P17 ∧ C26 ∧ C27
 end EL.Statement
