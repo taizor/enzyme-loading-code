@@ -1,6 +1,6 @@
 /-
-  **Theorem 5 of the paper** (the n-site cycle, n ≥ 2): the safe loading is exactly 1/(n - 1).  The safe side is the case of one tier of
-  Theorem 7.  Also: the hypotheses of the safe sides are satisfiable (`exists_state`).
+  **Theorem 5 of the paper** (the n-site cycle, n ≥ 2): the safe loading is exactly 1/(n - 1).  It is the case of one module of
+  one tier.  Also: the hypotheses of the safe sides are satisfiable (`exists_state`).
 -/
 import EnzymeLoadingLean.Forest
 import EnzymeLoadingLean.SafeSide
@@ -13,29 +13,16 @@ open Finset EL.Network
 /-- **Theorem 5 of the paper** -/
 theorem Theorem5 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (h2 : 2 ≤ n 0) : (netKP 1 one_pos n hn).Exact ((n 0 : ℝ) - 1) := by
   have h2' : (2 : ℝ) ≤ n 0 := by exact_mod_cast h2
-  have nd : ∀ u k t, ¬ (netKP 1 one_pos n hn).Drives u k t := by
-    rintro u k t ⟨i, hi⟩
-    rcases (mem_act _ _ _).1 hi with ⟨e, _, h⟩ | ⟨h, _⟩
-    · cases h
-    · omega
-  have hsize : ∀ t : Fin 1, (((netKP 1 one_pos n hn).n t : ℕ) : ℝ) - 1 ≤ (n 0 : ℝ) - 1 := fun t => by
-    have : t = 0 := Subsingleton.elim _ _
-    subst this; exact le_rfl
-  have hF : (netKP 1 one_pos n hn).Forest := ⟨fun u k => nd u k u, fun S hS => ⟨hS.choose, hS.choose_spec, fun l _ h => absurd h (nd _ _ _)⟩⟩
-  refine exact_of _ (by linarith) (Theorem7 _ (by linarith) hsize hF (fun e t t' _ _ _ _ => Subsingleton.elim t t')) (fun W hW hlt => ?_)
-  -- z_K = 1, z_P = -1 and forms from c to -c with ω < c < n
-  obtain ⟨c, c1, c2⟩ := exists_between (show W + 1 < n 0 by linarith)
-  refine path_unsafe one_pos W (fun e => if e = 0 then 1 else -1) (fun _ => c) (fun _ => -c) (fun _ _ => False) (fun t ht u w huw hE _ => ?_) (fun cE cT H => ?_)
-  · obtain rfl : t = 0 := by omega
-    have a := hE 0 (by simp [extKP]); have b := hE 1 (by simp [extKP])
-    simp only [ite_true, one_ne_zero, ite_false] at a b
-    exact width_of _ 1 (-1) u w _ (by linarith) a b (by linarith) (by linarith)
-  · have T0 : cT 0 := H.m 0 one_pos (by nlinarith)
-    refine ⟨fun e => ?_, fun t ht => by obtain rfl : t = 0 := by omega
-                                        exact T0⟩
-    fin_cases e
-    · exact H.s 0 one_pos 0 (by simp [extKP]) (by simp) T0 (Or.inr (by simp; linarith))
-    · exact H.s 0 one_pos 1 (by simp [extKP]) (by simp) T0 (Or.inl (by simp; linarith))
+  have u : (univ : Finset (Fin 1)) = {0} := rfl
+  have hc : (netKP 1 one_pos n hn).Cert ((n 0 : ℝ) - 1) univ := u ▸ tier_cert _ (by linarith) 0 (fun i k h => by rw [act1] at h; simp at h) le_rfl
+  refine (exact_of_cert _ (by linarith) hc).2 (fun C hC h => ?_) (.tier 0 (.inl 0) (.inl 1) (act1 n hn 0) (by simp [Arch.lw]) (by simp [Arch.lw]) (by simp [Arch.lw]) rfl)
+  have e0 := h 0 ⟨0, hn 0⟩ (.inl 0) (by rw [act1]; simp); have e1 := h 0 ⟨0, hn 0⟩ (.inl 1) (by rw [act1]; simp)
+  have all : ∀ l, C l ↔ C (.inr 0) := by
+    rintro (e | t)
+    · fin_cases e; exacts [e0.symm, e1.symm]
+    · rw [Subsingleton.elim t 0]
+  obtain ⟨l, hl⟩ := hC
+  exact fun l' => (all l').2 ((all l).1 hl)
 
 /-- positive steady states with every loading at most 1/W exist in every network of this kind, for every W > 0 -/
 theorem exists_state {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (W : ℝ) (hW : 0 < W) :
@@ -84,16 +71,13 @@ theorem path_forest {ε : Type} [Fintype ε] [DecidableEq ε] (T : ℕ) (n : ℕ
   have e4 : t = t' := Fin.ext (by omega)
   rw [p2, q2, e4]
 
-/-- a cascade of any length in which every tier has its own phosphatase (0: the kinase of tier 0, t + 1: the phosphatase of tier t):
-safe at loading 1/W for W > 0, W ≥ n_t - 1 -/
-theorem cascade_own (T : ℕ) (hT : 0 < T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (W : ℝ) (hW : 0 < W) (h : ∀ t < T, (n t : ℝ) - 1 ≤ W) :
-    (path (ε := Fin (T + 1)) T n (fun t => univ.filter (fun e => e.1 = t + 1 ∨ (t = 0 ∧ e.1 = 0))) hn ⟨0, mem_filter.2 ⟨mem_univ _, Or.inr ⟨rfl, rfl⟩⟩⟩
-      (fun e => ⟨e.1 - 1, by omega, mem_filter.2 ⟨mem_univ _, by omega⟩⟩)).Safe (1 / W) := by
-  refine Theorem7 W hW (fun t => h t.1 t.2) (path_forest _ _ _ _ _ _) (fun e t t' i i' h1 h2 => ?_)
-  rcases (mem_act _ _ _).1 h1 with ⟨e1, a1, b1⟩ | ⟨_, b1⟩ <;> rcases (mem_act _ _ _).1 h2 with ⟨e2, a2, b2⟩ | ⟨_, b2⟩
-  · injection b1 with b1; injection b2 with b2; subst b1; subst b2
-    have a1 := (mem_filter.1 a1).2; have a2 := (mem_filter.1 a2).2; exact Fin.ext (by omega)
-  · cases b2
-  · cases b1
-  · cases b1
+/-- a path is feed-forward -/
+theorem path_forward {ε : Type} [Fintype ε] [DecidableEq ε] (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (hn : ∀ t, 1 ≤ n t) (h0 : (ext 0).Nonempty)
+    (hext : ∀ e, ∃ t < T, e ∈ ext t) : (path T n ext hn h0 hext).Feedforward := by
+  refine ⟨fun t => t.1, fun u k t ⟨i, hi⟩ => ?_⟩
+  rcases (mem_act _ _ _).1 hi with ⟨e, _, h⟩ | ⟨h, h'⟩
+  · cases h
+  · have h2 : u.1 = t.1 - 1 := congrArg (fun p => p.1.1) (Sum.inr.inj h')
+    have h : 0 < t.1 := h
+    show u.1 < t.1; omega
 end EL.Gen

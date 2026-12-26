@@ -195,18 +195,6 @@ theorem Theorem20 (L : ℕ) (hL : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ 
 
 /-! ### the words of the paper -/
 
-/-- the values of the words of (f | g m)* on the tiers 1 .. t -/
-inductive WordA (n : ℕ → ℝ) : ℕ → ℝ → Prop
-  | nil : WordA n 0 (n 0)
-  | f {t v} : WordA n t v → WordA n (t + 1) (n (t + 1) * (v + 2))
-  | gm {t v} : WordA n t v → WordA n (t + 2) ((n (t + 2) + 1) * ((n (t + 1) + 1) * v + 2 * n (t + 1)))
-
-/-- the values of the words P of Theorem 20: empty, or (f | g m)* (f | g f₀) -/
-inductive WordP (n : ℕ → ℝ) : ℕ → ℝ → Prop
-  | nil : WordP n 0 (n 0)
-  | f {t v} : WordA n t v → WordP n (t + 1) (n (t + 1) * (v + 2))
-  | gf {t v} : WordA n t v → WordP n (t + 2) (n (t + 2) * ((n (t + 1) + 1) * v + 2 * n (t + 1)))
-
 theorem qp_word (n : ℕ → ℝ) (hn : ∀ u, 1 ≤ n u) (t : ℕ) : IsGreatest {v | WordA n t v} (qp n t).1 := by
   induction t using Nat.strong_induction_on with
   | _ t ih =>

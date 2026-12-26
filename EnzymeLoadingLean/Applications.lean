@@ -91,6 +91,24 @@ theorem Proposition17 : EL.Statement.P17 := by
 theorem Proposition4 : EL.Statement.P4 := fun n hn => ⟨fun h => by have := Theorem5 n hn (by omega); rw [h] at this; norm_num at this; exact this,
   fun h => by have := Theorem5 n hn (by omega); rw [h] at this; norm_num at this; exact this⟩
 
+/-- **Theorem 18 of the paper, the crossover** -/
+theorem Crossover : EL.Statement.T18X := by
+  intro n m hn hm
+  have h0 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have h1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
+  have p := mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h1)
+  constructor
+  · intro h
+    by_contra hc
+    have hc : (2 * n + 1 : ℝ) ≤ 3 * m := by exact_mod_cast (by omega : 2 * n + 1 ≤ 3 * m)
+    refine absurd (root_le' _ _ ((m : ℝ) * (n + 2) - 1) (by nlinarith) ?_) (not_le.2 h)
+    nlinarith [mul_nonneg (by nlinarith : 0 ≤ (m : ℝ) * (n + 2) - 1) (by linarith : (0 : ℝ) ≤ 3 * m - 1 - 2 * n)]
+  · intro h
+    have h : (3 * m : ℝ) ≤ 2 * n := by exact_mod_cast h
+    by_contra hc
+    have g := root_ge (((n : ℝ) - 1) * (m + 2)) ((2 * (n : ℝ) - 1) * (m + 1)) ((m : ℝ) * (n + 2) - 1) (mul_nonneg (by linarith) (by linarith)) (not_lt.1 hc)
+    nlinarith [mul_nonneg (by nlinarith : 0 ≤ (m : ℝ) * (n + 2) - 1) (by linarith : (0 : ℝ) ≤ 2 * n - 3 * m)]
+
 /-- **Theorem 14 of the paper** -/
 theorem Theorem14 : EL.Statement.T14 := by
   intro n hn lam hlam

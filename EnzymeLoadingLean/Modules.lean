@@ -364,9 +364,9 @@ theorem module_cert (W : ℝ) (hW : 0 < W) (T : Finset τ) (h : A.Module W T) : 
   | twins t t' e p h1 h2 => exact twins_cert W hW t t' e p h1 h2
   | run L s e p h1 h2 h3 => exact run_cert W L h1 s e p h2 h3
 
-/-- **the safe loading of a network that is put together from modules** -/
-theorem Theorem12_modules [Fintype τ] [Fintype ε] (W : ℝ) (hW : 0 < W) (h : A.Assembled (A.Module W) univ) : A.Safe (1 / W) ∧ (A.Connected → A.Attains W → A.Exact W) := by
-  have hs := safe_of_cert W hW (assembled_cert (fun T => module_cert W hW T) h)
+/-- a network with a certificate at the threshold of one of its modules -/
+theorem exact_of_cert [Fintype τ] [Fintype ε] (W : ℝ) (hW : 0 < W) (h : A.Cert W univ) : A.Safe (1 / W) ∧ (A.Connected → A.Attains W → A.Exact W) := by
+  have hs := safe_of_cert W hW h
   refine ⟨hs, fun hA hat => exact_of W hW hs fun V hV hlt => ?_⟩
   have : ∃ T z d, Wit A V T z d := by
     cases hat with
@@ -376,4 +376,19 @@ theorem Theorem12_modules [Fintype τ] [Fintype ε] (W : ℝ) (hW : 0 < W) (h : 
   obtain ⟨T, z, d, H⟩ := this
   obtain ⟨z', d', a, b, c⟩ := extend hV hA H
   exact ⟨z', d', a, b, c⟩
+
+/-- **the safe loading of a network that is put together from modules** -/
+theorem Theorem12_modules [Fintype τ] [Fintype ε] (W : ℝ) (hW : 0 < W) (h : A.Assembled (A.Module W) univ) : A.Safe (1 / W) ∧ (A.Connected → A.Attains W → A.Exact W) :=
+  exact_of_cert W hW (assembled_cert (fun T => module_cert W hW T) h)
+
+/-- the enzymes of the n-site cycle -/
+theorem act1 (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (t : Fin 1) (i) : (netKP 1 one_pos n hn).act t i = {.inl 0, .inl 1} := by
+  ext f
+  refine (mem_act t i f).trans ?_
+  rw [mem_insert, mem_singleton]
+  constructor
+  · rintro (⟨e, _, rfl⟩ | ⟨h, _⟩)
+    · fin_cases e; exacts [Or.inl rfl, Or.inr rfl]
+    · omega
+  · rintro (rfl | rfl); exacts [Or.inl ⟨0, by simp [extKP], rfl⟩, Or.inl ⟨1, by simp [extKP], rfl⟩]
 end EL.Gen

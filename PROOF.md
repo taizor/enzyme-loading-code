@@ -30,17 +30,19 @@ eigenvalue.
 | 23 | `T23` | T >= 2 tiers, one kinase on all |
 | 24 | `T24` | two tiers, both enzymes on both |
 | 25 | `T25` | T >= 3 tiers, both enzymes on all |
-| 1 | `T1` | determinant factorization |
+| 1 | `T1`, `T1R` | determinant factorization; the rank condition for feed-forward networks |
+| 5, last sentence | `T5C` | the kinase clamped |
+| 18, crossover | `T18X` | W_rr > a if and only if 2 n_0 >= 3 n_1 |
 | Prop. 4 | `P4` | n = 2, 3: `Exact 1`, `Exact 2` |
 | Cor. 6 | `C6` | n-site cycle at the affinity eta |
 | Prop. 11 | `P11` | a phosphatase shared by parallel cycles and by siblings |
-| 12 | `T12`, `T12M` | composition; exact thresholds of networks put together from modules |
+| 12 | `T12`, `T12M`, `T12F` | composition; exact thresholds of networks put together from modules |
 | 13 | `T13` | two tiers, one phosphatase, forward fluxes: exactly 1/a |
 | 14 | `T14` | W_rev |
 | Prop. 15 to 17 | `P17` | the values of the tables |
 | Cor. 26, 27 | `C26`, `C27` | a run of tiers with one phosphatase anywhere in a path |
 
-Theorem 7 is proved for any number of enzymes per tier and per step.  The hypotheses are satisfiable (`exists_state`).
+Theorem 7 is proved for any number of enzymes per tier and per step.  The hypotheses are satisfiable (`Sat`).
 
 ## 2. The general criterion
 
@@ -107,7 +109,8 @@ No clamped certificates, no Schur complements and no determinants are needed.
 *3.2 One tier* (`tier_cert`), any enzymes, W >= n - 1.  The tier must have both signs, and it explains all its enzymes.  So they lie in [-hi/omega, -lo/omega], and the tier is less than
 n (hi - lo)/omega <= hi - lo wide unless it is 0.
 
-*3.3 Theorem 7* (`forest_cert`).  Remove the leaves of the forest one after the other.  A leaf has at most one species in common with the rest, the form that makes its link.
+*3.3 Forests of modules* (`forest_cert`; Theorems 7 and 12, Corollary 27).  Remove the leaves of the graph of the modules one after the other.  A leaf has at most one species in common with the rest, the
+form that makes its link.  Theorem 7 is the case of one tier per module.
 
 *3.4 The unsafe side* (`extend`).  Let some values on a set T of tiers force all laws of T by the strict rules, and let the network be connected.  Move all forms of T by the same small
 amount so that no value is 0.  Then add one law after the other: a tier next to an enzyme e gets the constant value -z_e/2, an enzyme next to a tier t the value -z_t/(2 omega).  Each new law is forced by the
@@ -119,7 +122,8 @@ than n (a + b) or n' (a + b) wide, so omega < n + n'.  In all other cases one ti
 
 *3.6 Proposition 11.*  Parallel cycles have one species in common, the phosphatase: 3.1.  Siblings have two, the kinase and the phosphatase: they are twins, joined to the upstream cycle at the kinase.
 
-*3.7 Theorem 5*: one tier; z_K = 1, z_P = -1 and forms from c to -c, W + 1 < c < n, give the unsafe side.
+*3.7 Theorem 5*: one module of one tier; z_K = 1, z_P = -1 and forms from c to -c, W + 1 < c < n, give the unsafe side.
+With the kinase clamped (`safe_clamped`, `Theorem5_clamped`): z_K = 0, K counts as explained and its loading does not matter.  The tier has both signs, so 0 lies in [-hi/omega, -lo/omega], and 3.2 works without change.
 
 *3.8 Corollaries 26 and 27* (`Applications.lean`): the tiers outside the run are removed as in 7.1, and the run is Theorem 20.
 
@@ -286,9 +290,12 @@ ends of the tier.  To explain both enzymes the tier must reach omega (z_K - z_F)
 Complete L to an invertible U and R to an invertible V.  U (E + t X) V has the blocks A + O(t), O(t), O(t), t L X R with A invertible.  Its determinant is t^m (det A det(L X R) + O(t)).  On the other
 side det(E + t X) = det X det(t + E X^-1) = t^m det X (e_r(E X^-1) + O(t)).  So kappa = det A/(det U det V).  This is linear algebra; no other statement uses it.
 
+The rank condition (`Rank.lean`): a solution of E z = 0 is determined by the external enzymes and the first form of every tier, because each step gives the next form and the enzymes of a tier are known
+from the tiers before it.  So dim ker E <= number of laws.  The laws are independent, so rank S <= N - number of laws <= rank E <= rank S.
+
 ## 10. The tables, Theorem 14, Proposition 4
 
-Substitution in Theorems 18 and 5.  Theorem 14: W_rev <= W_rr because the quadratic polynomials satisfy c_rr <= c for W >= 0.
+Substitution in Theorems 18 and 5.  Theorem 14: W_rev <= W_rr because the quadratic polynomials satisfy c_rr <= c for W >= 0; the paper gives this proof, too.
 
 ## 11. Relation to the paper
 
@@ -300,17 +307,15 @@ Substitution in Theorems 18 and 5.  Theorem 14: W_rev <= W_rr because the quadra
 - Theorem 22: Theorems S32, S33 and their lemmas are replaced by section 7.
 - Theorem 24: Theorem S47 is replaced by section 4.
 - Theorem 25: Theorem S151 with its lemmas and certificates, and Theorem S54, are replaced by section 5.
-- The statements are the same except for the points in section 12.  In Theorem 5 the paper also has the case of a clamped kinase; its Lean proof is in the branch
-  `lean-theorem25-short` (`EL.NSite.Theorem5_clamped`).
+- The statements are the same except for the points in section 12.
 
 ## 12. Differences and what is not proved here
 
-- Theorem 1: the rank condition is a hypothesis; that it holds for every network of the paper is not proved here.
 - Proposition 4: only the exact part.  The states at the loadings 0.52, 0.80, ... are computations.
 - Theorem 12: the certificate of a part is `Cert`, a statement about the numbers z.  The paper assumes polynomial certificates, standalone and clamped.  That a polynomial certificate gives `Cert` is not proved.
   `Cert` is proved for one tier, twins and runs of tiers with one phosphatase.  These include all modules that the paper uses; tiers with two kinases are tiers with any enzymes.
-- Theorem 14 is the statement about all flux directions.  That the states can be chosen with the upstream cycle reversed is not proved.
-- Corollary 27 is stated for paths (`C27`).  For forests use `T12M`; the hypothesis there is that the network is put together from the modules, each time at one species.
+- The paper describes the states of Theorems 13 and 14 in detail (which reactions are irreversible, which fluxes are reversed).  Here the states exist by a separation argument; for Theorem 13 all fluxes are
+  forward, for Theorem 14 nothing is said about the directions, as in its statement.
 - The limits along the families, the eigenvalues and all other computations, the MAPK switch of Section 7, and the results of Online Resource 1 on other placements (for example Theorems S2, S3, S26, S48 and
   Proposition S9) are not formalized.
 

@@ -132,16 +132,6 @@ end
 section
 variable (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t)
 
-theorem act1 (t : Fin 1) (i) : (netKP 1 one_pos n hn).act t i = {.inl 0, .inl 1} := by
-  ext f
-  refine (mem_act t i f).trans ?_
-  rw [mem_insert, mem_singleton]
-  constructor
-  · rintro (⟨e, _, rfl⟩ | ⟨h, _⟩)
-    · fin_cases e; exacts [Or.inl rfl, Or.inr rfl]
-    · omega
-  · rintro (rfl | rfl); exacts [Or.inl ⟨0, by simp [extKP], rfl⟩, Or.inl ⟨1, by simp [extKP], rfl⟩]
-
 /-- the class of the safe side: the kinase and the phosphatase complex of a step carry a flux J ≥ 0 of affinity at most η -/
 def Aff (η : ℝ) (w : (netKP 1 one_pos n hn).Re → ℝ) : Prop := ∀ c c' : (netKP 1 one_pos n hn).Cpx, (netKP 1 one_pos n hn).enz c = .inl 0 → (netKP 1 one_pos n hn).enz c' = .inl 1 →
   (netKP 1 one_pos n hn).low c = (netKP 1 one_pos n hn).low c' → w (c, 1) ≤ w (c, 0) ∧ w (c, 0) * w (c, 2) * (w (c', 1) * w (c', 3)) ≤ Real.exp η * (w (c, 1) * w (c, 3) * (w (c', 0) * w (c', 2)))

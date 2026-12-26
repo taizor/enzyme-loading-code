@@ -121,8 +121,14 @@ def Arch.Safe (lam : ℝ) : Prop := ∀ (k : A.Re → ℝ) (x : A.Sp → ℝ), A
 def Arch.Exact (Ws : ℝ) : Prop := 0 < Ws ∧ A.Safe (1 / Ws) ∧ ∀ lam, 1 / Ws < lam →
   ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ A.LoadLE x lam ∧ ∃ μ : ℝ, 0 < μ ∧ ∃ v : A.Sp → ℝ, v ≠ 0 ∧ (A.net.jac k x).mulVec v = μ • v
 
+/-- the network with the amount of the external enzyme e held fixed (*clamped*): e is absorbed into the rate constants -/
+def Arch.clamp (e : ε) : RNetwork {s : A.Sp // s ≠ .inl (.inl e)} A.Re := ⟨fun r s => A.net.reactant r s, fun r s => A.net.product r s⟩
+
 /-- the form k of tier u drives tier t -/
 def Arch.Drives (u : τ) (k : Fin (A.n u + 1)) (t : τ) : Prop := ∃ i, Sum.inr ⟨u, k⟩ ∈ A.act t i
+
+/-- feed-forward: the tiers can be numbered so that every form drives only tiers with larger numbers -/
+def Arch.Feedforward : Prop := ∃ ρ : τ → ℕ, ∀ u k t, A.Drives u k t → ρ u < ρ t
 
 /-- a link: (⟨u, k⟩, t) with the form k of u driving t -/
 abbrev Arch.Link (A : Arch τ ε) : Type := (Σ u : τ, Fin (A.n u + 1)) × τ
@@ -133,6 +139,11 @@ structure Arch.Forest : Prop where
   self : ∀ u k, ¬ A.Drives u k u
   leaf : ∀ S : Finset τ, S.Nonempty → ∃ t ∈ S, ∀ l l' : A.Link, A.IsLink l → A.IsLink l' → l.1.1 ∈ S → l.2 ∈ S → l'.1.1 ∈ S → l'.2 ∈ S →
     (l.1.1 = t ∨ l.2 = t) → (l'.1.1 = t ∨ l'.2 = t) → l = l'
+
+/-- **the graph of the modules is a forest**: β t is the module of tier t.  Every nonempty set S of modules has a member b such that all links between b and other members of S
+are links between b and one other module, by one form -/
+def Arch.ModuleForest {B : Type} (β : τ → B) : Prop := ∀ S : Finset B, S.Nonempty → ∃ b ∈ S, ∀ l l' : A.Link, A.IsLink l → A.IsLink l' → β l.1.1 ∈ S → β l.2 ∈ S → β l'.1.1 ∈ S → β l'.2 ∈ S →
+  β l.1.1 ≠ β l.2 → β l'.1.1 ≠ β l'.2 → (β l.1.1 = b ∨ β l.2 = b) → (β l'.1.1 = b ∨ β l'.2 = b) → l.1 = l'.1 ∧ β l.2 = β l'.2
 end
 
 /-! ### Modules (Theorem 12)
@@ -278,6 +289,18 @@ noncomputable def qp (n : ℕ → ℝ) : ℕ → ℝ × ℝ
 noncomputable def pv (n : ℕ → ℝ) : ℕ → ℝ
   | 0 => n 0
   | t + 1 => max (n (t + 1) * ((qp n t).1 + 2)) (n (t + 1) * (qp n t).2)
+/-- the values of the words of (f | g m)* on the tiers 1 .. t -/
+inductive WordA (n : ℕ → ℝ) : ℕ → ℝ → Prop
+  | nil : WordA n 0 (n 0)
+  | f {t v} : WordA n t v → WordA n (t + 1) (n (t + 1) * (v + 2))
+  | gm {t v} : WordA n t v → WordA n (t + 2) ((n (t + 2) + 1) * ((n (t + 1) + 1) * v + 2 * n (t + 1)))
+
+/-- the values of the words P of Theorem 20: empty, or (f | g m)* (f | g f₀) -/
+inductive WordP (n : ℕ → ℝ) : ℕ → ℝ → Prop
+  | nil : WordP n 0 (n 0)
+  | f {t v} : WordA n t v → WordP n (t + 1) (n (t + 1) * (v + 2))
+  | gf {t v} : WordA n t v → WordP n (t + 2) (n (t + 2) * ((n (t + 1) + 1) * v + 2 * n (t + 1)))
+
 /-- alternating signs through the last k tiers, from the value x of the right sign at tier t -/
 noncomputable def alt (n : ℕ → ℝ) : ℕ → ℕ → ℝ → ℝ
   | 0, _, x => x
@@ -501,6 +524,8 @@ def T19 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (net20 3 three_
   (max (max ((n 2 + 1) * ((n 0 + 1) * (n 1 + 1) - 2)) ((n 2 + 1) * (n 1 * (n 0 + 2) - 1)))
     (max (n 2 * ((n 0 + 2) * (n 1 + 1) - 2) - 1) (n 2 * ((n 0 + 2) * n 1 + 2) - 1)) : ℝ)
 def T20 : Prop := ∀ (L : ℕ) (_ : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (net20 (L + 1) L.succ_pos n hn).Exact (W20 (r n) L)
+/-- the words of Theorem 20: `pv n t` in `W20` is the largest value of a word P on the tiers 0 .. t -/
+def T20W : Prop := ∀ n : ℕ → ℝ, (∀ t, 1 ≤ n t) → ∀ t, IsGreatest {v | WordP n t v} (pv n t)
 def T21 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (net22 2 0 1 one_pos one_lt_two n hn).Exact (W21 (n 0) (n 1))
 def T22 : Prop := ∀ (T a b : ℕ) (hab : a < b) (hb : b < T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (net22 T a b hab hb n hn).Exact (W22 (r n) T (by omega) a b)
 def T23 : Prop := ∀ (L : ℕ) (_ : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (net23 (L + 1) L.succ_pos n hn).Exact (W23 (r n) L)
@@ -517,12 +542,25 @@ def Unstable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [Decidabl
 def Stable {τ ε : Type} [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (lam : ℝ) (P : (A.Re → ℝ) → (A.Sp → ℝ) → Prop) : Prop :=
   ∀ k x, A.net.PosSteadyState k x → P k x → A.LoadLE x lam → StableSign (A.net.jac k x) A.net.rank
 
+/-- the hypotheses can be satisfied: every network has positive steady states with all loadings ≤ 1/W; every path of tiers is a forest and feed-forward -/
+def Sat : Prop := (∀ (τ ε : Type) [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (W : ℝ), 0 < W → ∃ k x, A.net.PosSteadyState k x ∧ A.LoadLE x (1 / W)) ∧
+  ∀ (ε : Type) [Fintype ε] [DecidableEq ε] (T : ℕ) (n : ℕ → ℕ) (ext : ℕ → Finset ε) (hn : ∀ t, 1 ≤ n t) (h0 : (ext 0).Nonempty) (hext : ∀ e, ∃ t < T, e ∈ ext t),
+    (path T n ext hn h0 hext).Forest ∧ (path T n ext hn h0 hext).Feedforward
+
 /-- determinant factorization, for any network: w one-way fluxes, E = S diag(w) ν the matrix of the tangent equations, L independent laws, R independent solutions of
 E z = 0, as many as laws.  κ does not depend on the state x -/
 def T1 : Prop := ∀ (σ ρ : Type) [Fintype σ] [Fintype ρ] [DecidableEq σ] (N : RNetwork σ ρ) (w : ρ → ℝ) (m : ℕ) (L : Matrix (Fin m) σ ℝ) (R : Matrix σ (Fin m) ℝ),
   LinearIndependent ℝ L.row → LinearIndependent ℝ R.col → L * N.stoich = 0 → N.stoich * (Matrix.of fun r t => w r * N.reactant r t) * R = 0 →
   (N.stoich * (Matrix.of fun r t => w r * N.reactant r t)).rank = N.rank → N.rank + m = Fintype.card σ →
   ∃ κ : ℝ, κ ≠ 0 ∧ ∀ (k : ρ → ℝ) (x : σ → ℝ), (∀ s, 0 < x s) → N.rate k x = w → er (N.jac k x) N.rank * ∏ s, x s = κ * (L * Matrix.diagonal x * R).det
+/-- the rank condition of T1 holds for every feed-forward network and all positive one-way fluxes, steady or not; there is one law per external enzyme and one per tier -/
+def T1R : Prop := ∀ (τ ε : Type) [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε), A.Feedforward → ∀ w : A.Re → ℝ, (∀ r, 0 < w r) →
+  (A.net.stoich * (Matrix.of fun r t => w r * A.net.reactant r t)).rank = A.net.rank ∧ A.net.rank + (Fintype.card ε + Fintype.card τ) = Fintype.card A.Sp
+/-- Theorem 5, the last sentence: with the kinase clamped a phosphatase loading ≤ 1/W is safe, W > 0, W ≥ n - 1 -/
+def T5C : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (W : ℝ), 0 < W → (n 0 : ℝ) - 1 ≤ W → ∀ (k : (netKP 1 one_pos n hn).Re → ℝ) (x : _ → ℝ), ((netKP 1 one_pos n hn).clamp 0).PosSteadyState k x →
+  (∑ c with (netKP 1 one_pos n hn).enz c = .inl 1, x ⟨.inr c, by simp⟩) / x ⟨.inl (.inl 1), by simp⟩ ≤ 1 / W → StableSign (((netKP 1 one_pos n hn).clamp 0).jac k x) ((netKP 1 one_pos n hn).clamp 0).rank
+/-- Theorem 18, the crossover: W_rr > a if and only if 2 n₀ ≥ 3 n₁ -/
+def T18X : Prop := ∀ n m : ℕ, 1 ≤ n → 1 ≤ m → ((m : ℝ) * (n + 2) - 1 < root (((n : ℝ) - 1) * (m + 2)) ((2 * n - 1) * (m + 1)) ↔ 3 * m ≤ 2 * n)
 /-- the dual cycle and the 3-site cycle -/
 def P4 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (n 0 = 2 → (netKP 1 one_pos n hn).Exact 1) ∧ (n 0 = 3 → (netKP 1 one_pos n hn).Exact 2)
 /-- the n-site cycle with the affinity η on every step -/
@@ -538,6 +576,11 @@ def T12 : Prop := ∀ (τ ε : Type) [Fintype τ] [Fintype ε] [DecidableEq τ] 
 /-- composition of the modules above; the threshold is exact if the network is connected and W is the threshold of one module -/
 def T12M : Prop := ∀ (τ ε : Type) [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] (A : Arch τ ε) (W : ℝ), 0 < W → A.Assembled (A.Module W) univ →
   A.Safe (1 / W) ∧ (A.Connected → A.Attains W → A.Exact W)
+/-- the same in the words of the paper: the graph of the modules is a forest, every external enzyme acts in one module only.  With one tier per module this is Theorem 7, with one run
+Corollary 27 -/
+def T12F : Prop := ∀ (τ ε B : Type) [Fintype τ] [Fintype ε] [DecidableEq τ] [DecidableEq ε] [DecidableEq B] (A : Arch τ ε) (β : τ → B) (W : ℝ), 0 < W → A.ModuleForest β →
+  (∀ e t t' i i', Sum.inl e ∈ A.act t i → Sum.inl e ∈ A.act t' i' → β t = β t') → (∀ t, A.Module W (univ.filter fun u => β u = β t)) →
+  A.Safe (1 / W) ∧ (A.Connected → A.Attains W → A.Exact W)
 /-- forward fluxes, all sizes: the threshold is exactly 1/a, a = n₁ (n₀ + 2) - 1 (the unsafe side is the theorem of the paper) -/
 def T13 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), Stable (net20 2 two_pos n hn) (1 / ((n 1 : ℝ) * (n 0 + 2) - 1)) ((net20 2 two_pos n hn).NonnegFlux (kin2 n hn)) ∧
   ∀ lam, 1 / ((n 1 : ℝ) * (n 0 + 2) - 1) < lam → Unstable (net20 2 two_pos n hn) lam ((net20 2 two_pos n hn).PosFlux (kin2 n hn))
@@ -550,5 +593,5 @@ def C26 : Prop := ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), n 0 = 1 → n 1
 def C27 : Prop := ∀ (T a L : ℕ) (_ : 1 ≤ L) (h : a + L < T) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), (net27 T a L h n hn).Exact (W27 (r n) T (by omega) a L)
 
 /-- **everything that is proved here** -/
-def All : Prop := T5 ∧ T7 ∧ T18 ∧ T19 ∧ T20 ∧ T21 ∧ T22 ∧ T23 ∧ T24 ∧ T25 ∧ T1 ∧ P4 ∧ C6 ∧ P11 ∧ T12 ∧ T12M ∧ T13 ∧ T14 ∧ P17 ∧ C26 ∧ C27
+def All : Prop := Sat ∧ T5 ∧ T7 ∧ T18 ∧ T19 ∧ T20 ∧ T20W ∧ T21 ∧ T22 ∧ T23 ∧ T24 ∧ T25 ∧ T1 ∧ T1R ∧ T5C ∧ T18X ∧ P4 ∧ C6 ∧ P11 ∧ T12 ∧ T12M ∧ T12F ∧ T13 ∧ T14 ∧ P17 ∧ C26 ∧ C27
 end EL.Statement

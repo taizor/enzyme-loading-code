@@ -1,0 +1,28 @@
+# Runs check.sh on a fresh machine: download, build, axioms, tests, second kernel.
+name: check
+on:
+  workflow_dispatch:
+  push:
+    branches: [lean-final]
+    tags: ['lean-v*']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: check.sh
+        run: bash check.sh
+      - name: SHA-256 of the exported proof
+        run: |
+          sha256sum main.export
+          grep -q "$(sha256sum main.export | cut -d' ' -f1)" README.md
+      - if: always()
+        run: tail -c 5000 build.log
