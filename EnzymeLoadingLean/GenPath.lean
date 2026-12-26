@@ -126,16 +126,24 @@ structure PStrict (T : ℕ) (ext : ℕ → Finset ε) (W : ℝ) (v : ε → ℝ)
   s : ∀ t < T, ∀ e ∈ ext t, ¬ d t e → cT t → ((l t + (W + 1) * v e) * v e < 0 ∨ (h t + (W + 1) * v e) * v e < 0) → cE e
   eU : ∀ t, t + 1 < T → cT t → ((l (t + 1) + h t) * h (t + 1) < 0 ∨ (h (t + 1) + h t) * l (t + 1) < 0) → cT (t + 1)
 
+/-- the strict rules with a direction for the top forms: tier t + 1 is explained by tier t if dU (t + 1), otherwise it explains tier t -/
+structure PStrictU (T : ℕ) (ext : ℕ → Finset ε) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) (d : ℕ → ε → Prop) (dU : ℕ → Prop) (cE : ε → Prop) (cT : ℕ → Prop) : Prop where
+  m : ∀ t < T, l t * h t < 0 → cT t
+  e : ∀ t < T, ∀ e ∈ ext t, d t e → cE e → ((l t + v e) * h t < 0 ∨ (h t + v e) * l t < 0) → cT t
+  s : ∀ t < T, ∀ e ∈ ext t, ¬ d t e → cT t → ((l t + (W + 1) * v e) * v e < 0 ∨ (h t + (W + 1) * v e) * v e < 0) → cE e
+  eU : ∀ t, t + 1 < T → dU (t + 1) → cT t → ((l (t + 1) + h t) * h (t + 1) < 0 ∨ (h (t + 1) + h t) * l (t + 1) < 0) → cT (t + 1)
+  sU : ∀ t, t + 1 < T → ¬ dU (t + 1) → cT (t + 1) → ((l (t + 1) + (W + 1) * h t) * h t < 0 ∨ (h (t + 1) + (W + 1) * h t) * h t < 0) → cT t
+
 /-- **unsafe side on a path**: the input of `exact_of` -/
-theorem path_unsafe (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) (d : ℕ → ε → Prop)
+theorem path_unsafeU (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) (d : ℕ → ε → Prop) (dU : ℕ → Prop)
     (hw : ∀ t < T, ∀ u w : ℝ, u < w → (∀ e ∈ ext t, u ≤ v e ∧ v e ≤ w) → (0 < t → u ≤ h (t - 1) ∧ h (t - 1) ≤ w) → |h t - l t| < n t * (w - u))
-    (hF : ∀ cE cT, PStrict T ext W v l h d cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) :
+    (hF : ∀ cE cT, PStrictU T ext W v l h d dU cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) :
     ∃ (z : (path T n ext hn h0 hext).Free → ℝ) (d : Fin T → (path T n ext hn h0 hext).Free → Prop),
       (path T n ext hn h0 hext).Kin z ∧ (∀ l, (path T n ext hn h0 hext).Forced W z d l) ∧ ∃ f, z f ≠ 0 := by
   let A := path T n ext hn h0 hext
   have hnR : ∀ t, (0 : ℝ) < n t := fun t => by exact_mod_cast hn t
   let z : A.Free → ℝ := Sum.elim v (fun p => l p.1 + p.2.1 * ((h p.1 - l p.1) / n p.1))
-  let d' : Fin T → A.Free → Prop := fun t => Sum.elim (fun e => d t.1 e) (fun _ => True)
+  let d' : Fin T → A.Free → Prop := fun t => Sum.elim (fun e => d t.1 e) (fun _ => dU t.1)
   have z0 : ∀ t : Fin T, z (.inr ⟨t, 0⟩) = l t := fun t => by simp [z]
   have zn : ∀ t : Fin T, z (.inr ⟨t, Fin.last _⟩) = h t := fun t => by
     have := (hnR t).ne'
@@ -148,7 +156,7 @@ theorem path_unsafe (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) 
   have k1 : ∀ t, Fin.last (A.n t) = (f1 t).castSucc ∨ Fin.last (A.n t) = (f1 t).succ := fun t => Or.inr (by
     have := A.hn t; ext; simp [f1]; omega)
   have hF' : ∀ L, A.Forced W z d' L := by
-    have := hF (fun e => A.Forced W z d' (.inl e)) (fun t => ∀ ht : t < T, A.Forced W z d' (.inr ⟨t, ht⟩)) ⟨fun t ht h1 _ => ?_, fun t ht e he hd h1 h2 _ => ?_, fun t ht e he hd h1 h2 => ?_, fun t ht h1 h2 _ => ?_⟩
+    have := hF (fun e => A.Forced W z d' (.inl e)) (fun t => ∀ ht : t < T, A.Forced W z d' (.inr ⟨t, ht⟩)) ⟨fun t ht h1 _ => ?_, fun t ht e he hd h1 h2 _ => ?_, fun t ht e he hd h1 h2 => ?_, fun t ht hd h1 h2 _ => ?_, fun t ht hd h1 h2 _ => ?_⟩
     · rintro (e | t)
       exacts [this.1 e, this.2 t.1 t.2 t.2]
     · exact Arch.Forced.m (⟨t, ht⟩ : Fin T) 0 (Fin.last _) (by rw [z0, zn]; exact h1)
@@ -164,8 +172,14 @@ theorem path_unsafe (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) 
       have hm : ∀ i, f ∈ A.act ⟨t + 1, ht⟩ i := fun i => (mem_act _ _ _).2 (Or.inr ⟨Nat.succ_pos t, rfl⟩)
       have hf : z f = h t := zn ⟨t, by omega⟩
       rcases h2 with h2 | h2
-      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f (f0 _) 0 (Fin.last _) (hm _) (k0 _) trivial (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
-      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f (f1 _) (Fin.last _) 0 (hm _) (k1 _) trivial (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
+      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f (f0 _) 0 (Fin.last _) (hm _) (k0 _) (show _ from hd) (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
+      · exact Arch.Forced.e (⟨t + 1, ht⟩ : Fin T) f (f1 _) (Fin.last _) 0 (hm _) (k1 _) (show _ from hd) (h1 (by omega)) (by rw [z0, hf]; erw [zn]; exact h2)
+    · let f : A.Free := .inr ⟨⟨t, by omega⟩, Fin.last _⟩
+      have hm : ∀ i, f ∈ A.act ⟨t + 1, ht⟩ i := fun i => (mem_act _ _ _).2 (Or.inr ⟨Nat.succ_pos t, rfl⟩)
+      have hf : z f = h t := zn ⟨t, by omega⟩
+      rcases h2 with h2 | h2
+      · exact Arch.Forced.s (⟨t + 1, ht⟩ : Fin T) f (f0 _) 0 (hm _) (k0 _) (show _ from hd) (h1 ht) (by rw [z0, hf]; exact h2)
+      · exact Arch.Forced.s (⟨t + 1, ht⟩ : Fin T) f (f1 _) (Fin.last _) (hm _) (k1 _) (show _ from hd) (h1 ht) (by rw [hf]; erw [zn]; exact h2)
   refine ⟨z, d', fun t i u w huw hE => ?_, hF', ?_⟩
   · have h1 := hw t.1 t.2 u w huw (fun e he => hE (.inl e) ((mem_act _ _ _).2 (Or.inl ⟨e, he, rfl⟩))) (fun ht => by
       have := hE (.inr ⟨⟨t.1 - 1, by omega⟩, Fin.last _⟩) ((mem_act _ _ _).2 (Or.inr ⟨ht, rfl⟩))
@@ -182,5 +196,13 @@ theorem path_unsafe (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) 
       | e t e i k k' _ _ _ _ h _ => rw [hne (.inr ⟨t, k'⟩)] at h; simp at h
       | s t e i k _ _ _ _ h _ => rw [hne e] at h; simp at h
     exact this (.inr ⟨0, hT⟩) (hF' _)
+
+/-- the same with all tiers explained downwards -/
+theorem path_unsafe (hT : 0 < T) (W : ℝ) (v : ε → ℝ) (l h : ℕ → ℝ) (d : ℕ → ε → Prop)
+    (hw : ∀ t < T, ∀ u w : ℝ, u < w → (∀ e ∈ ext t, u ≤ v e ∧ v e ≤ w) → (0 < t → u ≤ h (t - 1) ∧ h (t - 1) ≤ w) → |h t - l t| < n t * (w - u))
+    (hF : ∀ cE cT, PStrict T ext W v l h d cE cT → (∀ e, cE e) ∧ ∀ t < T, cT t) :
+    ∃ (z : (path T n ext hn h0 hext).Free → ℝ) (d : Fin T → (path T n ext hn h0 hext).Free → Prop),
+      (path T n ext hn h0 hext).Kin z ∧ (∀ l, (path T n ext hn h0 hext).Forced W z d l) ∧ ∃ f, z f ≠ 0 :=
+  path_unsafeU hT W v l h d (fun _ => True) hw (fun cE cT C => hF cE cT ⟨C.m, C.e, C.s, fun t ht => C.eU t ht trivial⟩)
 end
 end EL.Gen

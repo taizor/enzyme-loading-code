@@ -202,23 +202,23 @@ end
 /-! ### the unsafe side: values that can be reached -/
 
 /-- tiers 0 .. t with the values h of the top forms and e of the phosphatases; every tier is explained by the tier before (U), tier 0 by K,
-or has both signs; from the tier i of both signs on, (U) only -/
-structure Run (n : ℕ → ℕ) (ω : ℝ) (t : ℕ) (r : Prop) (x : ℝ) (l h e : ℕ → ℝ) : Prop where
+or has both signs; from the tier i of both signs on, (U) only.  K acts on tier 0 and on the tiers in S -/
+structure Run (n : ℕ → ℕ) (S : ℕ → Prop) (ω : ℝ) (t : ℕ) (r : Prop) (x : ℝ) (l h e : ℕ → ℝ) : Prop where
   top : h t = x
   s : ∀ u ≤ t, (h u + ω * e u) * e u < 0
   w0 : |h 0 - l 0| < n 0 * |1 - e 0|
-  w : ∀ u < t, |h (u + 1) - l (u + 1)| < n (u + 1) * |h u - 1| ∨ |h (u + 1) - l (u + 1)| < n (u + 1) * |h u - e (u + 1)|
+  w : ∀ u < t, (S (u + 1) ∧ |h (u + 1) - l (u + 1)| < n (u + 1) * |h u - 1|) ∨ |h (u + 1) - l (u + 1)| < n (u + 1) * |h u - e (u + 1)|
   c0 : (l 0 + 1) * h 0 < 0 ∨ (r ∧ l 0 * h 0 < 0)
   c : ∀ u < t, (l (u + 1) + h u) * h (u + 1) < 0 ∨ (r ∧ l (u + 1) * h (u + 1) < 0)
   m : r → ∃ i ≤ t, l i * h i < 0 ∧ ∀ u < t, i ≤ u → (l (u + 1) + h u) * h (u + 1) < 0
 
 section
-variable (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) {ω : ℝ} {t : ℕ} {r : Prop}
+variable (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) {S : ℕ → Prop} {ω : ℝ} {t : ℕ} {r : Prop}
 
-theorem Run.next {x : ℝ} {l h e : ℕ → ℝ} (H : Run n ω t r x l h e) (r' : Prop) (y l' e' : ℝ)
-    (hw : |y - l'| < n (t + 1) * |x - 1| ∨ |y - l'| < n (t + 1) * |x - e'|) (hs : (y + ω * e') * e' < 0) (hr : r → r')
+theorem Run.next {x : ℝ} {l h e : ℕ → ℝ} (H : Run n S ω t r x l h e) (r' : Prop) (y l' e' : ℝ)
+    (hw : (S (t + 1) ∧ |y - l'| < n (t + 1) * |x - 1|) ∨ |y - l'| < n (t + 1) * |x - e'|) (hs : (y + ω * e') * e' < 0) (hr : r → r')
     (hc : (l' + x) * y < 0 ∨ (r' ∧ l' * y < 0)) (hm : r' → (r ∧ (l' + x) * y < 0) ∨ l' * y < 0) :
-    Run n ω (t + 1) r' y (Function.update l (t + 1) l') (Function.update h (t + 1) y) (Function.update e (t + 1) e') := by
+    Run n S ω (t + 1) r' y (Function.update l (t + 1) l') (Function.update h (t + 1) y) (Function.update e (t + 1) e') := by
   have g : ∀ (f : ℕ → ℝ) (z : ℝ) u, u ≤ t → Function.update f (t + 1) z u = f u := fun f z u hu => Function.update_of_ne (by omega) _ _
   have g' : ∀ (f : ℕ → ℝ) (z : ℝ), Function.update f (t + 1) z (t + 1) = z := fun f z => Function.update_self _ _ _
   refine ⟨g' _ _, fun u hu => ?_, by rw [g _ _ 0 (by omega), g _ _ 0 (by omega), g _ _ 0 (by omega)]; exact H.w0, fun u hu => ?_, ?_, fun u hu => ?_, fun h1 => ?_⟩
@@ -241,17 +241,17 @@ theorem Run.next {x : ℝ} {l h e : ℕ → ℝ} (H : Run n ω t r x l h e) (r' 
     · exact ⟨t + 1, le_rfl, by rw [g', g']; exact h3, fun u hu hiu => by omega⟩
 
 /-- the sizes of the negative (b = true) or positive top form that can be reached come above every number below q -/
-def Reach (ω : ℝ) (t : ℕ) (r : Prop) (b : Bool) (q : ℝ) : Prop := ∀ y < q, ∃ x, y < x ∧ ∃ l h e, Run n ω t r (if b then -x else x) l h e
+def Reach (S : ℕ → Prop) (ω : ℝ) (t : ℕ) (r : Prop) (b : Bool) (q : ℝ) : Prop := ∀ y < q, ∃ x, y < x ∧ ∃ l h e, Run n S ω t r (if b then -x else x) l h e
 
 /-- one step; π: the pivot, D: the width, as functions of the old size x; the new size M may be any number between π and π + D -/
-theorem Reach.step {b : Bool} {q : ℝ} (H : Reach n ω t r b q) (r' : Prop) (b' : Bool) (q' : ℝ) (hq : 0 < q) (hr : r → r') (D π : ℝ → ℝ) (hπ : ∀ x, 0 < x → 0 ≤ π x)
+theorem Reach.step {b : Bool} {q : ℝ} (H : Reach n S ω t r b q) (r' : Prop) (b' : Bool) (q' : ℝ) (hq : 0 < q) (hr : r → r') (D π : ℝ → ℝ) (hπ : ∀ x, 0 < x → 0 ≤ π x)
     (hD : ∀ x, 0 < x → ∀ M, π x < M → M < π x + D x → ∃ e D', M < π x + D' ∧ ((if b' then -M else M) + ω * e) * e < 0 ∧
-      (D' = n (t + 1) * |(if b then -x else x) - 1| ∨ D' = n (t + 1) * |(if b then -x else x) - e|))
+      ((S (t + 1) ∧ D' = n (t + 1) * |(if b then -x else x) - 1|) ∨ D' = n (t + 1) * |(if b then -x else x) - e|))
     (hD0 : ∀ x, 0 < x → 0 < D x) (hDc : ∀ y < q', ∃ y0 < q, ∀ x, y0 < x → 0 < x → y < π x + D x)
     (hc : ∀ x, 0 < x → ∀ l' : ℝ, (l' + (if b' then π x else -π x)) * (if b' then -1 else 1) < 0 →
       ((l' + (if b then -x else x)) * (if b' then -1 else 1) < 0 ∨ (r' ∧ l' * (if b' then -1 else 1) < 0)) ∧
       (r' → (r ∧ (l' + (if b then -x else x)) * (if b' then -1 else 1) < 0) ∨ l' * (if b' then -1 else 1) < 0)) :
-    Reach n ω (t + 1) r' b' q' := by
+    Reach n S ω (t + 1) r' b' q' := by
   intro y hy
   obtain ⟨y0, hy0, h1⟩ := hDc y hy
   obtain ⟨x, hx, l, h, e, hR⟩ := H (max y0 0) (max_lt hy0 hq)
@@ -272,13 +272,13 @@ theorem Reach.step {b : Bool} {q : ℝ} (H : Reach n ω t r b q) (r' : Prop) (b'
     have h5 := hc x x0 (-c) (by nlinarith)
     have k : ∀ z : ℝ, z * -1 < 0 → z * -M < 0 := fun z hz => by nlinarith
     have a : |-M - -c| < D' := by rw [abs_lt]; constructor <;> linarith
-    exact ⟨_, _, _, hR.next n r' (-M) (-c) e' (d3.imp a.trans_eq a.trans_eq) d2 hr (h5.1.imp (k _) (fun h => ⟨h.1, k _ h.2⟩)) (fun h => (h5.2 h).imp (fun h => ⟨h.1, k _ h.2⟩) (k _))⟩
+    exact ⟨_, _, _, hR.next n r' (-M) (-c) e' (d3.imp (fun h => ⟨h.1, a.trans_eq h.2⟩) a.trans_eq) d2 hr (h5.1.imp (k _) (fun h => ⟨h.1, k _ h.2⟩)) (fun h => (h5.2 h).imp (fun h => ⟨h.1, k _ h.2⟩) (k _))⟩
   | false =>
     simp only [Bool.false_eq_true, ite_false] at hc d2 ⊢
     have h5 := hc x x0 c (by nlinarith)
     have k : ∀ z : ℝ, z * 1 < 0 → z * M < 0 := fun z hz => by nlinarith
     have a : |M - c| < D' := by rw [abs_lt]; constructor <;> linarith
-    exact ⟨_, _, _, hR.next n r' M c e' (d3.imp a.trans_eq a.trans_eq) d2 hr (h5.1.imp (k _) (fun h => ⟨h.1, k _ h.2⟩)) (fun h => (h5.2 h).imp (fun h => ⟨h.1, k _ h.2⟩) (k _))⟩
+    exact ⟨_, _, _, hR.next n r' M c e' (d3.imp (fun h => ⟨h.1, a.trans_eq h.2⟩) a.trans_eq) d2 hr (h5.1.imp (k _) (fun h => ⟨h.1, k _ h.2⟩)) (fun h => (h5.2 h).imp (fun h => ⟨h.1, k _ h.2⟩) (k _))⟩
 
 /-- a small phosphatase of the right sign -/
 theorem small_ph (hω : 0 < ω) (M d : ℝ) (hM : 0 < M) (hd : 0 < d) : ∃ y, 0 < y ∧ y < d ∧ ∀ b : Bool, ((if b then -M else M) + ω * (if b then y else -y)) * (if b then y else -y) < 0 := by
@@ -289,14 +289,14 @@ theorem small_ph (hω : 0 < ω) (M d : ℝ) (hM : 0 < M) (hd : 0 < d) : ∃ y, 0
 
 include hn in
 /-- negative → positive, or through a tier of both signs -/
-theorem Reach.fromN (hω : 0 < ω) {q : ℝ} (H : Reach n ω t r true q) (hq : 0 < q) :
-    Reach n ω (t + 1) r false ((n (t + 1) + 1) * q + n (t + 1)) ∧ ∀ b', Reach n ω (t + 1) True b' (n (t + 1) * (q + 1)) := by
+theorem Reach.fromN (hS : S (t + 1)) (hω : 0 < ω) {q : ℝ} (H : Reach n S ω t r true q) (hq : 0 < q) :
+    Reach n S ω (t + 1) r false ((n (t + 1) + 1) * q + n (t + 1)) ∧ ∀ b', Reach n S ω (t + 1) True b' (n (t + 1) * (q + 1)) := by
   have hN : (1 : ℝ) ≤ n (t + 1) := by exact_mod_cast hn _
   have hD0 : ∀ x : ℝ, 0 < x → 0 < (n (t + 1) : ℝ) * (x + 1) := fun x hx => mul_pos (by linarith) (by linarith)
   have hD : ∀ (b' : Bool) (π : ℝ → ℝ), (∀ x, 0 < x → 0 ≤ π x) → ∀ x, 0 < x → ∀ M, π x < M → M < π x + n (t + 1) * (x + 1) → ∃ e D' : ℝ, M < π x + D' ∧ ((if b' then -M else M) + ω * e) * e < 0 ∧
-      (D' = n (t + 1) * |(if true then -x else x) - 1| ∨ D' = n (t + 1) * |(if true then -x else x) - e|) := fun b' π hπ x hx M h1 h2 => by
+      ((S (t + 1) ∧ D' = n (t + 1) * |(if true then -x else x) - 1|) ∨ D' = n (t + 1) * |(if true then -x else x) - e|) := fun b' π hπ x hx M h1 h2 => by
     obtain ⟨y, -, -, h⟩ := small_ph hω M 1 (by linarith [hπ x hx]) one_pos
-    refine ⟨_, _, h2, h b', Or.inl ?_⟩
+    refine ⟨_, _, h2, h b', Or.inl ⟨hS, ?_⟩⟩
     simp only [ite_true]; rw [abs_of_neg (by linarith)]; ring
   refine ⟨?_, fun b' => ?_⟩
   · refine H.step n r false _ hq id (fun x => n (t + 1) * (x + 1)) (fun x => x) (fun x hx => hx.le) (hD _ _ fun x hx => hx.le) hD0 (fun y hy => ⟨(y - n (t + 1)) / (n (t + 1) + 1), ?_, fun x hx _ => ?_⟩) (fun x _ l' hl => ?_)
@@ -310,32 +310,44 @@ theorem Reach.fromN (hω : 0 < ω) {q : ℝ} (H : Reach n ω t r true q) (hq : 0
       exact ⟨Or.inr ⟨trivial, this⟩, fun _ => Or.inr this⟩
 
 include hn in
-/-- positive → negative, or through a tier of both signs, where the phosphatase adds the factor ω / (ω - n) for the positive sign -/
-theorem Reach.fromP (hω0 : 0 < ω) {q : ℝ} (H : Reach n ω t r false q) (hq : 0 < q) :
-    Reach n ω (t + 1) r true ((n (t + 1) + 1) * q) ∧ Reach n ω (t + 1) True true (n (t + 1) * q) ∧ ((n (t + 1) : ℝ) < ω → Reach n ω (t + 1) True false (ω * (n (t + 1) * q) / (ω - n (t + 1)))) := by
+/-- the steps that do not use K: the sign changes, or the tier has both signs; there the phosphatase adds the factor ω / (ω - n) if the sign stays
+(every size is reached if ω ≤ n) -/
+theorem Reach.flip (hω0 : 0 < ω) (b : Bool) {q : ℝ} (H : Reach n S ω t r b q) (hq : 0 < q) :
+    Reach n S ω (t + 1) r (!b) ((n (t + 1) + 1) * q) ∧ Reach n S ω (t + 1) True (!b) (n (t + 1) * q) ∧
+    ∀ q' : ℝ, 0 < q' → (ω - n (t + 1)) * q' ≤ ω * (n (t + 1) * q) → Reach n S ω (t + 1) True b q' := by
   have hN : (1 : ℝ) ≤ n (t + 1) := by exact_mod_cast hn _
   have hD0 : ∀ x : ℝ, 0 < x → 0 < (n (t + 1) : ℝ) * x := fun x hx => mul_pos (by linarith) hx
-  have hD : ∀ (π : ℝ → ℝ), (∀ x, 0 < x → 0 ≤ π x) → ∀ x, 0 < x → ∀ M, π x < M → M < π x + n (t + 1) * x → ∃ e D' : ℝ, M < π x + D' ∧ ((if true then -M else M) + ω * e) * e < 0 ∧
-      (D' = n (t + 1) * |(if false then -x else x) - 1| ∨ D' = n (t + 1) * |(if false then -x else x) - e|) := fun π hπ x hx M h1 h2 => by
+  have hD : ∀ (π : ℝ → ℝ), (∀ x, 0 < x → 0 ≤ π x) → ∀ x, 0 < x → ∀ M, π x < M → M < π x + n (t + 1) * x → ∃ e D' : ℝ, M < π x + D' ∧ ((if (!b) then -M else M) + ω * e) * e < 0 ∧
+      ((S (t + 1) ∧ D' = n (t + 1) * |(if b then -x else x) - 1|) ∨ D' = n (t + 1) * |(if b then -x else x) - e|) := fun π hπ x hx M h1 h2 => by
     obtain ⟨y, y0, y1, h⟩ := small_ph hω0 M ((π x + n (t + 1) * x - M) / n (t + 1)) (by linarith [hπ x hx]) (div_pos (by linarith) (by linarith))
     rw [lt_div_iff₀ (by linarith)] at y1
-    refine ⟨y, n (t + 1) * (x - y), by linarith, h true, Or.inr ?_⟩
-    simp only [Bool.false_eq_true, ite_false]; rw [abs_of_pos]
-    by_contra hc; push Not at hc; nlinarith
-  refine ⟨?_, ?_, fun hω => ?_⟩
-  · refine H.step n r true _ hq id (fun x => n (t + 1) * x) (fun x => x) (fun x hx => hx.le) (hD _ fun x hx => hx.le) hD0 (fun y hy => ⟨y / (n (t + 1) + 1), ?_, fun x hx _ => ?_⟩) (fun x _ l' hl => ?_)
+    have yx : y < x := by by_contra hc; push Not at hc; nlinarith
+    refine ⟨_, n (t + 1) * (x - y), by linarith, h (!b), Or.inr ?_⟩
+    cases b <;> simp only [Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false]
+    · rw [abs_of_pos (by linarith)]
+    · rw [abs_of_neg (by linarith)]; ring
+  refine ⟨?_, ?_, fun q' hq' hle => ?_⟩
+  · refine H.step n r (!b) _ hq id (fun x => n (t + 1) * x) (fun x => x) (fun x hx => hx.le) (hD _ fun x hx => hx.le) hD0 (fun y hy => ⟨y / (n (t + 1) + 1), ?_, fun x hx _ => ?_⟩) (fun x _ l' hl => ?_)
     · rw [div_lt_iff₀ (by linarith)]; linarith
     · rw [div_lt_iff₀ (by linarith)] at hx; linarith
-    · simp only [ite_true, Bool.false_eq_true, ite_false] at hl ⊢; exact ⟨Or.inl hl, fun h => Or.inl ⟨h, hl⟩⟩
-  · refine H.step n True true _ hq (fun _ => trivial) (fun x => n (t + 1) * x) (fun _ => 0) (fun _ _ => le_rfl) (hD _ fun _ _ => le_rfl) hD0 (fun y hy => ⟨y / n (t + 1), ?_, fun x hx _ => ?_⟩) (fun x _ l' hl => ?_)
+    · have : (l' + (if b then -x else x)) * (if (!b) then -1 else 1) < 0 := by cases b <;> simpa using hl
+      exact ⟨Or.inl this, fun h => Or.inl ⟨h, this⟩⟩
+  · refine H.step n True (!b) _ hq (fun _ => trivial) (fun x => n (t + 1) * x) (fun _ => 0) (fun _ _ => le_rfl) (hD _ fun _ _ => le_rfl) hD0 (fun y hy => ⟨y / n (t + 1), ?_, fun x hx _ => ?_⟩) (fun x _ l' hl => ?_)
     · rw [div_lt_iff₀ (by linarith)]; linarith
     · rw [div_lt_iff₀ (by linarith)] at hx; linarith
-    · have : l' * (if true then -1 else 1) < 0 := by simpa using hl
+    · have : l' * (if (!b) then -1 else 1) < 0 := by simpa using hl
       exact ⟨Or.inr ⟨trivial, this⟩, fun _ => Or.inr this⟩
-  · have hd : 0 < ω - n (t + 1) := by linarith
-    refine H.step n True false _ hq (fun _ => trivial) (fun x => ω * (n (t + 1) * x) / (ω - n (t + 1))) (fun _ => 0) (fun _ _ => le_rfl) (fun x hx M h1 h2 => ?_)
-      (fun x hx => div_pos (mul_pos hω0 (hD0 x hx)) hd) (fun y hy => ⟨y * (ω - n (t + 1)) / (ω * n (t + 1)), ?_, fun x hx _ => ?_⟩) (fun x _ l' hl => ?_)
-    · rw [zero_add, lt_div_iff₀ hd] at h2
+  · refine H.step n True b _ hq (fun _ => trivial) (fun x => q' * x / q) (fun _ => 0) (fun _ _ => le_rfl) (fun x hx M h1 h2 => ?_)
+      (fun x hx => div_pos (mul_pos hq' hx) hq) (fun y hy => ⟨y * q / q', ?_, fun x hx _ => ?_⟩) (fun x _ l' hl => ?_)
+    · rw [zero_add, lt_div_iff₀ hq] at h2
+      have h2' : M * (ω - n (t + 1)) < ω * (n (t + 1) * x) := by
+        rcases le_or_gt ω (n (t + 1)) with h | h
+        · have : 0 < ω * (n (t + 1) * x) := mul_pos hω0 (hD0 x hx)
+          have : M * (ω - n (t + 1)) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h1.le (by linarith)
+          linarith
+        · have k1 := mul_lt_mul_of_pos_right h2 (by linarith : 0 < ω - n (t + 1))
+          have k2 := mul_le_mul_of_nonneg_right hle hx.le
+          exact lt_of_mul_lt_mul_right (by linarith : M * (ω - n (t + 1)) * q < ω * (n (t + 1) * x) * q) hq.le
       have h3 : max 0 (M / n (t + 1) - x) < M / ω := max_lt (div_pos h1 hω0) (by
         rw [sub_lt_iff_lt_add, div_lt_iff₀ (by linarith), ← sub_pos]
         have : (M / ω + x) * n (t + 1) - M = (ω * (n (t + 1) * x) - M * (ω - n (t + 1))) / ω := by field_simp; ring
@@ -343,19 +355,33 @@ theorem Reach.fromP (hω0 : 0 < ω) {q : ℝ} (H : Reach n ω t r false q) (hq :
       obtain ⟨y, y1, y2⟩ := exists_between h3
       have y3 := (le_max_left _ _).trans_lt y1; have y4 := (le_max_right _ _).trans_lt y1
       rw [sub_lt_iff_lt_add, div_lt_iff₀ (by linarith)] at y4; rw [lt_div_iff₀ hω0] at y2
-      refine ⟨-y, n (t + 1) * (x + y), by linarith, by simp only [Bool.false_eq_true, ite_false]; nlinarith, Or.inr ?_⟩
-      simp only [Bool.false_eq_true, ite_false]; rw [abs_of_pos (by linarith)]; ring
-    · rw [lt_div_iff₀ hd] at hy; rw [div_lt_iff₀ (by positivity)]; linarith
-    · rw [div_lt_iff₀ (by positivity)] at hx; rw [zero_add, lt_div_iff₀ hd]; linarith
-    · have : l' * (if false then -1 else 1) < 0 := by simpa using hl
+      refine ⟨if b then y else -y, n (t + 1) * (x + y), by linarith, ?_, Or.inr ?_⟩ <;> cases b <;> simp only [Bool.false_eq_true, ite_true, ite_false]
+      · nlinarith
+      · nlinarith
+      · rw [abs_of_pos (by linarith)]; ring
+      · rw [abs_of_neg (by linarith)]; ring
+    · rw [div_lt_iff₀ hq']; nlinarith
+    · rw [div_lt_iff₀ hq'] at hx; rw [zero_add, lt_div_iff₀ hq]; linarith
+    · have : l' * (if b then -1 else 1) < 0 := by simpa using hl
       exact ⟨Or.inr ⟨trivial, this⟩, fun _ => Or.inr this⟩
 
 include hn in
+/-- positive → negative, or through a tier of both signs, where the phosphatase adds the factor ω / (ω - n) for the positive sign -/
+theorem Reach.fromP (hω0 : 0 < ω) {q : ℝ} (H : Reach n S ω t r false q) (hq : 0 < q) :
+    Reach n S ω (t + 1) r true ((n (t + 1) + 1) * q) ∧ Reach n S ω (t + 1) True true (n (t + 1) * q) ∧
+    ((n (t + 1) : ℝ) < ω → Reach n S ω (t + 1) True false (ω * (n (t + 1) * q) / (ω - n (t + 1)))) := by
+  have hN : (1 : ℝ) ≤ n (t + 1) := by exact_mod_cast hn _
+  obtain ⟨h1, h2, h3⟩ := H.flip n hn hω0 false hq
+  refine ⟨h1, h2, fun hω => ?_⟩
+  have hd : 0 < ω - n (t + 1) := by linarith
+  exact h3 _ (by positivity) (by rw [mul_div_cancel₀ _ hd.ne'])
+
+include hn in
 /-- tier 0 -/
-theorem reach0 (hω0 : 0 < ω) : Reach n ω 0 False true (1 + n 0) ∧ Reach n ω 0 True true (n 0) ∧ ((n 0 : ℝ) < ω → Reach n ω 0 True false (ω * n 0 / (ω - n 0))) := by
+theorem reach0 (hω0 : 0 < ω) : Reach n S ω 0 False true (1 + n 0) ∧ Reach n S ω 0 True true (n 0) ∧ (∀ q' : ℝ, 0 < q' → (ω - n 0) * q' ≤ ω * n 0 → Reach n S ω 0 True false q') := by
   have hN : (1 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
   -- a negative form of size x with the pivot π
-  have neg : ∀ (r : Prop) (π : ℝ), 0 ≤ π → (∀ l x : ℝ, 0 < x → -π < l → (l + 1) * -x < 0 ∨ (r ∧ l * -x < 0)) → (∀ l x : ℝ, 0 < x → -π < l → r → l * -x < 0) → Reach n ω 0 r true (π + n 0) := fun r π hπ h1 h2 y hy => by
+  have neg : ∀ (r : Prop) (π : ℝ), 0 ≤ π → (∀ l x : ℝ, 0 < x → -π < l → (l + 1) * -x < 0 ∨ (r ∧ l * -x < 0)) → (∀ l x : ℝ, 0 < x → -π < l → r → l * -x < 0) → Reach n S ω 0 r true (π + n 0) := fun r π hπ h1 h2 y hy => by
     obtain ⟨x, x1, x2⟩ := exists_between (max_lt hy (by linarith : π < π + n 0))
     have x3 := (le_max_left _ _).trans_lt x1; have x4 := (le_max_right _ _).trans_lt x1
     have x0 : 0 < x := by linarith
@@ -364,13 +390,17 @@ theorem reach0 (hω0 : 0 < ω) : Reach n ω 0 False true (1 + n 0) ∧ Reach n �
     have hl : -π < -((x + π - n 0 * (1 - z)) / 2) := by linarith
     refine ⟨x, x3, fun _ => -((x + π - n 0 * (1 - z)) / 2), fun _ => -x, fun _ => z, ⟨by simp, fun u _ => h true, ?_, fun u hu => by omega, h1 _ _ x0 hl, fun u hu => by omega, fun hr => ⟨0, le_rfl, h2 _ _ x0 hl hr, fun u hu => by omega⟩⟩⟩
     rw [abs_of_pos (by nlinarith : 0 < 1 - z), abs_lt]; constructor <;> linarith
-  refine ⟨neg False 1 zero_le_one (fun l x hx hl => Or.inl (by nlinarith)) (fun _ _ _ _ h => h.elim), ?_, fun hω y hy => ?_⟩
+  refine ⟨neg False 1 zero_le_one (fun l x hx hl => Or.inl (by nlinarith)) (fun _ _ _ _ h => h.elim), ?_, fun q' hq' hle y hy => ?_⟩
   · have := neg True 0 le_rfl (fun l x hx hl => Or.inr ⟨trivial, by nlinarith⟩) (fun l x hx hl _ => by nlinarith)
     rwa [zero_add] at this
-  · have hd : 0 < ω - n 0 := by linarith
-    obtain ⟨M, m1, m2⟩ := exists_between (max_lt hy (div_pos (mul_pos hω0 (by linarith)) hd : 0 < ω * n 0 / (ω - n 0)))
+  · obtain ⟨M, m1, m2⟩ := exists_between (max_lt hy hq')
     have m3 := (le_max_left _ _).trans_lt m1; have m4 := (le_max_right _ _).trans_lt m1
-    rw [lt_div_iff₀ hd] at m2
+    replace m2 : M * (ω - n 0) < ω * n 0 := by
+      rcases le_or_gt ω (n 0) with h | h
+      · have : 0 < ω * n 0 := by positivity
+        have : M * (ω - n 0) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos m4.le (by linarith)
+        linarith
+      · have := mul_lt_mul_of_pos_right m2 (by linarith : 0 < ω - n 0); linarith
     have h3 : max 0 (M / n 0 - 1) < M / ω := max_lt (div_pos m4 hω0) (by
       rw [sub_lt_iff_lt_add, div_lt_iff₀ (by linarith), ← sub_pos]
       have : (M / ω + 1) * n 0 - M = (ω * n 0 - M * (ω - n 0)) / ω := by field_simp; ring
@@ -383,7 +413,7 @@ theorem reach0 (hω0 : 0 < ω) : Reach n ω 0 False true (1 + n 0) ∧ Reach n �
 
 include hn in
 /-- before the tier of both signs: alternating signs from tier 0 -/
-theorem reach_B (hω : 0 < ω) (t : ℕ) : Reach n ω t False (decide (t % 2 = 0)) (1 + BB (fun u => (n u : ℝ)) t) := by
+theorem reach_B (hS : ∀ u, S u) (hω : 0 < ω) (t : ℕ) : Reach n S ω t False (decide (t % 2 = 0)) (1 + BB (fun u => (n u : ℝ)) t) := by
   have hN : ∀ u, (1 : ℝ) ≤ n u := fun u => by exact_mod_cast hn u
   induction t with
   | zero => exact (reach0 n hn hω).1
@@ -395,7 +425,7 @@ theorem reach_B (hω : 0 < ω) (t : ℕ) : Reach n ω t False (decide (t % 2 = 0
     rcases Nat.mod_two_eq_zero_or_one t with p | p
     · rw [decide_eq_true p] at h
       rw [decide_eq_false (by omega), ite_eq_left p]
-      have := (h.fromN n hn hω (by linarith)).1
+      have := (h.fromN n hn (hS _) hω (by linarith)).1
       convert this using 1; ring
     · rw [decide_eq_false (by omega)] at h
       rw [decide_eq_true (by omega), ite_eq_right (by omega)]
@@ -404,8 +434,8 @@ theorem reach_B (hω : 0 < ω) (t : ℕ) : Reach n ω t False (decide (t % 2 = 0
 
 include hn in
 /-- alternating signs to the last tier -/
-theorem reach_alt (hω : 0 < ω) (k : ℕ) : ∀ (t : ℕ) (b : Bool) (q : ℝ), (k % 2 = 0 ↔ b = true) → 0 < q → Reach n ω t True b q →
-    Reach n ω (t + k) True true (pr (fun u => (n u : ℝ)) k t * q + AA (fun u => (n u : ℝ)) k t) := by
+theorem reach_alt (hS : ∀ u, S u) (hω : 0 < ω) (k : ℕ) : ∀ (t : ℕ) (b : Bool) (q : ℝ), (k % 2 = 0 ↔ b = true) → 0 < q → Reach n S ω t True b q →
+    Reach n S ω (t + k) True true (pr (fun u => (n u : ℝ)) k t * q + AA (fun u => (n u : ℝ)) k t) := by
   have hN : ∀ u, (1 : ℝ) ≤ n u := fun u => by exact_mod_cast hn u
   induction k with
   | zero => intro t b q hb _ H; have : b = true := hb.1 rfl; subst this; simpa [pr, AA] using H
@@ -417,7 +447,7 @@ theorem reach_alt (hω : 0 < ω) (k : ℕ) : ∀ (t : ℕ) (b : Bool) (q : ℝ),
     | true =>
       have p : k % 2 = 1 := by have := hb.2 rfl; omega
       rw [ite_eq_left p]
-      have := ih (t + 1) false _ ⟨fun h => by omega, fun h => by cases h⟩ (by positivity) (H.fromN n hn hω hq).1
+      have := ih (t + 1) false _ ⟨fun h => by omega, fun h => by cases h⟩ (by positivity) (H.fromN n hn (hS _) hω hq).1
       convert this using 1; ring
     | false =>
       have p : k % 2 = 0 := by
@@ -557,7 +587,7 @@ theorem zero (hω : ∀ t ≤ L, (n t : ℝ) + 1 ≤ W + 1) (v : Option (Fin (L 
   | some s => have := (all s.1 (by omega)).1; rwa [show ph L v s.1 = v (some s) from dite_eq_left s.2] at this
 
 /-- **a reached value above W + 1 at the last tier forces every law** -/
-theorem unsafe23 (hL : 1 ≤ L) (q : ℝ) (hq : W + 1 < q) (H : Reach n (W + 1) L True true q) :
+theorem unsafe23 (hL : 1 ≤ L) (q : ℝ) (hq : W + 1 < q) (H : Reach n (fun _ => True) (W + 1) L True true q) :
     ∃ (z : (net23 L n hn).Free → ℝ) (d : Fin (L + 1) → (net23 L n hn).Free → Prop), (net23 L n hn).Kin z ∧ (∀ l, (net23 L n hn).Forced W z d l) ∧ ∃ f, z f ≠ 0 := by
   obtain ⟨x, hx, l, h, e, R⟩ := H (W + 1) hq
   have hN : ∀ u, (0 : ℝ) < n u := fun u => by exact_mod_cast hn u
@@ -573,7 +603,7 @@ theorem unsafe23 (hL : 1 ≤ L) (q : ℝ) (hq : W + 1 < q) (H : Reach n (W + 1) 
     · subst t0
       exact R.w0.trans_le (mul_le_mul_of_nonneg_left (ab u w 1 _ e0 e1) (hN 0).le)
     · obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
-      rcases R.w s (by omega) with h' | h'
+      rcases R.w s (by omega) with ⟨_, h'⟩ | h'
       · exact h'.trans_le (mul_le_mul_of_nonneg_left (ab u w (h s) 1 (hU t0) e0) (hN _).le)
       · exact h'.trans_le (mul_le_mul_of_nonneg_left (ab u w (h s) _ (hU t0) e1) (hN _).le)
   · obtain ⟨i, hi, h1, h2⟩ := R.m trivial
@@ -627,10 +657,10 @@ theorem Theorem23 (L : ℕ) (hL : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ 
     · obtain ⟨t, ht, h⟩ := H.mixed (by omega); exact ⟨t, by omega, h⟩
   · -- the unsafe side
     have hω0 : 0 < W + 1 := by linarith
-    have fin : ∀ i ≤ L, ∀ (b : Bool) (q : ℝ), ((L - i) % 2 = 0 ↔ b = true) → 0 < q → Reach n (W + 1) i True b q →
+    have fin : ∀ i ≤ L, ∀ (b : Bool) (q : ℝ), ((L - i) % 2 = 0 ↔ b = true) → 0 < q → Reach n (fun _ => True) (W + 1) i True b q →
         W + 1 < pr (fun u => (n u : ℝ)) (L - i) i * q + AA (fun u => (n u : ℝ)) (L - i) i →
         ∃ (z : (net23 L n hn).Free → ℝ) (d : Fin (L + 1) → (net23 L n hn).Free → Prop), (net23 L n hn).Kin z ∧ (∀ l, (net23 L n hn).Forced W z d l) ∧ ∃ f, z f ≠ 0 := fun i hi b q hb hq H h => by
-      have := reach_alt n hn hω0 (L - i) i b q hb hq H
+      have := reach_alt n hn (fun _ => trivial) hω0 (L - i) i b q hb hq H
       rw [show i + (L - i) = L by omega] at this
       exact unsafe23 n hn L W hL _ h this
     have B1 : ∀ t, 1 ≤ BB (fun u => (n u : ℝ)) t := fun t => (BB_ge _ hN t).2.1
@@ -641,12 +671,12 @@ theorem Theorem23 (L : ℕ) (hL : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ 
       · subst h0
         exact fin 0 hi true (n 0) (by simp; omega) (by linarith [hN 0]) (reach0 n hn hω0).2.1 (by simp only [Bp] at h; norm_num at h; rw [Nat.sub_zero]; linarith)
       · obtain ⟨t, rfl⟩ : ∃ t, i = t + 1 := ⟨i - 1, by omega⟩
-        have r := reach_B n hn hω0 t
+        have r := reach_B n hn (fun _ => trivial) hω0 t
         have h1 := hN (t + 1); have h2 := B1 t
         rcases Nat.mod_two_eq_zero_or_one t with p | p
         · rw [decide_eq_true p] at r
           rw [ite_eq_left (by omega)] at h; simp only [Bp] at h
-          exact fin (t + 1) hi (decide ((L - (t + 1)) % 2 = 0)) _ (by simp) (by positivity) ((r.fromN n hn hω0 (by linarith)).2 _) (by linarith)
+          exact fin (t + 1) hi (decide ((L - (t + 1)) % 2 = 0)) _ (by simp) (by positivity) ((r.fromN n hn trivial hω0 (by linarith)).2 _) (by linarith)
         · rw [decide_eq_false (by omega)] at r
           rw [ite_eq_right (by omega)] at h; simp only [Bp] at h
           exact fin (t + 1) hi true _ (by simp; omega) (by positivity) (r.fromP n hn hω0 (by linarith)).2.1 (by linarith)
@@ -674,10 +704,9 @@ theorem Theorem23 (L : ℕ) (hL : 1 ≤ L) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ 
           rw [← sub_lt_iff_lt_add, mul_div_assoc', lt_div_iff₀ hd]; linarith)
         rcases Nat.eq_zero_or_pos i with h0 | h0
         · subst h0
-          have := (reach0 n hn hω0).2.2 big
-          simpa [Bp] using this
+          exact (reach0 n hn hω0).2.2 _ q0 (by rw [mul_div_cancel₀ _ hd.ne']; simp [Bp])
         · obtain ⟨t, rfl⟩ : ∃ t, i = t + 1 := ⟨i - 1, by omega⟩
-          have r := reach_B n hn hω0 t
+          have r := reach_B n hn (fun _ => trivial) hω0 t
           rw [decide_eq_false (by omega)] at r
           exact (r.fromP n hn hω0 (by linarith [B1 t])).2.2 big
       · simp only [KK, hp, ite_false] at h
