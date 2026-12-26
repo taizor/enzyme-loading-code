@@ -451,3 +451,8 @@ branch `lean-theorem25-short`.  This branch contains only the first three files.
 
 A criterion for every network of chains of reversible enzymatic steps, and six theorems of the paper derived from it with one definition of the
 networks, without certificates: branch `lean-general` (21 modules, about 4 minutes).
+
+## Phase 49 (Theorems 19, 20, 22, 23)
+
+The threshold theorems for paths of any length, both sides, without transfer matrices and without certificates: branch `lean-long-paths` (17c97440ba73248d49850533c2930a6c10bf23d7),
+28 modules, about 6 minutes.  Together with Phase 48: Theorems 5, 7 and 18 to 25.  Report: `FEASIBILITY_REPORT_PHASE49_JA.md` (Japanese).
