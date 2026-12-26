@@ -446,3 +446,8 @@ eigenvalue above the threshold of Theorem 25).  Files Eigen, NSite, NSiteNet; no
 The safe side (Theorem S151) has a proof without certificates: propagation of the conservation laws (Propagate), the envelope of the
 tiers (Envelope), the chain and the final cases (ShortCore).  The complete development, 20 modules that build in about 3.5 minutes, is the
 branch `lean-theorem25-short`.  This branch contains only the first three files.
+
+## Phase 48 (a general criterion; Theorems 5, 7, 18, 21, 24, 25)
+
+A criterion for every network of chains of reversible enzymatic steps, and six theorems of the paper derived from it with one definition of the
+networks, without certificates: branch `lean-general` (21 modules, about 4 minutes).

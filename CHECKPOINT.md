@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 47（2026-12-26）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 48（2026-12-26）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 48**：**一般の判定定理**（`EL.Gen.safe_of`、`unsafe_of`）を証明し、定理5、7、18、21、24、25を一つのネットワーク定義から証明書なしで導いた（標準 3 公理）。最終形はブランチ lean-general（6fb247bc5c4ad1d72f74ef947b25bb36f07e4073）。21 モジュール、ビルド 4 分 10 秒。残りは定理19、20、22、23（長い経路）で、z の不等式の比較が残る。報告は FEASIBILITY_REPORT_PHASE48_JA.md。使用済みのテスト番号は R69、P56。公開（タグ、Release、Zenodo）は未承認。
 
 - **Phase 47**：**定理25の安全側（S151）の短い証明を得た**（証明書なし、標準 3 公理）。伝播（`propagate`）→ 包絡（`env`）→ 鎖（`chain`）→ 4 種類の形式による矛盾（`core`）。定理5と定理25の全体が 20 モジュール、ビルド 3 分 28 秒。最終形はブランチ lean-theorem25-short（3cc2311e9ba80ae49586d1fa086ddc7034412e54）。このブランチ（lean-phase47）には途中の 3 ファイル（Envelope、Propagate、ShortCore）だけがある。報告は FEASIBILITY_REPORT_PHASE47_JA.md。公開（タグ、Release、Zenodo）は未承認。
 
