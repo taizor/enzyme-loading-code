@@ -456,3 +456,8 @@ networks, without certificates: branch `lean-general` (21 modules, about 4 minut
 
 The threshold theorems for paths of any length, both sides, without transfer matrices and without certificates: branch `lean-long-paths` (17c97440ba73248d49850533c2930a6c10bf23d7),
 28 modules, about 6 minutes.  Together with Phase 48: Theorems 5, 7 and 18 to 25.  Report: `FEASIBILITY_REPORT_PHASE49_JA.md` (Japanese).
+
+## Phase 50 (cheaper verification)
+
+Same theorems; one file with all definitions and statements, only the used part of Mathlib, a second kernel: branch `lean-light` (bbb0fe967141c7338ba64ad9738fc1c302d622ff).
+Report: `FEASIBILITY_REPORT_PHASE50_JA.md` (Japanese).

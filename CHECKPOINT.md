@@ -1,10 +1,12 @@
-# CHECKPOINT — 優先度8 Lean 形式化 Phase 49（2026-12-26）
+# CHECKPOINT — 優先度8 Lean 形式化 Phase 50（2026-12-26）
 
 ## 報告言語（必ず引き継ぐこと）
 
 途中経過、作業説明、障害報告、数学的説明、検証結果、最終報告、引継ぎプロンプトは、**すべて日本語**で書く。短い進捗メッセージも例外ではなく、英単語や他言語の語句（「Ich…」「Next, ...」など）を混ぜない（Phase 08、Phase 09、Phase 10、Phase 11 の指示でも再度指摘された）。Phase 12〜26 でもこの規則を引き継ぐ。コード、識別子、検証ログ、国際公開用 README だけは英語でよい。コード、識別子、検証ログ、国際公開用の README は英語のままでよい。
 
 ## 状態
+
+- **Phase 50**：検証コストの削減。定義と主張を Statement.lean（389 行）に集め、`EL.main` で全主張を証明。Mathlib は使う部分だけ（170 MB）。回路を `shared` に統一し、共通の証明を Shared.lean に集約。nanoda による第二の検査（second_kernel.sh）。最終形はブランチ lean-light（bbb0fe967141c7338ba64ad9738fc1c302d622ff）、28 モジュール、ビルド約 3 分。報告は FEASIBILITY_REPORT_PHASE50_JA.md。使用済みのテスト番号は R71、P58。公開（タグ、Release、Zenodo）は未承認。
 
 - **Phase 49**：定理19、20、22、23を両側とも証明し、定理5、7、18〜25がそろった（標準 3 公理、証明書なし）。最終形はブランチ lean-long-paths（17c97440ba73248d49850533c2930a6c10bf23d7）。28 モジュール、ビルド約 6 分。定理18・21は定理20・22の系にした。報告は FEASIBILITY_REPORT_PHASE49_JA.md。使用済みのテスト番号は R71、P58。公開（タグ、Release、Zenodo）は未承認。
 
