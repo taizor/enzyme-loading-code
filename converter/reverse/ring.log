@@ -1,0 +1,12 @@
+(1, 1, 1) box 6 omega = 1.83929
+(1, 1, 1) box 20 omega = 1.8393
+(2, 2, 2) box 12 omega = 3.47982
+(2, 2, 2) box 30 omega = 3.47985
+(1, 1, 2) box 10 omega = 2.65897
+(1, 2, 2) box 12 omega = 3.35531
+(1, 1, 3) box 15 omega = 3.52512
+(3, 3, 3) box 20 omega = 5.10727
+(1, 1, 1, 1) box 6 omega = 2.0
+(1, 2, 1, 2) box 12 omega = 3.00001
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+(1, 1, 1, 1, 1) box 6 omega = 1.91048

@@ -1,0 +1,10 @@
+Thm 5, n=2         proved   1.000  found   1.000  ok  1.6s
+Thm 5, n=3         proved   2.000  found   2.001  ok  1.6s
+Thm 18 (1,1)       proved   2.000  found   2.001  ok  2.6s
+Thm 18 (1,2)       proved   5.000  found   5.000  ok  5.1s
+Thm 18 (2,1)       proved   4.372  found   4.372  ok  4.3s
+Thm 18 (2,2)       proved   7.000  found   7.001  ok  10.1s
+Thm 19 (1,1,1)     proved   4.000  found   4.000  ok  15.4s
+Prop 11 siblings   proved   1.000  found   1.000  ok  6.3s
+twins (1,2)        proved   2.000  found   2.001  ok  4.0s
+parallel           proved   0.000  found   0.000  ok  1.1s

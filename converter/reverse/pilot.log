@@ -1,0 +1,18 @@
+same pair (1,1,1)            W* ~   1.000  3s
+same pair (1,1,2)            W* ~   2.000  4s
+same pair (1,2,2)            W* ~   3.001  6s
+same pair (1,2,3)            W* ~   3.999  9s
+same pair (2,2,2)            W* ~   3.001  4s
+same pair (1,1,1,1)          W* ~   1.000  4s
+3 siblings 1;1,1,1           W* ~   1.000  5s
+3 siblings 1;1,2,2           W* ~   3.001  7s
+mutual activation, one P     W* ~  39.999  0s
+mutual activation, two P     W* ~  39.999  0s
+top acts as phosphatase      W* ~   0.000  1s
+same, L=K                    W* ~   2.000  1s
+same, L=P                    W* ~   2.000  2s
+feed-forward K               W* ~   5.000  6s
+kinase ring K-P,P-Q,Q-K      W* ~   0.839  6s
+ring sizes 2,2,2             W* ~   2.479  22s
+ring sizes 1,1,2             W* ~   1.659  9s
+ring of 4                    W* ~   1.000  8s

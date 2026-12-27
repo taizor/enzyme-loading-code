@@ -516,3 +516,5 @@ cat tests/phase12_progress.log
 # 証明書の再生成（任意）: converter/vx_search.py、converter/vx0_search.py → converter/gen_vx_lean.py、converter/gen_vx0_lean.py、converter/gen_vxall_lean.py
 # VxCheck0..16 は 1 ファイル約 8 分（2 類）。重い処理は 1 つずつ実行する
 ```
+
+- **Phase 53**：問題縮約の方法と逆順の研究構想を METHOD_PROBLEM_REDUCTION_JA.md に記録。converter/reverse/ に数値の試行（Lean の変更なし、予想は未証明）。
