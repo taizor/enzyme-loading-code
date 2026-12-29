@@ -7,6 +7,8 @@ authors:
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
 version: "1.0.0"
+doi: 10.5281/zenodo.25754836
+date-released: "2026-12-29"
 license: MIT
 repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-v1.0.0"
 keywords:
