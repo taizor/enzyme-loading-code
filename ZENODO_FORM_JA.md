@@ -40,7 +40,7 @@ Section 12 of PROOF.md lists the differences from the preprint and what is not f
 
 ## 公開の順番
 
-1. GitHub に tag lean-v1.0.0 と Release を作る（Claude、承認後）。
-2. https://zenodo.org/account/settings/github/ で enzyme-loading-code の連携がオフであることを確かめる（1 より前に）。
+1. https://zenodo.org/account/settings/github/ で enzyme-loading-code の連携がオフであることを確かめる（オンだと別のレコードが自動で作られることがある）。
+2. GitHub に tag lean-v1.0.0 と Release を作る（Claude、承認後）。
 3. 予約した下書きに上の内容を入れ、DOI が 10.5281/zenodo.25754836 のままであることを確かめて Publish を押す。公開後は原則としてファイルを差し替えられない。
 4. 論文のレコード（24453096）で Edit を開き、Related works に「Is supplemented by：10.5281/zenodo.25754836（DOI、Software）」を足して保存する。ファイルは変えないので、新版は作らない。
