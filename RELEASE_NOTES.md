@@ -9,3 +9,5 @@ Up to the threshold every positive steady state has the sign of the Jacobian tha
 **Check it.** `bash check.sh` downloads the used part of Mathlib (170 MB), builds (4 minutes on 2 cores), audits the axioms, runs 21 tests and checks the exported proof with a second, independent kernel (nanoda). With `main.export.xz` from this release, `bash second_kernel.sh` checks the proof without Lean sources and Mathlib in about 20 seconds.
 
 The published version v2.31 is unchanged and does not depend on this release. The proofs were written by an AI system (Claude, Anthropic) under the direction of the author and are checked by the Lean kernel.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25754836
