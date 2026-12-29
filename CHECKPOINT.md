@@ -520,3 +520,5 @@ cat tests/phase12_progress.log
 - **Phase 53**：問題縮約の方法と逆順の研究構想を METHOD_PROBLEM_REDUCTION_JA.md に記録。converter/reverse/ に数値の試行（Lean の変更なし、予想は未証明）。
 
 - 2026-12-29：Zenodo の予約 DOI 10.5281/zenodo.25754836（別レコード）を lean-final（1790eab33aa5320e773ec7887bb577de4a979d60）に記入。配布 ZIP の展開から check.sh ALL PASS。tag lean-v1.0.0、GitHub Release、Zenodo の公開は承認待ち。入力内容は ZENODO_FORM_JA.md。
+
+- 2026-12-30：**公開済み**。タグ lean-v1.0.0（1790eab33aa5320e773ec7887bb577de4a979d60）、GitHub Release（Latest は v2.31 のまま）、Zenodo 10.5281/zenodo.25754836（version 1.0.0、2 ファイルの md5 は手元と一致）。タグは利用者が作成（この環境からタグは送信できない）。以後、lean-v1.0.0 と lean-final は変更しない。次の候補：同じ酵素対の多段と輪の予想の Lean 証明（METHOD_PROBLEM_REDUCTION_JA.md 6.2）。
