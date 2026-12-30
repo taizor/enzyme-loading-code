@@ -3,6 +3,7 @@
 - 作業中：ブランチ lean-graphs = accf190e0fb141bdc51a86f8bdb5aa1bfb57feeb（未公開。酵素ごとの上限の必要十分条件 Loads まで証明済み、全検査合格）。ZIP の SHA-256：c7e6715ff0157ed90a375b2db2ea23483d1bed6907d6763216bb447433a3bda9
 - 草稿：/mnt/user-data/outputs/enzyme_sharing_graph_paper（tex、pdf、図、example_circuit.py）。写しは lean-phase55 の paper_sharing_graph/。
 - ChatGPT と Claude（別セッション）の査読に対応済み：REVIEW_RESPONSE_SHARING_JA.md。
+- 新規性の調査済み：NOVELTY_REVIEW_SHARING_JA.md（森の側は既知の判定条件から出る。注意 7 に明記）。Angeli ら 2010 と Craciun–Feinberg 2006 は全文未読。
 - 次：著者の通読 → 公開（タグ・Release・Zenodo は著者の承認後）。JMB 投稿版には Joshi & Nguyen 2026 の引用を加える。
 - 試験番号は R76、P63 まで使用。報告はすべて日本語。詳細は FEASIBILITY_REPORT_PHASE55_JA.md。
 
