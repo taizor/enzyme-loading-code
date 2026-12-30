@@ -525,4 +525,4 @@ cat tests/phase12_progress.log
 
 - 2026-12-30 **Phase 54**：ブランチ lean-graphs（252626f940e3aa1ff320b92293978a29ecd861d4）で、酵素共有の一般定理 EL.graphs（任意の共有グラフ、同じ酵素対の多段、輪、共有によらない安全な負荷 1/(2N−1)）を証明。check.sh ALL PASS、テスト 23 件（次は R77、P63）。公開版 lean-v1.0.0 は不変。次の候補：文献調査、カスケードの輪への拡張、論文化の判断。
 
-- 2026-12-30：文献調査 LITERATURE_REVIEW_SHARING_JA.md。同じ定理は見つからず。最も近いのは Joshi–Nguyen 2026（arXiv:2611.02523、基質の輪）、Feliu–Wiuf 2011、Barabanschikov–Gunawardena 2019。手法は Brualdi 1982 の型。未読：Kang 2026（本編を引用）。GitHub の lean-graphs 自動検査は成功。
+- 2026-12-30：文献調査 LITERATURE_REVIEW_SHARING_JA.md。同じ定理は見つからず。最も近いのは Joshi–Nguyen 2026（arXiv:2611.02523、基質の輪）、Feliu–Wiuf 2011、Barabanschikov–Gunawardena 2019。手法は Brualdi 1982 の型。Kang 2026（本編の定理5を引用、1 基質のみ、重複なし）は確認済み。GitHub の lean-graphs 自動検査は成功。
