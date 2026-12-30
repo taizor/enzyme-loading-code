@@ -4,7 +4,7 @@
 - 草稿：/mnt/user-data/outputs/enzyme_sharing_graph_paper（tex、pdf、図、example_circuit.py）。写しは lean-phase55 の paper_sharing_graph/。
 - ChatGPT と Claude（別セッション）の査読に対応済み：REVIEW_RESPONSE_SHARING_JA.md。
 - 新規性の調査済み：NOVELTY_REVIEW_SHARING_JA.md（森の側は既知の判定条件から出る。注意 7 に明記）。Angeli ら 2010 と Craciun–Feinberg 2006 は全文未読。
-- ChatGPT の 2 回目の査読（Minor）に対応済み：REVIEW_RESPONSE_SHARING_JA.md の末尾。草稿は 14 ページ、付録 A を追加。Lean は変更なし。
+- ChatGPT の 2 回目の査読（Minor）に対応済み：REVIEW_RESPONSE_SHARING_JA.md の末尾。草稿は付録 A を追加し、読みやすさの改稿（定理・数式・番号は不変）を経て 15 ページ。Lean は変更なし。
 - 次：著者の通読 → 公開（タグ・Release・Zenodo は著者の承認後）。JMB 投稿版には Joshi & Nguyen 2026 の引用を加える。
 - 試験番号は R76、P63 まで使用。報告はすべて日本語。詳細は FEASIBILITY_REPORT_PHASE55_JA.md。
 
