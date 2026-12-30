@@ -1,5 +1,5 @@
 /-
-  **Statements about any pattern of enzyme sharing** (not in the paper).  Together with sections 1 and 2 of `Statement.lean` this file contains every definition that is
+  **Statements about any pattern of enzyme sharing** (the paper on enzyme sharing; not in the paper on cascades).  Together with sections 1 and 2 of `Statement.lean` this file contains every definition that is
   needed to read them; `EL.graphs` (`Graph.lean`) proves them.
 -/
 import EnzymeLoadingLean.Statement

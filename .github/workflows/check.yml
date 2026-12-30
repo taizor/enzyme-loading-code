@@ -22,7 +22,8 @@ jobs:
         run: bash check.sh
       - name: SHA-256 of the exported proof
         run: |
-          sha256sum main.export
+          sha256sum main.export graphs.export
           grep -q "$(sha256sum main.export | cut -d' ' -f1)" README.md
+          grep -q "$(sha256sum graphs.export | cut -d' ' -f1)" README.md
       - if: always()
         run: tail -c 5000 build.log

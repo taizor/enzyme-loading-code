@@ -41,6 +41,6 @@ In logical order.
 | `Linear` | 142 | **Theorem 1** (PROOF 9). |
 | `Rank` | 115 | the rank condition of Theorem 1 (PROOF 9). |
 | `Core` | 24 | **`EL.main`**: all statements are proved. |
-| `GraphStatement` | 113 | definitions and statements for any pattern of sharing (not in the paper). |
+| `GraphStatement` | 113 | definitions and statements for any pattern of sharing (the paper on enzyme sharing). |
 | `Loads` | 561 | the general criterion of `Gen`, `GenUnsafe` and `Connect` with a bound for each enzyme; the same proofs with W f in place of W (PROOF 13.0). |
 | `Graph` | 928 | **`EL.graphs`**: the safe loading for any pattern of sharing, many tiers with one pair of enzymes, rings (PROOF 13). |

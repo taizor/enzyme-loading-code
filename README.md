@@ -1,13 +1,18 @@
-# Exact loading thresholds in Lean 4: the theorems of the enzyme-loading paper
+# Exact loading thresholds in Lean 4: the theorems of two papers on enzyme loading
 
-Archived version 1.0.0: https://doi.org/10.5281/zenodo.25754836
+Archived version 1.1.0: https://doi.org/@LEANDOI@
 
-**This branch (`lean-graphs`) is newer than the archive.**  It adds the formal proofs for a second paper on enzyme sharing (in preparation): the exact safe loadings for *any* pattern of enzyme sharing, with a bound for each enzyme, when every tier has two enzymes that are not
-forms of tiers (`EL.graphs`; statements in `EnzymeLoadingLean/GraphStatement.lean`, proof in `Graph.lean`, explanation in section 13 of `PROOF.md`).  `EL.main` and its proof are unchanged.
+**New in 1.1.0**: the formal proofs for the second paper, on enzyme sharing (`EL.graphs`).  `EL.main`, its proof and its exported proof are the same as in 1.0.0 (https://doi.org/10.5281/zenodo.25754836).
 
-Paper: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant
-sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).  This branch contains Lean proofs of the numbered
-theorems, propositions and corollaries of the main text that are statements about all networks of a kind, and nothing else.  The published version v2.31 (tag `v2.31`) does not depend on it.
+| paper | theorem | read | explanation |
+|---|---|---|---|
+| I (cascades) | `EL.main` | `EnzymeLoadingLean/Statement.lean` | `PROOF.md`, sections 1 to 12 |
+| II (enzyme sharing) | `EL.graphs` | sections 1 and 2 of `Statement.lean`, then `EnzymeLoadingLean/GraphStatement.lean` | `PROOF.md`, sections 2, 3 and 13 |
+
+- Paper I: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).
+- Paper II: S. Kaneko, *Which patterns of enzyme sharing allow several steady states? Exact occupancy thresholds from the circuits of the sharing graph* (preprint, https://doi.org/@PAPERDOI@).
+
+For paper I the repository contains Lean proofs of the numbered theorems, propositions and corollaries of the main text that are statements about all networks of a kind, and nothing else.  The published version v2.31 of that paper (tag `v2.31`) does not depend on it.
 
 The loading of an enzyme is the amount of its complexes divided by its free amount.  The Jacobian J at a positive steady state has the
 *stable sign* when (-1)^r e_r(J) > 0 (r: rank of the stoichiometric matrix).  This is necessary, not sufficient, for local
@@ -16,7 +21,7 @@ exponential stability; the opposite sign gives a positive real eigenvalue, that 
 **The general criterion** (`EL.Gen.safe_of`, `EL.Gen.unsafe_of`).  For every network of chains of reversible enzymatic steps, whatever enzymes act
 where, the question "which loading is safe" is reduced to a question about finitely many real numbers: a step bound and three rules.
 
-**The theorems** are the 27 statements in section 5 at the end of `EnzymeLoadingLean/Statement.lean`; `EL.main` (`Core.lean`) proves all of them.
+**Paper I**: the 27 statements in section 5 at the end of `EnzymeLoadingLean/Statement.lean`; `EL.main` (`Core.lean`) proves all of them.
 
 - 5: the n-site cycle, n >= 2: the safe loading is exactly 1/(n-1); with the kinase clamped, phosphatase loading <= 1/(n-1) is safe.
 - 7: a forest of cycles in which every external enzyme acts on one tier: loading <= 1/W is safe if W > 0 and W >= n_t - 1 for all t.
@@ -42,9 +47,22 @@ Theorems 18 to 25 give the exact safe loading 1/W* for all numbers of sites and 
 state with all loadings <= 1/W* has the stable sign, and for every larger loading some positive steady state has a positive real eigenvalue.  All rates
 and all flux directions are allowed unless a statement says otherwise.  Section 12 of `PROOF.md` lists what is not formalized and where a statement differs from the one in the paper.
 
-## Read it: one file
+**Paper II**: any pattern of enzyme sharing, when every substrate (tier) has two enzymes that are not forms of substrates.  `EL.graphs` (`Graph.lean`) proves the 8 statements of `GraphStatement.lean`:
 
-To know what is proved, read **`EnzymeLoadingLean/Statement.lean`** (about 600 lines) and nothing else.  It contains every definition that the statements use, except those of Mathlib, and the
+| statement | in paper II |
+|---|---|
+| `Loads` | Theorem 1: a bound for each enzyme (the formal unsafe side has loadings <= 1/W; Section 5 of the paper says why this is no loss) |
+| `Sharing` | Theorem 2: one bound for all enzymes |
+| `NoCircuit`, `AnyPattern`, `EvenCircuit` | Corollary 3 (a), (b), (c) |
+| `SamePair` | Corollary 4 (a), first statement |
+| `RingOfEnzymes` | the threshold of a single circuit |
+| `Totals` | Corollary 8, the statement on the sign |
+
+Not formalized: the statements on the number of steady states (they use a theorem of Conradi et al. 2017), irreversible catalysis, more intermediates, and the bistable example.
+
+## Read it: one file for each paper
+
+To know what is proved for paper I, read **`EnzymeLoadingLean/Statement.lean`** (about 600 lines) and nothing else; for paper II its sections 1 and 2 and **`GraphStatement.lean`** (113 lines).  It contains every definition that the statements use, except those of Mathlib, and the
 statements themselves; everything else is proof and is checked by the machine.  `T20W` connects the threshold `W20` with the words
 of Theorem 20 in the paper; `Sat` says that the hypotheses can be satisfied.
 
@@ -61,20 +79,22 @@ There are three ways.
     bash check.sh
 
 downloads the part of Mathlib that is used, builds, and fails if the build fails, if a forbidden word (sorry, admit, native_decide, axiom, ...) occurs, if any declaration
-uses an axiom other than propext, Classical.choice, Quot.sound, if a test does not behave as expected, or if a second kernel rejects `EL.main`.
+uses an axiom other than propext, Classical.choice, Quot.sound, if a test does not behave as expected, or if a second kernel rejects `EL.main` or `EL.graphs`.
 The build output is in `build.log`.  `NOFETCH=1 bash check.sh` skips the download.
 
-**On GitHub**: the workflow `check` runs `check.sh` on a fresh machine and compares the hash of the exported proof with the one below.
+**On GitHub**: the workflow `check` runs `check.sh` on a fresh machine and compares the hashes of the exported proofs with those below.
 
-**Only the proof, without Lean and Mathlib**: put the file `main.export.xz` next to this file and run
+**Only the proof, without Lean and Mathlib**: put the files `main.export.xz` (paper I) and `graphs.export.xz` (paper II), or one of them, next to this file and run
 
     bash second_kernel.sh
 
-It checks `EL.main` and everything it uses, Mathlib included, with [nanoda](https://github.com/ammkrn/nanoda_lib), a kernel written independently in Rust.  `nanoda_bin` is
+It checks `EL.main` and `EL.graphs` and everything they use, Mathlib included, with [nanoda](https://github.com/ammkrn/nanoda_lib), a kernel written independently in Rust.  `nanoda_bin` is
 looked for in the search path and in the Lean toolchain (Lean 4.36 contains it).  This shows that the exported proof is right; that the exported definitions are
-those of `Statement.lean` is shown by the first way, which makes the export itself.
-The first way reproduces `main.export` byte for byte; its SHA-256 is
-`b30ce68db8b3892fb9becc05db324f3efd320090d91c6402486f188e16c29c9f`.
+those of `Statement.lean` and `GraphStatement.lean` is shown by the first way, which makes the export itself.
+The first way reproduces the exports byte for byte.  Their SHA-256:
+
+    b30ce68db8b3892fb9becc05db324f3efd320090d91c6402486f188e16c29c9f  main.export
+    567cba99eda94f3a61549f351ced8c6728afc6b1b7e7a2a54edef5945f309255  graphs.export
 
 ## Time and size
 
@@ -82,9 +102,9 @@ The first way reproduces `main.export` byte for byte; its SHA-256 is
 |---|---|
 | download of the used part of Mathlib | 2,750 files, 170 MB (all of Mathlib: 9,117 files, 458 MB) |
 | disk space with Mathlib | 2.9 GB (all of Mathlib: 7.3 GB) |
-| build, 37 modules, about 10,100 lines | 4 minutes (memory for one process: 3.3 GB at most in the previous version, not measured again) |
+| build, 40 modules, about 11,700 lines | 4 minutes (memory for one process: 3.3 GB at most in the previous version, not measured again) |
 | `check.sh` on a new clone, download included | 7 minutes |
-| `second_kernel.sh` | 20 seconds |
+| `second_kernel.sh`, both proofs | 40 seconds |
 
 ## Use of AI
 

@@ -321,7 +321,7 @@ Substitution in Theorems 18 and 5.  Theorem 14: W_rev <= W_rr because the quadra
 
 The safe sides are statements about the sign of e_r(J), as in the paper; they do not say that the states are stable.
 
-## 13. Any pattern of enzyme sharing (`Loads.lean`, `Graph.lean`; not in the paper on cascades)
+## 13. Any pattern of enzyme sharing (`Loads.lean`, `Graph.lean`; the paper on enzyme sharing)
 
 Every tier t has two enzymes, the same on all its steps, and they are not forms of tiers.  An enzyme may act on any number of tiers.  The enzymes are the vertices of a graph, a tier is an edge.
 

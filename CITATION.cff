@@ -1,16 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this formalization, please cite it and the paper."
+message: "If you use this formalization, please cite it and the paper whose theorems you use."
 title: "Exact loading thresholds for enzymatic cascades: a Lean 4 formalization"
 authors:
   - family-names: Kaneko
     given-names: Shigeo
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
-version: "1.0.0"
-doi: 10.5281/zenodo.25754836
-date-released: "2026-12-29"
+version: "1.1.0"
+doi: @LEANDOI@
+date-released: "@DATE@"
 license: MIT
-repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-v1.0.0"
+repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-v1.1.0"
 keywords:
   - Lean 4
   - formal proof
@@ -25,4 +25,13 @@ references:
         orcid: "https://orcid.org/0009-0008-3403-3659"
     year: 2026
     doi: 10.5281/zenodo.24453096
+    notes: "Preprint, not peer reviewed."
+  - type: unpublished
+    title: "Which patterns of enzyme sharing allow several steady states? Exact occupancy thresholds from the circuits of the sharing graph"
+    authors:
+      - family-names: Kaneko
+        given-names: Shigeo
+        orcid: "https://orcid.org/0009-0008-3403-3659"
+    year: 2026
+    doi: @PAPERDOI@
     notes: "Preprint, not peer reviewed."
