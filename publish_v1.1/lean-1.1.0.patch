@@ -1,7 +1,7 @@
 From 6136e50c9c9699abd5a03e7bfd41bbf22af6885f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 30 Dec 2026 12:40:10 +0900
-Subject: [PATCH 1/2] Version 1.1.0 (DOIs to be filled in)
+Subject: [PATCH 1/3] Version 1.1.0 (DOIs to be filled in)
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01TsKm6ZQ3VNwVkj18bN2Ndr
@@ -320,7 +320,7 @@ index d819bbb..26a28f8 100644
 From d1259e1bf27eeddfdb965cda541a459e302c9a56 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 30 Dec 2026 12:53:00 +0900
-Subject: [PATCH 2/2] README: measured time
+Subject: [PATCH 2/3] README: measured time
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01TsKm6ZQ3VNwVkj18bN2Ndr
@@ -343,6 +343,34 @@ index d0e11c8..93351ba 100644
  | `second_kernel.sh`, both proofs | 40 seconds |
  
  ## Use of AI
+-- 
+2.43.0
+
+
+From 59b07f960fe4583acb2b7d3323d1bf8d1a4eea30 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 12:53:09 +0900
+Subject: [PATCH 3/3] README: only measured times
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TsKm6ZQ3VNwVkj18bN2Ndr
+---
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 93351ba..acf3e32 100644
+--- a/README.md
++++ b/README.md
+@@ -102,7 +102,7 @@ The first way reproduces the exports byte for byte.  Their SHA-256:
+ |---|---|
+ | download of the used part of Mathlib | 2,750 files, 170 MB (all of Mathlib: 9,117 files, 458 MB) |
+ | disk space with Mathlib | 2.9 GB (all of Mathlib: 7.3 GB) |
+-| build, 40 modules, about 11,700 lines | 5 minutes, estimated from the line below (memory for one process: 3.3 GB at most in the previous version, not measured again) |
++| build, 40 modules, about 11,700 lines | included in the next line; about 4 minutes for the 37 modules of version 1.0.0 |
+ | `check.sh` on a new clone, download included | 9 minutes |
+ | `second_kernel.sh`, both proofs | 40 seconds |
+ 
 -- 
 2.43.0
 
