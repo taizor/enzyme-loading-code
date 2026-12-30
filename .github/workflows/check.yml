@@ -3,7 +3,7 @@ name: check
 on:
   workflow_dispatch:
   push:
-    branches: [lean-final]
+    branches: [lean-final, lean-graphs]
     tags: ['lean-v*']
 permissions:
   contents: read

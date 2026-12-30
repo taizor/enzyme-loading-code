@@ -66,10 +66,13 @@ open Finset EL.Gen
 /-- any pattern of sharing, two enzymes on every tier: the safe loading is decided by the largest critical number ω.  It is exactly 1/(ω - 1); if ω = 1, every loading is safe -/
 def Sharing : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] [Nonempty τ] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p →
   ∃ ω, IsGreatest {ω | A.Crit ω} ω ∧ (∀ W, 0 < W → ω ≤ W + 1 → A.Safe (1 / W)) ∧ (A.Connected → 1 < ω → A.Exact (ω - 1))
+/-- whatever the pattern is: if every tier has at most N sites, the loading 1/(2N - 1) is safe.  For two tiers with N sites and the same two enzymes it is the exact value (`SamePair`) -/
+def AnyPattern : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ N : ℕ, (∀ t, A.n t ≤ N) → 1 ≤ N →
+  A.Safe (1 / (2 * N - 1))
 /-- m tiers with the same two enzymes: the two largest tiers a and b decide, W* = n_a + n_b - 1 -/
 def SamePair : Prop := ∀ (m : ℕ) (hm : 1 ≤ m) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (a b : Fin m), a ≠ b → (∀ t t' : Fin m, t ≠ t' → n t + n t' ≤ n a + n b) →
   (netSame m hm n hn).Exact ((n a : ℝ) + n b - 1)
 /-- a ring of N ≥ 2 enzymes and N tiers: W* + 1 is the largest root -/
 def RingOfEnzymes : Prop := ∀ (N : ℕ), 2 ≤ N → ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), ∃ ω, IsGreatest (ringRoots N n) ω ∧ (netRing N n hn).Exact (ω - 1)
-def Graphs : Prop := Sharing ∧ SamePair ∧ RingOfEnzymes
+def Graphs : Prop := Sharing ∧ AnyPattern ∧ SamePair ∧ RingOfEnzymes
 end EL.Statement

@@ -435,6 +435,15 @@ theorem one_le_prod_real {ι : Type} (I : Finset ι) (f : ι → ℝ) (h : ∀ i
 theorem rho_cont (n : ℝ) (s : Prop) [Decidable s] : Continuous fun ω => rho n ω s := by
   unfold rho; split_ifs <;> fun_prop
 
+/-- **a loading that is safe whatever the pattern of sharing is**: beyond ω = 2 n every factor is ≥ 1 -/
+theorem safe_any_pattern [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (N : ℕ) (hN : ∀ t, A.n t ≤ N) (N1 : 1 ≤ N) : A.Safe (1 / (2 * N - 1)) := by
+  have h1 : ∀ t, (1 : ℝ) ≤ A.n t := fun t => by exact_mod_cast A.hn t
+  have h2 : ∀ t, (A.n t : ℝ) ≤ N := fun t => by exact_mod_cast hN t
+  have h3 : (1 : ℝ) ≤ N := by exact_mod_cast N1
+  refine (graph_exact E (2 * N - 1) (by linarith) (fun t => by linarith [h2 t]) fun k c t _ S _ _ => one_le_prod_real _ _ fun i _ => ?_).1
+  have a := h1 (t i); have b := h2 (t i)
+  unfold rho; split_ifs <;> rw [le_div_iff₀ (by linarith)] <;> linarith
+
 /-- a product < 1 has a root further on -/
 theorem root_after {ι : Type} (I : Finset ι) (m : ι → ℝ) (hm : ∀ i ∈ I, 1 ≤ m i) (s : ι → Prop) [DecidablePred s] (ω : ℝ) (h1 : 1 ≤ ω) (h : ∏ i ∈ I, rho (m i) ω (s i) < 1) :
     ∃ ω', ω < ω' ∧ ∏ i ∈ I, rho (m i) ω' (s i) = 1 := by
@@ -743,4 +752,4 @@ end EL.Gen
 
 /-- **the result of this file** -/
 theorem EL.graphs : EL.Statement.Graphs :=
-  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN⟩
+  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN⟩

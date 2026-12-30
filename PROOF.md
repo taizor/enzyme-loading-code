@@ -342,7 +342,8 @@ circuit.  By 3.4 the witness extends to the whole network if it is connected.
 *13.4 The threshold* (`graph_threshold`).  The critical numbers are the sizes n_t and the roots of "product = 1" on the circuits.  There are finitely many.  W* + 1 is the largest one.
 
 *13.5 Consequences.*  Many tiers with the same two enzymes (`same_exact`): all circuits have two tiers, and (omega - n)(omega - n') = n n' gives omega = n + n'; so W* is the sum of the two largest sizes minus 1.  This contains the twins of 3.5.
-A ring of N enzymes and N tiers (`ring_exact`): the ring is the only circuit.  Without circuits (the graph is a forest) only the sizes n_t count, as in Theorem 7.
+A ring of N enzymes and N tiers (`ring_exact`): the ring is the only circuit.  If all tiers have at most N sites, all factors are >= 1 for omega >= 2N, so the loading 1/(2N - 1) is safe for every pattern of sharing
+(`safe_any_pattern`); by `same_exact` no larger loading is safe for all of them.  Without circuits (the graph is a forest) only the sizes n_t count, as in Theorem 7.
 
 *13.6 How it was found.*  The formula for rings was guessed from numerical values of the criterion of section 2 for small networks.  A first guess (S as small as possible) failed for the sizes 1, 1, 1, 3 (`tests/R76`); the corrected one was
 then proved.  The computations are not used in the proof.
