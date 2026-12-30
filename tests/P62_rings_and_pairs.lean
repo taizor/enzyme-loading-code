@@ -4,12 +4,12 @@ open Finset EL.Gen EL.Statement
 
 /-- three tiers with 1, 2, 3 sites and the same two enzymes: W* = 3 + 2 - 1 -/
 example (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (h0 : n 0 = 1) (h1 : n 1 = 2) (h2 : n 2 = 3) : (netSame 3 (by norm_num) n hn).Exact 4 := by
-  have := EL.graphs.2.2.1 3 (by norm_num) n hn 2 1 (by decide) (by intro t t' h; fin_cases t <;> fin_cases t' <;> simp_all)
+  have := EL.graphs.2.2.2.1 3 (by norm_num) n hn 2 1 (by decide) (by intro t t' h; fin_cases t <;> fin_cases t' <;> simp_all)
   simp [h1, h2] at this; norm_num at this; exact this
 
 /-- two kinases, two phosphatases, four substrates with one site: W* = 1, although one such tier alone is safe at every loading -/
 example : (netRing 4 (fun _ => 1) (fun _ => le_rfl)).Exact 1 := by
-  obtain ⟨ω, ⟨⟨S, h1, h2, h3, h4⟩, hu⟩, hE⟩ := EL.graphs.2.2.2 4 (by norm_num) (fun _ => 1) (fun _ => le_rfl)
+  obtain ⟨ω, ⟨⟨S, h1, h2, h3, h4⟩, hu⟩, hE⟩ := EL.graphs.2.2.2.2 4 (by norm_num) (fun _ => 1) (fun _ => le_rfl)
   have two : (2 : ℝ) ∈ ringRoots 4 (fun _ => 1) := ⟨∅, by simp, by decide, fun _ _ => by norm_num, by norm_num⟩
   have le := hu two
   have ω2 : ω = 2 := by

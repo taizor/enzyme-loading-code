@@ -444,6 +444,40 @@ theorem safe_any_pattern [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.
   have a := h1 (t i); have b := h2 (t i)
   unfold rho; split_ifs <;> rw [le_div_iff₀ (by linarith)] <;> linarith
 
+/-- **the condition on total amounts** -/
+theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (N : ℕ) (hN : ∀ t, A.n t ≤ N) (N1 : 1 ≤ N) (k : A.Re → ℝ) (x : A.Sp → ℝ) (hx : A.net.PosSteadyState k x)
+    (h : ∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), 2 * N * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) : StableSign (A.net.jac k x) A.net.rank := by
+  have pos : ∀ s, 0 < x s := hx.2.1
+  have h3 : (1 : ℝ) ≤ N := by exact_mod_cast N1
+  refine safe_any_pattern E N hN N1 k x hx fun f => ?_
+  have sb : ∑ c ∈ A.cat f, x c = ∑ c : A.Cpx, if A.enz c = f then x (.inr c) else 0 := by
+    rw [Arch.cat, sum_image (fun _ _ _ _ h => Sum.inr_injective h), sum_filter]
+  by_cases hf : ∃ t₀, f ∈ ({e t₀, p t₀} : Finset A.Free)
+  · obtain ⟨t₀, hf⟩ := hf
+    -- the bound amount of f is at most the total of its substrates
+    have le : ∑ c ∈ A.cat f, x c ≤ ∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t := by
+      calc ∑ c ∈ A.cat f, x c = ∑ c : A.Cpx, ∑ t with f ∈ ({e t, p t} : Finset A.Free), if c.1 = t then (if A.enz c = f then x (.inr c) else 0) else 0 := by
+            rw [sb]; refine sum_congr rfl fun c _ => ?_
+            rw [sum_ite_eq]
+            by_cases q : A.enz c = f
+            · have : c.1 ∈ univ.filter fun t => f ∈ ({e t, p t} : Finset A.Free) := by
+                rw [mem_filter, ← E.act c.1 c.2.1, ← q]; exact ⟨mem_univ _, c.2.2.2⟩
+              rw [ite_eq_left this]
+            · simp [q]
+        _ = ∑ t with f ∈ ({e t, p t} : Finset A.Free), ∑ c : A.Cpx, if c.1 = t then (if A.enz c = f then x (.inr c) else 0) else 0 := sum_comm
+        _ ≤ _ := by
+            refine sum_le_sum fun t _ => ?_
+            refine (sum_le_sum (g := fun c : A.Cpx => if c.1 = t then x (.inr c) else 0) fun c _ => ?_).trans (le_add_of_nonneg_left (sum_nonneg fun k _ => (pos _).le))
+            split_ifs <;> [exact le_rfl; exact (pos _).le; exact le_rfl]
+    have q := h t₀ f hf
+    rw [Arch.enzymeTotal] at q
+    rw [loading, div_le_div_iff₀ (pos _) (by linarith)]
+    nlinarith [mul_le_mul_of_nonneg_left le (show (0 : ℝ) ≤ 2 * N by linarith)]
+  · have : ∑ c ∈ A.cat f, x c = 0 := by
+      rw [sb]; refine sum_eq_zero fun c _ => ite_eq_right fun q => hf ⟨c.1, ?_⟩
+      rw [← E.act c.1 c.2.1, ← q]; exact c.2.2.2
+    rw [loading, this, zero_div]; exact (one_div_pos.2 (by linarith)).le
+
 /-- a product < 1 has a root further on -/
 theorem root_after {ι : Type} (I : Finset ι) (m : ι → ℝ) (hm : ∀ i ∈ I, 1 ≤ m i) (s : ι → Prop) [DecidablePred s] (ω : ℝ) (h1 : 1 ≤ ω) (h : ∏ i ∈ I, rho (m i) ω (s i) < 1) :
     ∃ ω', ω < ω' ∧ ∏ i ∈ I, rho (m i) ω' (s i) = 1 := by
@@ -752,4 +786,4 @@ end EL.Gen
 
 /-- **the result of this file** -/
 theorem EL.graphs : EL.Statement.Graphs :=
-  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN⟩
+  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, fun _ _ _ _ _ _ _ _ _ E N h1 h2 k x hx h => EL.Gen.safe_totals E N h1 h2 k x hx h, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN⟩
