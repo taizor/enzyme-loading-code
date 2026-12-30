@@ -2,7 +2,7 @@
 
 Archived version 1.0.0: https://doi.org/10.5281/zenodo.25754836
 
-**This branch (`lean-graphs`) is newer than the archive.**  It adds a result that is not in the paper: the exact safe loading for *any* pattern of enzyme sharing when every tier has two enzymes that are not
+**This branch (`lean-graphs`) is newer than the archive.**  It adds the formal proofs for a second paper on enzyme sharing (in preparation): the exact safe loadings for *any* pattern of enzyme sharing, with a bound for each enzyme, when every tier has two enzymes that are not
 forms of tiers (`EL.graphs`; statements in `EnzymeLoadingLean/GraphStatement.lean`, proof in `Graph.lean`, explanation in section 13 of `PROOF.md`).  `EL.main` and its proof are unchanged.
 
 Paper: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant

@@ -321,30 +321,34 @@ Substitution in Theorems 18 and 5.  Theorem 14: W_rev <= W_rr because the quadra
 
 The safe sides are statements about the sign of e_r(J), as in the paper; they do not say that the states are stable.
 
-## 13. Any pattern of enzyme sharing (`Graph.lean`; not in the paper)
+## 13. Any pattern of enzyme sharing (`Loads.lean`, `Graph.lean`; not in the paper on cascades)
 
-Every tier t has two enzymes, the same on all its steps, and they are not forms of tiers.  An enzyme may act on any number of tiers.  The enzymes are the vertices of a graph, a tier is an edge.  Let omega = W + 1.
+Every tier t has two enzymes, the same on all its steps, and they are not forms of tiers.  An enzyme may act on any number of tiers.  The enzymes are the vertices of a graph, a tier is an edge.
+
+*13.0 A bound for each enzyme* (`Loads.lean`).  Every enzyme f gets its own number W_f > 0, and the question is which states with loading of f at most 1/W_f, for all f, have the stable sign.  The criterion of section 2
+holds with the same proofs: the free enzyme f gives W_f to each of its complexes, and the rule (S) for f has the factor omega_f = W_f + 1.  In 13.1 to 13.3 omega is the number of the enzyme v from which the step starts.
 
 *13.1 The reason of an enzyme* (`edge_num`, `reason`).  Let v be an enzyme with z_v > 0 (the other sign is a reflection).  Some tier explains v, and this tier is explained without v; let u be its other enzyme, n its size.
 The tier reaches -omega z_v and is less than n |z_u - z_v| wide.  It has both signs, or it is negative and its largest z is at least -z_u.  So
 - z_u < 0 and |z_u| > rho z_v with rho = (omega - n)/n, or
 - z_u > 0 and z_u > rho z_v with rho = (omega + n)/(n + 1).
 
-*13.2 Safe side* (`graph_cert`).  Suppose some enzyme has z ≠ 0.  Go from v to u, from u to its own other enzyme, and so on.  The graph is finite, so the way closes.  A tier is not used twice: it would have to explain both of
+*13.2 Safe side* (`good_safe`).  Suppose some enzyme has z ≠ 0.  Go from v to u, from u to its own other enzyme, and so on.  The graph is finite, so the way closes.  A tier is not used twice: it would have to explain both of
 its enzymes, and for omega >= n it is too narrow for that.  So the way closes to a circuit of k >= 2 different tiers and k different enzymes, and the inequalities give: product of the rho < 1.
 Let S be the set of tiers on the circuit whose enzymes have the same sign.  The number of sign changes is even, so |S| and k have the same parity.  Hence, if all such products are >= 1 on all circuits, all enzymes have z = 0, and
 then all forms, too.  For S = all tiers of the circuit the product is always >= 1.
 
-*13.3 Unsafe side* (`edge_pick`, `ring_wit`).  Let the product be 1 at omega' for some S that is not everything, and omega < omega'.  Give the enzymes of the circuit the values with |z_u| = rho(omega') |z_v| and the signs of S; they fit
+*13.3 Unsafe side* (`raise`, `edge_pick`, `ring_wit`, `tier_witV`).  If the product is < 1 for some S that is not everything, raise all omega_f by the same amount until it is 1; call the new numbers omega'.  So omega < omega'.  Give the enzymes of the circuit the values with |z_u| = rho(omega') |z_v| and the signs of S; they fit
 together after one round.  Since omega < omega', every tier can be chosen so that 13.1 holds with strict inequalities.  A tier outside S has both signs and explains itself and its first enzyme; from there the explanation goes around the
-circuit.  By 3.4 the witness extends to the whole network if it is connected.
+circuit.  By 3.4 the witness extends to the whole network if it is connected.  If omega_v < n for an enzyme v of a tier, the tier alone is a witness.  Together: the conditions `Good` (n_t <= omega_v for the enzymes of t, and all
+products >= 1 on all circuits, read in both directions) are exact (`loads_exact`).  For two tiers with one site and the same enzymes they say that the product of the two loadings is at most 1.
 
-*13.4 The threshold* (`graph_threshold`).  The critical numbers are the sizes n_t and the roots of "product = 1" on the circuits.  There are finitely many.  W* + 1 is the largest one.
+*13.4 The threshold for one common bound* (`graph_threshold`).  The critical numbers are the sizes n_t and the roots of "product = 1" on the circuits.  There are finitely many.  W* + 1 is the largest one.
 
 *13.5 Consequences.*  Many tiers with the same two enzymes (`same_exact`): all circuits have two tiers, and (omega - n)(omega - n') = n n' gives omega = n + n'; so W* is the sum of the two largest sizes minus 1.  This contains the twins of 3.5.
 A ring of N enzymes and N tiers (`ring_exact`): the ring is the only circuit.  If all tiers have at most N sites, all factors are >= 1 for omega >= 2N, so the loading 1/(2N - 1) is safe for every pattern of sharing
 (`safe_any_pattern`); by `same_exact` no larger loading is safe for all of them.
-In total amounts (`safe_totals`): let B be the bound amount of an enzyme f, and F its free amount.  The substrates on which f acts contain B and more, so (W + 1)(their total) <= F + B gives W B < F, and the loading of f is below 1/W.  This holds for every safe loading 1/W, for instance with W + 1 = 2N or with the largest critical number W + 1.  Without circuits (the graph is a forest) only the sizes n_t count, as in Theorem 7.
+In total amounts (`safe_totals`): let B be the bound amount of an enzyme f, and F its free amount.  The substrates on which f acts contain B and more, so omega_f (their total) <= F + B gives W_f B < F, and the loading of f is below 1/W_f.  This holds for all safe W, for instance with omega_f = 2N or with the largest critical number.  Without circuits (the graph is a forest) only the sizes n_t count, as in Theorem 7.
 If some circuit has even length and all its tiers have the largest size N, then S = {} gives the product 1 at omega = 2N, so the loading 1/(2N - 1) is exact, whatever the length is (`even_exact`).  If every tier has a
 kinase and a phosphatase and no enzyme is both, all circuits have even length.  So for tiers with one site: without a circuit every loading is safe, with a circuit exactly the loading 1.
 

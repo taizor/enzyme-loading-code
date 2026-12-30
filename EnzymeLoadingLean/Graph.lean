@@ -10,8 +10,7 @@
   So the network is safe if every product with an even number of opposite tiers is ≥ 1 on every circuit.  At the root of "product = 1" the inequalities become equalities, and
   they give the witness for every smaller ω (`ring_wit`).
 -/
-import EnzymeLoadingLean.Modules
-import EnzymeLoadingLean.GraphStatement
+import EnzymeLoadingLean.Loads
 import Mathlib.Dynamics.PeriodicPts.Defs
 
 set_option Elab.async false
@@ -93,23 +92,36 @@ theorem edge_num (ω n l h v u : ℝ) (hn : 1 ≤ n) (hω : n ≤ ω) (h1 : 1 < 
     · exact absurd (mul_pos hv r.1) (not_lt.2 hu.le)
     · exact ⟨by linarith, r.2.2⟩
 
+/-- the rules on all tiers, for the free species -/
+structure Arch.ClosedOnV (A : Arch τ ε) (W : A.Free → ℝ) (lo hi : τ → ℝ) (z : A.Free → ℝ) (C : A.Free → Prop) : Prop where
+  same : ∀ t, ∀ k k', C (.inr ⟨t, k⟩) → C (.inr ⟨t, k'⟩)
+  m : ∀ t, lo t ≤ 0 → 0 ≤ hi t → ∀ k, C (.inr ⟨t, k⟩)
+  e : ∀ t, ∀ i, ∀ e ∈ A.act t i, C e → ((hi t < 0 ∧ 0 < z e ∧ -hi t ≤ z e) ∨ (0 < lo t ∧ z e < 0 ∧ lo t ≤ -z e)) → ∀ k, C (.inr ⟨t, k⟩)
+  s : ∀ t, ∀ i, ∀ e ∈ A.act t i, (∀ k, C (.inr ⟨t, k⟩)) → ((0 ≤ z e ∧ lo t ≤ -((W e + 1) * z e)) ∨ (z e ≤ 0 ∧ -((W e + 1) * z e) ≤ hi t)) → C e
+
+theorem closedOn_allV (W : A.Free → ℝ) (z : A.Free → ℝ) (lo hi : τ → ℝ) (hC : ∀ C, A.ClosedV W lo hi z C → ∀ l, C l) (C : A.Free → Prop) (H : A.ClosedOnV W lo hi z C) (f : A.Free) : C f := by
+  have hw : ∀ e : A.Free, Sum.elim (fun e => C (.inl e)) (fun t => ∀ k, C (.inr ⟨t, k⟩)) (A.lw e) ↔ C e := by
+    rintro (e | ⟨t, k⟩); exacts [Iff.rfl, ⟨fun h => h k, fun h k' => H.same t k k' h⟩]
+  have := hC (Sum.elim (fun e => C (.inl e)) (fun t => ∀ k, C (.inr ⟨t, k⟩))) ⟨H.m, fun t i e he h1 h2 => H.e t i e he ((hw e).1 h1) h2, fun t i e he h1 h2 => (hw e).2 (H.s t i e he h1 h2)⟩
+  exact (hw f).1 (this _)
+
 /-- **the reason of an enzyme** -/
-theorem reason [Fintype τ] {e p : τ → A.Free} (E : A.Edges e p) (W : ℝ) (hW : 0 < W) (hn : ∀ t, (A.n t : ℝ) ≤ W + 1) (z : A.Free → ℝ) (lo hi : τ → ℝ)
+theorem reason [Fintype τ] {e p : τ → A.Free} (E : A.Edges e p) (W : A.Free → ℝ) (hW : ∀ f, 0 < W f) (hn : ∀ t i, ∀ f ∈ A.act t i, (A.n t : ℝ) ≤ W f + 1) (z : A.Free → ℝ) (lo hi : τ → ℝ)
     (lh : ∀ t, lo t ≤ hi t) (w : ∀ t, ∀ a b : ℝ, a < b → (a ≤ z (e t) ∧ z (e t) ≤ b) → (a ≤ z (p t) ∧ z (p t) ≤ b) → hi t - lo t < A.n t * (b - a))
-    (hC : ∀ C, A.ClosedOn W univ lo hi z C → ∀ f, A.On univ f → C f) (v : A.Free) (hv : ∃ t, v = e t ∨ v = p t) (h0 : z v ≠ 0) :
-    ∃ t u, (v = e t ∧ u = p t ∨ v = p t ∧ u = e t) ∧ z u ≠ 0 ∧ rho (A.n t) (W + 1) (0 < z v * z u) * |z v| < |z u| ∧
-      (z v * z u < 0 → (W + 1) * |z v| ≤ (if 0 < z v then -lo t else hi t) ∧ lo t ≤ 0 ∧ 0 ≤ hi t) := by
+    (hC : ∀ C, A.ClosedOnV W lo hi z C → ∀ f, C f) (v : A.Free) (hv : ∃ t, v = e t ∨ v = p t) (h0 : z v ≠ 0) :
+    ∃ t u, (v = e t ∧ u = p t ∨ v = p t ∧ u = e t) ∧ z u ≠ 0 ∧ rho (A.n t) (W v + 1) (0 < z v * z u) * |z v| < |z u| ∧
+      (z v * z u < 0 → (W v + 1) * |z v| ≤ (if 0 < z v then -lo t else hi t) ∧ lo t ≤ 0 ∧ 0 ≤ hi t) := by
   by_contra hno
   have hN : ∀ s, (1 : ℝ) ≤ A.n s := fun s => by exact_mod_cast A.hn s
   have notier : ∀ t k, v ≠ .inr ⟨t, k⟩ := by
     rintro t k rfl; obtain ⟨s, h | h⟩ := hv
     exacts [(E.out s t).1 (h ▸ rfl), (E.out s t).2 (h ▸ rfl)]
   -- no tier that is explained without v explains v
-  have bad : ∀ t, ∀ u, (v = e t ∧ u = p t ∨ v = p t ∧ u = e t) → ((lo t ≤ 0 ∧ 0 ≤ hi t) ∨ Er (lo t) (hi t) (z u)) → ¬ Sr (W + 1) (lo t) (hi t) (z v) := fun t u h c s =>
-    hno ⟨t, u, h, edge_num (W + 1) (A.n t) (lo t) (hi t) (z v) (z u) (hN t) (hn t) (by linarith) h0 (lh t) (fun a b ab h1 h2 => by
+  have bad : ∀ t, ∀ u, (v = e t ∧ u = p t ∨ v = p t ∧ u = e t) → ((lo t ≤ 0 ∧ 0 ≤ hi t) ∨ Er (lo t) (hi t) (z u)) → ¬ Sr (W v + 1) (lo t) (hi t) (z v) := fun t u h c s =>
+    hno ⟨t, u, h, edge_num (W v + 1) (A.n t) (lo t) (hi t) (z v) (z u) (hN t) (hn t ⟨0, A.hn t⟩ v (by rw [E.of_act h]; exact mem_insert_self _ _)) (by linarith [hW v]) h0 (lh t) (fun a b ab h1 h2 => by
       rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exacts [w t a b ab h1 h2, w t a b ab h2 h1]) s c⟩
-  refine hC (fun f => f ≠ v ∧ ∀ t k, f = .inr ⟨t, k⟩ → ∀ u, (v = e t ∧ u = p t ∨ v = p t ∧ u = e t) → (lo t ≤ 0 ∧ 0 ≤ hi t) ∨ Er (lo t) (hi t) (z u)) ⟨fun t _ k k' h => ?_, fun t _ h1 h2 k => ?_, fun t _ i f hf h h' k => ?_,
-    fun t _ i f hf h h' => ?_⟩ v (by obtain ⟨t, h⟩ := hv; exact on_act _ (mem_univ t) (i := ⟨0, A.hn t⟩) (by rw [E.act]; simpa using h)) |>.1 rfl
+  refine hC (fun f => f ≠ v ∧ ∀ t k, f = .inr ⟨t, k⟩ → ∀ u, (v = e t ∧ u = p t ∨ v = p t ∧ u = e t) → (lo t ≤ 0 ∧ 0 ≤ hi t) ∨ Er (lo t) (hi t) (z u)) ⟨fun t k k' h => ?_, fun t h1 h2 k => ?_, fun t i f hf h h' k => ?_,
+    fun t i f hf h h' => ?_⟩ v |>.1 rfl
   · exact ⟨(notier t k').symm, fun t' k2 h2 => by cases h2; exact h.2 t k rfl⟩
   · exact ⟨(notier t k).symm, fun t' k2 h2 => by cases h2; exact fun _ _ => Or.inl ⟨h1, h2⟩⟩
   · refine ⟨(notier t k).symm, fun t' k2 h2 => ?_⟩
@@ -178,24 +190,31 @@ theorem chain_lt (a r : ℕ → ℝ) (k : ℕ) (hk : 0 < k) (last : a k = a 0) (
   rw [last] at this
   by_contra hc; nlinarith [ha 0]
 
-/-- **the certificate**: every circuit has all its products ≥ 1 -/
-theorem graph_cert [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (W : ℝ) (hW : 0 < W) (hn : ∀ t, (A.n t : ℝ) ≤ W + 1)
-    (hr : ∀ k c t, A.Ring k c t → ∀ S ⊆ range k, S.card % 2 = k % 2 → 1 ≤ ringProd A k t S (W + 1)) : A.Cert W univ := by
+theorem one_le_prod_real {ι : Type} (I : Finset ι) (f : ι → ℝ) (h : ∀ i ∈ I, 1 ≤ f i) : 1 ≤ ∏ i ∈ I, f i := by
   classical
-  intro z lo hi hK hlh hC
+  induction I using Finset.induction_on with
+  | empty => simp
+  | insert a I ha ih => rw [prod_insert ha]; exact one_le_mul_of_one_le_of_one_le (h a (mem_insert_self _ _)) (ih fun i hi => h i (mem_insert_of_mem hi))
+
+/-- **the certificate**: every circuit has all its products ≥ 1 -/
+theorem good_safe [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (W : A.Free → ℝ) (hW : ∀ f, 0 < W f) (hG : A.Good W) : A.SafeAt W := by
+  classical
+  obtain ⟨hn, hr⟩ := hG
+  refine safe_ofV W hW fun z lo hi hK hlh hatt hC0 => ?_
+  have hC := closedOn_allV W z lo hi hC0
   have hN : ∀ s, (1 : ℝ) ≤ A.n s := fun s => by exact_mod_cast A.hn s
-  have lh : ∀ t, lo t ≤ hi t := fun t => ((hlh t (mem_univ t)).1 0).1.trans ((hlh t (mem_univ t)).1 0).2
+  have lh : ∀ t, lo t ≤ hi t := fun t => (hlh t 0).1.trans (hlh t 0).2
   have w : ∀ t, ∀ a b : ℝ, a < b → (a ≤ z (e t) ∧ z (e t) ≤ b) → (a ≤ z (p t) ∧ z (p t) ≤ b) → hi t - lo t < A.n t * (b - a) := fun t a b ab h1 h2 => by
-    obtain ⟨_, k, k', e1, e2⟩ := hlh t (mem_univ t)
+    obtain ⟨k, k', e1, e2⟩ := hatt t
     rw [e1, e2]
-    exact tier_lt z t a b ab (fun i => hK t (mem_univ t) i a b ab (fun f hf => by rw [E.act] at hf; rcases mem_insert.1 hf with rfl | hf; exacts [h1, mem_singleton.1 hf ▸ h2])) k k'
+    exact tier_lt z t a b ab (fun i => hK t i a b ab (fun f hf => by rw [E.act] at hf; rcases mem_insert.1 hf with rfl | hf; exacts [h1, mem_singleton.1 hf ▸ h2])) k k'
   -- the enzymes are 0
   have ez : ∀ v, (∃ t, v = e t ∨ v = p t) → z v = 0 := by
     intro v0 hv0
     by_contra h0
     let V := {v : A.Free // (∃ t, v = e t ∨ v = p t) ∧ z v ≠ 0}
-    have R : ∀ v : V, ∃ t, ∃ u : V, (v.1 = e t ∧ u.1 = p t ∨ v.1 = p t ∧ u.1 = e t) ∧ rho (A.n t) (W + 1) (0 < z v.1 * z u.1) * |z v.1| < |z u.1| ∧
-        (z v.1 * z u.1 < 0 → (W + 1) * |z v.1| ≤ (if 0 < z v.1 then -lo t else hi t) ∧ lo t ≤ 0 ∧ 0 ≤ hi t) := fun v => by
+    have R : ∀ v : V, ∃ t, ∃ u : V, (v.1 = e t ∧ u.1 = p t ∨ v.1 = p t ∧ u.1 = e t) ∧ rho (A.n t) (W v.1 + 1) (0 < z v.1 * z u.1) * |z v.1| < |z u.1| ∧
+        (z v.1 * z u.1 < 0 → (W v.1 + 1) * |z v.1| ≤ (if 0 < z v.1 then -lo t else hi t) ∧ lo t ≤ 0 ∧ 0 ≤ hi t) := fun v => by
       obtain ⟨t, u, h, h1, h2⟩ := reason E W hW hn z lo hi lh w hC v.1 v.2.1 v.2.2
       exact ⟨t, ⟨u, ⟨t, by rcases h with h | h; exacts [Or.inr h.2, Or.inl h.2]⟩, h1⟩, h, h2⟩
     choose T f hf using R
@@ -242,12 +261,13 @@ theorem graph_cert [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges 
       rw [← cs, ← ej] at ri; rw [← cs, ← ei, ← h] at rj
       have a0 := abs_pos.2 (c i).2.2; have b0 := abs_pos.2 (c j).2.2
       by_cases s : 0 < z (c i).1 * z (c j).1
-      · have q1 := rho_same (hN (T (c i))) (show (1 : ℝ) ≤ W + 1 by linarith) _ s
-        have q2 := rho_same (hN (T (c i))) (show (1 : ℝ) ≤ W + 1 by linarith) (0 < z (c j).1 * z (c i).1) (by rwa [mul_comm])
+      · have q1 := rho_same (hN (T (c i))) (show (1 : ℝ) ≤ W (c i).1 + 1 by linarith [hW (c i).1]) _ s
+        have q2 := rho_same (hN (T (c i))) (show (1 : ℝ) ≤ W (c j).1 + 1 by linarith [hW (c j).1]) (0 < z (c j).1 * z (c i).1) (by rwa [mul_comm])
         nlinarith [ri.1, rj.1]
       · have s : z (c i).1 * z (c j).1 < 0 := lt_of_le_of_ne (not_lt.1 s) (mul_ne_zero (c i).2.2 (c j).2.2)
         have r1 := (ri.2 s).1; have r2 := (rj.2 (by rwa [mul_comm])).1
-        have hω := hn (T (c i))
+        have hω := hn (T (c i)) ⟨0, A.hn _⟩ (c i).1 (by rw [act i]; simp)
+        have hω2 := hn (T (c i)) ⟨0, A.hn _⟩ (c j).1 (by rw [act i, ej]; simp)
         rcases lt_or_gt_of_ne (c i).2.2 with a | a
         · have b : 0 < z (c j).1 := by by_contra hc; exact absurd (mul_nonneg_of_nonpos_of_nonpos a.le (not_lt.1 hc)) (not_le.2 s)
           rw [ite_eq_right (not_lt.2 a.le), abs_of_neg a] at r1; rw [ite_eq_left b, abs_of_pos b] at r2
@@ -258,13 +278,17 @@ theorem graph_cert [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges 
           have := wd (z (c j).1) (z (c i).1) (by linarith) ⟨by linarith, le_rfl⟩ ⟨le_rfl, by linarith⟩
           nlinarith
     -- the circuit and its product
-    have P := hr k (fun m => (c m).1) (fun m => T (c m)) ⟨k2, fun i _ j => act i j, congrArg _ ck, ht, fun i hi j hj h => ci i hi j hj (Subtype.ext h)⟩
-      ((range k).filter fun m => 0 < z (c m).1 * z (c (m + 1)).1) (filter_subset _ _) (sign_parity (fun m => z (c m).1) k (by rw [ck]) (fun m => (c m).2.2))
-    refine absurd P (not_le.2 ?_)
-    have e : ringProd A k (fun m => T (c m)) ((range k).filter fun m => 0 < z (c m).1 * z (c (m + 1)).1) (W + 1) = ∏ m ∈ range k, rho (A.n (T (c m))) (W + 1) (0 < z (c m).1 * z (c (m + 1)).1) :=
+    have rp : ∀ m, 0 ≤ rho (A.n (T (c m))) (W (c m).1 + 1) (0 < z (c m).1 * z (c (m + 1)).1) := fun m => rho_pos (hN _) (hn _ ⟨0, A.hn _⟩ _ (by rw [act m]; simp)) _
+    have lt1 := chain_lt (fun m => |z (c m).1|) _ k k0 (by simp only [ck]) (fun m => abs_pos.2 (c m).2.2) (fun m _ => rp m) (fun m _ => by have := (hf (c m)).2.1; rw [← cs] at this; exact this)
+    have e : ringProdAt A k (fun m => (c m).1) (fun m => T (c m)) ((range k).filter fun m => 0 < z (c m).1 * z (c (m + 1)).1) W = ∏ m ∈ range k, rho (A.n (T (c m))) (W (c m).1 + 1) (0 < z (c m).1 * z (c (m + 1)).1) :=
       prod_congr rfl fun m hm => by simp only [rho, mem_filter, hm, true_and]
-    rw [e]
-    exact chain_lt (fun m => |z (c m).1|) _ k k0 (by simp only [ck]) (fun m => abs_pos.2 (c m).2.2) (fun m _ => rho_pos (hN _) (hn _) _) (fun m _ => by have := (hf (c m)).2.1; rw [← cs] at this; exact this)
+    by_cases hS : ((range k).filter fun m => 0 < z (c m).1 * z (c (m + 1)).1) = range k
+    · -- all signs are equal
+      have all : ∀ m ∈ range k, 0 < z (c m).1 * z (c (m + 1)).1 := fun m hm => by rw [← hS] at hm; exact (mem_filter.1 hm).2
+      exact absurd (one_le_prod_real _ _ fun m hm => rho_same (hN (T (c m))) (show (1 : ℝ) ≤ W (c m).1 + 1 by linarith [hW (c m).1]) _ (all m hm)) (not_le.2 lt1)
+    · have P := hr k (fun m => (c m).1) (fun m => T (c m)) ⟨k2, fun i _ j => act i j, congrArg _ ck, ht, fun i hi j hj h => ci i hi j hj (Subtype.ext h)⟩
+        ((range k).filter fun m => 0 < z (c m).1 * z (c (m + 1)).1) (filter_subset _ _) (sign_parity (fun m => z (c m).1) k (by rw [ck]) (fun m => (c m).2.2)) hS
+      rw [e] at P; exact absurd P (not_le.2 lt1)
   -- so every tier is constant, and it has both signs
   have cst : ∀ t, hi t ≤ lo t := fun t => by
     by_contra hc; push Not at hc
@@ -274,17 +298,30 @@ theorem graph_cert [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges 
     rw [sub_zero, mul_div_cancel₀ _ h0.ne'] at this; exact lt_irrefl _ this
   have mix : ∀ t, lo t ≤ 0 ∧ 0 ≤ hi t := fun t => by
     by_contra hc
-    refine hC (fun f => ∀ k, f ≠ .inr ⟨t, k⟩) ⟨fun s _ k k' h k2 h2 => ?_, fun s _ h1 h2 k k2 h => ?_, fun s _ i f hf h h' k k2 h2 => ?_, fun s _ i f hf h h' k h2 => ?_⟩ (.inr ⟨t, 0⟩) (on_form _ (mem_univ t) 0) 0 rfl
+    refine hC (fun f => ∀ k, f ≠ .inr ⟨t, k⟩) ⟨fun s k k' h k2 h2 => ?_, fun s h1 h2 k k2 h => ?_, fun s i f hf h h' k k2 h2 => ?_, fun s i f hf h h' k h2 => ?_⟩ (.inr ⟨t, 0⟩) 0 rfl
     · cases h2; exact h k rfl
     · cases h; exact hc ⟨h1, h2⟩
     · have : z f = 0 := ez f ⟨s, by rw [E.act] at hf; simpa using hf⟩
       rw [this] at h'; rcases h' with h' | h' <;> linarith [h'.2.1]
     · rw [E.act, mem_insert, mem_singleton] at hf; subst h2
       rcases hf with h | h; exacts [(E.out s t).1 (h ▸ rfl), (E.out s t).2 (h ▸ rfl)]
-  rintro f (⟨t, _, k, rfl⟩ | ⟨t, _, i, hf⟩)
-  · have a := (hlh t (mem_univ t)).1 k; have b := mix t; have c := cst t
+  rintro (f | ⟨t, k⟩)
+  · obtain ⟨t, i, hf⟩ := A.hext f
+    exact ez _ ⟨t, by rw [E.act] at hf; simpa using hf⟩
+  · have a := hlh t k; have b := mix t; have c := cst t
     exact le_antisymm (by linarith) (by linarith)
-  · exact ez f ⟨t, by rw [E.act] at hf; simpa using hf⟩
+
+theorem rho_cont (n : ℝ) (s : Prop) [Decidable s] : Continuous fun ω => rho n ω s := by
+  unfold rho; split_ifs <;> fun_prop
+
+/-- beyond ω = 2 n every factor is ≥ 1 -/
+theorem good_any (N : ℕ) (hN : ∀ t, A.n t ≤ N) (N1 : 1 ≤ N) : A.Good (fun _ => 2 * N - 1) := by
+  have h1 : ∀ t, (1 : ℝ) ≤ A.n t := fun t => by exact_mod_cast A.hn t
+  have h2 : ∀ t, (A.n t : ℝ) ≤ N := fun t => by exact_mod_cast hN t
+  have h3 : (1 : ℝ) ≤ N := by exact_mod_cast N1
+  refine ⟨fun t _ _ _ => by linarith [h2 t], fun k c t _ S _ _ _ => one_le_prod_real _ _ fun i _ => ?_⟩
+  have a := h1 (t i); have b := h2 (t i)
+  unfold rho; split_ifs <;> rw [le_div_iff₀ (by linarith)] <;> linarith
 
 /-! ### the witness -/
 
@@ -320,29 +357,29 @@ theorem edge_pick (ω ω' n x : ℝ) (s : Prop) [Decidable s] (hn : 1 ≤ n) (h�
 
 /-- **the witness of a circuit** below the root of "product = 1" -/
 theorem ring_wit [Fintype τ] {e p : τ → A.Free} (E : A.Edges e p) {k : ℕ} {c : ℕ → A.Free} {t : ℕ → τ} (R : A.Ring k c t) (S : Finset ℕ) (hS : S ⊆ range k) (hpar : S.card % 2 = k % 2) (hne : S ≠ range k)
-    (Ws : ℝ) (hn : ∀ i < k, (A.n (t i) : ℝ) ≤ Ws + 1) (hP : ringProd A k t S (Ws + 1) = 1) (W : ℝ) (hW : 0 < W) (hlt : W < Ws) : ∃ T z d, Wit A W T z d := by
+    (W Ws : A.Free → ℝ) (hW : ∀ f, 0 < W f) (hlt : ∀ f, W f < Ws f) (hn : ∀ i < k, (A.n (t i) : ℝ) ≤ Ws (c i) + 1) (hP : ringProdAt A k c t S Ws = 1) : ∃ T z d, WitV A W T z d := by
   classical
   have k0 : 0 < k := by have := R.two; omega
   have hN : ∀ s, (1 : ℝ) ≤ A.n s := fun s => by exact_mod_cast A.hn s
-  let q : ℕ → ℝ := fun i => rho (A.n (t i)) (Ws + 1) (i ∈ S) * (if i ∈ S then 1 else -1)
+  let q : ℕ → ℝ := fun i => rho (A.n (t i)) (Ws (c i) + 1) (i ∈ S) * (if i ∈ S then 1 else -1)
   let v : ℕ → ℝ := fun i => ∏ j ∈ range i, q j
   have vs : ∀ i, v (i + 1) = q i * v i := fun i => by simp only [v, prod_range_succ]; ring
   have v0 : v 0 = 1 := rfl
   have vk : v k = v 0 := by
     rw [v0]
     simp only [v, q, prod_mul_distrib]
-    rw [show ∏ i ∈ range k, rho (A.n (t i)) (Ws + 1) (i ∈ S) = 1 from hP, one_mul, prod_ite, prod_const_one, one_mul, prod_const]
+    rw [show ∏ i ∈ range k, rho (A.n (t i)) (Ws (c i) + 1) (i ∈ S) = 1 from hP, one_mul, prod_ite, prod_const_one, one_mul, prod_const]
     refine Even.neg_one_pow ?_
     have a := card_filter_add_card_filter_not (s := range k) (fun i => i ∈ S)
     rw [card_range, show (range k).filter (fun i => i ∈ S) = S by ext i; simpa using fun h => mem_range.1 (hS h)] at a
     rw [Nat.even_iff]; omega
-  have rne : ∀ i < k, rho (A.n (t i)) (Ws + 1) (i ∈ S) ≠ 0 := fun i hi h => by
-    have : ringProd A k t S (Ws + 1) = 0 := prod_eq_zero (mem_range.2 hi) h
+  have rne : ∀ i < k, rho (A.n (t i)) (Ws (c i) + 1) (i ∈ S) ≠ 0 := fun i hi h => by
+    have : ringProdAt A k c t S Ws = 0 := prod_eq_zero (mem_range.2 hi) h
     rw [hP] at this; exact one_ne_zero this
   have vne : ∀ i ≤ k, v i ≠ 0 := fun i hi => prod_ne_zero_iff.2 fun j hj => mul_ne_zero (rne j (by have := mem_range.1 hj; omega)) (by split_ifs <;> norm_num)
-  have pick : ∀ i, ∃ l h, i < k → |h - l| < A.n (t i) * |v i - v (i + 1)| ∧ (l + (W + 1) * v i) * v i < 0 ∧ (i ∈ S → (h + v (i + 1)) * h < 0) ∧ (i ∉ S → l * h < 0) := fun i => by
+  have pick : ∀ i, ∃ l h, i < k → |h - l| < A.n (t i) * |v i - v (i + 1)| ∧ (l + (W (c i) + 1) * v i) * v i < 0 ∧ (i ∈ S → (h + v (i + 1)) * h < 0) ∧ (i ∉ S → l * h < 0) := fun i => by
     by_cases hi : i < k
-    · obtain ⟨l, h, a⟩ := edge_pick (W + 1) (Ws + 1) (A.n (t i)) (v i) (i ∈ S) (hN _) (hn i hi) (by linarith) (by linarith) (vne i hi.le)
+    · obtain ⟨l, h, a⟩ := edge_pick (W (c i) + 1) (Ws (c i) + 1) (A.n (t i)) (v i) (i ∈ S) (hN _) (hn i hi) (by linarith [hW (c i)]) (by linarith [hlt (c i)]) (vne i hi.le)
       exact ⟨l, h, fun _ => by rw [vs]; exact a⟩
     · exact ⟨0, 0, fun h => absurd h hi⟩
   choose l h hlh using pick
@@ -411,29 +448,118 @@ theorem ring_wit [Fintype τ] {e p : τ → A.Free} (E : A.Edges e p) {k : ℕ} 
     · rw [R.act i hi, mem_insert, mem_singleton] at hf
       rcases hf with rfl | rfl; exacts [call i hi.le, call _ hi]
 
+/-- **the witness of one tier** that is too large for one of its enzymes -/
+theorem tier_witV [Fintype τ] (t : τ) (e p : A.Free) (ha : ∀ i, A.act t i = {e, p}) (hl : A.lw e ≠ A.lw p) (h1 : A.lw e ≠ .inr t) (h2 : A.lw p ≠ .inr t) (W : A.Free → ℝ) (hW : ∀ f, 0 < W f)
+    (hlt : W e + 1 < A.n t) : ∃ T z d, WitV A W T z d := by
+  classical
+  have n0 : (0 : ℝ) < A.n t := by linarith [hW e]
+  have wp : 0 < W p + 1 := by linarith [hW p]
+  set g : ℝ := A.n t - (W e + 1) with hg
+  have g0 : 0 < g := by linarith
+  set b : ℝ := g / (4 * (W p + 1)) with hb
+  have b0 : 0 < b := by positivity
+  have eb : (W p + 1) * b = g / 4 := by rw [hb]; field_simp
+  obtain ⟨z, zs, zx, zo⟩ := lines (A := A) (T := 1) (fun _ => t) (fun _ _ _ => Subsingleton.elim _ _) (two e p) (two_xi hl) (fun j _ => two_out h1 h2 j) (fun j => if j = 0 then 1 else -b) (fun _ => -(W e + 1 + g / 8)) (fun _ => g / 2)
+  have ze : z e = 1 := by simpa [two] using zx 0
+  have zp : z p = -b := by simpa [two] using zx 1
+  have zt : ∀ j : Fin (A.n t + 1), z (.inr ⟨t, j⟩) = -(W e + 1 + g / 8) + j * ((g / 2 - -(W e + 1 + g / 8)) / A.n t) := fun j => zs 0 j
+  have z0 : z (.inr ⟨t, 0⟩) = -(W e + 1 + g / 8) := by rw [zt]; simp
+  have zl : z (.inr ⟨t, Fin.last _⟩) = g / 2 := by rw [zt, Fin.val_last]; field_simp; ring
+  refine ⟨{t}, z, fun _ _ => False, ⟨⟨t, mem_singleton_self t⟩, fun s hs j => ?_, fun s hs k1 k2 => zo s (fun _ h => hs (h ▸ mem_singleton_self _)) k1 k2, fun C hC => ?_⟩⟩
+  · obtain rfl := mem_singleton.1 hs
+    refine Or.inr ⟨e, by rw [ha]; simp, p, by rw [ha]; simp, ?_⟩
+    rw [ze, zp, zt, zt, show ∀ a c : ℝ, a + ((j.succ : Fin _) : ℕ) * c - (a + ((j.castSucc : Fin _) : ℕ) * c) = c by intro a c; simp only [Fin.val_succ, Fin.val_castSucc]; push_cast; ring,
+      abs_of_pos (div_pos (by linarith [hW e]) n0), div_lt_iff₀ n0]
+    have := mul_pos b0 n0; linarith
+  · have ea : ∀ i, e ∈ A.act t i := fun i => by rw [ha]; simp
+    have pa : ∀ i, p ∈ A.act t i := fun i => by rw [ha]; simp
+    have L0 : Laws A {t} (.inr t) := Or.inl ⟨t, mem_singleton_self _, rfl⟩
+    have Le : Laws A {t} (A.lw e) := Or.inr ⟨t, mem_singleton_self _, ⟨0, A.hn _⟩, e, ea _, rfl⟩
+    have Lp : Laws A {t} (A.lw p) := Or.inr ⟨t, mem_singleton_self _, ⟨0, A.hn _⟩, p, pa _, rfl⟩
+    have c0 : C (.inr t) := hC.m t 0 (Fin.last _) L0 (by rw [z0, zl]; have := hW e; nlinarith)
+    have ce : C (A.lw e) := hC.s t ⟨0, A.hn _⟩ 0 e (ea _) (Or.inl rfl) id L0 Le c0 (by rw [z0, ze]; linarith)
+    have cp : C (A.lw p) := hC.s t ⟨A.n t - 1, by have := A.hn t; omega⟩ (Fin.last _) p (pa _) (Or.inr (by have := A.hn t; ext; simp; omega)) id L0 Lp c0 (by
+      rw [zl, zp, show (W p + 1) * -b = -(g / 4) by rw [mul_neg, eb], mul_neg, neg_lt_zero]; exact mul_pos (by linarith) b0)
+    rintro x (⟨s, hs, rfl⟩ | ⟨s, hs, i, f, hf, rfl⟩) <;> obtain rfl := mem_singleton.1 hs
+    · exact c0
+    · rw [ha, mem_insert, mem_singleton] at hf; rcases hf with rfl | rfl; exacts [ce, cp]
+
+/-- a product < 1 becomes 1 when all bounds W are raised by the same amount -/
+theorem raise (k : ℕ) (c : ℕ → A.Free) (t : ℕ → τ) (S : Finset ℕ) (W : A.Free → ℝ) (hW : ∀ f, 0 < W f) (h : ringProdAt A k c t S W < 1) (hS : S ⊆ range k) (hne : S ≠ range k)
+    (hn : ∀ i < k, (A.n (t i) : ℝ) ≤ W (c i) + 1) : ∃ s, 0 < s ∧ ringProdAt A k c t S (fun f => W f + s) = 1 := by
+  have hN : ∀ s, (1 : ℝ) ≤ A.n s := fun s => by exact_mod_cast A.hn s
+  have cont : Continuous fun s : ℝ => ringProdAt A k c t S (fun f => W f + s) := by
+    unfold ringProdAt; refine continuous_finsetProd _ fun i _ => ?_
+    exact (rho_cont (A.n (t i)) (i ∈ S)).comp (by fun_prop)
+  let N : ℝ := ∑ i ∈ range k, 2 * (A.n (t i) : ℝ)
+  have big : 1 ≤ ringProdAt A k c t S (fun f => W f + N) := by
+    refine one_le_prod_real _ _ fun i hi => ?_
+    have a := single_le_sum (f := fun i => 2 * (A.n (t i) : ℝ)) (fun i _ => by positivity) hi
+    have b := hW (c i); have c1 := hN (t i)
+    have a : 2 * (A.n (t i) : ℝ) ≤ N := a
+    unfold rho; split_ifs <;> rw [le_div_iff₀ (by linarith)] <;> linarith
+  have N0 : 0 ≤ N := sum_nonneg fun i _ => by positivity
+  obtain ⟨s, ⟨s0, _⟩, hs⟩ := intermediate_value_Icc N0 cont.continuousOn (show (1 : ℝ) ∈ Set.Icc _ _ from ⟨by simpa using h.le, big⟩)
+  refine ⟨s, lt_of_le_of_ne s0 fun h0 => ?_, hs⟩
+  subst h0; simp at hs; linarith
+
+/-- **the safe loadings with a bound for each enzyme**: the conditions `Good` are exact -/
+theorem loads_exact [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (W : A.Free → ℝ) (hW : ∀ f, 0 < W f) :
+    (A.Good W → A.SafeAt W) ∧ (A.Connected → ¬ A.Good W → ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ A.LoadAt x W ∧ (-1 : ℝ) ^ A.net.rank * er (A.net.jac k x) A.net.rank < 0 ∧
+      ∃ μ : ℝ, 0 < μ ∧ ∃ v : A.Sp → ℝ, v ≠ 0 ∧ (A.net.jac k x).mulVec v = μ • v) := by
+  refine ⟨good_safe E W hW, fun hA hG => ?_⟩
+  have wit : ∃ T z d, WitV A W T z d := by
+    by_cases h1 : ∀ t i, ∀ f ∈ A.act t i, (A.n t : ℝ) ≤ W f + 1
+    · have h2 : ¬ ∀ k c t, A.Ring k c t → ∀ S ⊆ range k, S.card % 2 = k % 2 → S ≠ range k → 1 ≤ ringProdAt A k c t S W := fun h => hG ⟨h1, h⟩
+      push Not at h2
+      obtain ⟨k, c, t, R, S, hS, par, hne, hlt⟩ := h2
+      have hn : ∀ i < k, (A.n (t i) : ℝ) ≤ W (c i) + 1 := fun i hi => h1 _ ⟨0, A.hn _⟩ _ (by rw [R.act i hi]; simp)
+      obtain ⟨s, s0, hs⟩ := raise k c t S W hW hlt hS hne hn
+      exact ring_wit E R S hS par hne W _ hW (fun f => by linarith) (fun i hi => by have := hn i hi; linarith) hs
+    · push Not at h1
+      obtain ⟨t, i, f, hf, hlt⟩ := h1
+      have ne := fun h => E.ne t (E.inj _ _ ⟨t, Or.inl rfl⟩ ⟨t, Or.inr rfl⟩ h)
+      rw [E.act, mem_insert, mem_singleton] at hf
+      rcases hf with rfl | rfl
+      · exact tier_witV t (e t) (p t) (E.act t) ne (E.out t t).1 (E.out t t).2 W hW hlt
+      · exact tier_witV t (p t) (e t) (fun i => by rw [E.act, pair_comm]) (Ne.symm ne) (E.out t t).2 (E.out t t).1 W hW hlt
+  obtain ⟨T, z, d, H⟩ := wit
+  obtain ⟨z', d', h1, h2, h3⟩ := extendV hW hA H
+  obtain ⟨N, N1, hN⟩ : ∃ N : ℕ, 1 ≤ N ∧ ∀ t, A.n t ≤ N := ⟨univ.sup A.n + 1, by omega, fun t => (le_sup (f := A.n) (mem_univ t)).trans (by omega)⟩
+  have N1' : (1 : ℝ) ≤ N := by exact_mod_cast N1
+  have safe : A.Safe (1 / (2 * N - 1)) := good_safe E (fun _ => 2 * N - 1) (fun _ => by linarith) (good_any N hN N1)
+  obtain ⟨k, x, a, b, c⟩ := unsafe_ofV W hW z' h1 d' h2 h3 (2 * N - 1) (by linarith) safe
+  refine ⟨k, x, a, fun f => ?_, c, ?_⟩
+  · unfold loading Arch.cat
+    rw [sum_image (fun a _ b _ h => by injection h), div_le_div_iff₀ (b.1 _) (hW f)]
+    linarith [b.2 f]
+  · rw [jac_eq] at c ⊢; exact unstable_of_neg A.net _ x c
+
 /-- **the safe loading for any pattern of sharing** -/
 theorem graph_exact [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (W : ℝ) (hW : 0 < W) (hn : ∀ t, (A.n t : ℝ) ≤ W + 1)
     (hr : ∀ k c t, A.Ring k c t → ∀ S ⊆ range k, S.card % 2 = k % 2 → 1 ≤ ringProd A k t S (W + 1)) :
     A.Safe (1 / W) ∧ (A.Connected → ((∃ t, (A.n t : ℝ) = W + 1) ∨ ∃ k c t, A.Ring k c t ∧ ∃ S ⊆ range k, S.card % 2 = k % 2 ∧ S ≠ range k ∧ ringProd A k t S (W + 1) = 1) → A.Exact W) := by
-  have hs := safe_of_cert W hW (graph_cert E W hW hn hr)
-  refine ⟨hs, fun hA hat => exact_of W hW hs fun V hV hlt => ?_⟩
-  have : ∃ T z d, Wit A V T z d := by
+  have hs : A.Safe (1 / W) := good_safe E (fun _ => W) (fun _ => hW) ⟨fun t _ _ _ => hn t, fun k c t R S h1 h2 _ => hr k c t R S h1 h2⟩
+  refine ⟨hs, fun hA hat => ⟨hW, hs, fun lam hlam => ?_⟩⟩
+  have hl : 0 < lam := (one_div_pos.2 hW).trans hlam
+  obtain ⟨V, w1, w2⟩ := exists_between ((one_div_lt hW hl).1 hlam)
+  have hV : 0 < V := (one_div_pos.2 hl).trans w1
+  have bad : ¬ A.Good (fun _ => V) := by
+    rintro ⟨g1, g2⟩
     rcases hat with ⟨t, h⟩ | ⟨k, c, t, R, S, h1, h2, h3, h4⟩
-    · exact tier_wit V hV t (e t) (p t) (E.act t) (fun h => E.ne t (E.inj _ _ ⟨t, Or.inl rfl⟩ ⟨t, Or.inr rfl⟩ h)) (E.out t t).1 (E.out t t).2 (by linarith)
-    · exact ring_wit E R S h1 h2 h3 W (fun i _ => hn _) h4 V hV hlt
-  obtain ⟨T, z, d, H⟩ := this
-  exact extend hV hA H
+    · have := g1 t ⟨0, A.hn t⟩ (e t) (by rw [E.act]; simp); linarith
+    · have g := g2 k c t R S h1 h2 h3
+      have hN : ∀ s, (1 : ℝ) ≤ A.n s := fun s => by exact_mod_cast A.hn s
+      have hv : ∀ i < k, (A.n (t i) : ℝ) ≤ V + 1 := fun i hi => g1 _ ⟨0, A.hn _⟩ (c i) (by rw [R.act i hi]; simp)
+      refine absurd (by rw [h4]; exact g : ringProd A k t S (W + 1) ≤ ringProdAt A k c t S fun _ => V) (not_le.2 ?_)
+      have p0 : 0 < ringProdAt A k c t S fun _ => V := one_pos.trans_le g
+      refine prod_lt_prod_of_nonempty₀ (fun i hi => lt_of_le_of_ne (rho_pos (hN _) (hv i (mem_range.1 hi)) _) fun h0 => ?_) (fun i _ => ?_) ⟨0, mem_range.2 (by have := R.two; omega)⟩
+      · rw [ringProdAt, prod_eq_zero hi h0.symm] at p0; exact lt_irrefl _ p0
+      · have := hN (t i); unfold rho; split_ifs <;> exact div_lt_div_of_pos_right (by linarith) (by linarith)
+  obtain ⟨k, x, a, b, _, d⟩ := (loads_exact E (fun _ => V) fun _ => hV).2 hA bad
+  exact ⟨k, x, a, fun f => (b f).trans ((one_div_lt hV hl).2 w1 |>.le), d⟩
 
 /-! ### the threshold as the largest critical number -/
-
-theorem one_le_prod_real {ι : Type} (I : Finset ι) (f : ι → ℝ) (h : ∀ i ∈ I, 1 ≤ f i) : 1 ≤ ∏ i ∈ I, f i := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simp
-  | insert a I ha ih => rw [prod_insert ha]; exact one_le_mul_of_one_le_of_one_le (h a (mem_insert_self _ _)) (ih fun i hi => h i (mem_insert_of_mem hi))
-
-theorem rho_cont (n : ℝ) (s : Prop) [Decidable s] : Continuous fun ω => rho n ω s := by
-  unfold rho; split_ifs <;> fun_prop
 
 /-- **a loading that is safe whatever the pattern of sharing is**: beyond ω = 2 n every factor is ≥ 1 -/
 theorem safe_any_pattern [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (N : ℕ) (hN : ∀ t, A.n t ≤ N) (N1 : 1 ≤ N) : A.Safe (1 / (2 * N - 1)) := by
@@ -458,8 +584,8 @@ theorem even_exact [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges 
   · rw [rho, ite_eq_right (notMem_empty _), ht i (mem_range.1 hi), div_eq_one_iff_eq (by linarith)]; ring
 
 /-- **the condition on total amounts** -/
-theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (W : ℝ) (hW : 0 < W) (hs : A.Safe (1 / W)) (k : A.Re → ℝ) (x : A.Sp → ℝ) (hx : A.net.PosSteadyState k x)
-    (h : ∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), (W + 1) * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) : StableSign (A.net.jac k x) A.net.rank := by
+theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (W : A.Free → ℝ) (hW : ∀ f, 0 < W f) (hs : A.SafeAt W) (k : A.Re → ℝ) (x : A.Sp → ℝ) (hx : A.net.PosSteadyState k x)
+    (h : ∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), (W f + 1) * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) : StableSign (A.net.jac k x) A.net.rank := by
   have pos : ∀ s, 0 < x s := hx.2.1
   refine hs k x hx fun f => ?_
   have sb : ∑ c ∈ A.cat f, x c = ∑ c : A.Cpx, if A.enz c = f then x (.inr c) else 0 := by
@@ -483,12 +609,12 @@ theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges
             split_ifs <;> [exact le_rfl; exact (pos _).le; exact le_rfl]
     have q := h t₀ f hf
     rw [Arch.enzymeTotal] at q
-    rw [loading, div_le_div_iff₀ (pos _) (by linarith)]
-    nlinarith [mul_le_mul_of_nonneg_left le (show (0 : ℝ) ≤ W + 1 by linarith)]
+    rw [loading, div_le_div_iff₀ (pos _) (hW f)]
+    nlinarith [mul_le_mul_of_nonneg_left le (show (0 : ℝ) ≤ W f + 1 by linarith [hW f])]
   · have : ∑ c ∈ A.cat f, x c = 0 := by
       rw [sb]; refine sum_eq_zero fun c _ => ite_eq_right fun q => hf ⟨c.1, ?_⟩
       rw [← E.act c.1 c.2.1, ← q]; exact c.2.2.2
-    rw [loading, this, zero_div]; exact (one_div_pos.2 (by linarith)).le
+    rw [loading, this, zero_div]; exact (one_div_pos.2 (hW f)).le
 
 /-- a product < 1 has a root further on -/
 theorem root_after {ι : Type} (I : Finset ι) (m : ι → ℝ) (hm : ∀ i ∈ I, 1 ≤ m i) (s : ι → Prop) [DecidablePred s] (ω : ℝ) (h1 : 1 ≤ ω) (h : ∏ i ∈ I, rho (m i) ω (s i) < 1) :
@@ -798,5 +924,5 @@ end EL.Gen
 
 /-- **the result of this file** -/
 theorem EL.graphs : EL.Statement.Graphs :=
-  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, fun _ _ _ _ _ _ _ _ _ E W hW hs k x hx h => EL.Gen.safe_totals E W hW hs k x hx h, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN,
+  ⟨fun _ _ _ _ _ _ _ _ _ E W hW => EL.Gen.loads_exact E W hW, fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, fun _ _ _ _ _ _ _ _ _ E W hW hs k x hx h => EL.Gen.safe_totals E W hW hs k x hx h, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN,
    fun _ _ _ _ _ _ _ _ _ E h W hW hn => (EL.Gen.graph_exact E W hW hn fun k c t R => absurd R (h k c t)).1, fun _ _ _ _ _ _ _ _ _ E hA N h1 h2 _ _ _ R hk ht => EL.Gen.even_exact E hA N h1 h2 R hk ht⟩

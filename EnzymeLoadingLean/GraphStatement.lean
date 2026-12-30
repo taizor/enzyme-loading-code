@@ -31,6 +31,19 @@ noncomputable def rho (n ω : ℝ) (s : Prop) [Decidable s] : ℝ := if s then (
 /-- the product around a circuit; S: the tiers whose enzymes have the same sign -/
 noncomputable def ringProd (A : Arch τ ε) (k : ℕ) (t : ℕ → τ) (S : Finset ℕ) (ω : ℝ) : ℝ := ∏ i ∈ range k, rho (A.n (t i)) ω (i ∈ S)
 
+/-- the loading of every enzyme f is at most 1/W f -/
+def Arch.LoadAt [Fintype τ] [Fintype ε] (A : Arch τ ε) (x : A.Sp → ℝ) (W : A.Free → ℝ) : Prop := ∀ f : A.Free, loading x (.inl f) (A.cat f) ≤ 1 / W f
+
+/-- safe with a bound for each enzyme -/
+def Arch.SafeAt [Fintype τ] [Fintype ε] (A : Arch τ ε) (W : A.Free → ℝ) : Prop := ∀ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x → A.LoadAt x W → StableSign (A.net.jac k x) A.net.rank
+
+/-- the product around a circuit when every enzyme has its own ω = W + 1; the tier t i takes the ω of its first enzyme c i -/
+noncomputable def ringProdAt (A : Arch τ ε) (k : ℕ) (c : ℕ → A.Free) (t : ℕ → τ) (S : Finset ℕ) (W : A.Free → ℝ) : ℝ := ∏ i ∈ range k, rho (A.n (t i)) (W (c i) + 1) (i ∈ S)
+
+/-- the conditions for the bounds W: on every tier and on every circuit (in both directions, since a circuit can be read backwards) -/
+def Arch.Good (A : Arch τ ε) (W : A.Free → ℝ) : Prop := (∀ t i, ∀ f ∈ A.act t i, (A.n t : ℝ) ≤ W f + 1) ∧
+  ∀ k c t, A.Ring k c t → ∀ S ⊆ range k, S.card % 2 = k % 2 → S ≠ range k → 1 ≤ ringProdAt A k c t S W
+
 /-- the critical numbers ω = W + 1: the size of a tier, or a root of "product = 1" on a circuit with an even number (≠ 0) of tiers outside S -/
 def Arch.Crit (A : Arch τ ε) (ω : ℝ) : Prop := (∃ t, (A.n t : ℝ) = ω) ∨
   ∃ k c t, A.Ring k c t ∧ ∃ S ⊆ range k, S.card % 2 = k % 2 ∧ S ≠ range k ∧ (∀ i < k, i ∉ S → (A.n (t i) : ℝ) ≤ ω) ∧ ringProd A k t S ω = 1
@@ -69,7 +82,12 @@ end EL.Gen
 namespace EL.Statement
 open Finset EL.Gen EL.Network
 
-/-- any pattern of sharing, two enzymes on every tier: the safe loading is decided by the largest critical number ω.  It is exactly 1/(ω - 1); if ω = 1, every loading is safe -/
+/-- **a bound for each enzyme**: any pattern of sharing, two enzymes on every tier, any positive numbers W f.  If the conditions `Good` hold, every steady state in which every enzyme f has loading at most 1/W f has
+the stable sign.  If the network is connected and they do not hold, there is such a steady state with the wrong sign and a positive real eigenvalue -/
+def Loads : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ W : A.Free → ℝ, (∀ f, 0 < W f) →
+  (A.Good W → A.SafeAt W) ∧ (A.Connected → ¬ A.Good W → ∃ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x ∧ A.LoadAt x W ∧ (-1 : ℝ) ^ A.net.rank * er (A.net.jac k x) A.net.rank < 0 ∧
+    ∃ μ : ℝ, 0 < μ ∧ ∃ v : A.Sp → ℝ, v ≠ 0 ∧ (A.net.jac k x).mulVec v = μ • v)
+/-- the same bound for all enzymes: the safe loading is decided by the largest critical number ω.  It is exactly 1/(ω - 1); if ω = 1, every loading is safe -/
 def Sharing : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] [Nonempty τ] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p →
   ∃ ω, IsGreatest {ω | A.Crit ω} ω ∧ (∀ W, 0 < W → ω ≤ W + 1 → A.Safe (1 / W)) ∧ (A.Connected → 1 < ω → A.Exact (ω - 1))
 /-- whatever the pattern is: if every tier has at most N sites, the loading 1/(2N - 1) is safe.  For two tiers with N sites and the same two enzymes it is the exact value (`SamePair`) -/
@@ -81,15 +99,15 @@ def NoCircuit : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fi
 /-- a circuit of even length whose tiers all have the largest size N: 1/(2N - 1) is the exact value, whatever the length is.  If every tier has a kinase and a phosphatase, all circuits have even length -/
 def EvenCircuit : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → A.Connected → ∀ N : ℕ, (∀ t, A.n t ≤ N) → 1 ≤ N →
   ∀ k c t, A.Ring k c t → k % 2 = 0 → (∀ i < k, A.n (t i) = N) → A.Exact (2 * N - 1)
-/-- a safe loading 1/W in terms of total amounts: every steady state has the stable sign if for every enzyme the substrates on which it acts amount to at most 1/(W + 1) of the enzyme.
-With `Sharing` the factor W + 1 can be the largest critical number (if it is > 1), with `AnyPattern` it can be 2N for every pattern -/
-def Totals : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ W, 0 < W → A.Safe (1 / W) →
+/-- safe loadings 1/W f in terms of total amounts: every steady state has the stable sign if for every enzyme f the substrates on which it acts amount to at most 1/(W f + 1) of the enzyme.
+The same factor for all enzymes can be the largest critical number of `Sharing` (if it is > 1), or 2N (`AnyPattern`) for every pattern -/
+def Totals : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ W : A.Free → ℝ, (∀ f, 0 < W f) → A.SafeAt W →
   ∀ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x →
-  (∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), (W + 1) * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) → StableSign (A.net.jac k x) A.net.rank
+  (∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), (W f + 1) * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) → StableSign (A.net.jac k x) A.net.rank
 /-- m tiers with the same two enzymes: the two largest tiers a and b decide, W* = n_a + n_b - 1 -/
 def SamePair : Prop := ∀ (m : ℕ) (hm : 1 ≤ m) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (a b : Fin m), a ≠ b → (∀ t t' : Fin m, t ≠ t' → n t + n t' ≤ n a + n b) →
   (netSame m hm n hn).Exact ((n a : ℝ) + n b - 1)
 /-- a ring of N ≥ 2 enzymes and N tiers: W* + 1 is the largest root -/
 def RingOfEnzymes : Prop := ∀ (N : ℕ), 2 ≤ N → ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), ∃ ω, IsGreatest (ringRoots N n) ω ∧ (netRing N n hn).Exact (ω - 1)
-def Graphs : Prop := Sharing ∧ AnyPattern ∧ Totals ∧ SamePair ∧ RingOfEnzymes ∧ NoCircuit ∧ EvenCircuit
+def Graphs : Prop := Loads ∧ Sharing ∧ AnyPattern ∧ Totals ∧ SamePair ∧ RingOfEnzymes ∧ NoCircuit ∧ EvenCircuit
 end EL.Statement
