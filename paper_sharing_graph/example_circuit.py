@@ -111,3 +111,4 @@ def crit(circuits,sizes):
     return best
 for name,c in[('pair 11',(1,1)),('tri 111',(1,1,1)),('sq 1111',(1,)*4),('5',(1,)*5),('7',(1,)*7),('pair 12',(1,2)),('pair 22',(2,2)),('sq 2111',(2,1,1,1)),('sq 2121',(2,1,2,1)),('sq 2211',(2,2,1,1)),('sq 2222',(2,)*4),('tri 222',(2,)*3)]:
     w=crit([c],c); print(name,'W*',round(w-1,4),'loading',round(1/(w-1),4))
+print('second example, saddle closer to one half (numerical)'); show(states((2e4,100,.01,5),(1,2000,20,5000),.05,1.,n=300))
