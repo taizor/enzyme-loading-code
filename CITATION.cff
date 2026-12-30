@@ -7,8 +7,8 @@ authors:
     orcid: "https://orcid.org/0009-0008-3403-3659"
     email: taizor@msn.com
 version: "1.1.0"
-doi: @LEANDOI@
-date-released: "@DATE@"
+doi: 10.5281/zenodo.25777585
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/taizor/enzyme-loading-code/tree/lean-v1.1.0"
 keywords:
@@ -33,5 +33,5 @@ references:
         given-names: Shigeo
         orcid: "https://orcid.org/0009-0008-3403-3659"
     year: 2026
-    doi: @PAPERDOI@
+    doi: 10.5281/zenodo.25777513
     notes: "Preprint, not peer reviewed."

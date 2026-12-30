@@ -1,6 +1,6 @@
 # Exact loading thresholds in Lean 4: the theorems of two papers on enzyme loading
 
-Archived version 1.1.0: https://doi.org/@LEANDOI@
+Archived version 1.1.0: https://doi.org/10.5281/zenodo.25777585
 
 **New in 1.1.0**: the formal proofs for the second paper, on enzyme sharing (`EL.graphs`).  `EL.main`, its proof and its exported proof are the same as in 1.0.0 (https://doi.org/10.5281/zenodo.25754836).
 
@@ -10,7 +10,7 @@ Archived version 1.1.0: https://doi.org/@LEANDOI@
 | II (enzyme sharing) | `EL.graphs` | sections 1 and 2 of `Statement.lean`, then `EnzymeLoadingLean/GraphStatement.lean` | `PROOF.md`, sections 2, 3 and 13 |
 
 - Paper I: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).
-- Paper II: S. Kaneko, *Which patterns of enzyme sharing allow several steady states? Exact occupancy thresholds from the circuits of the sharing graph* (preprint, https://doi.org/@PAPERDOI@).
+- Paper II: S. Kaneko, *Which patterns of enzyme sharing allow several steady states? Exact occupancy thresholds from the circuits of the sharing graph* (preprint, https://doi.org/10.5281/zenodo.25777513).
 
 For paper I the repository contains Lean proofs of the numbered theorems, propositions and corollaries of the main text that are statements about all networks of a kind, and nothing else.  The published version v2.31 of that paper (tag `v2.31`) does not depend on it.
 
