@@ -75,6 +75,12 @@ def Sharing : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fint
 /-- whatever the pattern is: if every tier has at most N sites, the loading 1/(2N - 1) is safe.  For two tiers with N sites and the same two enzymes it is the exact value (`SamePair`) -/
 def AnyPattern : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ N : ℕ, (∀ t, A.n t ≤ N) → 1 ≤ N →
   A.Safe (1 / (2 * N - 1))
+/-- no circuit (the graph is a forest): the largest tier decides; with one site per tier every loading is safe -/
+def NoCircuit : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → (∀ k c t, ¬ A.Ring k c t) →
+  ∀ W, 0 < W → (∀ t, (A.n t : ℝ) ≤ W + 1) → A.Safe (1 / W)
+/-- a circuit of even length whose tiers all have the largest size N: 1/(2N - 1) is the exact value, whatever the length is.  If every tier has a kinase and a phosphatase, all circuits have even length -/
+def EvenCircuit : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → A.Connected → ∀ N : ℕ, (∀ t, A.n t ≤ N) → 1 ≤ N →
+  ∀ k c t, A.Ring k c t → k % 2 = 0 → (∀ i < k, A.n (t i) = N) → A.Exact (2 * N - 1)
 /-- the same in terms of total amounts: every steady state has the stable sign if for every enzyme the substrates on which it acts amount to at most 1/(2N) of the enzyme -/
 def Totals : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ N : ℕ, (∀ t, A.n t ≤ N) → 1 ≤ N →
   ∀ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x →
@@ -84,5 +90,5 @@ def SamePair : Prop := ∀ (m : ℕ) (hm : 1 ≤ m) (n : ℕ → ℕ) (hn : ∀ 
   (netSame m hm n hn).Exact ((n a : ℝ) + n b - 1)
 /-- a ring of N ≥ 2 enzymes and N tiers: W* + 1 is the largest root -/
 def RingOfEnzymes : Prop := ∀ (N : ℕ), 2 ≤ N → ∀ (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t), ∃ ω, IsGreatest (ringRoots N n) ω ∧ (netRing N n hn).Exact (ω - 1)
-def Graphs : Prop := Sharing ∧ AnyPattern ∧ Totals ∧ SamePair ∧ RingOfEnzymes
+def Graphs : Prop := Sharing ∧ AnyPattern ∧ Totals ∧ SamePair ∧ RingOfEnzymes ∧ NoCircuit ∧ EvenCircuit
 end EL.Statement

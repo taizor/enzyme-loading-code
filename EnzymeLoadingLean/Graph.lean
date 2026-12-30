@@ -444,6 +444,19 @@ theorem safe_any_pattern [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.
   have a := h1 (t i); have b := h2 (t i)
   unfold rho; split_ifs <;> rw [le_div_iff₀ (by linarith)] <;> linarith
 
+/-- **a circuit of even length** whose tiers have the largest size: S = ∅ gives the product 1 at ω = 2 N -/
+theorem even_exact [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (hA : A.Connected) (N : ℕ) (hN : ∀ t, A.n t ≤ N) (N1 : 1 ≤ N) {k : ℕ} {c : ℕ → A.Free} {t : ℕ → τ} (R : A.Ring k c t)
+    (hk : k % 2 = 0) (ht : ∀ i < k, A.n (t i) = N) : A.Exact (2 * N - 1) := by
+  have h1 : ∀ t, (1 : ℝ) ≤ A.n t := fun t => by exact_mod_cast A.hn t
+  have h2 : ∀ t, (A.n t : ℝ) ≤ N := fun t => by exact_mod_cast hN t
+  have h3 : (1 : ℝ) ≤ N := by exact_mod_cast N1
+  refine (graph_exact E (2 * N - 1) (by linarith) (fun t => by linarith [h2 t]) fun k c t _ S _ _ => one_le_prod_real _ _ fun i _ => ?_).2 hA
+    (Or.inr ⟨k, c, t, R, ∅, empty_subset _, by simp [hk], fun h => ?_, prod_eq_one fun i hi => ?_⟩)
+  · have a := h1 (t i); have b := h2 (t i)
+    unfold rho; split_ifs <;> rw [le_div_iff₀ (by linarith)] <;> linarith
+  · have := R.two; have := congrArg Finset.card h; simp at this; omega
+  · rw [rho, ite_eq_right (notMem_empty _), ht i (mem_range.1 hi), div_eq_one_iff_eq (by linarith)]; ring
+
 /-- **the condition on total amounts** -/
 theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (N : ℕ) (hN : ∀ t, A.n t ≤ N) (N1 : 1 ≤ N) (k : A.Re → ℝ) (x : A.Sp → ℝ) (hx : A.net.PosSteadyState k x)
     (h : ∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), 2 * N * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) : StableSign (A.net.jac k x) A.net.rank := by
@@ -786,4 +799,5 @@ end EL.Gen
 
 /-- **the result of this file** -/
 theorem EL.graphs : EL.Statement.Graphs :=
-  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, fun _ _ _ _ _ _ _ _ _ E N h1 h2 k x hx h => EL.Gen.safe_totals E N h1 h2 k x hx h, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN⟩
+  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, fun _ _ _ _ _ _ _ _ _ E N h1 h2 k x hx h => EL.Gen.safe_totals E N h1 h2 k x hx h, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN,
+   fun _ _ _ _ _ _ _ _ _ E h W hW hn => (EL.Gen.graph_exact E W hW hn fun k c t R => absurd R (h k c t)).1, fun _ _ _ _ _ _ _ _ _ E hA N h1 h2 _ _ _ R hk ht => EL.Gen.even_exact E hA N h1 h2 R hk ht⟩

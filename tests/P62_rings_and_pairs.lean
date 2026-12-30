@@ -9,7 +9,7 @@ example (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (h0 : n 0 = 1) (h1 : n 1 = 2) 
 
 /-- two kinases, two phosphatases, four substrates with one site: W* = 1, although one such tier alone is safe at every loading -/
 example : (netRing 4 (fun _ => 1) (fun _ => le_rfl)).Exact 1 := by
-  obtain ⟨ω, ⟨⟨S, h1, h2, h3, h4⟩, hu⟩, hE⟩ := EL.graphs.2.2.2.2 4 (by norm_num) (fun _ => 1) (fun _ => le_rfl)
+  obtain ⟨ω, ⟨⟨S, h1, h2, h3, h4⟩, hu⟩, hE⟩ := EL.graphs.2.2.2.2.1 4 (by norm_num) (fun _ => 1) (fun _ => le_rfl)
   have two : (2 : ℝ) ∈ ringRoots 4 (fun _ => 1) := ⟨∅, by simp, by decide, fun _ _ => by norm_num, by norm_num⟩
   have le := hu two
   have ω2 : ω = 2 := by
@@ -29,3 +29,7 @@ example : (netRing 4 (fun _ => 1) (fun _ => le_rfl)).Exact 1 := by
 example (ω : ℝ) (h : ω ^ 3 = ω ^ 2 + ω + 1) (h1 : 1 ≤ ω) : ω ∈ ringRoots 3 (fun _ => 1) :=
   ⟨{0}, by simp, by decide, fun _ _ => by simpa using h1, by
     rw [show (univ \ {0} : Finset (Fin 3)) = {1, 2} by decide, prod_pair (by decide), prod_singleton]; push_cast; linear_combination (h) / 2⟩
+
+/-- the same value for two kinases, two phosphatases and four substrates with N sites, from the statement on circuits of even length -/
+example (N : ℕ) (h : 1 ≤ N) : (netRing 4 (fun _ => N) (fun _ => h)).Exact (2 * N - 1) :=
+  EL.graphs.2.2.2.2.2.2 _ _ _ _ _ (ring_edges (by norm_num)) ring_connected N (fun _ => le_rfl) h _ _ _ (ring_self (by norm_num)) (by norm_num) (fun _ _ => rfl)

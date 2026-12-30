@@ -345,6 +345,8 @@ circuit.  By 3.4 the witness extends to the whole network if it is connected.
 A ring of N enzymes and N tiers (`ring_exact`): the ring is the only circuit.  If all tiers have at most N sites, all factors are >= 1 for omega >= 2N, so the loading 1/(2N - 1) is safe for every pattern of sharing
 (`safe_any_pattern`); by `same_exact` no larger loading is safe for all of them.
 In total amounts (`safe_totals`): let B be the bound amount of an enzyme f, and F its free amount.  The substrates on which f acts contain B and more, so 2N(their total) <= F + B gives (2N - 1)B < F, and the loading of f is below 1/(2N - 1).  Without circuits (the graph is a forest) only the sizes n_t count, as in Theorem 7.
+If some circuit has even length and all its tiers have the largest size N, then S = {} gives the product 1 at omega = 2N, so the loading 1/(2N - 1) is exact, whatever the length is (`even_exact`).  If every tier has a
+kinase and a phosphatase and no enzyme is both, all circuits have even length.  So for tiers with one site: without a circuit every loading is safe, with a circuit exactly the loading 1.
 
 *13.6 How it was found.*  The formula for rings was guessed from numerical values of the criterion of section 2 for small networks.  A first guess (S as small as possible) failed for the sizes 1, 1, 1, 3 (`tests/R76`); the corrected one was
 then proved.  The computations are not used in the proof.
