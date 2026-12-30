@@ -102,8 +102,8 @@ The first way reproduces the exports byte for byte.  Their SHA-256:
 |---|---|
 | download of the used part of Mathlib | 2,750 files, 170 MB (all of Mathlib: 9,117 files, 458 MB) |
 | disk space with Mathlib | 2.9 GB (all of Mathlib: 7.3 GB) |
-| build, 40 modules, about 11,700 lines | 4 minutes (memory for one process: 3.3 GB at most in the previous version, not measured again) |
-| `check.sh` on a new clone, download included | 7 minutes |
+| build, 40 modules, about 11,700 lines | 5 minutes, estimated from the line below (memory for one process: 3.3 GB at most in the previous version, not measured again) |
+| `check.sh` on a new clone, download included | 9 minutes |
 | `second_kernel.sh`, both proofs | 40 seconds |
 
 ## Use of AI
