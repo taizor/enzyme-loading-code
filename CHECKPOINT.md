@@ -524,3 +524,5 @@ cat tests/phase12_progress.log
 - 2026-12-30：**公開済み**。タグ lean-v1.0.0（1790eab33aa5320e773ec7887bb577de4a979d60）、GitHub Release（Latest は v2.31 のまま）、Zenodo 10.5281/zenodo.25754836（version 1.0.0、2 ファイルの md5 は手元と一致）。タグは利用者が作成（この環境からタグは送信できない）。以後、lean-v1.0.0 と lean-final は変更しない。次の候補：同じ酵素対の多段と輪の予想の Lean 証明（METHOD_PROBLEM_REDUCTION_JA.md 6.2）。
 
 - 2026-12-30 **Phase 54**：ブランチ lean-graphs（252626f940e3aa1ff320b92293978a29ecd861d4）で、酵素共有の一般定理 EL.graphs（任意の共有グラフ、同じ酵素対の多段、輪、共有によらない安全な負荷 1/(2N−1)）を証明。check.sh ALL PASS、テスト 23 件（次は R77、P63）。公開版 lean-v1.0.0 は不変。次の候補：文献調査、カスケードの輪への拡張、論文化の判断。
+
+- 2026-12-30：文献調査 LITERATURE_REVIEW_SHARING_JA.md。同じ定理は見つからず。最も近いのは Joshi–Nguyen 2026（arXiv:2611.02523、基質の輪）、Feliu–Wiuf 2011、Barabanschikov–Gunawardena 2019。手法は Brualdi 1982 の型。未読：Kang 2026（本編を引用）。GitHub の lean-graphs 自動検査は成功。
