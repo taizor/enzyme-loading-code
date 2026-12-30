@@ -2,6 +2,9 @@
 
 Archived version 1.0.0: https://doi.org/10.5281/zenodo.25754836
 
+**This branch (`lean-graphs`) is newer than the archive.**  It adds a result that is not in the paper: the exact safe loading for *any* pattern of enzyme sharing when every tier has two enzymes that are not
+forms of tiers (`EL.graphs`; statements in `EnzymeLoadingLean/GraphStatement.lean`, proof in `Graph.lean`, explanation in section 13 of `PROOF.md`).  `EL.main` and its proof are unchanged.
+
 Paper: S. Kaneko, *Half saturation, composition and phosphatase sharing: exact loading thresholds for the Jacobian determinant
 sign in enzymatic cascades* (preprint v2.31, https://doi.org/10.5281/zenodo.24453096).  This branch contains Lean proofs of the numbered
 theorems, propositions and corollaries of the main text that are statements about all networks of a kind, and nothing else.  The published version v2.31 (tag `v2.31`) does not depend on it.

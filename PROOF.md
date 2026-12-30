@@ -320,3 +320,31 @@ Substitution in Theorems 18 and 5.  Theorem 14: W_rev <= W_rr because the quadra
   Proposition S9) are not formalized.
 
 The safe sides are statements about the sign of e_r(J), as in the paper; they do not say that the states are stable.
+
+## 13. Any pattern of enzyme sharing (`Graph.lean`; not in the paper)
+
+Every tier t has two enzymes, the same on all its steps, and they are not forms of tiers.  An enzyme may act on any number of tiers.  The enzymes are the vertices of a graph, a tier is an edge.  Let omega = W + 1.
+
+*13.1 The reason of an enzyme* (`edge_num`, `reason`).  Let v be an enzyme with z_v > 0 (the other sign is a reflection).  Some tier explains v, and this tier is explained without v; let u be its other enzyme, n its size.
+The tier reaches -omega z_v and is less than n |z_u - z_v| wide.  It has both signs, or it is negative and its largest z is at least -z_u.  So
+- z_u < 0 and |z_u| > rho z_v with rho = (omega - n)/n, or
+- z_u > 0 and z_u > rho z_v with rho = (omega + n)/(n + 1).
+
+*13.2 Safe side* (`graph_cert`).  Suppose some enzyme has z ≠ 0.  Go from v to u, from u to its own other enzyme, and so on.  The graph is finite, so the way closes.  A tier is not used twice: it would have to explain both of
+its enzymes, and for omega >= n it is too narrow for that.  So the way closes to a circuit of k >= 2 different tiers and k different enzymes, and the inequalities give: product of the rho < 1.
+Let S be the set of tiers on the circuit whose enzymes have the same sign.  The number of sign changes is even, so |S| and k have the same parity.  Hence, if all such products are >= 1 on all circuits, all enzymes have z = 0, and
+then all forms, too.  For S = all tiers of the circuit the product is always >= 1.
+
+*13.3 Unsafe side* (`edge_pick`, `ring_wit`).  Let the product be 1 at omega' for some S that is not everything, and omega < omega'.  Give the enzymes of the circuit the values with |z_u| = rho(omega') |z_v| and the signs of S; they fit
+together after one round.  Since omega < omega', every tier can be chosen so that 13.1 holds with strict inequalities.  A tier outside S has both signs and explains itself and its first enzyme; from there the explanation goes around the
+circuit.  By 3.4 the witness extends to the whole network if it is connected.
+
+*13.4 The threshold* (`graph_threshold`).  The critical numbers are the sizes n_t and the roots of "product = 1" on the circuits.  There are finitely many.  W* + 1 is the largest one.
+
+*13.5 Consequences.*  Many tiers with the same two enzymes (`same_exact`): all circuits have two tiers, and (omega - n)(omega - n') = n n' gives omega = n + n'; so W* is the sum of the two largest sizes minus 1.  This contains the twins of 3.5.
+A ring of N enzymes and N tiers (`ring_exact`): the ring is the only circuit.  Without circuits (the graph is a forest) only the sizes n_t count, as in Theorem 7.
+
+*13.6 How it was found.*  The formula for rings was guessed from numerical values of the criterion of section 2 for small networks.  A first guess (S as small as possible) failed for the sizes 1, 1, 1, 3 (`tests/R76`); the corrected one was
+then proved.  The computations are not used in the proof.
+
+*Not covered*: tiers with different enzymes on different steps or with more than two enzymes, and circuits that contain an enzyme that is itself a form of a tier (cascades; Theorems 18 to 25 are of this kind).

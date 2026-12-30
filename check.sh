@@ -21,6 +21,8 @@ done
 echo "== second kernel"
 if lake env sh -c 'command -v leanexport && command -v nanoda_bin' > /dev/null 2>&1; then
   { lake env leanexport EnzymeLoadingLean.Core -- EL.main > main.export && bash second_kernel.sh; } || { echo "FAIL: second kernel"; FAIL=1; }
+  lake env leanexport EnzymeLoadingLean.Graph -- EL.graphs > graphs.export && lake env nanoda_bin audit/nanoda_graphs.json > graphs.log 2>&1 && grep -qxF 'theorem EL.graphs : EL.Statement.Graphs := _' graphs.log \
+    && grep -E '^Checked [0-9]+ .*no .*errors' graphs.log && echo "second kernel, EL.graphs: PASS" || { echo "FAIL: second kernel, EL.graphs"; FAIL=1; }
 else echo "skipped: leanexport and nanoda_bin not found (see README.md)"; fi
 [ $FAIL = 0 ] && echo "ALL PASS" || echo "SOMETHING FAILED"
 exit $FAIL

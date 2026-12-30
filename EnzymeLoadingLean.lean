@@ -1,1 +1,2 @@
 import EnzymeLoadingLean.Core
+import EnzymeLoadingLean.Graph
