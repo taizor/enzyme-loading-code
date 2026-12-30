@@ -7,7 +7,9 @@
 - ChatGPT の 2 回目の査読（Minor）に対応済み：REVIEW_RESPONSE_SHARING_JA.md の末尾。草稿は付録 A を追加し、読みやすさの改稿（定理・数式・番号は不変）を経て 15 ページ。Lean は変更なし。
 - 公開の準備済み：publish_v1.1/（論文の配布物、記入内容、finalize.sh、lean-graphs に当てる lean-1.1.0.patch）。DOI の目印は @LEANDOI@ と @PAPERDOI@。利用者が 2 つの DOI を予約したら finalize.sh を実行し、同じ値を lean-graphs に入れて push する（main.export と graphs.export のハッシュは不変）。
 - DOI 確定（2026-12-30）：Lean 1.1.0 = 10.5281/zenodo.25777585（25754836 の新版）、論文 = 10.5281/zenodo.25777513（新しいレコード）。lean-graphs = bf531ccebc874e2d73ce0339622998672a4bf68c に記入済み、全検査合格。配布物は publish_v1.1/final/ とハッシュ表。
-- 次：利用者が GitHub Release（タグ lean-v1.1.0、対象 lean-graphs）→ Zenodo Lean → Zenodo 論文 の順に公開 → Claude が公開後の照合。公開まで lean-graphs は動かさない（タグ・Release・Zenodo は著者の承認後）。JMB 投稿版には Joshi & Nguyen 2026 の引用を加える。
+- **公開済み（2026-12-30、照合済み）**：論文「Which patterns of enzyme sharing allow several steady states?」v1.0 = 10.5281/zenodo.25777513。Lean 1.1.0 = 10.5281/zenodo.25777585、GitHub Release lean-v1.1.0 = bf531ccebc874e2d73ce0339622998672a4bf68c。公開された 5 ファイルは確定版とバイト単位で一致。main、v2.31、lean-v1.0.0 は不変。以後どれも変更しない（直すときは新版）。
+- 前作のレコード 24453096 には「Is supplemented by 25754836」が入っている（確認済み）。
+- 次：JMB 投稿版（前作）に Joshi & Nguyen 2026 と今回の論文の引用を加えるかを決め、投稿の準備をする。利用者の承認を待つ。
 - 試験番号は R76、P63 まで使用。報告はすべて日本語。詳細は FEASIBILITY_REPORT_PHASE55_JA.md。
 
 ---
