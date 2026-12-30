@@ -1,4 +1,8 @@
 """Computer-assisted proof that the example has three positive steady states with the stated stability (interval arithmetic, 40 digits).
+Every norm and every error bound is computed with outward rounding.  The program ends with exit code 1 if a check fails.
+Eigenvalues: V, W, E are approximate eigenvectors, their inverse, and eigenvalues of A.  If q = |I-WV| < 1 (row-sum norm), V is invertible and
+|V^-1 A V - diag E| <= |W(AV - V diag E)|/(1-q) = rr.  By Gershgorin's theorem (with its count, by continuity) A has as many eigenvalues with
+positive (negative) real part as there are entries of E with real part > rr (< -rr), if no real part of E lies in [-rr,rr].
 Needs numpy and mpmath.  Run: python3 certify_example.py"""
 import numpy as np
 class Net:
@@ -103,9 +107,17 @@ def dv(u):  # derivative of the rates
 def matS(rows,D): return [[sum((int(S[i,j])*D[j][m] for j in range(len(k)) if S[i,j]),iv.mpf(0)) for m in range(n)] for i in rows]
 def jac(u): return matS(sel,dv(u))+[[iv.mpf(int(L[l,m])) for m in range(n)] for l in range(8)]
 mid=lambda x:mp.mpf(x.mid)
-mag=lambda x:mag(x.real)+mag(x.imag) if hasattr(x,'imag') and isinstance(x,iv.mpc) else max(abs(mp.mpf(x.a)),abs(mp.mpf(x.b)))   # an upper bound of the modulus
+def mag(x):   # an interval whose upper end is an upper bound of the modulus; sums and quotients of such intervals are rounded outwards
+    return mag(x.real)+mag(x.imag) if isinstance(x,iv.mpc) else iv.mpf(max(abs(mp.mpf(x.a)),abs(mp.mpf(x.b))))
+up=lambda x:mp.mpf(x.b)
+def rownorm(M): return max(up(sum((mag(a) for a in r),iv.mpf(0))) for r in M)
+failed=[]
+def check(name,ok):
+    print(('ok     ' if ok else 'FAILED '),name)
+    if not ok: failed.append(name)
+check('12 independent rows of the stoichiometric matrix',len(sel)==12 and n==20)
 def mul(A,B): return [[sum((A[i][l]*B[l][j] for l in range(len(B))),iv.mpf(0)) for j in range(len(B[0]))] for i in range(len(A))]
-boxes=[]
+boxes=[]; signs=[]
 for u,_ in states(F,G,.05,1.,n=60):
     c=[mp.mpf(a) for a in u]
     for _ in range(6):
@@ -118,7 +130,7 @@ for u,_ in states(F,G,.05,1.,n=60):
         a=iv.mpf(c[i])-sum((Yi[i][j]*fc[j] for j in range(n)),iv.mpf(0))
         for j in range(n): a+=((1 if i==j else 0)-YJ[i][j])*(X[j]-c[j])
         K.append(a); ok&=(a.a>X[i].a and a.b<X[i].b)
-    print('Krawczyk: exactly one steady state in the box:',bool(ok),'positive:',all(X[i].a>0 for i in range(n)))
+    print('state',len(boxes)+1); check('Krawczyk: exactly one steady state in the box',bool(ok)); check('box positive',all(X[i].a>0 for i in range(n)))
     # eigenvalues of J on the class, in the coordinates of the species without the 8 replaced ones
     P=[net.ix['E',e] for e in net.E]+[net.ix['S',t,0] for t in range(4)]; Z=[i for i in range(n) if i not in P]
     Fu=matS(Z,dv(X))    # rows Z of S D(rates); on the class du_P = -L[:,Z] du_Z  (L[:,P]=identity)
@@ -126,9 +138,13 @@ for u,_ in states(F,G,.05,1.,n=60):
     m=len(Z); E,V=mp.eig(mp.matrix([[mid(a) for a in r] for r in A]))
     W=V**-1; E=[mp.mpc(e) for e in E]; cx=lambda a:iv.mpc(iv.mpf(mp.re(a)),iv.mpf(mp.im(a)))
     Vi=[[cx(V[i,j]) for j in range(m)] for i in range(m)]; Wi=[[cx(W[i,j]) for j in range(m)] for i in range(m)]
-    WV=mul(Wi,Vi); q=max(sum(mag((1 if i==j else 0)-WV[i][j]) for j in range(m)) for i in range(m))
+    WV=mul(Wi,Vi); q=rownorm([[(1 if i==j else 0)-WV[i][j] for j in range(m)] for i in range(m)]); check('q = |I-WV| < 1, q <= '+mp.nstr(q,3),q<1)
     AV=mul(A,Vi); Rm=[[AV[i][j]-Vi[i][j]*cx(E[j]) for j in range(m)] for i in range(m)]; WR=mul(Wi,Rm)
-    rr=max(sum(mag(a) for a in r) for r in WR)/(1-q)
-    E=sorted(mp.re(e) for e in E); print('  real parts of the eigenvalues within',mp.nstr(rr,3),'of:',[mp.nstr(e,6) for e in E][::-1],'; positive:',sum(e-rr>0 for e in E),' negative:',sum(e+rr<0 for e in E),'of',m)
+    rr=up(iv.mpf(rownorm(WR))/(1-iv.mpf(q)))
+    E=sorted((mp.re(e) for e in E),reverse=True); pos=sum(e>rr for e in E); neg=sum(e<-rr for e in E); signs.append((pos,neg))
+    print('  real parts of the eigenvalues within',mp.nstr(rr,6),'of',[mp.nstr(e,6) for e in E]); check(f'no eigenvalue on the imaginary axis; {pos} with positive, {neg} with negative real part',pos+neg==m)
     b=[sum((X[net.ix[('C',)+cc]] for cc in net.C if cc[2]==e),iv.mpf(0))/iv.mpf(1)*20 for e in net.E]; print('  bound fractions',[mp.nstr(mid(a),8) for a in b]); boxes.append(X)
-print('boxes disjoint:',all(any(a[i].b<b[i].a or b[i].b<a[i].a for i in range(n)) for x,a in enumerate(boxes) for b in boxes[:x]))
+check('three boxes',len(boxes)==3)
+check('boxes disjoint',all(any(a[i].b<b[i].a or b[i].b<a[i].a for i in range(n)) for x,a in enumerate(boxes) for b in boxes[:x]))
+check('one saddle with one unstable direction and two stable states',sorted(signs)==[(0,12),(0,12),(1,11)])
+print('ALL CHECKS PASSED' if not failed else 'FAILED: '+'; '.join(failed)); sys.exit(1 if failed else 0)

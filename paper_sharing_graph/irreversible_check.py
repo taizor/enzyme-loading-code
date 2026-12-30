@@ -42,7 +42,7 @@ def build(sizes,W,irr,ws=None):
     for i in range(k): z[net.ix['E',f'c{i}']]=v[i]
     w=[]; q={}
     for t,(n,K,P) in enumerate(subs):
-        zk,zp=z[net.ix['E',K]],z[net.ix['E',P]]; d=(zk-zp); r=1. if irr else .999
+        zk,zp=z[net.ix['E',K]],z[net.ix['E',P]]; d=(zk-zp); eps=0. if irr else 5e-4; r=(2+eps)/(2+3*eps)   # rho of the fluxes below
         a=v[t]; e=s*abs(a)/4; ext=-np.sign(a)*((W[t]+1)*abs(a)+e)     # extreme value at the end where c_t binds
         first=K==f'c{t}'
         base=ext if first else ext-n*d*r
@@ -50,7 +50,6 @@ def build(sizes,W,irr,ws=None):
     for (t,i,e) in net.C:
         n,K,P=subs[t]; kin=e==K
         # one-way fluxes on: S_{i-1}->C, C->S_{i-1}, S_i->C, C->S_i ; net flux 1 from i-1 to i for the kinase
-        eps=0 if irr else 5e-4
         if kin: fl=(2.,1.,eps,1+eps)
         else: fl=(eps,1+eps,2.,1.)
         w+=list(fl); a=fl[0]/(fl[0]+fl[2]); z[net.ix['C',t,i,e]]=z[net.ix['E',e]]+a*z[net.ix['S',t,i-1]]+(1-a)*z[net.ix['S',t,i]]
