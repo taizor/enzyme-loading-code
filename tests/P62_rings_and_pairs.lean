@@ -33,3 +33,9 @@ example (ω : ℝ) (h : ω ^ 3 = ω ^ 2 + ω + 1) (h1 : 1 ≤ ω) : ω ∈ ringR
 /-- the same value for two kinases, two phosphatases and four substrates with N sites, from the statement on circuits of even length -/
 example (N : ℕ) (h : 1 ≤ N) : (netRing 4 (fun _ => N) (fun _ => h)).Exact (2 * N - 1) :=
   EL.graphs.2.2.2.2.2.2 _ _ _ _ _ (ring_edges (by norm_num)) ring_connected N (fun _ => le_rfl) h _ _ _ (ring_self (by norm_num)) (by norm_num) (fun _ _ => rfl)
+
+/-- total amounts, any pattern of tiers with one site: it is enough that every enzyme is twice as abundant as its substrates together -/
+example (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free) (E : A.Edges e p) (h1 : ∀ t, A.n t ≤ 1) (k : A.Re → ℝ) (x : A.Sp → ℝ)
+    (hx : A.net.PosSteadyState k x) (h : ∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), 2 * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) :
+    EL.Network.StableSign (A.net.jac k x) A.net.rank :=
+  EL.graphs.2.2.1 _ _ A e p E 1 one_pos (by have := EL.graphs.2.1 _ _ A e p E 1 h1 le_rfl; norm_num at this ⊢; exact this) k x hx (by norm_num; simpa using h)

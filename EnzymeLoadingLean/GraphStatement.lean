@@ -81,10 +81,11 @@ def NoCircuit : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fi
 /-- a circuit of even length whose tiers all have the largest size N: 1/(2N - 1) is the exact value, whatever the length is.  If every tier has a kinase and a phosphatase, all circuits have even length -/
 def EvenCircuit : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → A.Connected → ∀ N : ℕ, (∀ t, A.n t ≤ N) → 1 ≤ N →
   ∀ k c t, A.Ring k c t → k % 2 = 0 → (∀ i < k, A.n (t i) = N) → A.Exact (2 * N - 1)
-/-- the same in terms of total amounts: every steady state has the stable sign if for every enzyme the substrates on which it acts amount to at most 1/(2N) of the enzyme -/
-def Totals : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ N : ℕ, (∀ t, A.n t ≤ N) → 1 ≤ N →
+/-- a safe loading 1/W in terms of total amounts: every steady state has the stable sign if for every enzyme the substrates on which it acts amount to at most 1/(W + 1) of the enzyme.
+With `Sharing` the factor W + 1 can be the largest critical number (if it is > 1), with `AnyPattern` it can be 2N for every pattern -/
+def Totals : Prop := ∀ (τ ε : Type) [DecidableEq τ] [DecidableEq ε] [Fintype τ] [Fintype ε] (A : Arch τ ε) (e p : τ → A.Free), A.Edges e p → ∀ W, 0 < W → A.Safe (1 / W) →
   ∀ (k : A.Re → ℝ) (x : A.Sp → ℝ), A.net.PosSteadyState k x →
-  (∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), 2 * N * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) → StableSign (A.net.jac k x) A.net.rank
+  (∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), (W + 1) * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) → StableSign (A.net.jac k x) A.net.rank
 /-- m tiers with the same two enzymes: the two largest tiers a and b decide, W* = n_a + n_b - 1 -/
 def SamePair : Prop := ∀ (m : ℕ) (hm : 1 ≤ m) (n : ℕ → ℕ) (hn : ∀ t, 1 ≤ n t) (a b : Fin m), a ≠ b → (∀ t t' : Fin m, t ≠ t' → n t + n t' ≤ n a + n b) →
   (netSame m hm n hn).Exact ((n a : ℝ) + n b - 1)

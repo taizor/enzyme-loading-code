@@ -458,11 +458,10 @@ theorem even_exact [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges 
   · rw [rho, ite_eq_right (notMem_empty _), ht i (mem_range.1 hi), div_eq_one_iff_eq (by linarith)]; ring
 
 /-- **the condition on total amounts** -/
-theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (N : ℕ) (hN : ∀ t, A.n t ≤ N) (N1 : 1 ≤ N) (k : A.Re → ℝ) (x : A.Sp → ℝ) (hx : A.net.PosSteadyState k x)
-    (h : ∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), 2 * N * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) : StableSign (A.net.jac k x) A.net.rank := by
+theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges e p) (W : ℝ) (hW : 0 < W) (hs : A.Safe (1 / W)) (k : A.Re → ℝ) (x : A.Sp → ℝ) (hx : A.net.PosSteadyState k x)
+    (h : ∀ t₀, ∀ f ∈ ({e t₀, p t₀} : Finset A.Free), (W + 1) * (∑ t with f ∈ ({e t, p t} : Finset A.Free), A.substrateTotal x t) ≤ A.enzymeTotal x f) : StableSign (A.net.jac k x) A.net.rank := by
   have pos : ∀ s, 0 < x s := hx.2.1
-  have h3 : (1 : ℝ) ≤ N := by exact_mod_cast N1
-  refine safe_any_pattern E N hN N1 k x hx fun f => ?_
+  refine hs k x hx fun f => ?_
   have sb : ∑ c ∈ A.cat f, x c = ∑ c : A.Cpx, if A.enz c = f then x (.inr c) else 0 := by
     rw [Arch.cat, sum_image (fun _ _ _ _ h => Sum.inr_injective h), sum_filter]
   by_cases hf : ∃ t₀, f ∈ ({e t₀, p t₀} : Finset A.Free)
@@ -485,7 +484,7 @@ theorem safe_totals [Fintype τ] [Fintype ε] {e p : τ → A.Free} (E : A.Edges
     have q := h t₀ f hf
     rw [Arch.enzymeTotal] at q
     rw [loading, div_le_div_iff₀ (pos _) (by linarith)]
-    nlinarith [mul_le_mul_of_nonneg_left le (show (0 : ℝ) ≤ 2 * N by linarith)]
+    nlinarith [mul_le_mul_of_nonneg_left le (show (0 : ℝ) ≤ W + 1 by linarith)]
   · have : ∑ c ∈ A.cat f, x c = 0 := by
       rw [sb]; refine sum_eq_zero fun c _ => ite_eq_right fun q => hf ⟨c.1, ?_⟩
       rw [← E.act c.1 c.2.1, ← q]; exact c.2.2.2
@@ -799,5 +798,5 @@ end EL.Gen
 
 /-- **the result of this file** -/
 theorem EL.graphs : EL.Statement.Graphs :=
-  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, fun _ _ _ _ _ _ _ _ _ E N h1 h2 k x hx h => EL.Gen.safe_totals E N h1 h2 k x hx h, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN,
+  ⟨fun _ _ _ _ _ _ _ _ _ _ E => EL.Gen.graph_threshold E, fun _ _ _ _ _ _ _ _ _ E N h1 h2 => EL.Gen.safe_any_pattern E N h1 h2, fun _ _ _ _ _ _ _ _ _ E W hW hs k x hx h => EL.Gen.safe_totals E W hW hs k x hx h, EL.Gen.same_exact, fun _ hN _ _ => EL.Gen.ring_exact hN,
    fun _ _ _ _ _ _ _ _ _ E h W hW hn => (EL.Gen.graph_exact E W hW hn fun k c t R => absurd R (h k c t)).1, fun _ _ _ _ _ _ _ _ _ E hA N h1 h2 _ _ _ R hk ht => EL.Gen.even_exact E hA N h1 h2 R hk ht⟩

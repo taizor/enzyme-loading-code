@@ -41,5 +41,5 @@ In logical order.
 | `Linear` | 142 | **Theorem 1** (PROOF 9). |
 | `Rank` | 115 | the rank condition of Theorem 1 (PROOF 9). |
 | `Core` | 24 | **`EL.main`**: all statements are proved. |
-| `GraphStatement` | 94 | definitions and statements for any pattern of sharing (not in the paper). |
-| `Graph` | 803 | **`EL.graphs`**: the safe loading for any pattern of sharing, many tiers with one pair of enzymes, rings (PROOF 13). |
+| `GraphStatement` | 95 | definitions and statements for any pattern of sharing (not in the paper). |
+| `Graph` | 802 | **`EL.graphs`**: the safe loading for any pattern of sharing, many tiers with one pair of enzymes, rings (PROOF 13). |
