@@ -15,3 +15,7 @@
 ## 未確認・残り
 - 引用文献のうち Brualdi 1982、Craciun–Feinberg 2006、Banaji–Craciun 2009 は全文を読んでいない。
 - 証明の通読（著者）、ChatGPT による監査、公開用のタグ・Release・DOI は未着手。
+
+## 追記：査読後
+- `Totals` を任意の安全な負荷 1/W へ一般化した（係数は W + 1）。コミット e7f409b0ee0388810f23a74842a30d4837b4d0c5。
+- 草稿は 11 頁。対応の一覧は REVIEW_RESPONSE_SHARING_JA.md。

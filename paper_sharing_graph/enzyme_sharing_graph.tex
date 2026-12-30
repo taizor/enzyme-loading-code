@@ -49,7 +49,7 @@ The pattern of sharing is a graph. Its vertices are the enzymes, and every subst
 
 \subsection{Networks}\label{sec:networks}
 
-There are finitely many enzymes and finitely many substrates. The substrate $t$ has $n_t\ge1$ sites, hence forms $F_{t,0},\dots,F_{t,n_t}$, and two different enzymes $e_t$ and $p_t$, which act on all its steps:
+There are finitely many enzymes and finitely many substrates, at least one. The substrate $t$ has $n_t\ge1$ sites, hence forms $F_{t,0},\dots,F_{t,n_t}$, and two different enzymes $e_t$ and $p_t$, which act on all its steps:
 \[
 E+F_{t,i-1}\;\rightleftharpoons\; C\;\rightleftharpoons\; E+F_{t,i},\qquad E\in\{e_t,p_t\},\quad i=1,\dots,n_t ,
 \]
@@ -63,20 +63,20 @@ The \emph{loading} of an enzyme is its bound amount divided by its free amount, 
 
 \subsection{The threshold}
 
-Let $C$ be a circuit with the substrates $t_0,\dots,t_{k-1}$, and $S$ a subset of its substrates. Put
+Let $\Gamma$ be a circuit with the substrates $t_0,\dots,t_{k-1}$, and $S$ a subset of its substrates. Put
 \begin{equation}\label{eq:P}
-P_{C,S}(\omega)=\prod_{t\in C\setminus S}\frac{\omega-n_t}{n_t}\;\prod_{t\in S}\frac{\omega+n_t}{n_t+1}.
+P_{\Gamma,S}(\omega)=\prod_{t\in \Gamma\setminus S}\frac{\omega-n_t}{n_t}\;\prod_{t\in S}\frac{\omega+n_t}{n_t+1}.
 \end{equation}
-Call $S$ \emph{admissible} if $S\ne C$ and $|C\setminus S|$ is even. For admissible $S$, $P_{C,S}$ increases strictly from $0$ to $\infty$ on $[\max_{t\in C\setminus S}n_t,\infty)$, so $P_{C,S}(\omega)=1$ has exactly one root $\omega_{C,S}$ there. Let
+Call $S$ \emph{admissible} if $S\ne\Gamma$ and $|\Gamma\setminus S|$ is even. For admissible $S$, $P_{\Gamma,S}$ increases strictly from $0$ to $\infty$ on $[\max_{t\in \Gamma\setminus S}n_t,\infty)$, so $P_{\Gamma,S}(\omega)=1$ has exactly one root $\omega_{\Gamma,S}$ there. Let
 \begin{equation}\label{eq:omega}
-\omega^*=\max\Bigl(\max_t n_t,\ \max_{C,\,S\text{ admissible}}\omega_{C,S}\Bigr).
+\omega^*=\max\bigl(\{n_t: t\text{ a substrate}\}\cup\{\omega_{\Gamma,S}:\Gamma\text{ a circuit},\ S\text{ admissible}\}\bigr).
 \end{equation}
 
 \begin{theorem}\label{th:main}
-Every positive steady state in which every enzyme has bound fraction at most $1/\omega^*$ has the stable sign (for $\omega^*=1$: every positive steady state). If $G$ is connected and $\omega^*>1$, this is sharp: for every $\varphi>1/\omega^*$ there are rate constants and a positive steady state in which every enzyme has bound fraction at most $\varphi$ and the Jacobian has a positive real eigenvalue.
+Every positive steady state in which every enzyme has bound fraction at most $1/\omega^*$ has the stable sign (for $\omega^*=1$: every positive steady state). If $G$ is connected and $\omega^*>1$, this is sharp: for every $\varphi>1/\omega^*$ there are rate constants and a positive steady state in which every enzyme has bound fraction at most $\varphi$ and the sign is wrong, so that the Jacobian has a positive real eigenvalue.
 \end{theorem}
 
-If $G$ is not connected, the network is a union of independent networks, and the theorem applies to each of them. The factor of a substrate in $C\setminus S$ belongs to two enzymes that deviate in opposite directions, the factor in $S$ to two enzymes that deviate in the same direction (Section~\ref{sec:proof}).
+If $G$ is not connected, the network is a union of independent networks, and the theorem applies to each of them. The factor of a substrate in $\Gamma\setminus S$ belongs to two enzymes that deviate in opposite directions, the factor in $S$ to two enzymes that deviate in the same direction (Section~\ref{sec:proof}).
 
 \subsection{Consequences}
 
@@ -96,7 +96,7 @@ So for substrates with a kinase and a phosphatase and $N$ sites each there are o
 
 \begin{corollary}[special patterns]\label{co:values}
 \begin{enumerate}[label=(\alph*),nosep]
-\item Any number of substrates with the same two enzymes: $\omega^*=n+n'$, the sum of the two largest numbers of sites.
+\item Two or more substrates with the same two enzymes: $\omega^*=n+n'$, the sum of the two largest numbers of sites.
 \item A circuit of odd length $k$ with one-site substrates: $\omega^*<2$ is the root of $(\omega-1)^{k-1}(\omega+1)=2$. For $k=3$ this is $\omega^3=\omega^2+\omega+1$, $\omega^*\approx1.839$, a bound fraction of $0.544$.
 \end{enumerate}
 \end{corollary}
@@ -104,13 +104,21 @@ So for substrates with a kinase and a phosphatase and $N$ sites each there are o
 (a) All circuits have length 2, and the only admissible set is $\emptyset$; $(\omega-n)(\omega-n')=nn'$ gives $\omega=n+n'$. (b) $|S|$ is odd. For $1\leq\omega<3$ replacing a factor $\omega-1$ by $(\omega+1)/2$ makes the product larger, so the largest root belongs to $|S|=1$. At $\omega=2$ the product is $3/2>1$.
 \end{proof}
 
-Next come statements about the number of steady states. They combine Theorem~\ref{th:main} with a theorem of \citet[Theorem~1]{Conradi2017}, which rests on the Brouwer degree. In a compact stoichiometric class without steady states on its boundary there is exactly one positive steady state if all positive steady states of the class have the stable sign, and there are at least two if one of them has the wrong sign.
+Next come statements about the number of steady states. They combine Theorem~\ref{th:main} with a theorem of \citet[Theorem~1]{Conradi2017}, which rests on the Brouwer degree. Consider a compact stoichiometric class that contains a positive point and has no steady state on its boundary. It contains exactly one positive steady state if all its positive steady states have the stable sign, and at least two if one of them has the wrong sign. In that theorem the sign is the one of the determinant of $J$ after some rows have been replaced by conservation laws. We replace the rows of the free enzymes and of the forms $F_{t,0}$ by the totals of the enzymes and of the substrates. In these columns the totals form an identity matrix, and the determinant is then equal to $e_r(J)$ \citep[Lemma~2]{Kaneko2026}.
 
 \begin{lemma}\label{le:boundary}
-Every stoichiometric class is compact. A class in which all totals are positive contains no steady state on the boundary of the orthant.
+\begin{enumerate}[label=(\alph*),nosep]
+\item The totals of the enzymes and of the substrates span all linear conservation laws.
+\item Every stoichiometric class is compact.
+\item A class in which all totals are positive contains a positive point, and it contains no steady state on the boundary of the orthant.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-The sum of all totals is a conserved quantity in which every species has a positive coefficient. Consider a steady state with nonnegative amounts. If a free enzyme is 0, its complexes are not formed, and they decay, so they are 0 and the total of the enzyme is 0. So all free enzymes are positive. If a form $F_{t,i}$ is 0, nothing may produce it, so the complexes next to it are 0; then nothing may form these complexes, so the neighbouring forms are 0. It follows that all forms and complexes of $t$ are 0, and its total is 0. If all free species are positive, so are the complexes.
+(a) Let $q$ be the coefficients of a conservation law. The reactions of a complex $C$ of $E$ on the step from $F_{t,i-1}$ to $F_{t,i}$ give $q_C=q_E+q_{F_{t,i-1}}=q_E+q_{F_{t,i}}$. So all forms of $t$ have the same coefficient $q_t$, and $q_C=q_E+q_t$. This is the sum of the totals with the weights $q_E$ and $q_t$.
+
+(b) The sum of all totals is conserved, and every species has a positive coefficient in it.
+
+(c) Give all complexes the same small positive amount and distribute the rest of each total over the free enzyme or over the free forms. By (a) this point is in the class. Now consider a steady state of the class with nonnegative amounts. If a free enzyme is 0, its complexes are not formed, and they decay, so they are 0 and the total of the enzyme is 0. So all free enzymes are positive. If a form $F_{t,i}$ is 0, nothing may produce it, so the complexes next to it are 0; then nothing may form these complexes, so the neighbouring forms are 0. It follows that all forms and complexes of $t$ are 0, and its total is 0. If all free species are positive, so are the complexes.
 \end{proof}
 
 \begin{corollary}[structure]\label{co:structure}
@@ -122,15 +130,17 @@ The following are equivalent.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-Clearly (i) implies (ii). If (iii) holds, $\omega^*=1$ by Corollary~\ref{co:N}(a), every positive steady state has the stable sign, and (i) follows. If (iii) fails, some component of $G$ has $\omega^*>1$: this is clear if some $n_t\ge2$, and otherwise there is a circuit, and its roots are larger than 1 because the products vanish at $\omega=1$. By Theorem~\ref{th:main} this component has a positive steady state with a positive real eigenvalue, and its proof gives one with the wrong sign (Lemma~\ref{le:unsafe}). So its class contains at least two positive steady states. Together with any positive steady state of the other components, they contradict (ii).
+Clearly (i) implies (ii). If (iii) holds, $\omega^*=1$ by Corollary~\ref{co:N}(a), every positive steady state has the stable sign, and (i) follows by the theorem quoted above and Lemma~\ref{le:boundary}. If (iii) fails, some component of $G$ has $\omega^*>1$: this is clear if some $n_t\ge2$, and otherwise there is a circuit, and its roots are larger than 1 because the products vanish at $\omega=1$. By Theorem~\ref{th:main} this component has, for some rate constants, a positive steady state with the wrong sign. So its class contains at least two positive steady states. For each other component choose a positive state and rate constants that are in detailed balance at it. Together this gives two positive steady states in one class of the whole network, against (ii).
 \end{proof}
 
 \begin{corollary}[total amounts]\label{co:totals}
-Let every substrate have at most $N$ sites. If the total of every enzyme is at least $2N$ times the sum of the totals of its substrates, the class contains exactly one positive steady state, for all rate constants and every pattern of sharing.
+Consider a class in which all totals are positive. If the total of every enzyme is at least $\omega^*$ times the sum of the totals of its substrates, the class contains exactly one positive steady state, for all rate constants. If every substrate has at most $N$ sites, the factor $2N$ is sufficient for every pattern of sharing.
 \end{corollary}
 \begin{proof}
-Let $B$ and $F$ be the bound and the free amount of an enzyme in a positive steady state. The totals of its substrates contain $B$, hence $2NB\le F+B$, and its bound fraction is at most $1/(2N)$. By Corollary~\ref{co:N}(b) the state has the stable sign.
+Let $B$ and $F$ be the bound and the free amount of an enzyme in a positive steady state of the class. Every complex of the enzyme counts in the total of one of its substrates, so $\omega^*B\le F+B$, and the bound fraction is at most $1/\omega^*$. By Theorem~\ref{th:main} every positive steady state of the class has the stable sign, and the theorem quoted above together with Lemma~\ref{le:boundary} gives existence and uniqueness. The last statement follows from $\omega^*\le2N$.
 \end{proof}
+
+The factor $\omega^*$ is sharp for the bound fraction. We do not claim that it is sharp for the total amounts.
 
 \begin{figure}[t]
 \centering
@@ -175,13 +185,17 @@ and the perturbation of the net flux from $a$ to $b$ is $\phi_E(z_E+z_a)-\beta_E
 \begin{equation}\label{eq:K}
 z_{F_{t,i}}-z_{F_{t,i-1}}=\rho\,(z_{e_t}-z_{p_t}),\qquad \rho=\frac{\phi_{e}-\beta_{e}}{\Phi}\in(-1,1).
 \end{equation}
-Conversely, all $\rho\in(-1,1)$ on the steps and all $\mu\in(0,1)$ arbitrarily close to 0 or to 1 for the complexes, chosen independently, occur for suitable positive fluxes: take $\phi_e=\beta_p=(1+\rho)/2$ and $\beta_e=\phi_p=(1-\rho)/2$. For a large $\sigma$ the equations for $f_1$ and $b_1$ have one solution with small $\mu$ and one with $\mu$ near 1.
+Conversely, all $\rho\in(-1,1)$ on the steps and all $\mu\in(0,1)$ for the complexes, chosen independently, occur for suitable positive fluxes. Take $\phi_e=\beta_p=(1+\rho)/2$ and $\beta_e=\phi_p=(1-\rho)/2$, and for each complex, with its $\phi$, $\beta$ and $\mu$,
+\[
+\sigma=\frac{\phi}{\mu}+\frac{\beta}{1-\mu},\qquad f_1=\mu\sigma,\quad b_2=(1-\mu)\sigma,\quad f_2=\frac{\phi}{\mu},\quad b_1=\frac{\beta}{1-\mu}.
+\]
+Then $f_1+b_2=b_1+f_2=\sigma$, $f_1f_2/\sigma=\phi$ and $b_1b_2/\sigma=\beta$.
 
-The vector $xz$ lies in the stoichiometric subspace if and only if the conservation laws vanish on it:
+The vector $xz$ lies in the stoichiometric subspace if and only if the conservation laws vanish on it. By Lemma~\ref{le:boundary}(a) these are
 \begin{equation}\label{eq:laws}
 x_Ez_E+\sum_{C\ni E}x_Cz_C=0,\qquad \sum_ix_{F_{t,i}}z_{F_{t,i}}+\sum_{C\ni t}x_Cz_C=0
 \end{equation}
-for all enzymes $E$ and all substrates $t$, where the sums run over the complexes of $E$ and of $t$. We call $z$ \emph{kinetic} if \eqref{eq:K} holds, and write $\lo_t$ and $\hi_t$ for the least and the greatest $z$ of the forms of $t$. So
+for all enzymes $E$ and all substrates $t$, where the sums run over the complexes of $E$ and of $t$. We call $z$ \emph{kinetic} if there are numbers $\rho\in(-1,1)$ for all steps and $\mu\in(0,1)$ for all complexes such that \eqref{eq:complex} and \eqref{eq:K} hold. So $xz$ is in the kernel of $J$ for some positive steady fluxes exactly if $z$ is kinetic, and a kinetic $z$ that is 0 on all free species is 0. We write $\lo_t$ and $\hi_t$ for the least and the greatest $z$ of the forms of $t$. So
 \begin{equation}\label{eq:width}
 \hi_t-\lo_t<n_t\,|z_{e_t}-z_{p_t}|\quad\text{if }z_{e_t}\ne z_{p_t},\qquad \hi_t=\lo_t\quad\text{otherwise.}
 \end{equation}
@@ -205,21 +219,25 @@ If $z=0$ is the only kinetic $z$ for which all laws are explained, every positiv
 \]
 If only $E$ is unexplained, this is $y_E(s+\omega z_E)$, which is positive because (S) fails. (If $z_E=0$ and $t$ is explained, (S) applies, so $z_E\neq 0$.) If only $t$ is unexplained, it is $y_t(z_E+s)$, which is positive because (E) fails. If both are, it is at least $|s|$ for $z_E=0$, it is $2|z_E+s|+W|z_E|$ for equal signs, and it is $W|z_E|$ for opposite signs. All are positive. Every enzyme has a complex, so the sum is positive unless all laws are explained; but the sum is 0.
 
-\emph{Step 2.} By Step 1 and the hypothesis, $J$ has no kernel in the stoichiometric subspace, $e_r(J)\ne0$, at any steady state with these loadings. Fix $x$, and replace the two one-way fluxes of every reversible reaction by $(1-\theta)$ times themselves plus $\theta$ times their mean, $0\le\theta\le1$. These are fluxes of a steady state with the same $x$, so $e_r(J)$ does not vanish on the way. At $\theta=1$ all net fluxes are 0, $J=-SDS^{T}X^{-1}$ with the stoichiometric matrix $S$ and positive diagonal matrices $D$, $X$, and the sign is stable.
+\emph{Step 2.} By Step 1 and the hypothesis, $J$ has no kernel in the stoichiometric subspace, $e_r(J)\ne0$, at any steady state with these loadings. Fix $x$, and replace the two one-way fluxes of every reversible reaction by $(1-\theta)$ times themselves plus $\theta$ times their mean, $0\le\theta\le1$. These are fluxes of a steady state with the same $x$, so $e_r(J)$ does not vanish on the way. At $\theta=1$ all net fluxes are 0, $J=-MDM^{T}X^{-1}$ with the stoichiometric matrix $M$ and positive diagonal matrices $D$, $X$. This matrix is similar to $-X^{-1/2}MDM^{T}X^{-1/2}$, so its eigenvalues on the stoichiometric subspace are negative, and the sign is stable.
 \end{proof}
 
 \begin{lemma}[unsafe side]\label{le:unsafe}
-Let $z\neq 0$ satisfy \eqref{eq:K}, and suppose that all laws are explained by the following strict rules: \emph{(M$'$)} $\lo_t<0<\hi_t$; \emph{(E$'$)} $E$ is explained, and some complex $C$ of $E$ and $t$ and some form $F$ of $t$ have $z_Cz_F<0$; \emph{(S$'$)} $t$ is explained, and some complex $C$ of $E$ and $t$ has $(z_C+Wz_E)z_E<0$. Then some positive steady state has all loadings below $1/W$ and the wrong sign.
+Let $z\neq 0$ be kinetic, and suppose that all laws are explained by the following strict rules: \emph{(M$'$)} $\lo_t<0<\hi_t$; \emph{(E$'$)} $E$ is explained, and some complex $C$ of $E$ and $t$ and some form $F$ of $t$ have $z_Cz_F<0$; \emph{(S$'$)} $t$ is explained, and some complex $C$ of $E$ and $t$ has $(z_C+Wz_E)z_E<0$. Then some positive steady state has all loadings below $1/W$ and the wrong sign.
 \end{lemma}
 \begin{proof}
-Fix fluxes that belong to $z$ and to the $z_C$. We first look for $x>0$ with all loadings below $1/W$ that satisfies \eqref{eq:laws}. If there is none, a hyperplane separates: there are weights $y$, not all 0, such that the weighted sum of the laws is $\ge0$ for all these $x$. Letting one amount dominate, we get $y_tz_F\ge0$ for all forms, $y_Ez_E\ge0$ for all enzymes, and, with a complex and $W$ times its enzyme, $(y_E+y_t)z_C+Wy_Ez_E\ge0$ for all complexes. (M$'$) gives $y_t=0$. If $y_t=0$, (S$'$) gives $y_E(z_C+Wz_E)\ge0$ and $y_Ez_E\ge0$, hence $y_E=0$. If $y_E=0$, (E$'$) gives $y_tz_C\ge0$ and $y_tz_F\ge0$, hence $y_t=0$. So $y=0$, a contradiction.
+Fix positive fluxes that belong to $z$, that is, to its numbers $\rho$ and $\mu$. We first look for a state in
+\[
+\mathcal D=\Bigl\{x>0:\ x_E>W\sum_{C\ni E}x_C\ \text{ for all enzymes }E\Bigr\}
+\]
+that satisfies \eqref{eq:laws}. The left sides of \eqref{eq:laws} are linear in $x$ and map the open convex cone $\mathcal D$ onto a convex cone, open in the linear space it spans. If this cone does not contain 0, a hyperplane separates it from 0: there are weights $y$, not all 0, such that the weighted sum of the laws is $\ge0$ on $\mathcal D$. Write $x_E=u_E+W\sum_{C\ni E}x_C$ with $u_E>0$. The amounts of the forms, the $u_E$ and the $x_C$ are then arbitrary positive numbers, so each of their coefficients is $\geq 0$: $y_tz_F\ge0$ for all forms, $y_Ez_E\ge0$ for all enzymes, and $(y_E+y_t)z_C+Wy_Ez_E\ge0$ for all complexes. (M$'$) gives $y_t=0$. If $y_t=0$, (S$'$) gives $y_E(z_C+Wz_E)\ge0$ and $y_Ez_E\ge0$, hence $y_E=0$. If $y_E=0$, (E$'$) gives $y_tz_C\ge0$ and $y_tz_F\ge0$, hence $y_t=0$. So $y=0$, a contradiction.
 
-Let $x$ be such a state. Then $e_r(J)=0$. With fixed fluxes, $g=(-1)^re_r(J)$ is a polynomial in the numbers $1/x_s$, of degree at most 1 in each. Suppose $g\ge0$ near $x$. As a function of the first variable, $g$ is affine, nonnegative near a zero, hence 0. Repeating this for one variable after the other we get $g=0$ near $x$, hence everywhere. But $g>0$ if the complexes are small enough: by the safe side of Theorem~\ref{th:main}, which is proved in the next subsection from Lemma~\ref{le:safe} alone, all states with small loadings have the stable sign. So $g<0$ somewhere near $x$, where the loadings are still below $1/W$.
+Let $x$ be such a state. Then $e_r(J)=0$. With fixed fluxes, $g=(-1)^re_r(J)$ is a polynomial in the numbers $1/x_s$, of degree at most 1 in each. So its value at the centre of a box with edges parallel to the axes is the mean of its values at the vertices. Suppose $g\ge0$ near $x$. Since $g=0$ at $x$, $g$ is 0 at the vertices of every small box with centre $x$, hence near $x$, hence everywhere. But $g>0$ if the complexes are small enough: by the safe side of Theorem~\ref{th:main}, which is proved in the next subsection from Lemma~\ref{le:safe} alone, all states with small loadings have the stable sign. So $g<0$ somewhere near $x$, where the loadings are still below $1/W$.
 \end{proof}
 
 \subsection{The safe side: following the reasons}
 
-Let $\omega\ge\omega^*$, $\omega>1$. Then $n_t\le\omega$ for all $t$, and $P_{C,S}(\omega)\ge1$ for all circuits $C$ and all $S\subseteq C$ with $|C\setminus S|$ even; for $S=C$ all factors are at least 1. We show that Lemma~\ref{le:safe} applies. Let $z$ be kinetic with all laws explained. For enzymes $v$, $u$ of a substrate $t$ with $z_v\ne0$ put
+Let $\omega\ge\omega^*$, $\omega>1$. Then $n_t\le\omega$ for all $t$, and $P_{\Gamma,S}(\omega)\ge1$ for all circuits $\Gamma$ and all $S\subseteq\Gamma$ with $|\Gamma\setminus S|$ even; for $S=\Gamma$ all factors are at least 1. We show that Lemma~\ref{le:safe} applies. Let $z$ be kinetic with all laws explained. For enzymes $v$, $u$ of a substrate $t$ with $z_v\ne0$ put
 \[
 \rho_t=\frac{\omega-n_t}{n_t}\ \text{ if } z_vz_u\leq 0,\qquad \rho_t=\frac{\omega+n_t}{n_t+1}\ \text{ if } z_vz_u>0 .
 \]
@@ -241,38 +259,38 @@ Suppose that some enzyme has $z_v\ne0$. Lemma~\ref{le:reason} leads from $v$ to 
 
 \emph{The substrates $T(c_i)$ are different.} If $T(c_i)=T(c_j)=t$ with $i\ne j$, then $t$ joins $v=c_i$ and $u=c_j$, and it explains both. If $z_v$ and $z_u$ have the same sign, $\rho_t\ge1$, so $|z_u|>|z_v|$ and $|z_v|>|z_u|$. If they have opposite signs, the last statement of the lemma for both gives $\hi_t-\lo_t\ge\omega(|z_v|+|z_u|)\ge n_t|z_v-z_u|$, against \eqref{eq:width}.
 
-So we have a circuit. Multiplying $|z_{c_{i+1}}|>\rho_{T(c_i)}|z_{c_i}|$ around it gives $\prod_i\rho_{T(c_i)}<1$. Let $S$ be the set of those substrates on it whose enzymes have the same sign. The sign of $z$ returns after one round, so $|C\setminus S|$ is even, and the product is $P_{C,S}(\omega)\ge1$. This contradiction shows that $z=0$ on all enzymes. By \eqref{eq:width} every substrate is constant. If its value were not 0, neither (M) nor (E) could explain it. So $z=0$, and the safe side is proved.
+So we have a circuit. Multiplying $|z_{c_{i+1}}|>\rho_{T(c_i)}|z_{c_i}|$ around it gives $\prod_i\rho_{T(c_i)}<1$. Let $S$ be the set of those substrates on it whose enzymes have the same sign. The sign of $z$ returns after one round, so $|\Gamma\setminus S|$ is even, and the product is $P_{\Gamma,S}(\omega)\ge1$. This contradiction shows that $z=0$ on all enzymes. By \eqref{eq:width} every substrate is constant. If its value were not 0, neither (M) nor (E) could explain it. So $z=0$, and the safe side is proved.
 
 \subsection{The unsafe side: closing the circuit}
 
-Let $1<\omega<\omega^*$ and let $G$ be connected. We construct $z$ for Lemma~\ref{le:unsafe}. It is enough to find $z$ on some substrates and their enzymes such that these laws are explained by the strict rules. The rest is added step by step. A new substrate $t$ of an explained enzyme $E$ with $z_E\neq0$ gets the constant value $-z_E/2$ on all forms; then $z_C=z_E/2$ for its complexes with $E$, and (E$'$) holds. A new enzyme $E$ of such a substrate with constant value $s\ne0$ gets the value $-s/(2\omega)$; then $z_C+Wz_E=s+\omega z_E=s/2$, and (S$'$) holds. A constant substrate satisfies \eqref{eq:K} with $\rho=0$ for all values of its enzymes. By connectedness everything is reached.
+Let $1<\omega<\omega^*$ and let $G$ be connected. We construct $z$ for Lemma~\ref{le:unsafe}. It is enough to find $z$ on some substrates and their enzymes such that these laws are explained by the strict rules. The rest is added step by step. A new substrate $t$ of an explained enzyme $E$ with $z_E\neq0$ gets the constant value $-z_E/2$ on all forms; then $z_C=z_E/2$ for its complexes with $E$, whatever $\mu$ is, and (E$'$) holds. A new enzyme $E$ of such a substrate with constant value $s\ne0$ gets the value $-s/(2\omega)$; then $z_C+Wz_E=s+\omega z_E=s/2$, and (S$'$) holds. A constant substrate satisfies \eqref{eq:K} with $\rho=0$ for all values of its enzymes. By connectedness everything is reached.
 
 \emph{Case $\omega^*=n_t$ for some $t$.} Take $z=1$ and $z=-1$ for its enzymes and let its forms go in equal steps from $-c$ to $c$ with $\omega<c<n_t$. The steps are smaller than 2, so \eqref{eq:K} holds for some $\rho \in (-1,1)$, and (M$'$) holds. If the complexes of the first enzyme on the first step are close enough to the form $-c$, that is, $z_C$ is close to $1-c$, (S$'$) holds for it since $-c+\omega<0$. The second enzyme is treated in the same way at the form $c$.
 
-\emph{Case $\omega^*=\omega_{C,S}$.} Write $\omega'=\omega^*$, let $t_i$ join $c_i$ and $c_{i+1}$, and let $\rho_i$ be the factor of $t_i$ in $P_{C,S}(\omega')=1$; all $\rho_i$ are positive. Put $z_{c_0}=1$ and $z_{c_{i+1}}=\pm\rho_iz_{c_i}$ with $+$ for $t_i\in S$ and $-$ otherwise. Since the product is 1 and the number of minus signs is even, this is consistent after one round. Let the forms of $t_i$ go in equal steps from $l_i$ to $h_i$, chosen as follows if $v=z_{c_i}>0$ (otherwise with reversed signs), with a small $\delta>0$. Put $n=n_{t_i}$.
+\emph{Case $\omega^*=\omega_{\Gamma,S}$.} Write $\omega'=\omega^*$, let $t_i$ join $c_i$ and $c_{i+1}$, and let $\rho_i$ be the factor of $t_i$ in $P_{\Gamma,S}(\omega')=1$; all $\rho_i$ are positive. Put $z_{c_0}=1$ and $z_{c_{i+1}}=\pm\rho_iz_{c_i}$ with $+$ for $t_i\in S$ and $-$ otherwise. Since the product is 1 and the number of minus signs is even, this is consistent after one round. Let the forms of $t_i$ go in equal steps from $l_i$ to $h_i$, chosen as follows if $v=z_{c_i}>0$ (otherwise with reversed signs). Put $n=n_{t_i}$ and take $0<\delta<\min\bigl(|z_{c_{i+1}}|,\tfrac12(\omega'-\omega)v\bigr)$.
 \begin{itemize}[nosep]
 \item $t_i\notin S$: $l_i=-(\omega v+\delta)$ and $h_i=\delta$. We have $n|z_{c_i}-z_{c_{i+1}}|=nv+(\omega'-n)v=\omega'v>h_i-l_i$, so \eqref{eq:K} holds. (M$'$) holds.
-\item $t_i\in S$: with $b=z_{c_{i+1}}=\frac{\omega'+n}{n+1}v$ put $l_i=-(\omega v+\delta)$ and $h_i=-(b-\delta)$. We have $n(b-v)=\omega'v-b$ and $2b\le(\omega'+1)v<(\omega'+\omega)v$, so $|h_i-l_i|=|\omega v-b+2\delta|<n(b-v)$, and \eqref{eq:K} holds.
+\item $t_i\in S$: with $b=z_{c_{i+1}}=\frac{\omega'+n}{n+1}v$ put $l_i=-(\omega v+\delta)$ and $h_i=-(b-\delta)$. We have $n(b-v)=\omega'v-b$ and $2b\le(\omega'+1)v<(\omega'+\omega)v$, so $|h_i-l_i|=|\omega v-b+2\delta|<n(b-v)$, and \eqref{eq:K} holds. Moreover $h_i<0$.
 \end{itemize}
-Let the complexes of $c_i$ on the first step of $t_i$ be close to the form with value $l_i$, and those of $c_{i+1}$ on the last step close to the form with value $h_i$. These are different complexes, so the choices do not interfere. If $t_i$ is explained, so is $c_i$, by (S$'$), since $l_i+\omega v<0$. If $t_i\in S$ and $c_{i+1}$ is explained, so is $t_i$, by (E$'$), since $b+h_i=\delta>0>h_i$. Now start with some $t_i\notin S$, which exists because $S\ne C$. It is explained by (M$'$), then $c_i$, then $t_{i-1}$, then $c_{i-1}$, and so on around the circuit.
+Let the complexes of $c_i$ on the first step of $t_i$ be close to the form with value $l_i$, and those of $c_{i+1}$ on the last step close to the form with value $h_i$. These are different complexes, so the choices do not interfere. If $t_i$ is explained, so is $c_i$, by (S$'$), since $l_i+\omega v<0$. If $t_i\in S$ and $c_{i+1}$ is explained, so is $t_i$, by (E$'$), since $b+h_i=\delta>0>h_i$. Now start with some $t_i\notin S$, which exists because $S\ne\Gamma$. It is explained by (M$'$), then $c_i$, then $t_{i-1}$, then $c_{i-1}$, and so on around the circuit.
 
-So Lemma~\ref{le:unsafe} applies for every $\omega<\omega^*$. A wrong sign means that the characteristic polynomial of $J$ on the stoichiometric subspace is negative at 0, and it is positive for large arguments, so there is a positive real eigenvalue. \hfill$\qed$
+The $z_C$ are defined by \eqref{eq:complex} with the chosen $\mu$, so $z$ is kinetic, and Lemma~\ref{le:unsafe} applies for every $\omega$ with $1<\omega<\omega^*$. A wrong sign means that the characteristic polynomial of $J$ on the stoichiometric subspace is negative at 0, and it is positive for large arguments, so there is a positive real eigenvalue. \hfill$\qed$
 
 \section{How the theorem was found, and its formal verification}\label{sec:lean}
 
 The criterion of Lemmas~\ref{le:safe} and~\ref{le:unsafe} came first, as the common core of the formal proofs for the thresholds of \citet{Kaneko2026}. It turns the question for a given network into finitely many linear problems. We evaluated it numerically for small sharing graphs and guessed a formula for circuits. The first guess, with $S$ as small as its parity allows, failed for four substrates with $1,1,1,3$ sites. The corrected formula \eqref{eq:omega} was then proved. None of the computations is used in the proof.
 
-Theorem~\ref{th:main}, Corollary~\ref{co:N}, Corollary~\ref{co:values}(a), the threshold of a single circuit of any length and any numbers of sites, and the statement on the sign in Corollary~\ref{co:totals} are proved in Lean~4 with Mathlib, starting from the definitions of a mass-action network, its Jacobian and the sum of principal minors. The proof uses only the three standard axioms of Lean and was checked by a second, independent kernel. All statements are collected in one file, \texttt{GraphStatement.lean}, and \texttt{EL.graphs} is their proof. The following are not formalized: the general formula of Corollary~\ref{co:values}(b), Lemma~\ref{le:boundary}, the statements on the number of steady states, which use the theorem of \citet{Conradi2017}, and the example of Section~\ref{sec:example}, which is numerical.
+Theorem~\ref{th:main}, Corollary~\ref{co:N}, Corollary~\ref{co:values}(a), the threshold of a single circuit of any length and any numbers of sites, and the statement on the sign in Corollary~\ref{co:totals} are proved in Lean~4 with Mathlib, starting from the definitions of a mass-action network, its Jacobian and the sum of principal minors. For the sharp side, the final statement in Lean is the positive real eigenvalue; that the sign is wrong is an intermediate result (\texttt{unsafe\_of}). The proof uses only the three standard axioms of Lean and was checked by a second, independent kernel. All statements are collected in one file, \texttt{GraphStatement.lean}, and \texttt{EL.graphs} is their proof. The following are not formalized: the general formula of Corollary~\ref{co:values}(b), Lemma~\ref{le:boundary}(b) and (c), the statements on the number of steady states, which use the theorem of \citet{Conradi2017}, and the example of Section~\ref{sec:example}, which is numerical.
 
 \section{Discussion}
 
 For one-site substrates, several steady states need a circuit in the sharing graph and nothing else (Corollary~\ref{co:structure}). A kinase with a hundred one-site substrates, each with its own phosphatase, always has one steady state for given totals, and so has any other forest of shared enzymes with one-site substrates. One further substrate that closes a circuit is enough to change this, however long the circuit is. The occupancy that is needed does not grow with the length: for a kinase--phosphatase circuit of one-site substrates it is one half. Long circuits are thus not safer by this measure. They may still need more extreme rate constants; we have not studied how large the region of parameters is.
 
-The condition on total amounts (Corollary~\ref{co:totals}) uses only quantities that can be measured without knowing any rate constant. It is sufficient, not necessary, and it is demanding: the enzyme must be more abundant than its substrates together, at least by the factor $2N$. The threshold in terms of occupancy is the sharp statement.
+The condition on total amounts (Corollary~\ref{co:totals}) uses only quantities that can be measured without knowing any rate constant. It is sufficient, not necessary, and it is demanding: the enzyme must be more abundant than its substrates together, at least by the factor $\omega^*$. The threshold in terms of occupancy is the sharp statement.
 
 The results have clear limits.
 \begin{itemize}[nosep]
-\item The stable sign is necessary for stability and not sufficient. Oscillatory instabilities are not excluded.
+\item The stable sign is necessary for local exponential stability on the stoichiometric class, but it is not sufficient. Oscillatory instabilities are not excluded.
 \item All steps are reversible, and the threshold is the infimum over all rate constants. A network with irreversible steps, or with constants in a given range, can be safe at higher occupancy.
 \item Every substrate has two enzymes, the same on all its sites. Substrates with three or more enzymes, or with different enzymes on different sites, would need a hypergraph.
 \item Enzymes are not forms of substrates. A cascade that shares enzymes couples the two mechanisms, and its thresholds are of a different kind \citep{Kaneko2026}.
@@ -287,11 +305,11 @@ The results have clear limits.
 
 \textbf{Data availability.} No experimental data were used.
 
-\textbf{Code availability.} The Lean development is in the branch \texttt{lean-graphs} of \url{https://github.com/taizor/enzyme-loading-code}; it extends the archived version \citep{KanekoLean2026}. The scripts for the example and the figure accompany this draft. Both will be archived with a DOI before publication.
+\textbf{Code availability.} The Lean development is in the repository \url{https://github.com/taizor/enzyme-loading-code} (branch \texttt{lean-graphs}, commit \texttt{e7f409b0ee03}); it extends the archived version \citep{KanekoLean2026}. The scripts for the example and the figure accompany this draft. All will be archived with a DOI before publication.
 
-\textbf{Use of generative AI.} AI systems (Claude, Anthropic) were used in the research, including the formulation of the conjecture, the proofs, the Lean code and the numerical example, and in drafting the text. The Lean proofs were checked by the Lean kernel and by a second kernel.
+\textbf{Use of generative AI.} AI systems were used in the research and in drafting the text: Claude (Anthropic) for the formulation of the conjecture, the proofs, the Lean code, the numerical example and the draft, and ChatGPT (OpenAI) for an audit of the draft. The Lean proofs were checked by the Lean kernel and by a second kernel.
 
-\textbf{Author contributions.} The author conceived and directed the study and takes full responsibility for the content. [To be confirmed by the author after checking the text.]
+\textbf{Author contributions.} The author conceived and directed the study and takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem[Banaji and Craciun(2009)]{BanajiCraciun2009} Banaji M, Craciun G (2009) Graph-theoretic approaches to injectivity and multiple equilibria in systems of interacting elements. Commun Math Sci 7(4):867--900. \doi{10.4310/cms.2009.v7.n4.a4}
