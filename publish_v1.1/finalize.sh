@@ -5,9 +5,9 @@ L=$1; P=$2; D=$3; O=$4; H=$(cd "$(dirname "$0")" && pwd); R=/home/claude/lean-th
 [[ $L =~ ^10\.5281/zenodo\.[0-9]+$ && $P =~ ^10\.5281/zenodo\.[0-9]+$ && $L != "$P" ]] || { echo "DOI?"; exit 1; }
 [ ! -e "$O" ] || { echo "exists: $O"; exit 1; }
 DT=$(LC_ALL=C date -d "$D" '+%-d %B %Y'); W=$(mktemp -d); mkdir -p "$O/github" "$O/zenodo_lean" "$O/zenodo_paper"
-fill() { grep -rlE '@(LEANDOI|PAPERDOI|DATE|DATETEX)@' "$1" | while read -r f; do sed -i "s|@LEANDOI@|$L|g;s|@PAPERDOI@|$P|g;s|@DATETEX@|$DT|g;s|@DATE@|$D|g" "$f"; done; }
+fill() { { grep -rlE '@(LEANDOI|PAPERDOI|DATE|DATETEX)@' "$1" || true; } | while read -r f; do sed -i "s|@LEANDOI@|$L|g;s|@PAPERDOI@|$P|g;s|@DATETEX@|$DT|g;s|@DATE@|$D|g" "$f"; done; }
 # Lean
-N=enzyme-loading-lean-1.1.0; git -C $R archive --prefix=$N/ release-1.1.0 | tar x -C "$W"; fill "$W/$N"
+N=enzyme-loading-lean-1.1.0; git -C $R archive --prefix=$N/ lean-graphs | tar x -C "$W"; fill "$W/$N"
 python3 -c "import json,sys;json.load(open(sys.argv[1]))" "$W/$N/.zenodo.json"
 (cd "$W" && zip -qrX $N.zip $N); cp "$W/$N.zip" $R/main.export.xz $R/graphs.export.xz "$O/zenodo_lean/"
 # paper
