@@ -5,7 +5,8 @@
 - ChatGPT と Claude（別セッション）の査読に対応済み：REVIEW_RESPONSE_SHARING_JA.md。
 - 新規性の調査済み：NOVELTY_REVIEW_SHARING_JA.md（森の側は既知の判定条件から出る。注意 7 に明記）。Angeli ら 2010 と Craciun–Feinberg 2006 は全文未読。
 - ChatGPT の 2 回目の査読（Minor）に対応済み：REVIEW_RESPONSE_SHARING_JA.md の末尾。草稿は付録 A を追加し、読みやすさの改稿（定理・数式・番号は不変）を経て 15 ページ。Lean は変更なし。
-- 次：著者の通読 → 公開（タグ・Release・Zenodo は著者の承認後）。JMB 投稿版には Joshi & Nguyen 2026 の引用を加える。
+- 公開の準備済み：publish_v1.1/（論文の配布物、記入内容、finalize.sh、lean-graphs に当てる lean-1.1.0.patch）。DOI の目印は @LEANDOI@ と @PAPERDOI@。利用者が 2 つの DOI を予約したら finalize.sh を実行し、同じ値を lean-graphs に入れて push する（main.export と graphs.export のハッシュは不変）。
+- 次：DOI の予約（利用者）→ 確定 → 公開（タグ・Release・Zenodo は著者の承認後）。JMB 投稿版には Joshi & Nguyen 2026 の引用を加える。
 - 試験番号は R76、P63 まで使用。報告はすべて日本語。詳細は FEASIBILITY_REPORT_PHASE55_JA.md。
 
 ---
