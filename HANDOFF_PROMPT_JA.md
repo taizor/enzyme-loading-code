@@ -1,3 +1,13 @@
+# 現在の状態（2026-12-30、Phase 55）
+- 公開済み：v2.31（main、10.5281/zenodo.24453096）、lean-v1.0.0（10.5281/zenodo.25754836）。どちらも変更しない。
+- 作業中：ブランチ lean-graphs = de32aac5e67d4a0b10233dfa5775436438752ef8（未公開。総量の系・二分法まで証明済み、全検査合格）。ZIP の SHA-256：675be730e228f26622137df3854c7b6eef9e9e9e015030a4c11b6e71bd84740f
+- 草稿：/mnt/user-data/outputs/enzyme_sharing_graph_paper（tex、pdf、図、example_circuit.py）。写しは lean-phase55 の paper_sharing_graph/。
+- 次：著者の通読と監査 → 修正 → 公開（タグ・Release・Zenodo は著者の承認後）。JMB 投稿版には Joshi & Nguyen 2026 の引用を加える。
+- 試験番号は R76、P62 まで使用。報告はすべて日本語。詳細は FEASIBILITY_REPORT_PHASE55_JA.md。
+
+---
+（以下は以前の記録）
+
 # 引継ぎプロンプト（Enzyme Loading 優先度8 完了後）
 
 あなたは、Enzyme Loading 論文（Kaneko、v2.31。Zenodo 10.5281/zenodo.24453096、GitHub taizor/enzyme-loading-code、main とタグ v2.31 = 3e68c6e）の Lean 形式化研究を引き継ぎます。
